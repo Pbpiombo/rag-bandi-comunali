@@ -2438,6 +2438,13 @@ il 23/11/2026):
      tasto, con una riga che dice cosa viene salvato e di non scrivere
      dati personali; nessun account;
    - ogni segnalazione è un caso per l'insieme di controllo del passo 5.
+   - (28/11/2026) Requisito di chi mantiene il progetto per il passo 20:
+     il controllo in fondo alla risposta nasce con due comandi, "segnala
+     un errore" e "ha risposto alla tua domanda?", e salva nel database
+     la domanda e il bando citato, con l'avviso di non scrivere dati
+     personali. Un "sì, ha risposto" non vuol dire che la risposta era
+     giusta (voce del 28/11 sull'imparare dall'uso, in "Ricerca per nome
+     e parole comuni (25/11/2026)").
 - (era la voce 9 dei Prossimi passi) **Newsletter come segnali**: casella dedicata iscritta alle newsletter di
    Regione, fondazioni e GAL; i link estratti passano dalla verifica sulla
    pagina ufficiale.
@@ -2680,6 +2687,24 @@ il 23/11/2026):
   citato nel testo (fondo rievocazioni, 19/11/2026): un caso solo. Se si
   ripete, diventa una regola nel codice o una riga nel prompt
   dell'estrattore.
+- (28/11/2026) Idea di chi mantiene il progetto, **famiglie di bandi
+  nell'estrazione**: quando arriva un'edizione nuova di un bando già in
+  archivio (titolo quasi uguale, anno diverso), il codice la confronta con
+  la precedente campo per campo e segnala i campi cambiati molto
+  (dotazione, beneficiari, scadenze, interventi) come novità o errore di
+  estrazione da guardare. Il codice segnala e non corregge. Nella fermata 2
+  e nella tappa 7 la stessa famiglia serve al filtro sulla coppia e alla
+  domanda di chiarimento (`docs/piano-fermata-2.md`, sezione 13.3;
+  `docs/piano-19e.md`, tappa 7).
+- (28/11/2026) Idea di chi mantiene il progetto, **effetti dell'uso su
+  estrazione e metadati**: i segnali degli utenti dicono dove guardare e
+  non scrivono mai un dato; le parole degli utenti possono diventare
+  parole di ricerca con origine "utenti" (accanto alle origini "bando" e
+  "modello" della strada B), solo per cercare; le segnalazioni di errore
+  indicano i campi estratti male, da rivedere a mano con la fonte; le
+  etichette e i requisiti si rivedono in base all'uso. Collegate: "Ricerca
+  per nome e parole comuni (25/11/2026)", voce del 28/11 sull'imparare
+  dall'uso, e il tasto di segnalazione del passo 20, più sopra.
 
 ## Insieme di prova: dopo
 
@@ -4474,6 +4499,18 @@ Misure senza modello; script e uscite in
   e origine. La scheda mostra cosa manca. Dati nel database con
   accesso, mai nel repository; informativa, consenso e cancellazione
   da verificare sulle fonti ufficiali prima di aprire a utenti veri.
+- (28/11/2026) Idea di chi mantiene il progetto, **imparare dall'uso**:
+  un archivio secondario delle domande fatte, per proporre candidati. Si
+  raccoglie dappertutto, si impara in automatico solo dai segnali forti.
+  Nella parte pubblica i dati li legge chi mantiene il progetto, e niente
+  cambia da solo; nella parte privata (bandi salvati e tolti, profilo) i
+  segnali possono affinare la ricerca, con una misura prima e dopo.
+  **Limite**: un "sì, ha risposto" non vuol dire che la risposta era
+  giusta, quindi non è un'etichetta di correttezza. Collegata alla parte 2
+  qui sopra, ai requisiti dell'utente e alla scheda del progetto; i
+  segnali nascono dal controllo del passo 20 (voce "Tasto di segnalazione
+  sulla risposta", requisito del 28/11) e i loro effetti su estrazione e
+  metadati stanno in "In coda" (voce del 28/11).
 - (25/11/2026) Importo della domanda nel verificatore (fatto): lo stato
   "dalla_domanda" vale anche per importi, percentuali e date, con la
   guardia: solo quando la risposta scrive il valore come dato
@@ -4574,6 +4611,18 @@ Misure senza modello; script e uscite in
   interventi. Da tenere presente nella 6b: uno stemmer dovrebbe
   separare "caldaia" da "calda" (da verificare con lo stemmer scelto);
   la regola delle 5 lettere no.
+- (28/11/2026) Idea di chi mantiene il progetto, **espansione della
+  domanda**: ricavare dalla domanda i termini che probabilmente compaiono
+  nel bando ("chi fa il miele" → apicoltura, aziende apistiche). Tre
+  forme: un modello al momento della domanda; due passate senza modello
+  (la prima ricerca dà i frammenti, le loro parole più caratteristiche
+  rientrano nella seconda); arricchire i bandi al caricamento, cioè la
+  strada B qui sopra. La prima forma è il "secondo tentativo con altre
+  parole" (rimedio 3 del 19e, "Passo 19d", punto 7, e roadmap). Viene
+  dopo la tappa 6b, che misura quanto trova già la ricerca per parole per
+  bando. **Regola: serve a cercare, mai a rispondere**: i termini
+  aggiunti non arrivano al modello che risponde né al verificatore, come
+  i contesti per frammento.
 
 ## Prova di memoria su Streamlit (25/11/2026)
 
@@ -4839,6 +4888,14 @@ dopo" (insieme generato) e "Ricerca per nome e parole comuni
 - (28/11/2026) Metà chiusa con impronta.
 - (28/11/2026) Le domande generate non sostituiscono quelle raccolte da
   persone.
+- (28/11/2026) Precisazioni di chi mantiene il progetto: il gergo si
+  distingue in **gergo del mestiere** (chi alleva api, chi gestisce un
+  rifugio) e **gergo amministrativo** (plafond, cofinanziamento,
+  accantonamento), tutti e due presi da fonti reali e non inventati dai
+  modelli; **una difficoltà principale per domanda**, etichettata, così
+  ogni mancato ha una causa leggibile; i **ruoli** da far indossare ai
+  modelli si ricavano dai beneficiari nei dati strutturati
+  (`beneficiari_bando`), non da un elenco scritto a mano.
 
 ## Fermata 1 del 19e: motore in `src/` (28/11/2026)
 
@@ -4989,6 +5046,32 @@ omonima.
   `..\dati-grezzi\prova\19e\fermata-1\impronte_chroma_2026-11-28.txt`, da
   usare nelle prossime fermate. Un nuovo caricamento del Chroma le cambia
   di proposito: lo dice il registro, non ferma lo script.
+
+## Decidere il bando a punteggio (28/11/2026)
+
+- (28/11/2026) Idea di chi mantiene il progetto: invece della scelta secca
+  "trovato per nome", un punteggio. Ogni bando caratterizzato da alcune
+  parole (da 3 a 5, filtro con almeno 3); con le due correzioni discusse
+  in chat, parole scelte dal codice dal testo del bando per rarità, e
+  soglia sul distacco tra il primo e il secondo bando, con tre zone
+  (filtro; due o tre vicini, quote o domanda all'utente; nessuno, ricerca
+  in tutto). Legherebbe fermata 2, tappa 6b e tappa 7.
+- (28/11/2026) Misurata senza modello: `docs/piano-fermata-2.md`, sezione
+  12 (regole scritte prima, misure, parere, tre strade). In breve: la
+  forma letterale (5 parole, almeno 3) filtra 1 domanda su 189 della
+  taratura; il calcolo migliore sulla domanda intera (parole del titolo,
+  soglia 0,25 con la regola) dà 118 filtri e 0 sbagliati sulla taratura,
+  ma 1 sbagliato nel controllo con distacco 1, che nessuna soglia toglie;
+  le quote 7+3 e 8+2 perdono 5 e 3 fatti e non si adottano. Proposta: la
+  regola stretta resta, con una condizione per i bandi gemelli per titolo
+  (filtro sulla coppia); il punteggio per bando (BM25 sui frammenti) va
+  nella 6b come ordine dei candidati e nella 7 come elenco da mostrare
+  (bando giusto tra i primi 3 in 159 casi su 170 della zona di mezzo).
+  Decisioni in attesa: sezione 12.7.
+- (28/11/2026) Decise da chi mantiene il progetto: strada 2 con il filtro
+  sulla coppia dei gemelli, soglia 0,7; il punteggio non decide il filtro
+  e si riusa nelle tappe 6b e 7; quote non adottate. Dodici decisioni e
+  sotto-fermate aggiornate in `docs/piano-fermata-2.md`, sezione 13.
 
 ## Parcheggio
 

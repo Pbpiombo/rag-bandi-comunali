@@ -319,6 +319,17 @@ andare online da sola.
 - **Misura**: AppTest sul comportamento; lettura a mano sulle 46 parole
   e sulle 20 domande vere: ogni caso con due o tre candidati mostra la
   scelta, nessun caso con un solo bando trovato la mostra.
+- (28/11/2026) Idea di chi mantiene il progetto, **famiglie di bandi**: al
+  caricamento il codice riconosce i bandi quasi uguali (gemelli ed
+  edizioni dello stesso bando in anni diversi) ed estrae le parole per cui
+  differiscono. Nella tappa 7: la domanda di chiarimento scritta con le
+  differenze vere ("commissioni di garanzia fino a 50 mila euro" o "costi
+  di garanzia EU-Blending", non due titoli quasi uguali), e una tabella
+  "in cosa differiscono" dai dati strutturati (beneficiari, importi,
+  scadenze), con le fonti. I gemelli per titolo della fermata 2
+  (`docs/piano-fermata-2.md`, sezione 13) sono il primo pezzo; l'ordine
+  dei candidati viene dal punteggio per bando della 6b (decisione 10 dello
+  stesso piano). Non cambia l'ordine delle tappe.
 - **Punto di arresto**: esito dei test e una decina di schermate o
   testi letti.
 

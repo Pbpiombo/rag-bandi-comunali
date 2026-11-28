@@ -290,6 +290,9 @@ qui è il caso sicuro). Si vedranno nella fermata 5, nel "dopo".
 
 ## 8. Sotto-fermate
 
+(28/11/2026) Aggiornate dalle decisioni del 28/11/2026: sotto-fermate e
+stima dei giri in vigore nella sezione 13.1 e 13.2.
+
 Ognuna in un giro. Nessuna chiama il modello di linguaggio tranne la 2.3,
 che lancia chi mantiene il progetto. Regole scritte ora.
 
@@ -404,6 +407,8 @@ nella fermata 5.
 
 ## 10. Decisioni che aspettano chi mantiene il progetto
 
+(28/11/2026) Decise: sezione 13.
+
 1. **Regola stretta o larga** (sezione 3). Proposta: stretta, cioè solo i
    tre passi del titolo, bando di natura "bando", nessun blocco della
    tappa 6a.
@@ -443,3 +448,504 @@ quote **sulla taratura** (189 fatti), si sceglie una quota con una regola
 scritta prima, e solo dopo si guarda il controllo, una volta. Costo: un
 giro in più, nessun dollaro. Non sostituisce la tappa 7: la rende meno
 urgente.
+
+## 12. Decidere il bando a punteggio (28/11/2026)
+
+Idea di chi mantiene il progetto, con due correzioni discusse in chat, qui
+valutata e misurata senza modello. Parere e confronto delle strade nelle
+sezioni 12.4-12.6; qui sotto prima le definizioni e le regole, **scritte
+prima di lanciare qualunque misura** (12.2), poi le misure (12.3).
+
+### 12.1 L'idea
+
+Oggi il filtro è una scelta secca, presa su un solo indizio: la ricerca per
+nome dice "trovato". Proposta: ogni bando è caratterizzato da alcune
+parole; la domanda si confronta con tutti i bandi e si guarda quanti indizi
+puntano su ciascuno. Forma proposta: da 3 a 5 parole per bando, filtro se
+ne tornano almeno 3. Correzioni da valutare: (1) le parole le sceglie il
+codice dal testo del bando, pesando di più quelle rare negli altri bandi;
+(2) la soglia non è un numero di parole ma il distacco tra il primo bando e
+il secondo, con tre zone: un bando stacca gli altri, si filtra; due o tre
+vicini, nessun filtro da soli (quote o domanda all'utente); nessuno emerge,
+ricerca in tutto.
+
+### 12.2 Definizioni e regole, scritte prima delle misure
+
+Script: `..\dati-grezzi\prova\19e\fermata-2\punteggio_bando.py` (fuori dal
+repository). Nessun modello di linguaggio, nessuna rete, nessun Postgres;
+SQLite in sola lettura; frammenti da `..\dati-grezzi\prova\19d\v0\`
+(uguali al Chroma vero, fermata 1); il Chroma non si apre. Lo script di
+misura si importa e non si modifica.
+
+**Parole.** Testo minuscolo e senza accenti (`_normale` di
+`interrogazioni_bandi`), parole di lettere e cifre di almeno 3 caratteri,
+fuori da `PAROLE_VUOTE`. Radice: alle parole di almeno 4 lettere si toglie
+l'ultima lettera se è una vocale ("arnie" e "arnia" danno "arni"). È un
+sostituto dichiarato dello stemmer della tappa 6b, che non è installato.
+
+**Ingresso.** Nella misura a la domanda intera del fatto (la taratura non
+ha il parametro del router); nella b e nella d il testo cercato (parola o
+parametro).
+
+**Varianti del calcolo.**
+- **T, titolo.** Universo: i 116 bandi di SQLite. Punteggio del bando:
+  somma, sulle radici distinte della domanda presenti nel titolo, di
+  ln(1 + N/df), con df il numero dei titoli che contengono la radice.
+- **R5, parole caratteristiche** (la proposta con la correzione 1).
+  Universo: i 13 bandi con frammenti. Documento del bando: i testi dei suoi
+  frammenti uniti. Peso di una radice nel bando: frequenza nel bando
+  (occorrenze divise per le parole del bando) per ln(13/df), con df i
+  bandi che la contengono. Le 5 radici di peso più alto sono le parole del
+  bando. Punteggio: quante delle 5 sono nella domanda. Si riporta anche la
+  regola letterale della proposta: filtro con almeno 3.
+- **B, BM25 per bando** (la tappa 6b). BM25 di `rank_bm25` con i parametri
+  di default su tutti i 1187 frammenti (testo pulito, senza contesto, sulle
+  radici); punteggio del bando: il massimo tra i suoi frammenti. Universo:
+  i 13 bandi con frammenti.
+- **TB, combinazione.** Universo: i 116 bandi. Punteggio: T diviso per il
+  massimo di T sulla domanda, più B diviso per il massimo di B (zero per i
+  bandi senza frammenti e quando il massimo è zero).
+
+**Distacco.** d = (s1 - s2) / s1, con s1 e s2 i punteggi del primo e del
+secondo bando dell'universo; d = 1 quando il secondo ha zero; pari merito
+al primo posto, d = 0. **Zone**: 1, filtro, se il primo ha frammenti e d ≥
+soglia; 3, nessuno emerge, se s1 = 0; 2 tutto il resto. Un filtro è
+**sbagliato** se il bando del filtro non è quello del fatto (il gemello
+conta come sbagliato).
+
+**Griglia delle soglie**: da 0,00 a 1,00 a passi di 0,05. Per ogni soglia:
+domande filtrate e filtri sbagliati, sulla taratura (97 fogli e 92 a mano,
+riportati a parte e insieme).
+
+**Regola della soglia.** Per ogni variante, s* è la soglia più bassa della
+griglia con zero filtri sbagliati sulle 189 domande della taratura; la
+soglia adottata è s* + 0,10, al più 1,00. Se anche a 1,00 c'è un filtro
+sbagliato, la variante non è usabile. Motivo del margine: le domande della
+taratura sono state scritte da un modello che leggeva gli avvisi, quindi ne
+usano le parole e staccano il bando giusto più di quanto farebbe una
+persona; un errore nuovo, nel controllo o con domande vere, cade di solito
+poco sopra il massimo visto, e 0,10 sono due passi della griglia. Un
+margine più largo taglia la copertura senza una misura che lo giustifichi.
+
+**Regola della variante.** Si sceglie la variante con più filtri giusti
+sulla taratura alla sua soglia; a pari merito la più semplice, in
+quest'ordine: T, B, TB, R5. Solo dopo la scelta, alla soglia fissata, gli
+stessi numeri sulla metà di controllo (98 e 49), **come descrizione**: non
+cambiano né soglia né variante.
+
+**Limite, scritto ora.** Le domande della taratura e del controllo sono
+state scritte da un modello che leggeva gli avvisi: ne usano le parole. Il
+riconoscimento misurato qui è ottimistico rispetto a una persona vera, che
+scrive "il bando per chi fa il miele". Le 20 domande sulle spese del 28/11
+non si usano.
+
+**Misura b.** Le quattro varianti sulle 36 parole comuni, sulle 40 della
+strada C, sui 12 parametri salvati e su un elenco di parole guardate,
+fissato ora: "dati", "strada", "mutuo", "finanziamenti bancari", "costi di
+garanzia", "rifugio", "prestito", "caldaia", "sportivo", "arnie", "miele".
+Per ciascuna: primo bando, distacco, zona alla soglia fissata.
+
+**Misura c, quote.** Ordini di `ordini_riferimento.json` (fermata 1),
+taratura, k=10. B: i primi 10 di B. A: i primi 10 di A. Quota 7+3: i primi
+7 di B (tutti, se B ne ha meno), poi i primi di A che non ci sono già,
+fino a 10. Quota 8+2: lo stesso con 8. "Trovato" con `trovato_in` dello
+script di misura sui file giusti del fatto (`documenti_del_fatto`). Prima
+si controlla che B e A diano 83 e 78, 76 e 69 (sezione 6 della fermata 1).
+**Regola**: le quote si adottano se sulla taratura perdono al più 2 fatti
+in tutto (le 189 insieme) rispetto a B. Poi il controllo, come
+descrizione. Filtro sbagliato: quanti fatti si trovano nei soli primi 3 e
+primi 2 di A (il massimo che le quote salvano quando B è sul bando
+sbagliato).
+
+**Misura d, la parola sola.** Parole significative: quelle di `_parole`.
+Sui 12 parametri salvati, sulle 36 parole comuni e sulle parole guardate:
+quanti hanno una sola parola significativa, quali filtrano con la regola
+stretta della sezione 3, e cosa cambia con due condizioni alternative: (i)
+almeno due parole significative nel testo cercato (passo
+dell'identificativo escluso); (ii) la parola sola, confrontata come nel
+passo del titolo (`_simili`), compare nel titolo, nei beneficiari e
+interventi di SQLite o nei frammenti di un solo bando dell'archivio.
+
+### 12.3 Misure (28/11/2026)
+
+Script `..\dati-grezzi\prova\19e\fermata-2\punteggio_bando.py`, uscite
+accanto: `punteggio_a_taratura.txt`, `punteggio_a_controllo.txt`,
+`punteggio_b.txt`, `punteggio_c_taratura.txt`, `punteggio_c_controllo.txt`,
+`punteggio_d.txt`. Impronta dello script di misura `216d67cc8abc`. Ordine
+seguito: a e c sulla taratura, poi d; soglie fissate con la regola; poi a e
+c sul controllo, e la b.
+
+**a) Riconoscimento sulla taratura** (189 domande intere):
+
+| variante | primo giusto | nessuno emerge | distacco dei giusti, mediana | distacco degli sbagliati, mediana e massimo | s* | soglia adottata | filtri alla soglia, giusti / sbagliati | zona 2: giusto tra i primi 3 |
+|---|---|---|---|---|---|---|---|---|
+| T, titolo | 130 | 10 | 0,402 | 0,000 e 1,000 | 0,15 | **0,25** | **118 / 0** | 31 su 61 |
+| B, BM25 per bando | 143 | 0 | 0,291 | 0,107 e 0,380 | 0,40 | 0,50 | 19 / 0 | 159 su 170 |
+| TB, insieme | 157 | 0 | 0,402 | 0,004 e 0,445 | 0,45 | 0,55 | 50 / 0 | 127 su 139 |
+| R5, 5 parole rare | 93 | 73 | 1,000 | 1,000 e 1,000 | nessuna | non usabile | — | — |
+
+Filtrate / sbagliate per soglia (taratura, le 189 insieme; tabella intera,
+per soglia e per serie, in `punteggio_a_taratura.txt`):
+
+| soglia | T | B | TB |
+|---|---|---|---|
+| 0,00 | 144 / 14 | 189 / 46 | 176 / 19 |
+| 0,10 | 127 / 1 | 147 / 25 | 153 / 7 |
+| 0,15 | 122 / 0 | 119 / 14 | 147 / 6 |
+| 0,25 | 118 / 0 | 87 / 2 | 130 / 2 |
+| 0,40 | 72 / 0 | 45 / 0 | 81 / 2 |
+| 0,45 | 55 / 0 | 34 / 0 | 63 / 0 |
+| 0,50 | 49 / 0 | 19 / 0 | 56 / 0 |
+| 0,55 | 39 / 0 | 11 / 0 | 50 / 0 |
+| 1,00 | 4 / 0 | 0 / 0 | 0 / 0 |
+
+- **Variante scelta con la regola: T, soglia 0,25** (118 filtri giusti,
+  contro 50 di TB e 19 di B).
+- **R5, la proposta alla lettera**: con "almeno 3 delle 5" filtra 1
+  domanda su 189. Il conteggio va quasi sempre da 1 a 0 tra primo e
+  secondo, quindi il distacco vale 1 anche per gli sbagliati (21 filtri
+  sbagliati a qualunque soglia). Le 5 parole scelte per rarità sono in
+  parte rumore: "lorganism", "dellagevolazion" (apostrofo tolto), "con",
+  "968", "pag", e "mutu" in tre bandi (Cultura, Sport, parcheggi).
+- **T sbaglia con distacco 1** in 4 domande della taratura: il primo è un
+  bando **senza frammenti** (per esempio "bando per chi alleva api" → un
+  bando "dopo la laurea"), quindi oggi non filtra. È la stessa fortuna della
+  sezione 2: se quei bandi avessero frammenti, alla soglia 0,25 i filtri
+  sbagliati sarebbero 7 (distacchi 1, 1, 1, 1, 0,465, 0,444, 0,353, letti
+  in `punteggio_a_taratura.txt`), e nessuna soglia li toglierebbe tutti.
+  Osservazione fatta dopo la misura: non entra nella regola.
+- Confusioni più frequenti: con B i Pmi verso il bando delle risorse
+  genetiche (8) e tra loro (7); con TB e R5 tra i due Pmi (4 e 16).
+
+**a) Controllo, come descrizione** (147 domande; soglie e variante non
+cambiano):
+
+| variante, soglia | primo giusto | filtri giusti / sbagliati | zona 2: giusto tra i primi 3 |
+|---|---|---|---|
+| T, 0,25 | 107 | 92 / **1** | 25 su 51 |
+| B, 0,50 | 124 | 24 / 0 | 117 su 123 |
+| TB, 0,55 | 128 | 40 / 0 | 104 su 107 |
+| R5, regola letterale | 76 | 2 / 0 | — |
+
+**Il filtro sbagliato di T nel controllo ha distacco 1,000** (resta anche a
+soglia 1,00): nessuna soglia di distacco l'avrebbe tolto. Quale coppia di
+bandi sia non è stato guardato: sarebbe leggere un esito del controllo
+oltre la descrizione (decisione 4 della 12.7).
+
+**b) Parole e parametri** (alla soglia fissata di ciascuna variante; zona
+1 = filtro):
+
+| testo cercato | T (0,25) | B (0,50) | TB (0,55) |
+|---|---|---|---|
+| dati | filtro sul bando dei dati, d=1 | zona 2 (apistici primi, d=0,018) | zona 2 |
+| strada | zona 3 (la radice "strad" non è "stradal") | zona 2 (mercati rionali, d=0,274) | zona 2 |
+| mutuo | zona 3 | zona 2 (Sport, d=0,043) | zona 2 |
+| finanziamenti bancari | **filtro su un Pmi, d=0,687** | **filtro su mercati rionali, d=0,706: sbagliato** | zona 2 (d=0,215) |
+| costi di garanzia | zona 2 (pari merito, d=0) | zona 2 (d=0,103) | zona 2 |
+| rifugio, caldaia | zona 3 | zona 3 | zona 3 |
+| prestito | zona 3 | zona 2 (pari merito) | zona 2 |
+| sportivo | zona 2 (primo un bando senza frammenti) | zona 2 (Sport, d=0,469) | zona 2 |
+| arnie | zona 3 | filtro sugli apistici, d=1 | filtro sugli apistici |
+| miele | zona 3 | filtro sugli apistici, d=0,509 | zona 2 |
+
+- 36 parole comuni: T nessun filtro (7 in zona 2, 29 in zona 3); B 11
+  filtri; TB 7. Tra i filtri di B: pertinenti miele, arnie, alveari,
+  apicoltura, banda, banda musicale, impianti sportivi; **"bar" → bando
+  delle risorse genetiche, d=1: sbagliato**; "videosorveglianza" →
+  mercati rionali e "fotovoltaico" → parcheggi, d=1: dipende da chi
+  chiede. Strada C, 40 parole: in più "costumi" → rievocazione storica
+  (pertinente).
+- 12 parametri salvati (5 distinti): T e TB filtrano "parcheggi" sul bando
+  giusto; "fondo strade" non filtra con nessuna variante. La regola
+  stretta di oggi li filtra tutti e due (sezione 3).
+- Su un testo corto il distacco è quasi sempre 0 o 1: vale 1 appena una
+  parola compare in un solo bando, che sia un nome o no ("bar", "dati").
+
+**c) Quote** (k=10, ordini di `ordini_riferimento.json`; controllo di
+partenza: B 83 e 78, A 76 e 69, come atteso):
+
+| | B | A | 7+3 | 8+2 | primi 3 di A | primi 2 di A |
+|---|---|---|---|---|---|---|
+| taratura, 189 | 161 | 145 | 156 (-5: 6 persi, 1 guadagnato) | 158 (-3: 4 persi, 1 guadagnato) | 120 | 108 |
+| controllo, 147, descrizione | 119 | 109 | 116 (-3) | 115 (-4) | 85 | 79 |
+
+- **Per la regola, le quote non si adottano** (perdono 5 e 3 fatti sulla
+  taratura, oltre i 2 ammessi). I persi stanno quasi tutti nei due Pmi
+  (4 su 6 con 7+3, 4 su 4 con 8+2), più risorse genetiche ed educazione
+  musicale con 7+3: il fatto giusto è tra l'8° e il 10° posto di B, e le
+  quote lo spingono fuori.
+- Con il filtro sul bando sbagliato, i fatti che restano trovati sono al
+  più quelli nei primi 3 di A (120 su 189, 64%) con 7+3, o nei primi 2
+  (108, 57%) con 8+2: l'errore grave diventa un danno di circa un terzo,
+  non totale.
+
+**d) La parola sola** (regola stretta della sezione 3):
+
+| insieme | voci | di una parola | filtrano | di cui di una parola | filtrano con (i) due parole | filtrano con (ii) un solo bando nell'archivio |
+|---|---|---|---|---|---|---|
+| 12 parametri salvati | 12 | 7 | 7 | 3 ("parcheggi" tre volte) | 4: persi i 3 "parcheggi", giusti | 4: persi i 3 "parcheggi" (la parola è in 4 bandi) |
+| 36 parole comuni | 36 | 29 | 2 | 2 ("strada", "strade") | 0 | 0 ("strada" è in 3 bandi) |
+| parole guardate | 11 | 9 | 4 | 2 ("dati", "strada") | 2 | 2 ("dati" è in 13 bandi) |
+
+Le due condizioni tolgono il solo filtro dubbio ("dati") ma anche tre
+filtri giusti su sette dei parametri salvati, e non toccano il rischio
+misurato: "finanziamenti bancari" e "costi di garanzia" sono di due parole
+e filtrano su EU-Blending con tutte e due.
+
+**Osservazione dopo le misure, non una regola**: i bandi con un gemello
+per titolo (quota delle parole in comune almeno 0,7, calcolata dal
+codice: i due Pmi a 0,70, Cultura e Sport a 0,75) hanno sulla taratura 72
+fatti; lì B ne trova 63 e A 51 (Pmi 38 contro 30, Cultura e Sport 25
+contro 21). Non filtrare sui gemelli costerebbe 12 dei 16 fatti che B
+guadagna su A in tutta la taratura (161 contro 145).
+
+### 12.4 Parere
+
+**L'idea coglie il difetto giusto (oggi un solo indizio decide), ma il
+punteggio non è un decisore più sicuro della regola stretta: è un buon
+generatore di candidati.**
+
+- **Domanda intera o parametro.** Sul parametro del router (una-tre
+  parole) il distacco degenera in 0 o 1, cioè in "un solo bando ha la
+  parola": è la regola stretta di oggi, più i falsi della rarità ("bar";
+  "finanziamenti bancari" su mercati rionali con B). Sulla domanda intera
+  il punteggio aggiunge informazione, ma il calcolo migliore (T) ha dato un
+  filtro sbagliato nel controllo con distacco 1, e sulla taratura 4
+  distacchi 1 sbagliati, salvati solo dal fatto che quei bandi non hanno
+  frammenti. Il distacco misura quanto un titolo è l'unico a condividere
+  una parola rara con la domanda, non che la domanda nomini quel bando.
+- **Quale calcolo.** Le parole del titolo (T) decidono meglio; il BM25 sui
+  frammenti per bando (B, la 6b) mette il bando giusto tra i primi 3 in
+  159 casi su 170 della zona di mezzo, ma stacca poco (19 filtri). Le
+  parole caratteristiche per rarità (R5), anche scelte dal codice, sono
+  troppo poche: 5 parole non tornano quasi mai a 3, e con 13 bandi la
+  rarità premia sigle e pezzi di parola. La combinazione (TB) sta a metà.
+- **Pmi gemelli.** Nessuna variante li separa in modo affidabile: sono la
+  prima fonte di confusione di B, TB e R5. Le parole che li distinguono
+  nel titolo ("bancari", "commissioni", "50 mila") non sono quelle che una
+  persona usa per distinguerli. Lì decide chi chiede (tappa 7), oppure si
+  filtra sulla coppia (12.5).
+- **Apistici in quattro parti.** Non sono un problema per il punteggio: un
+  solo `id_bando`, e "arnie", "miele", "alveari" con B puntano sul bando
+  giusto. La domanda sull'azione resta (caso 70): il punteggio per bando
+  non la vede.
+- **Domande corte.** Distacco 0 o 1, nessuna informazione in più. Per le
+  parole d'uso comune B trova candidati utili (miele, banda, costumi) e
+  anche sbagliati con d=1 ("bar"): come candidati vanno bene, come filtro
+  no.
+- **Mille bandi.** T sulla domanda intera: più titoli condividono le
+  parole generiche, i distacchi calano (meno filtri, verso sicuro), ma
+  cresce la probabilità che l'unico titolo con una parola rara sia quello
+  sbagliato, e contro i casi a d=1 visti oggi nessuna soglia protegge.
+  Edizioni dello stesso bando (2026 e 2027) hanno le stesse parole:
+  distacco 0, si separano con la scadenza, non con le parole. B cresce
+  bene (indice per parole) e la rarità diventa più informativa, ma i
+  gemelli si moltiplicano. La regola stretta a mille titoli trova più
+  spesso 2-3 bandi, cioè nessun filtro: verso sicuro.
+- **Quanto è già 6b.** La variante B è il calcolo della 6b (indice per
+  parole raggruppato per bando, il frammento migliore); la zona di mezzo
+  con i primi 3 è la tappa 7. L'idea, nella forma che regge, lega 6b e 7:
+  la 6b ordina i candidati, la 7 li fa scegliere. Non lega la fermata 2,
+  dove il filtro deve restare su un segnale di nome.
+
+### 12.5 Tre strade a confronto
+
+| | (1) regola stretta e basta | (2) regola stretta più una condizione | (3) punteggio a tre zone |
+|---|---|---|---|
+| chi decide | il parametro del router, passi del titolo | come (1); condizione proposta: **un bando con un gemello per titolo** (quota ≥ 0,7, calcolata dal codice) si filtra sulla coppia | il distacco sulla domanda intera (T, soglia 0,25) |
+| misurato oggi | 0 sbagliati su 7 casi salvati e sui 116 titoli (sezioni 3-4) | come (1); la coppia non è misurata | taratura 118 / 0; controllo 92 / **1**, con d=1 |
+| pro | semplice, già misurato, nessun numero da tarare; verso sicuro a mille bandi | toglie il rischio noto dei Pmi senza buttare il guadagno di B sui gemelli (63 fatti contro 51 di A) | copre più domande (62% della taratura), anche quelle senza nome nel parametro |
+| contro | il rischio dei gemelli resta ("finanziamenti bancari"); "dati" filtra | un percorso nuovo (ricerca su due bandi) da misurare con il motore: niente identità con B | un filtro sbagliato già nel controllo, che nessuna soglia toglie; fragile quando i bandi senza frammenti ne avranno; senza la tappa 7 la zona di mezzo è "nessun filtro" |
+| quote nella zona di mezzo | — | — | non adottabili: perdono 5 e 3 fatti |
+
+**Scelgo la (2)**, con la condizione dei gemelli e non quelle della parola
+sola, che tolgono filtri giusti (misura d). Il punteggio non entra nella
+decisione del filtro; entra nella 6b come ordine dei candidati e nella 7
+come elenco da mostrare.
+
+### 12.6 La strada scelta: cosa cambia
+
+Le regole precise si scrivono prima di ogni misura, come sopra.
+- **2.1** come oggi, più una funzione pura `gemelli_per_titolo` (quota
+  delle parole con `_quota_parole`, soglia 0,7 da confermare) in
+  `src/database/interrogazioni_bandi.py`; `bando_del_filtro` restituisce
+  un insieme di id (uno, o la coppia). Test: i Pmi, Cultura e Sport, un
+  bando senza gemelli.
+- **2.2** identità con B come oggi per i bandi senza gemelli; per i
+  gemelli una ricerca su due bandi, nuova in `src/motore.py`
+  (`cerca_nei_bandi`, con `cerca_nel_bando` non toccata). È **una misura e
+  non un'identità**: sulla taratura, i 72 fatti dei gemelli, con la regola
+  scritta prima (proposta: fatti trovati con la coppia almeno quanti con A,
+  e al più 2 in meno che con B). Tempo macchina circa 10 minuti.
+- **2.3** come oggi; lo script del router calcola anche T e B sulla
+  domanda intera, a costo zero, per descrivere la concordanza con il
+  filtro (nessuna regola).
+- **Giri**: 2.1 da 1-1,5 a 1,5-2; 2.2 da 0,5-1 a 1-1,5; totale da 3,5-4,5
+  a 4,5-5,5. Il rischio alto della 2.3 scende sui Pmi e resta sulle parole
+  comuni passate come nome.
+- **6b e 7**: si anticipa solo la funzione dei gemelli, che la 7 riusa per
+  mostrare la scelta tra due bandi. Il calcolo B dello script è il
+  prototipo della 6b, e i suoi numeri della zona di mezzo (giusto tra i
+  primi 3 in 159 su 170 nella taratura, 117 su 123 nel controllo) sono la
+  prima misura di 6b più 7 su domande, non su parole. Nessun codice della
+  6b in questa fermata.
+
+### 12.7 Decisioni che aspettano chi mantiene il progetto
+
+(28/11/2026) Decise: sezione 13. Il punto 4 non serve (strada 2); il
+punto 5 è la decisione 9.
+
+1. Strada (1), (2) o (3). Proposta: (2), con la coppia per i gemelli.
+2. Soglia dei gemelli per titolo: 0,7, vista dopo la misura (i due Pmi a
+   0,70, Cultura e Sport a 0,75; le altre coppie tra i bandi con frammenti
+   stanno a 0,50, tutte con titoli corti che condividono "2026" o
+   "comuni", come "Bando parcheggi 2026").
+3. Regola della misura della coppia nella 2.2, scritta sopra come
+   proposta.
+4. Via per guardare la coppia di bandi del filtro sbagliato di T nel
+   controllo (serve solo se si sceglie la (3)).
+5. Quote: non adottate per la regola. Se si vogliono come rete per il
+   filtro sbagliato, serve una regola nuova scritta prima, non questa.
+
+### 12.8 Una soluzione migliore
+
+**Filtrare su un insieme piccolo invece che su un bando.** L'errore grave
+del filtro è togliere tutti i frammenti giusti; lo si evita se il filtro
+tiene sempre il bando giusto, anche quando non sa quale dei due o tre sia.
+Generalizzando la coppia dei gemelli: la ricerca si restringe ai bandi che
+la regola stretta trova (uno, o la coppia) più quelli che B mette vicini
+sulla domanda intera, al più 3. Il bando giusto è tra i primi 3 di B in 159
+casi su 170 della zona di mezzo della taratura; 3 bandi su mille restano
+una restrizione forte. Va misurato con il motore (non è un ordine già
+salvato), dopo la misura della coppia e solo se quella regge. Così il
+punteggio dell'idea entra dove regge (chi può essere il bando) e non dove
+non regge (chi è il bando).
+
+## 13. Decisioni del 28/11/2026
+
+Prese da chi mantiene il progetto sulle voci delle sezioni 10 e 12.7,
+dopo le misure della sezione 12. Dove le sezioni 1-12 dicono altro, valgono
+queste.
+
+1. **Strada 2**: regola stretta sul titolo (solo i tre passi del titolo:
+   identificativo, testo intero, parole simili; natura "bando"; nessun
+   blocco dei candidati non scaduti della tappa 6a), più il filtro sulla
+   coppia quando il bando trovato ha un gemello per titolo.
+2. **Filtro solo sui bandi con avvisi** (frammenti riconosciuti da
+   `sha256`), mai su `mercati-rionali-2026`. Oggi i 12 bandi degli avvisi.
+3. **L'id nasce in un campo del `Risultato` di `dettaglio_bando`**
+   (`bando_per_nome`, sezione 1), non in una funzione a parte.
+4. **Filtro attivo solo con `ORDINE_C_LR` acceso** e un motore; altrimenti
+   nessun effetto, scritto nel registro all'avvio.
+5. **Filtro anche sui bandi scaduti o sospesi**, con lo stato nel
+   frammento (sezione 6, punto 3).
+6. **Soglia di somiglianza dei titoli 0,7, accettata**, dichiarando che è
+   stata vista dopo la misura (12.3, osservazione in fondo) e che oggi
+   individua due coppie: i due Pmi (0,70) e Cultura e Sport Missione
+   Comune (0,75).
+7. **La coppia si misura con il motore nella 2.2**, con la regola scritta
+   prima della misura.
+8. **Via libera a contare nei CSV salvati del controllo i fatti "trovati
+   in A e non in B"** (sezione 9, punto 4; decisione 7 della sezione 10).
+9. **Quote non adottate**: sulla taratura perdono 5 (7+3) e 3 (8+2) fatti
+   contro i 2 ammessi.
+10. **Il punteggio per bando non decide il filtro**: nel controllo sbaglia
+    con distacco massimo (1,000). Si riusa per ordinare i candidati delle
+    tappe 6b e 7.
+11. **La parola sola** ("dati", "strada") **resta un limite noto**: si
+    decide dopo la misura con il router, che dice quanto spesso succede.
+12. **Misura con il router (2.3)**: tetto 2 $, data fissata al
+    25/11/2026, con le 20 domande vere del 25/11 aggiunte. **Se dà anche un
+    solo filtro sul bando sbagliato, il filtro resta spento** e si porta il
+    caso a chi mantiene il progetto (sostituisce la proposta della
+    decisione 8 della sezione 10: nessuna correzione misurata di nuovo
+    sulla taratura in questa fermata).
+
+### 13.1 Sotto-fermate aggiornate
+
+Sostituiscono, dove differiscono, quelle della sezione 8 e della 12.6.
+
+**2.0 Prova zero**: fatta (sezioni 3 e 4), più le misure della sezione 12.
+
+**2.1 Codice dietro l'interruttore, spento.**
+- Cosa cambia: i file della sezione 1, con le decisioni 1-5; in più
+  `gemelli_per_titolo(conn, id_bando, con_avvisi)` in
+  `src/database/interrogazioni_bandi.py`, pura, con `_quota_parole` tra i
+  titoli e la soglia 0,7 in una costante; `bando_per_nome` porta l'id del
+  bando trovato e `bando_del_filtro` in `src/chains/rag.py` restituisce
+  l'insieme dei bandi da filtrare (uno, o la coppia), solo tra quelli con
+  avvisi (decisione 2). Se il gemello non ha avvisi, nessun filtro: la
+  coppia ridotta a un bando sarebbe proprio il filtro che rischia il
+  gemello sbagliato. Regola scritta ora, prima di sapere se il caso c'è.
+- Test nuovi in `tests/test_filtro_bando.py`, oltre a quelli della
+  sezione 8: gemelli per i due Pmi, per Cultura e Sport, nessun gemello
+  per il fondo strade; nessun filtro su `mercati-rionali-2026`; filtro su
+  un bando scaduto.
+- Misura e regola di chiusura: come la sezione 8 (insiemi identici,
+  `bando_per_nome` uguale alla 2.0, R2); in più, l'elenco delle coppie su
+  tutti i 116 bandi, che deve essere quello della decisione 6.
+- Giri: 1,5-2.
+
+**2.2 Identità del percorso filtrato e misura della coppia, senza modello
+di linguaggio.**
+- Identità come nella sezione 8, per i fatti dei bandi senza gemello:
+  `recupera_nel_bando` contro B del riferimento, zero differenze.
+- **Coppia**: ricerca ristretta a due bandi, nuova in `src/motore.py`
+  (`cerca_nei_bandi`, con `cerca_nel_bando` non toccata), collegata in
+  `recupera_nel_bando` quando l'insieme ha due bandi. Si misura sui 72
+  fatti dei gemelli della taratura (decisione 7). **La regola si scrive in
+  questo piano prima di lanciare**; proposta da confermare in quel giro:
+  fatti trovati a k=10 con la coppia almeno quanti con A sugli stessi
+  fatti (51), e al più 2 in meno che con B (63). Gli ordini della coppia
+  sul controllo si calcolano nello stesso giro, solo per la descrizione
+  della 2.3.
+- **Conteggio "A sì, B no"** nei CSV salvati del controllo, k=10
+  (decisione 8): un numero per serie, riportato; serve a dire il limite
+  basso atteso nella 2.3 (sezione 9, punto 4).
+- Se la coppia non passa la regola: sui gemelli nessun filtro (ricerca
+  generale), e la coppia aspetta la tappa 7.
+- Giri: 1-1,5; tempo macchina circa un'ora e un quarto (identità) più 10
+  minuti (coppia).
+
+**2.3 Router sulle 147 domande del controllo più le 20 vere del 25/11.**
+- Script della sezione 5, con data fissata al 25/11/2026 e tetto 2 $
+  (decisione 12). Costo stimato 0,80-1,49 $ (sezione 5: 0,70-1,31 $ per le
+  147, più 0,10-0,18 $ per le 20). Calcola anche, a costo zero, il punteggio
+  T e B sulla domanda intera, solo per descrivere la concordanza.
+- Un filtro sulla coppia conta giusto se la coppia contiene il bando del
+  fatto. Per le 20 vere il bando giusto si legge a mano dalla domanda, con
+  i casi dubbi elencati.
+- Regola di chiusura: zero filtri sul bando sbagliato, sulle 167. **Uno solo
+  e il filtro resta spento**; il caso va a chi mantiene il progetto.
+  Riportati senza soglia: quota dei filtrati, fatti trovati con il filtro
+  dell'app (147 del controllo), quante volte il parametro è di una parola
+  sola (decisione 11).
+- Giri: 0,5 più il lancio.
+
+**2.4 Chiusura**: come la sezione 8; in più la decisione sulla parola sola
+(decisione 11), con il numero della 2.3. Giri: 0,5.
+
+### 13.2 Stima dei giri
+
+| sotto-fermata | giri | rischio |
+|---|---|---|
+| 2.0 | fatta (1, più il giro della sezione 12) | — |
+| 2.1 | 1,5-2 | medio: `trova_bandi` si tocca, gli insiemi devono restare identici; i gemelli sono una funzione nuova |
+| 2.2 | 1-1,5 | medio: l'identità è attesa senza sorprese, la coppia è un percorso nuovo e può non passare |
+| 2.3 | 0,5 più il lancio | **alto**: un solo filtro sbagliato tiene il filtro spento (decisione 12); il rischio dei Pmi scende con la coppia, resta quello delle parole comuni passate come nome |
+| 2.4 | 0,5 | basso |
+| totale da qui | 3,5-4,5 | in tutto, con la 2.0: 4,5-5,5, come la 12.6; la sezione 8 dava 3,5-4,5 in tutto, senza la coppia |
+
+### 13.3 Idee di chi mantiene il progetto (28/11/2026)
+
+- (28/11/2026) **Famiglie di bandi.** Al caricamento il codice riconosce i
+  bandi quasi uguali (gemelli ed edizioni dello stesso bando in anni
+  diversi) ed estrae le parole per cui differiscono. In questa fermata
+  entra solo come filtro sulla coppia (decisioni 1 e 6, sotto-fermata
+  2.1): `gemelli_per_titolo` è il primo pezzo, calcolato sui titoli al
+  momento della domanda e non al caricamento, e senza le parole delle
+  differenze. Le edizioni in anni diversi ricadono nella stessa regola:
+  se la regola stretta ne trova due, nessun filtro, come oggi; se ne trova
+  una e l'altra ha il titolo simile, il filtro è sulla coppia. Le altre
+  parti dell'idea stanno nella tappa 7 (`docs/piano-19e.md`) e in coda
+  (`docs/coda.md`, "In coda").
