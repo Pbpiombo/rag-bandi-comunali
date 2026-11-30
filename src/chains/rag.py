@@ -1,6 +1,7 @@
 """Chain RAG con citazione obbligatoria delle fonti e dati numerici."""
 
 import hashlib
+import logging
 
 from langchain_anthropic import ChatAnthropic
 from langchain_core.documents import Document
@@ -18,17 +19,25 @@ from src.chains.router import (
 )
 from src.config import (
     CANDIDATI_RIORDINO,
+    FILTRO_PER_BANDO,
     MODEL_NAME,
     ORDINE_C_LR,
     SPOSTAMENTI_VICINI,
 )
 from src.database.enti import profilo_ente
-from src.database.interrogazioni_bandi import data_di_oggi
+from src.database.interrogazioni_bandi import data_di_oggi, gemelli_per_titolo
 from src.database.repertorio import esegui
 from src.database.schema import connetti
 from src.database.stato_documenti import con_stato_bando
-from src.recupero_documenti import avvolgi, con_vicini
+from src.recupero_documenti import (
+    avvolgi,
+    con_vicini,
+    parole_titolo,
+    ripulisci_domanda,
+)
 from src.retrieval import RecuperoIbrido, normalizza_domanda
+
+registro = logging.getLogger(__name__)
 
 K_DEFAULT = 10
 
@@ -70,6 +79,91 @@ def recupera_riordinati(
     return riordino.riordina_candidati(
         normalizza_domanda(domanda), candidati, contesti, k
     )
+
+
+def bando_del_filtro(esiti: list, con_avvisi, gemelli_di) -> frozenset[str]:
+    """I bandi su cui restringere la ricerca dei frammenti; vuoto: nessun filtro.
+
+    Fermata 2 del 19e (docs/piano-fermata-2.md, sezione 13). Si guardano
+    solo gli esiti di dettaglio_bando:
+    - nessuna chiamata, o le chiamate non danno tutte lo stesso
+      bando_per_nome (regola stretta; due o tre bandi trovati lo lasciano
+      vuoto): nessun filtro;
+    - il bando e i suoi gemelli diretti (gemelli_di(id), per titolo): il
+      filtro è su tutti insieme, solo se tutti hanno avvisi. Se anche uno
+      solo non ne ha, nessun filtro: restringere ai soli bandi con avvisi
+      sarebbe proprio il filtro che rischia il gemello sbagliato (decisione
+      13 del 28/11/2026, confermata il 30/11/2026).
+    con_avvisi: gli id dei bandi con frammenti di avviso (bandi_con_avvisi di
+    src/recupero_documenti.py, calcolati una volta dal motore): mai id_bando
+    da solo, quindi mai mercati-rionali-2026 (decisione 2).
+    La relazione dei gemelli non è transitiva: se A è gemello di B e B di C,
+    ma A non di C, cercando A si filtra su {A, B}, cercando B su {A, B, C},
+    cercando C su {B, C}. Il filtro tiene sempre il bando trovato e i suoi
+    vicini diretti. La chiama prepara (bandi_da_filtrare), solo con
+    FILTRO_PER_BANDO e ORDINE_C_LR accesi.
+    """
+    chiamate = [r for nome, r in esiti if nome == "dettaglio_bando"]
+    per_nome = {r.bando_per_nome for r in chiamate}
+    if len(per_nome) != 1 or None in per_nome:
+        return frozenset()
+    bando = per_nome.pop()
+    insieme = frozenset({bando, *gemelli_di(bando)})
+    if not insieme <= frozenset(con_avvisi):
+        return frozenset()
+    return insieme
+
+
+def bandi_da_filtrare(esiti: list, motore) -> frozenset[str]:
+    """bando_del_filtro con i bandi con avvisi del motore e i gemelli da SQLite."""
+    conn = connetti()
+    try:
+        return bando_del_filtro(
+            esiti, motore.bandi_con_avvisi, lambda i: gemelli_per_titolo(conn, i)
+        )
+    finally:
+        conn.close()
+
+
+def titoli_dei_bandi(id_bandi) -> dict[str, str]:
+    """Il titolo di ciascun bando, da SQLite: quello che ripulisce la domanda."""
+    ids = sorted(id_bandi)
+    conn = connetti()
+    try:
+        righe = conn.execute(
+            f"SELECT id, titolo FROM bandi WHERE id IN ({', '.join('?' for _ in ids)})",
+            ids,
+        ).fetchall()
+    finally:
+        conn.close()
+    return {r["id"]: r["titolo"] for r in righe}
+
+
+def recupera_nel_bando(
+    motore, riordino, domanda: str, id_bandi, titoli: dict[str, str], k: int
+) -> list:
+    """Il percorso filtrato (condizione B della misura): nel bando, o nella coppia.
+
+    Domanda normalizzata, ripulita dalle parole dei titoli dei bandi
+    dell'insieme (ripulisci_domanda e parole_titolo, come la misura);
+    cerca_nei_bandi del motore con CANDIDATI_RIORDINO candidati; riordino
+    sulla domanda ripulita, con i contesti del motore; primi k. Le origini
+    di ogni frammento hanno davanti "bando: " (come "documento: " di
+    avvolgi), poi "riordino #n". Con un bando solo è la condizione B della
+    misura, con il titolo da SQLite invece che dai frammenti (uguale per i
+    12 bandi degli avvisi, docs/piano-fermata-2.md, sezione 6, punto 4).
+    """
+    parole = set()
+    for id_bando in sorted(id_bandi):
+        parole |= parole_titolo(titoli[id_bando])
+    ripulita = ripulisci_domanda(normalizza_domanda(domanda), parole)
+    candidati = [
+        (documento, punteggio, [f"bando: {o}" for o in origini])
+        for documento, punteggio, origini in motore.cerca_nei_bandi(
+            ripulita, id_bandi, CANDIDATI_RIORDINO
+        )
+    ]
+    return riordino.riordina_candidati(ripulita, candidati, motore.contesti, k)
 
 
 ISTRUZIONI = """Sei un assistente tecnico per la programmazione territoriale \
@@ -408,6 +502,15 @@ def costruisci_catena(
         # i contesti restano nel motore: servono solo al riordino e non
         # entrano in nessun documento (decisione 2 del 25/11/2026)
         contesti = recupero.contesti
+    # Filtro per bando (fermata 2 del 19e): solo con l'ordine c-LR e un
+    # motore, cioè con un riordino (decisione 4 del 28/11/2026); altrimenti
+    # nessun effetto, e lo si scrive nel registro alla costruzione
+    motore = recupero if FILTRO_PER_BANDO and riordino is not None else None
+    if FILTRO_PER_BANDO and motore is None:
+        registro.warning(
+            "FILTRO_PER_BANDO acceso senza l'ordine c-LR e un motore: "
+            "nessun effetto (decisione 4 del 28/11/2026)"
+        )
 
     if recupero is None:
         recupero = RecuperoIbrido()
@@ -433,8 +536,15 @@ def costruisci_catena(
         )
         dati = formatta_dati(esiti) or "(nessun dato numerico richiesto)"
 
+        filtro = frozenset()
         if decisione.get("documenti", True):
-            if riordino is None:
+            if motore is not None:
+                filtro = bandi_da_filtrare(esiti, motore)
+            if filtro:
+                trovati = recupera_nel_bando(
+                    motore, riordino, domanda, filtro, titoli_dei_bandi(filtro), k
+                )
+            elif riordino is None:
                 trovati = recupera(recupero, domanda, k=k)
             else:
                 trovati = recupera_riordinati(
@@ -462,6 +572,9 @@ def costruisci_catena(
             "origini": origini,
             "decisione": decisione,
             "esiti_dati": esiti,
+            # i bandi del filtro (fermata 2 del 19e), per i registri e le
+            # misure; None senza filtro
+            "filtro_bando": sorted(filtro) or None,
             "contesto": contesto,
             "dati": dati,
             "profilo": descrivi_profilo(profilo),

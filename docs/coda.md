@@ -5073,6 +5073,175 @@ omonima.
   e si riusa nelle tappe 6b e 7; quote non adottate. Dodici decisioni e
   sotto-fermate aggiornate in `docs/piano-fermata-2.md`, sezione 13.
 
+## Fermata 2 del 19e, sotto-fermata 2.1 (30/11/2026)
+
+- (30/11/2026) Codice della 2.1 scritto dietro `FILTRO_PER_BANDO`, spento e
+  non collegato alla ricerca (`docs/piano-fermata-2.md`, 13.4 e 13.5):
+  `bando_per_nome` di `dettaglio_bando`, `gemelli_per_titolo`,
+  `bando_del_filtro`, `Motore.bandi_con_avvisi`. `recupera_nel_bando`, il
+  ramo in `prepara` e la R2 passano alla 2.2.
+- (30/11/2026) **I due bandi Pmi sono gemelli esattamente sulla soglia**:
+  quota 7/10 (0,70) in una direzione, 0,636 nell'altra; la somiglianza è
+  il massimo delle due direzioni. Basta una parola cambiata in uno dei due
+  titoli (per esempio un aggiornamento della pagina della Regione) perché
+  non siano più gemelli, e allora il filtro torna sul bando solo, con il
+  rischio di "finanziamenti bancari" (sezione 6, caso 1). Un test lo
+  fissa (`test_i_due_pmi_sono_gemelli_esattamente_sulla_soglia`): se il
+  titolo cambia, il test non lo vede, perché usa i titoli copiati; lo
+  vede la misura b, da rifare a ogni caricamento di bandi con avvisi.
+- (30/11/2026) **La relazione dei gemelli non è transitiva**: se A è
+  gemello di B e B di C, ma A non di C, cercando A si filtra su {A, B},
+  cercando B su {A, B, C}, cercando C su {B, C}. Oggi tra i bandi con
+  avvisi non ci sono famiglie di tre; tra i bandi senza avvisi sì (sotto).
+- (30/11/2026) Coppie con quota almeno 0,6 sui 116 bandi
+  (`..\dati-grezzi\prova\19e\fermata-2\filtro_2_1_uscita.txt`, misura b),
+  giudicate a mano dai titoli: "famiglia" = edizioni di anni diversi o
+  linee dello stesso bando o strumento; "casuale" = parole in comune
+  (ente, anno, parole generiche) tra bandi diversi.
+  - Gemelli, da 0,7 in su (17; tra parentesi le coppie con avvisi):
+    - 1,000 conciliazione vita-lavoro per lavoratrici e lavoratori
+      indipendenti e contributo per la lavoratrice indipendente (linea
+      2): famiglia, linee;
+    - 0,923 Fascicolo Sanitario Elettronico, strutture accreditate e
+      strutture autorizzate o accreditate: famiglia, edizioni;
+    - 0,909 opere cinematografiche in coproduzione, 2025 e 2026: famiglia,
+      edizioni;
+    - 0,875 donne in percorsi di uscita dalla violenza, contributi ai
+      datori di lavoro e contributi individuali: famiglia, linee dello
+      stesso intervento con beneficiari diversi;
+    - 0,857 tax credit sale cinematografiche, 2024 e 2025: famiglia,
+      edizioni;
+    - 0,857 tax credit distribuzione, 2024 e 2025: famiglia, edizioni;
+    - 0,833 tirocinanti under 35, bando 2026 e bando precedente: famiglia,
+      edizioni;
+    - 0,833 CCIAA Pistoia-Prato, Export Lab 2026 e Accompagnamenti export
+      2026: casuale, iniziative diverse dello stesso ente sullo stesso tema;
+    - 0,810 EU blending 2023 della BEI e settore turismo sulla stessa linea
+      di credito: famiglia, linee dello stesso strumento;
+    - 0,750 donne in percorsi di uscita dalla violenza, contributi
+      individuali e tirocini: famiglia, linee (con la coppia a 0,875 forma
+      una famiglia di tre non transitiva: datori e tirocini stanno a 0,600);
+    - 0,750 (con avvisi) Cultura Missione Comune 2026 e Sport Missione
+      Comune 2026: famiglia, linee dello stesso programma;
+    - 0,750 Bando Neve, spese di funzionamento e di investimento 2026:
+      famiglia, linee;
+    - 0,714 AS01 investimenti non produttivi e SRD14 investimenti produttivi
+      non agricoli in aree rurali: casuale, interventi diversi con le
+      stesse parole generiche;
+    - 0,714 tax credit attrazione investimenti 2024 e tax credit sale 2024:
+      casuale, strumenti diversi;
+    - 0,714 CCIAA, digitalizzazione 2026 e internazionalizzazione 2026:
+      casuale, stesso ente e anno;
+    - 0,714 CCIAA, internazionalizzazione 2026 e promozione turistica 2026:
+      casuale, stesso ente e anno (con la precedente, una catena di tre
+      non transitiva);
+    - 0,700 (con avvisi) i due Pmi 2026, 50 mila ed EU-Blending: famiglia,
+      linee dello stesso bando.
+  - Sotto soglia, tra 0,6 e 0,7 (18):
+    - 0,667 tirocinanti under 35 2026 e incentivi per l'occupazione dei
+      disoccupati: casuale;
+    - 0,667 contributi per l'internazionalizzazione delle imprese 2026
+      (Regione) con: CCIAA digitalizzazione 2026, credito d'imposta
+      autotrasporto, CCIAA formazione scuola-lavoro 2026: casuali; con
+      CCIAA internazionalizzazione 2026: stesso tema, enti e bandi diversi,
+      casuale;
+    - 0,667 (uno con avvisi) risorse genetiche agrarie e risorse genetiche
+      forestali 2026: famiglia probabile, interventi gemelli dello sviluppo
+      rurale;
+    - 0,667 coproduzioni cinematografiche franco-italiane 2026 e
+      Italia-Portogallo 2025: famiglia, stesso tipo di bando bilaterale;
+    - 0,667 CCIAA digitalizzazione 2026 ed Export Lab 2026; Export Lab e
+      internazionalizzazione CCIAA 2026; Export Lab e promozione turistica
+      2026: casuali, stesso ente;
+    - 0,667 Bando Sistema Musicale 2026 e Bando Sistemi museali 2026 (non
+      bando): casuale;
+    - 0,667 (uno con avvisi) Bando Sistema Musicale 2026 ed educazione
+      musicale di base 2026: casuale, temi vicini ma bandi diversi;
+    - 0,643 Horizon Europe, partenariati JTC 2027 sulla medicina
+      personalizzata e sui sistemi sanitari: famiglia, chiamate diverse
+      dello stesso programma;
+    - 0,636 abbattimento interessi sotto 50.000 euro (FESR) e innovazione
+      strategica MPMI: casuale;
+    - 0,625 conciliazione vita-lavoro, welfare aziendale 2026-2027 e
+      animazione territoriale 2026-2027: stesso tema, bandi diversi,
+      casuale;
+    - 0,600 (uno con avvisi) Pmi 2026 EU-Blending ed EU blending 2023 della
+      BEI: famiglia, edizioni dello stesso strumento;
+    - 0,600 donne in percorsi di uscita dalla violenza, contributi ai
+      datori di lavoro e tirocini: famiglia, linee;
+    - 0,600 finanziamento agevolato SIMEST per America Latina e per India:
+      famiglia, stesso strumento per mercati diversi.
+  - In breve: sopra soglia 12 famiglie e 5 casuali, tutte le casuali tra
+    bandi senza avvisi; sotto soglia almeno 6 famiglie vere, di cui due con
+    un bando con avvisi (risorse genetiche, Pmi EU-Blending con l'EU
+    blending 2023). Un gemello casuale non toglie il bando giusto (il
+    filtro tiene tutta la coppia), restringe meno; una famiglia sotto
+    soglia è il caso del filtro sul bando solo quando l'altro ha le stesse
+    parole.
+- (30/11/2026) **Soglia: nessuna proposta di cambio** (non si sceglie
+  guardando l'elenco). Da riguardare quando un bando sotto soglia con un
+  parente con avvisi riceverà i suoi avvisi, o quando si caricheranno gli
+  avvisi di una delle 5 coppie casuali: i casi sono le due famiglie con
+  avvisi sotto soglia (risorse genetiche a 0,667, Pmi EU-Blending ed EU
+  blending 2023 a 0,600). Abbassare la soglia a 0,6 le prenderebbe, ma
+  oggi i loro parenti non hanno avvisi, e per la decisione 13 cercando le
+  risorse genetiche agrarie o il Pmi EU-Blending non ci sarebbe più
+  nessun filtro (cercando il Pmi 50 mila resterebbe la coppia dei Pmi).
+  La forma giusta è probabilmente quella dell'idea delle famiglie di
+  bandi (13.3), non un numero diverso.
+
+## Fermata 2 del 19e, sotto-fermata 2.2 (30/11/2026)
+
+- (30/11/2026) **Prima di caricare avvisi nuovi: l'elenco dei gemelli
+  salvato al caricamento, e il caricamento che si ferma se una coppia
+  appare o sparisce.** Approvato da chi mantiene il progetto il
+  30/11/2026. Oggi i gemelli si calcolano dai titoli a ogni domanda
+  (`gemelli_per_titolo`), e i due Pmi stanno esattamente sulla soglia
+  (7/10): un titolo aggiornato li separerebbe senza che nessuno se ne
+  accorga, e il test che li fissa usa i titoli copiati. Proposta:
+  `carica_avvisi` scrive l'elenco delle coppie di gemelli tra i bandi con
+  avvisi (con la quota) in un file accanto ai dati, e a ogni caricamento
+  lo ricalcola e lo confronta; se una coppia appare o sparisce, il
+  caricamento si ferma e dice quale, e serve una decisione scritta per
+  andare avanti. Condizione: fatto prima del prossimo caricamento di
+  avvisi. È il primo pezzo dell'idea delle famiglie di bandi (sezione 13.3
+  di `docs/piano-fermata-2.md`).
+- (30/11/2026) **La somiglianza dei titoli sbaglia nei due sensi.** Sopra
+  la soglia 5 coppie casuali su 17 (bandi diversi con le stesse parole di
+  ente, anno o tema); sotto soglia almeno 6 famiglie vere (edizioni o
+  linee dello stesso strumento), due delle quali con un bando con avvisi
+  (risorse genetiche agrarie e forestali, 0,667; Pmi EU-Blending ed EU
+  blending 2023, 0,600). Elenco e giudizio nella voce della 2.1 qui sopra.
+  Oggi senza effetti sul filtro: le coppie sbagliate riguardano bandi
+  senza avvisi, e per le due famiglie sotto soglia il parente senza
+  avvisi non entra in nessun filtro. Diventa un effetto quando si
+  caricheranno gli avvisi di quei bandi: da guardare con l'elenco salvato
+  della voce precedente.
+- (30/11/2026) Esito della 2.2 (`docs/piano-fermata-2.md`, 13.6 e 13.7):
+  filtro collegato al motore dietro i due interruttori, spenti. R2
+  rispettata (22 su 22); identità in B per i bandi senza gemelli 209 su
+  209 sulle quattro serie; attraverso la catena 30 su 30. **La coppia si
+  adotta per la regola, sul limite**: taratura A 51, B 63, coppia 57,
+  soglia 57. **Sul controllo, come descrizione, la coppia trova meno di A
+  e di B** (k=10: 39 contro 44 e 45; k=15: 45 contro 46 e 47), soprattutto
+  sui Pmi (18 contro 21 e 22). Non cambia la decisione; è un'informazione
+  per la 2.3 e per chi decide se accendere il filtro sui gemelli.
+- (30/11/2026) Conteggio "A sì, B no" nei CSV del controllo (k=10,
+  decisione 8): fogli 6 (Pmi EU-Blending 2, Pmi 50 mila 1, educazione
+  musicale 1, Cultura 1, apistici 1), a mano 0. Tre dei sei sono dei Pmi:
+  con il filtro sul bando solo il limite basso della 2.3 scende da lì.
+- (30/11/2026) Da sapere: la modalità veloce dell'identità, lanciata per
+  provare lo script, ha stampato anche i numeri della coppia su 19 fatti
+  del controllo prima della decisione sulla taratura. Dichiarato nel
+  piano (13.6, "Decisione della coppia"); la regola è meccanica e non ne
+  dipende.
+- (30/11/2026) `cerca_nei_bandi` ripete il codice di `cerca_nel_bando`
+  (la fusione delle due ricerche), perché `cerca_nel_bando` è quella
+  misurata e non si tocca. Proposta per una fermata di pulizia:
+  `cerca_nel_bando` diventa una chiamata a `cerca_nei_bandi` con un bando
+  solo, protetta dal test di uguaglianza già scritto e da una rimisura
+  dell'identità in B.
+
 ## Parcheggio
 
 Idee che non interrompono il lavoro in corso (nuova, 21/11/2026). Regola:

@@ -1141,3 +1141,31 @@ baseline viene dopo il passo 19: "Decisioni prese" (19/11/2026).
   impronte intere del Chroma nei registri degli script di misura. Cinque
   giri contro i 4,5-6 stimati, nessun giro di correzione. Dettaglio in
   `piano-fermata-1.md`, sotto-fermata 1.5.
+
+## Fatti il 30 novembre 2026
+
+- (30/11/2026) Fermata 2 del 19e, sotto-fermata 2.1: codice del filtro per
+  bando dietro `FILTRO_PER_BANDO`, spento e non collegato alla ricerca.
+  `dettaglio_bando` segna il bando trovato per nome con la regola stretta
+  (`bando_per_nome`, il testo dato al modello non cambia: zero differenze
+  su 408 righe dei quattro insiemi, a due date); `gemelli_per_titolo` con
+  la soglia 7/10 in `src/config.py` (17 coppie sui 116 bandi, tra i bandi
+  con avvisi le due della decisione 6); `bando_del_filtro` decide su cosa
+  filtrare, con i bandi con avvisi calcolati una volta dal motore. Rispetto
+  alla 2.0 cambiano 5 titoli su 116 (i due Pmi e Cultura e Sport sulla
+  coppia, i mercati rionali senza filtro), nessun parametro né parola. 29
+  test nuovi, ciascuno visto fallire con 22 mutazioni. `recupera_nel_bando`,
+  il ramo in `prepara` e la R2 passano alla 2.2. Dettaglio in
+  `piano-fermata-2.md`, 13.4 e 13.5, e in `coda.md`, "Fermata 2 del 19e,
+  sotto-fermata 2.1".
+- (30/11/2026) Fermata 2 del 19e, sotto-fermata 2.2: filtro per bando
+  collegato al motore e alla catena dietro `FILTRO_PER_BANDO` e
+  `ORDINE_C_LR`, spenti tutti e due. `Motore.cerca_nei_bandi`,
+  `recupera_nel_bando` e il ramo di `prepara`. R2 rispettata (22 su 22,
+  contro l'ultimo commit: 2.1 e 2.2 insieme); identità in B per i bandi
+  senza gemelli 209 su 209, scarto dei voti 0,0; catena 30 su 30. Coppia
+  adottata per la regola, sul limite (taratura 57 contro soglia 57); sul
+  controllo, come descrizione, trova meno di A e di B. 25 test nuovi visti
+  fallire con 18 mutazioni; zero giri di correzione. Dettaglio in
+  `piano-fermata-2.md`, 13.6 e 13.7, e in `coda.md`, "Fermata 2 del 19e,
+  sotto-fermata 2.2".

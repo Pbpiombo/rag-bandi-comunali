@@ -51,6 +51,10 @@ class Risultato:
     del testo; vuota per le interrogazioni che non elencano bandi.
     da_approfondire: i bandi tenuti fuori dalla lista perche'
     manca o e' incerto un dato essenziale; non fanno parte del testo.
+    bando_per_nome: l'id del bando che dettaglio_bando ha trovato per nome
+    con la regola stretta (docs/piano-fermata-2.md, decisione 1 della
+    sezione 13); None altrimenti. Serve al filtro per bando (bando_del_filtro
+    in src/chains/rag.py): non fa parte del testo e il modello non lo vede.
     """
 
     testo: str
@@ -58,6 +62,7 @@ class Risultato:
     trovato: bool = True
     voci: list[VoceBando] = field(default_factory=list)
     da_approfondire: list[Approfondimento] = field(default_factory=list)
+    bando_per_nome: str | None = None
 
 
 def con_etichette(testo: str, numero: int) -> str:

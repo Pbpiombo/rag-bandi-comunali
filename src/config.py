@@ -1,4 +1,5 @@
 import os
+from fractions import Fraction
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -75,6 +76,21 @@ CANDIDATI_RIORDINO = 30
 MODELLO_RIORDINO = "osiria/minilm-l12-h384-italian-cross-encoder"
 REVISIONE_RIORDINO = "93b6993d59559da31b64bcc7bbb74ac1f7cda4b8"
 REVISIONE_EMBEDDING = "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+
+# Filtro per bando (fermata 2 del 19e, docs/piano-fermata-2.md, sezione 13):
+# con un bando trovato per nome (regola stretta) e con avvisi, la ricerca dei
+# frammenti si restringe a quel bando, o al bando con i suoi gemelli per
+# titolo. Spento. Nella sotto-fermata 2.1 non è collegato a niente: esiste
+# solo bando_del_filtro di src/chains/rag.py; prepara e il motore lo
+# useranno dalla 2.2, e solo con ORDINE_C_LR acceso (decisione 4).
+FILTRO_PER_BANDO = False
+# Due bandi sono gemelli per titolo se la quota delle parole di un titolo con
+# una simile nell'altro, nella direzione più alta, è almeno questa
+# (quota_titoli in src/database/interrogazioni_bandi.py; decisione 6 del
+# 28/11/2026). Una frazione esatta, non un numero con la virgola: i due bandi
+# Pmi stanno a 7/10, proprio sulla soglia, e il confronto non deve dipendere
+# da un arrotondamento.
+SOGLIA_GEMELLI = Fraction(7, 10)
 
 # Citazioni ripetute accorciate alla sola etichetta (src/citazioni.py).
 # Agisce solo sul testo mostrato; verificatore e bandi citati ricevono

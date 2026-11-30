@@ -320,6 +320,22 @@ def e_frammento_di_avviso(metadati: dict) -> bool:
     return bool(metadati.get("sha256"))
 
 
+def bandi_con_avvisi(metadati) -> frozenset[str]:
+    """Gli id_bando dei frammenti di avviso (e_frammento_di_avviso), mai id_bando da solo.
+
+    Si calcola una volta sui metadati di tutto l'archivio (il motore lo fa
+    al caricamento) e si passa a bando_del_filtro di src/chains/rag.py, che
+    così non apre l'archivio a ogni domanda. mercati-rionali-2026 ha
+    id_bando senza sha256 e non c'è (decisione 2 del 28/11/2026,
+    docs/piano-fermata-2.md).
+    """
+    return frozenset(
+        m["id_bando"]
+        for m in metadati
+        if e_frammento_di_avviso(m) and m.get("id_bando")
+    )
+
+
 def con_vicini(risultati: list, prendi, spostamenti: tuple[int, ...]) -> list:
     """I risultati con i frammenti vicini dei frammenti degli avvisi.
 

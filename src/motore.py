@@ -54,7 +54,7 @@ from src.config import (
     REVISIONE_EMBEDDING,
     REVISIONE_RIORDINO,
 )
-from src.recupero_documenti import e_frammento_di_avviso
+from src.recupero_documenti import bandi_con_avvisi, e_frammento_di_avviso
 from src.retrieval import COSTANTE_RRF, RecuperoIbrido, chiave_di, tokenizza
 
 registro = logging.getLogger(__name__)
@@ -502,6 +502,10 @@ class Motore(RecuperoIbrido):
             ]
         )
         self._per_chiave = {chiave_di(d): d for d in self.documenti}
+        # I bandi con frammenti di avviso, calcolati una volta: li userà il
+        # filtro per bando (bando_del_filtro in src/chains/rag.py, dalla
+        # sotto-fermata 2.2) senza rileggere l'archivio a ogni domanda
+        self.bandi_con_avvisi = bandi_con_avvisi(frammenti.metadati)
 
     @property
     def contesti(self) -> Contesti:
@@ -525,6 +529,56 @@ class Motore(RecuperoIbrido):
             i
             for i, d in enumerate(self.documenti)
             if d.metadata.get("id_bando") == id_bando
+        ]
+        migliori = sorted(indici, key=lambda i: punteggi[i], reverse=True)[:ampiezza]
+        lessicale = [self.documenti[i] for i in migliori if punteggi[i] > 0]
+        punti: dict = {}
+        pesi = {"densa": 2 * PESO_DENSA, "lessicale": 2 * (1 - PESO_DENSA)}
+        for nome, elenco in (("densa", densa), ("lessicale", lessicale)):
+            for pos, documento in enumerate(elenco, start=1):
+                voce = punti.setdefault(
+                    chiave_di(documento),
+                    {"doc": documento, "punteggio": 0.0, "origini": []},
+                )
+                voce["punteggio"] += pesi[nome] / (COSTANTE_RRF + pos)
+                voce["origini"].append(f"{nome} #{pos}")
+        ordinati = sorted(punti.values(), key=lambda v: v["punteggio"], reverse=True)
+        return [(v["doc"], v["punteggio"], v["origini"]) for v in ordinati[:k]]
+
+    def cerca_nei_bandi(
+        self, domanda: str, id_bandi, k: int, ampiezza: int = AMPIEZZA
+    ) -> list[tuple[Document, float, list[str]]]:
+        """Come cerca_nel_bando, tra i frammenti di un insieme di bandi.
+
+        Il filtro per bando della fermata 2 del 19e (docs/piano-fermata-2.md,
+        sezione 13): il bando trovato per nome, o il bando con i suoi gemelli
+        per titolo. Le due ricerche (per significato e per parole, BM25
+        pesato su tutto l'indice) prendono ciascuna i primi `ampiezza` tra i
+        frammenti dell'insieme, poi la stessa fusione. Con un bando solo dà
+        gli stessi risultati di cerca_nel_bando, che resta quella misurata.
+        """
+        ammessi = frozenset(id_bandi)
+        punteggi_densi = self.store.punteggi(domanda)
+        indici_densi = [
+            i
+            for i, meta in enumerate(self.store.metadati)
+            if meta.get("id_bando") in ammessi
+        ]
+        primi_densi = sorted(
+            indici_densi, key=lambda i: (-punteggi_densi[i], self.store.ids[i])
+        )[:ampiezza]
+        densa = [
+            Document(
+                page_content=self.store.testi[i],
+                metadata=dict(self.store.metadati[i]),
+            )
+            for i in primi_densi
+        ]
+        punteggi = self.bm25.get_scores(tokenizza(domanda))
+        indici = [
+            i
+            for i, d in enumerate(self.documenti)
+            if d.metadata.get("id_bando") in ammessi
         ]
         migliori = sorted(indici, key=lambda i: punteggi[i], reverse=True)[:ampiezza]
         lessicale = [self.documenti[i] for i in migliori if punteggi[i] > 0]

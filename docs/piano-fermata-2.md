@@ -860,6 +860,13 @@ queste.
     caso a chi mantiene il progetto (sostituisce la proposta della
     decisione 8 della sezione 10: nessuna correzione misurata di nuovo
     sulla taratura in questa fermata).
+13. **Se il gemello del bando trovato non ha avvisi, nessun filtro**: né
+    sulla coppia né sul solo bando con avvisi, perché la coppia ridotta a
+    un bando sarebbe proprio il filtro che rischia il gemello sbagliato.
+    Regola aggiunta nella 13.1 prima di sapere se il caso c'è; confermata
+    da chi mantiene il progetto il 30/11/2026. Oggi il caso non c'è: tra
+    le 17 coppie di gemelli sui 116 bandi nessuna ha un solo bando con
+    avvisi (13.5, misura b).
 
 ### 13.1 Sotto-fermate aggiornate
 
@@ -885,6 +892,8 @@ Sostituiscono, dove differiscono, quelle della sezione 8 e della 12.6.
   `bando_per_nome` uguale alla 2.0, R2); in più, l'elenco delle coppie su
   tutti i 116 bandi, che deve essere quello della decisione 6.
 - Giri: 1,5-2.
+- (30/11/2026) Corretta dalla 13.4: `recupera_nel_bando`, il ramo in
+  `prepara` e la R2 passano alla 2.2. Esito nella 13.5.
 
 **2.2 Identità del percorso filtrato e misura della coppia, senza modello
 di linguaggio.**
@@ -904,6 +913,10 @@ di linguaggio.**
   basso atteso nella 2.3 (sezione 9, punto 4).
 - Se la coppia non passa la regola: sui gemelli nessun filtro (ricerca
   generale), e la coppia aspetta la tappa 7.
+- (30/11/2026) In più, dalla 13.4 (correzione 1): `recupera_nel_bando` in
+  `src/chains/rag.py`, il ramo di `prepara` dietro `FILTRO_PER_BANDO` (con
+  `bando_del_filtro` e `Motore.bandi_con_avvisi`, già scritti nella 2.1),
+  i test della sezione 8 su questo percorso e la R2 a interruttore spento.
 - Giri: 1-1,5; tempo macchina circa un'ora e un quarto (identità) più 10
   minuti (coppia).
 
@@ -949,3 +962,248 @@ di linguaggio.**
   una e l'altra ha il titolo simile, il filtro è sulla coppia. Le altre
   parti dell'idea stanno nella tappa 7 (`docs/piano-19e.md`) e in coda
   (`docs/coda.md`, "In coda").
+
+### 13.4 Correzioni del 30/11/2026
+
+Decise da chi mantiene il progetto il 30/11/2026, sulla proposta fatta
+prima di scrivere il codice della 2.1. Dove la 13.1 dice altro, valgono
+queste.
+
+1. **La 2.1 non è collegata alla ricerca.** `recupera_nel_bando`, il ramo
+   di `prepara` dietro `FILTRO_PER_BANDO` e la R2 passano alla 2.2, dove
+   nasce anche la ricerca sulla coppia (`cerca_nei_bandi`). Motivo: con la
+   coppia decisa il 28/11, `recupera_nel_bando` scritto ora saprebbe
+   filtrare su un bando solo e andrebbe riaperto nella 2.2; senza
+   collegamento `prepara` non cambia, e la R2 confronterebbe due
+   esecuzioni dello stesso codice. Nella 2.1 restano la funzione che decide
+   (`bando_del_filtro`), il campo `bando_per_nome`, i gemelli e i bandi con
+   avvisi del motore, con i loro test.
+2. **`gemelli_per_titolo(conn, id_bando)`, senza `con_avvisi`**: dà i
+   gemelli con e senza avvisi; il controllo sugli avvisi sta in
+   `bando_del_filtro`. Se la funzione tenesse solo i gemelli con avvisi,
+   un gemello senza avvisi sparirebbe e si filtrerebbe sul bando da solo,
+   il caso che la decisione 13 vieta.
+3. **Soglia in `src/config.py`**: `SOGLIA_GEMELLI = Fraction(7, 10)`, una
+   frazione esatta.
+4. **Somiglianza dei titoli: il massimo delle due direzioni** di
+   `_quota_parole` (`quota_titoli` in
+   `src/database/interrogazioni_bandi.py`), simmetrica per costruzione. È il
+   calcolo che riproduce i valori della decisione 6: i due Pmi a 0,70 in
+   una direzione (0,636 nell'altra), Cultura e Sport a 0,75 in tutte e
+   due. **I due Pmi stanno a 7/10, esattamente sulla soglia**: basta una
+   parola cambiata in uno dei due titoli perché non siano più gemelli. Un
+   test fissa che oggi lo sono; un altro che il confronto non dipende da
+   un arrotondamento (quota e soglia sono frazioni esatte: con 0,1 × 7 in
+   virgola mobile, 0,7000000000000001, i Pmi resterebbero fuori).
+5. **Famiglie di tre o più**: il filtro è sul bando trovato più i suoi
+   gemelli diretti, solo se tutti hanno avvisi. La relazione non è
+   transitiva: se A è gemello di B e B di C, ma A non di C, cercando A si
+   filtra su {A, B}, cercando B su {A, B, C}, cercando C su {B, C}. Il
+   filtro tiene sempre il bando trovato e i suoi vicini diretti, mai i
+   vicini dei vicini; se uno dei gemelli diretti non ha avvisi, nessun
+   filtro (cercando B con C senza avvisi: nessun filtro; cercando A: {A,
+   B}). Oggi tra i bandi con avvisi non ci sono famiglie di tre.
+6. **`mercati-rionali-2026` non filtra più**: la 2.0 contava i 13 bandi con
+   frammenti, la 2.1 i 12 con avvisi (decisione 2). È la differenza attesa
+   della misura c.
+
+### 13.5 Stato della 2.1 (30/11/2026)
+
+Codice scritto, misure fatte, in attesa del commit. Nessuna chiamata al
+modello di linguaggio, nessuna rete, nessun Postgres; Chroma non aperto
+(bandi con avvisi da `..\dati-grezzi\prova\19d\v0\frammenti.json`, uguale
+al Chroma vero); lo script di misura non toccato (impronta
+`216d67cc8abc`).
+
+**Cosa è cambiato.**
+- `src/database/interrogazioni_bandi.py`: `trova_bandi_con_passo` (i tre
+  passi del titolo, con il passo), di cui `trova_bandi` è l'involucro;
+  `quota_titoli` e `gemelli_per_titolo`; `dettaglio_bando` riempie
+  `bando_per_nome` con la regola stretta (un solo bando, da un passo del
+  titolo, natura "bando", senza il blocco dei candidati della tappa 6a).
+- `src/database/modelli.py`: `Risultato.bando_per_nome`, vuoto di default.
+  I JSON salvati dalla prova dell'insieme lo avranno in più; quelli di
+  prima si rileggono come prima.
+- `src/chains/rag.py`: `bando_del_filtro(esiti, con_avvisi, gemelli_di)`,
+  che nessuno chiama.
+- `src/recupero_documenti.py`: `bandi_con_avvisi(metadati)`, con
+  `e_frammento_di_avviso`, mai `id_bando` da solo. `src/motore.py`:
+  `Motore.bandi_con_avvisi`, calcolato una volta al caricamento. Così
+  `bando_del_filtro` non apre l'archivio a ogni domanda: riceve l'insieme.
+- `src/config.py`: `FILTRO_PER_BANDO = False`, `SOGLIA_GEMELLI`.
+- `tests/test_filtro_bando.py`: 29 test nuovi, ciascuno visto fallire con
+  22 mutazioni del codice che proteggono
+  (`..\dati-grezzi\prova\19e\fermata-2\mutazioni_2_1.py` e
+  `mutazioni_2_1_uscita.txt`).
+
+**Misure** (`..\dati-grezzi\prova\19e\fermata-2\filtro_2_1.py`, uscita in
+`filtro_2_1_uscita.txt`; il "prima" in `filtro_2_1_prima.json`, salvato
+con il codice di prima).
+
+a) Testo, fonti, `trovato`, voci e "da approfondire" di `dettaglio_bando`
+sui quattro insiemi (116 titoli, 36 parole, 12 parametri, 40 parole della
+strada C), con la data fissata al 28/11 e al 30/11/2026: **zero
+differenze** su 408 righe. `bando_per_nome`, ristretto ai 13 bandi con
+frammenti della 2.0, è uguale al filtro stretto della 2.0 in tutte le
+righe.
+
+b) Coppie con quota almeno 0,6 sui 116 bandi: 17 gemelli (da 0,7 in su) e
+18 sotto soglia (tra 0,6 e 0,7). Tra i bandi con avvisi i gemelli sono le
+due coppie della decisione 6; nessuna coppia di gemelli ha un solo bando
+con avvisi. Elenco intero in `filtro_2_1_uscita.txt`; giudizio coppia per
+coppia in `docs/coda.md`, "Fermata 2 del 19e, sotto-fermata 2.1".
+
+c) Su cosa filtrerebbe `bando_del_filtro`, contro la misura b della 2.0:
+
+| insieme | 2.0, regola stretta | 2.1 | differenze |
+|---|---|---|---|
+| 116 titoli | 13 | 12 | 5: i due Pmi, Cultura e Sport filtrano sulla coppia invece che sul bando solo; i mercati rionali non filtrano (decisione 2) |
+| 36 parole comuni | 2 | 2 | 0 ("strada", "strade" sul fondo strade, che non ha gemelli) |
+| 12 parametri salvati | 7 | 7 | 0 (parcheggi e fondo strade, senza gemelli) |
+| 40 parole della strada C | 2 | 2 | 0 |
+
+Il gemello cambia l'esito in 4 casi, tutti tra i 116 titoli: i titoli dei
+due Pmi e di Cultura e Sport. Nessuno dei parametri salvati né delle
+parole tocca un bando con gemelli.
+
+**Regola di chiusura della 2.1** (13.1, con la 13.4): insiemi identici
+(sì), `bando_per_nome` uguale alla 2.0 (sì), elenco delle coppie tra i
+bandi con avvisi uguale alla decisione 6 (sì), test nuovi visti fallire
+senza il pezzo che proteggono (sì), ruff con le 11 segnalazioni note e
+pytest con 2126 passati (2097 più 29), 3 deselected, 2 xfailed. La R2 è
+nella 2.2 (13.4, correzione 1).
+
+### 13.6 Regole della 2.2, scritte prima delle misure (30/11/2026, ore 09:03)
+
+Scritte prima di qualunque misura della 2.2 e prima del codice. La metà di
+taratura decide; la metà di controllo è spesa e si riporta solo come
+descrizione, dopo la decisione.
+
+- **R2, interruttori spenti** (`ORDINE_C_LR` e `FILTRO_PER_BANDO`
+  spenti): sulle 22 domande del 24/11/2026, con la catena dell'app (router
+  fisso, modello finto, data fissata al 24/11/2026), contesto, documenti,
+  origini, recupero e dati identici. Il codice di prima è quello
+  dell'ultimo commit (`git archive HEAD`, quindi prima della 2.1 e della
+  2.2 insieme), eseguito due volte; il codice nuovo una volta. Una
+  differenza è ammessa solo se compare già tra le due esecuzioni del
+  codice di prima.
+- **Identità in B per i bandi senza gemelli**: con i due interruttori
+  accesi e il bando del fatto dato come bando trovato, `recupera_nel_bando`
+  dell'app (titolo da SQLite, motore dall'archivio Chroma in copia più il
+  file dei contesti) dà l'ordine intero dei candidati riordinati identico,
+  posto per posto, a `ordine_B` del riferimento
+  (`..\dati-grezzi\prova\19e\fermata-1\riferimenti\ordini_riferimento.json`,
+  impronta
+  `f6c038498092a9a1246132c515801114522fcc3a8238055371b28815bd3420a9`), per
+  tutte le domande il cui bando non ha gemelli, sulle quattro serie. 100%,
+  o non chiude.
+- **La coppia** (decisa da chi mantiene il progetto il 30/11/2026, prima
+  di qualunque numero): sui fatti della metà di taratura dei quattro bandi
+  gemelli (i due Pmi, Cultura, Sport), fatti trovati a k=10 in tre modi:
+  ricerca generale (A, `ordine_A` del riferimento), bando solo (B,
+  `ordine_B` del riferimento), coppia (`recupera_nel_bando` sul bando del
+  fatto e il suo gemello). Trovato come nella sezione 12.3, misura c
+  (`trovato_in` dello script di misura sui file giusti del fatto). **La
+  coppia si adotta se coppia ≥ A + (B − A) / 2.** Se no, sui gemelli non si
+  filtra affatto e si cerca in tutto. I tre numeri anche a k=15 e separati
+  per coppia di bandi, senza che entrino nella regola. La regola non ha
+  correzioni: dà un esito, qualunque sia. Poi, a decisione presa, gli
+  stessi numeri sulla metà di controllo, come descrizione.
+- **Conteggio, senza soglia**: nei CSV salvati del controllo (c-LR, righe
+  "tutte", k=10), quanti fatti sono trovati in A e non in B, e di quali
+  bandi (decisione 8).
+- **Attraverso la catena, modalità veloce**: i due interruttori accesi,
+  router fisso che chiama `dettaglio_bando` con l'id del bando del fatto,
+  modello finto, data fissata; sulle 49 domande a mano del controllo, per i
+  bandi senza gemelli i documenti dati al modello sono i primi 10 di B del
+  riferimento, nello stesso ordine; per i bandi gemelli il filtro è sulla
+  coppia (descrizione). Scarto dei voti contro `identita.json` della 1.2
+  riportato, tolleranza in locale zero alla sesta cifra.
+- Se una misura di identità non chiude: differenze una per una con la
+  causa, correzione, test che fallisce senza; al massimo due giri, poi ci
+  si ferma. Nessuna regola si allenta.
+
+**Decisione della coppia (30/11/2026, ore 09:46)**, con la regola della
+13.6 sui 72 fatti della taratura dei quattro bandi gemelli, k=10: A 51, B
+63, coppia 57; soglia A + (B − A) / 2 = 57. **57 ≥ 57: la coppia si
+adotta**, esattamente sul limite (un fatto in meno e non sarebbe passata).
+Scritta prima di lanciare la parte di controllo. Da dichiarare: la
+modalità veloce sulle 49 a mano del controllo, lanciata alle 09:19 per
+provare lo script dell'identità, ha calcolato e stampato anche i numeri
+della coppia su quei 19 fatti del controllo, prima di questa decisione.
+Errore di chi ha scritto lo script (la coppia andava calcolata solo nella
+parte di taratura); la regola è meccanica e senza correzioni, quindi quei
+numeri non potevano cambiarne l'esito, ma l'ordine "taratura, decisione,
+controllo" per quei 19 fatti non è stato rispettato.
+
+### 13.7 Stato della 2.2 (30/11/2026)
+
+Codice scritto, misure fatte, in attesa del commit (unico con la 2.1, per
+decisione di chi mantiene il progetto). Nessuna chiamata al modello di
+linguaggio, nessuna rete, nessun Postgres; Chroma vero mai aperto (copie,
+impronte uguali al riferimento del 28/11 all'inizio e alla fine di ogni
+esecuzione); script di misura `216d67cc8abc` prima e dopo. Alla fine
+`ORDINE_C_LR` e `FILTRO_PER_BANDO` restano `False`. Zero giri di
+correzione. Regole scritte alle 09:03 (13.6), prima misura alle 09:17.
+
+**Cosa è cambiato.**
+- `src/motore.py`: `Motore.cerca_nei_bandi(domanda, id_bandi, k)`, la
+  ricerca ristretta a un insieme di bandi; `cerca_nel_bando` non è
+  toccata, e con un bando solo le due danno gli stessi risultati (test).
+- `src/chains/rag.py`: `recupera_nel_bando` (domanda normalizzata e
+  ripulita dalle parole dei titoli dell'insieme, `cerca_nei_bandi` con 30
+  candidati, riordino sulla domanda ripulita, origini con "bando: "
+  davanti), `bandi_da_filtrare` (i bandi con avvisi dal motore, i gemelli
+  da SQLite), `titoli_dei_bandi` (titoli da SQLite). In `prepara`: con
+  `FILTRO_PER_BANDO` e un riordino, cioè con `ORDINE_C_LR` acceso e un
+  motore, se c'è un filtro si cerca nel bando o nella coppia; altrimenti il
+  percorso di prima. Vicini dopo, com'erano. Nell'esito la voce
+  `filtro_bando` (gli id, o `None`). `FILTRO_PER_BANDO` acceso senza
+  ordine c-LR: nessun effetto, e una riga nel registro alla costruzione
+  della catena (decisione 4); `app/app.py` non cambia.
+- `tests/test_filtro_bando.py`: 25 test nuovi, ciascuno visto fallire con
+  18 mutazioni del codice che proteggono
+  (`..\dati-grezzi\prova\19e\fermata-2\mutazioni_2_2.py` e uscita
+  accanto). Una mutazione (pari merito della ricerca per significato
+  senza l'id) non faceva fallire nessun test: aggiunto il test con i
+  vettori tutti uguali, prima delle misure.
+
+**Misure** (script e registri in `..\dati-grezzi\prova\19e\fermata-2\`).
+
+| misura | esito |
+|---|---|
+| R2, interruttori spenti (`r2\`) | 22 su 22 identiche in contesto, documenti, origini, recupero e dati; nessuna differenza nemmeno tra le due esecuzioni del codice di prima (ultimo commit, `acdae23`, quindi 2.1 e 2.2 insieme). `src.motore` non importato. **Rispettata** |
+| identità in B, bandi senza gemelli (`identita_filtro.py`) | taratura fogli 61/61, a mano 56/56; controllo fogli 62/62, a mano 30/30: **209 su 209**, scarto dei voti contro la 1.2 0,0. **Chiusa** |
+| catena, modalità veloce (`catena_filtro.py`) | 49 a mano del controllo: per i 30 fatti dei bandi senza gemelli i documenti dati al modello sono i primi 10 di B, nello stesso ordine, 30 su 30; scarto dei voti 0,0; per i 19 dei gemelli il filtro è sulla coppia (Pmi, o Cultura e Sport) |
+| coppia, taratura (regola) | 72 fatti, k=10: A 51, B 63, coppia 57; soglia 57: **adottata**, sul limite |
+| conteggio "A sì, B no" (`a_si_b_no.py`) | controllo fogli 6 (Pmi EU-Blending 2, Pmi 50 mila 1, educazione musicale 1, Cultura 1, apistici 1), a mano 0; "B sì, A no" 12 e 4 |
+
+**La coppia, per serie e per coppia di bandi** (trovati; i numeri della
+taratura decidono, quelli del controllo sono descrizione):
+
+| serie | fatti | k=10 A / B / coppia | k=15 A / B / coppia |
+|---|---|---|---|
+| taratura fogli | 36 | 27 / 32 / 28 | 27 / 32 / 30 |
+| taratura a mano | 36 | 24 / 31 / 29 | 26 / 31 / 30 |
+| **taratura** | **72** | **51 / 63 / 57** | 53 / 63 / 60 |
+| — Pmi | 42 | 30 / 38 / 33 | 31 / 38 / 36 |
+| — Cultura e Sport | 30 | 21 / 25 / 24 | 22 / 25 / 24 |
+| controllo fogli | 36 | 29 / 28 / 23 | 30 / 30 / 29 |
+| controllo a mano | 19 | 15 / 17 / 16 | 16 / 17 / 16 |
+| **controllo** | **55** | **44 / 45 / 39** | 46 / 47 / 45 |
+| — Pmi | 30 | 21 / 22 / 18 | 23 / 23 / 22 |
+| — Cultura e Sport | 25 | 23 / 23 / 21 | 23 / 24 / 23 |
+
+**Da sapere per la 2.3, senza cambiare la decisione.** Sul controllo la
+coppia trova meno fatti sia di A sia di B a k=10 (39 contro 44 e 45): il
+guadagno di B su A che la coppia doveva conservare a metà, sul controllo,
+quasi non c'è (+1), e la coppia perde 5 fatti rispetto alla ricerca
+generale. A k=15 la distanza si chiude quasi (45 contro 46 e 47). La
+regola ha dato il suo esito e non ha correzioni; la 2.3 misura i fatti
+trovati con il filtro dell'app sul controllo e li vedrà. Il "57 ≥ 57"
+della taratura e il controllo insieme dicono che la coppia è un margine
+sottile, non un guadagno sicuro.
+
+Tempi: R2 3 esecuzioni in 98 s; identità veloce 335 s; taratura 1262 s;
+controllo 869 s; catena 24 s di avvio più 49 domande (riordino mediana
+6,0 s), fine alle 10:06.

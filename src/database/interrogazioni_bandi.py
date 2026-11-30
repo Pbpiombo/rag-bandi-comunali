@@ -12,9 +12,11 @@ import sqlite3
 import unicodedata
 from collections.abc import Iterator
 from contextlib import contextmanager
+from dataclasses import replace
 from datetime import date
+from fractions import Fraction
 
-from src.config import RIPIEGO_ANCHE_CON_SCADUTI
+from src.config import RIPIEGO_ANCHE_CON_SCADUTI, SOGLIA_GEMELLI
 from src.database.modelli import Approfondimento, Risultato, VoceBando
 from src.estrazione.beneficiari import (
     PER_REQUISITO,
@@ -1296,26 +1298,38 @@ def _simili(a: str, b: str) -> bool:
     return _simili_largo(a, b) and abs(len(a) - len(b)) <= DIFFERENZA_SIMILE
 
 
+def _presenti(cercate: list[str], titolo: str, simili=_simili) -> int:
+    """Quante delle parole cercate hanno una parola simile nel titolo."""
+    nel_titolo = _parole(titolo)
+    return sum(any(simili(p, t) for t in nel_titolo) for p in cercate)
+
+
 def _quota_parole(cercate: list[str], titolo: str, simili=_simili) -> float:
     """La quota delle parole cercate che ha una parola simile nel titolo."""
-    nel_titolo = _parole(titolo)
-    presenti = sum(any(simili(p, t) for t in nel_titolo) for p in cercate)
-    return presenti / len(cercate)
+    return _presenti(cercate, titolo, simili) / len(cercate)
 
 
-def trova_bandi(conn: sqlite3.Connection, cercato: str) -> list:
-    """I bandi che corrispondono al testo cercato, in tre passi.
+# I passi di trova_bandi_con_passo: sono quelli del titolo, gli unici che
+# danno un bando "trovato per nome" per il filtro per bando (regola stretta,
+# docs/piano-fermata-2.md, decisione 1 della sezione 13)
+PASSO_ID = "id"
+PASSO_TITOLO_INTERO = "titolo_intero"
+PASSO_TITOLO_PAROLE = "titolo_parole"
 
-    1. identificativo esatto: vince sempre;
-    2. il testo compare nel titolo come parole intere (senza maiuscole e
-       accenti): "api" non si trova dentro "capitale";
+
+def trova_bandi_con_passo(conn: sqlite3.Connection, cercato: str) -> tuple:
+    """I bandi che corrispondono al testo cercato, in tre passi, e il passo.
+
+    1. identificativo esatto (PASSO_ID): vince sempre;
+    2. il testo compare nel titolo come parole intere, senza maiuscole e
+       accenti (PASSO_TITOLO_INTERO): "api" non si trova dentro "capitale";
     3. tutte le parole del testo hanno una parola simile nel titolo, in
-       qualunque ordine.
-    Ci si ferma al primo passo che trova qualcosa.
+       qualunque ordine (PASSO_TITOLO_PAROLE).
+    Ci si ferma al primo passo che trova qualcosa. Nessun bando: (None, []).
     """
     riga = conn.execute("SELECT * FROM bandi WHERE id = ?", (cercato,)).fetchone()
     if riga is not None:
-        return [riga]
+        return PASSO_ID, [riga]
 
     tutti = conn.execute("SELECT * FROM bandi ORDER BY titolo, id").fetchall()
     testo = _normale(cercato).strip()
@@ -1323,12 +1337,56 @@ def trova_bandi(conn: sqlite3.Connection, cercato: str) -> list:
         intero = re.compile(rf"(?<![a-z0-9]){re.escape(testo)}(?![a-z0-9])")
         nel_titolo = [r for r in tutti if intero.search(_normale(r["titolo"]))]
         if nel_titolo:
-            return nel_titolo
+            return PASSO_TITOLO_INTERO, nel_titolo
 
     parole = _parole(cercato)
     if not parole:
+        return None, []
+    simili = [r for r in tutti if _quota_parole(parole, r["titolo"]) == 1]
+    return (PASSO_TITOLO_PAROLE if simili else None), simili
+
+
+def trova_bandi(conn: sqlite3.Connection, cercato: str) -> list:
+    """I bandi che corrispondono al testo cercato (trova_bandi_con_passo)."""
+    return trova_bandi_con_passo(conn, cercato)[1]
+
+
+def quota_titoli(a: str, b: str) -> Fraction:
+    """Quanto si somigliano due titoli: simmetrica per costruzione.
+
+    In ciascuna direzione, la quota delle parole di un titolo (_parole) che
+    hanno una parola simile nell'altro (_simili, come nel passo del titolo);
+    vale la direzione più alta. Una frazione esatta, così il confronto con
+    SOGLIA_GEMELLI non dipende da un arrotondamento. Un titolo senza parole
+    non somiglia a niente (0).
+    """
+    quote = [
+        Fraction(_presenti(parole, altro), len(parole))
+        for parole, altro in ((_parole(a), b), (_parole(b), a))
+        if parole
+    ]
+    return max(quote, default=Fraction(0))
+
+
+def gemelli_per_titolo(conn: sqlite3.Connection, id_bando: str) -> list[str]:
+    """Gli id dei bandi con il titolo gemello di quello del bando, per id.
+
+    Gemelli: quota_titoli almeno SOGLIA_GEMELLI (decisione 6 del 28/11/2026,
+    docs/piano-fermata-2.md). Tutti i bandi dell'archivio, con o senza
+    avvisi: il controllo sugli avvisi lo fa chi decide il filtro
+    (bando_del_filtro in src/chains/rag.py). La relazione è simmetrica ma
+    non transitiva: si danno solo i gemelli diretti. Bando che non c'è: [].
+    """
+    riga = conn.execute("SELECT titolo FROM bandi WHERE id = ?", (id_bando,)).fetchone()
+    if riga is None:
         return []
-    return [r for r in tutti if _quota_parole(parole, r["titolo"]) == 1]
+    return [
+        r["id"]
+        for r in conn.execute(
+            "SELECT id, titolo FROM bandi WHERE id != ? ORDER BY id", (id_bando,)
+        )
+        if quota_titoli(riga["titolo"], r["titolo"]) >= SOGLIA_GEMELLI
+    ]
 
 
 def trova_nel_testo(conn: sqlite3.Connection, cercato: str) -> list:
@@ -1573,7 +1631,7 @@ def _riga_breve(conn: sqlite3.Connection, riga, oggi: str) -> str:
 def dettaglio_bando(conn: sqlite3.Connection, id_bando: str) -> Risultato:
     """Tutti i dati strutturati di un bando, cercato per id o titolo.
 
-    Si cerca prima nei titoli (trova_bandi); se nessun titolo corrisponde,
+    Si cerca prima nei titoli (trova_bandi_con_passo); se nessun titolo corrisponde,
     nei beneficiari e negli interventi (trova_nel_testo), e lo si dice in
     testa. Poi il solo titolo a cui manca una parola
     (corrispondenza_parziale), con la parola mancante in testa. Un bando: il
@@ -1584,8 +1642,13 @@ def dettaglio_bando(conn: sqlite3.Connection, id_bando: str) -> Risultato:
     simili, mai l'elenco completo. Se i bandi trovati sono tutti scaduti, in
     fondo anche i candidati del testo unito tra i non scaduti
     (_con_candidati_aperti).
+
+    bando_per_nome del risultato (regola stretta, docs/piano-fermata-2.md,
+    decisione 1 della sezione 13): l'id del bando solo se è uno, trovato da
+    uno dei tre passi del titolo, di natura "bando", e senza il blocco dei
+    candidati non scaduti; altrimenti None. Il testo non cambia.
     """
-    trovati = trova_bandi(conn, id_bando)
+    passo, trovati = trova_bandi_con_passo(conn, id_bando)
     nel_testo = False
     if not trovati:
         trovati = trova_nel_testo(conn, id_bando)
@@ -1630,7 +1693,19 @@ def dettaglio_bando(conn: sqlite3.Connection, id_bando: str) -> Risultato:
             fonti=list(dict.fromkeys(fonte_bando(r) for r in trovati)),
             voci=numerate.voci,
         )
-        return _con_candidati_aperti(conn, id_bando, trovati, risultato, numerate, oggi)
+        completo = _con_candidati_aperti(
+            conn, id_bando, trovati, risultato, numerate, oggi
+        )
+        # _con_candidati_aperti restituisce lo stesso oggetto quando non
+        # aggiunge il blocco dei candidati: solo allora il bando e' per nome
+        if (
+            completo is risultato
+            and passo is not None
+            and quanti == 1
+            and trovati[0]["natura"] == "bando"
+        ):
+            completo = replace(completo, bando_per_nome=trovati[0]["id"])
+        return completo
 
     mostrati = trovati[:MAX_CORRISPONDENZE]
     intestazione = (
