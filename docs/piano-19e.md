@@ -1204,6 +1204,75 @@ rilascio 2 della sezione 6. Ordine complessivo del resto del 19e:
      uguali per i due lettori; unione con `unisci_chiave_faq.py`, provato su
      fogli finti. Il contesto sta in due colonne perché una cella di Excel
      tiene al più 32.767 caratteri.
+   (30/11/2026, ore 18:44) **Decisione: il bando rimesso nella domanda**
+   (giro 4.2), di chi mantiene il progetto, scritta prima di rifare
+   qualunque file, prima di ogni lettura delle domande e prima di ogni
+   chiamata al modello. Completa la REGOLA APPROVATA; il resto vale com'è.
+   - **Fatto del giro 4.1.** 35 domande su 44 non nominano il bando; 13
+     compaiono identiche sulle due pagine; in 4 coppie la risposta
+     ufficiale è diversa; nei contesti solo 455 frammenti su 1.101 vengono
+     dal bando giusto, e in 3 domande non ce n'è nessuno.
+   - **Decisione.** Sulla pagina delle domande frequenti il bando è
+     sottinteso; passata nuda all'app, la domanda perde quel contesto. Si
+     rimette il bando nella domanda, con una regola meccanica uguale per
+     tutte e 44, applicata da uno script senza leggere i testi:
+     `Riguardo a «<titolo>»: <domanda>`, dove `<titolo>` è il titolo del
+     bando in `data/processed/bandi.csv` per l'`id_bando` della riga
+     (`cultura-missione-comune-2026` o `sport-missione-comune-2026`) e
+     `<domanda>` è il testo originale senza modifiche. La domanda originale
+     si conserva in una colonna a parte (`domanda_originale`). Così le 44
+     righe sono 44 domande distinte, ognuna con la sua risposta ufficiale.
+   - **Alternativa non scelta**: contare una volta sola le 13 coppie di
+     domande identiche (proposta del giro 4.1). Non serve più: con il bando
+     nella domanda le due righe di una coppia sono domande diverse, con
+     contesti calcolati per il proprio bando e risposte ufficiali proprie
+     (diverse in 4 coppie); contarle una volta sola toglierebbe misure vere.
+   - **Strada.** Come la REGOLA APPROVATA (`ORDINE_C_LR` e
+     `FILTRO_PER_BANDO` accesi, `FILTRO_SUI_GEMELLI` spento, vicini
+     (-1, 1), data 25/11/2026, Chroma in copia), con un cambiamento: il
+     bando è nominato, quindi nell'app vera il router chiederebbe il
+     dettaglio del bando. Router fisso che chiede `dettaglio_bando` con il
+     titolo del bando, come nella Prova 2 della fermata 3. Atteso: 44 su 44
+     con il bando trovato per nome, nessun filtro perché gemelli, ricerca
+     generale. Se una riga non trova il bando per nome o fa scattare un
+     filtro, ci si ferma.
+   - **Limite dichiarato.** Questa misura non copre la domanda vaga che
+     non nomina nessun bando: quel caso appartiene al primo gradino
+     dell'app ("quali bandi") e al passo 25, non alla fermata 4.
+   - **Superati.** I contesti e i fogli del giro 4.1 (contesti
+     `f4fa2a5c…`) sono superati e non si usano: si spostano, senza
+     cancellarli, in `..\dati-grezzi\prova\19e\fermata-4\superati_giro_4.1\`.
+   - **Scelta delle 20**: resta, le prime 10 "con" e le prime 10 "senza"
+     in ordine di `n`.
+   (30/11/2026) **Giro 4.2: contesti e fogli rifatti** con la decisione
+   delle 18:44, senza modello e senza leggere domande, risposte ufficiali e
+   `faq_*.txt`. Script in `..\dati-grezzi\prova\19e\fermata-4\` (le
+   versioni del giro 4.1 in `superati_giro_4.1\`).
+   - **Contesti** (`contesti_faq.py`, `.log` accanto; 18:46-18:51): 44
+     domande distinte (31 originali distinte); router fisso con
+     `dettaglio_bando` e il titolo del bando: bando trovato per nome,
+     nessun filtro, ricerca generale, 44 su 44, nessuna eccezione. Impronte
+     del Chroma vero uguali al riferimento del 28/11 all'inizio e alla fine,
+     script di misura 216d67cc8abc. Contesto da 19.547 a 32.254 caratteri,
+     mediana 25.118; blocco dei dati (dettaglio del bando e popolazione) da
+     3.676 a 4.010. Frammenti nel contesto (giusto / gemello / altri): 820 /
+     160 / 3 (giro 4.1: 455 / 207 / 439); tra i primi 10: 372 / 67 / 1
+     (giro 4.1: 190 / 81 / 169). Domande con almeno un frammento del
+     gemello: 34 su 44 (Sport 19 su 24, Cultura 15 su 20; giro 4.1: 31);
+     senza nessun frammento del bando giusto: 0 (giro 4.1: 3). Contesti
+     identici tra righe diverse: nessuno. File bloccato:
+     `contesti_faq_4.2_2026-11-25.json`, sha256
+     `7f9f0e0f09961b6e4e00af7d61513c0ae5bf2ccd53ba9e926c8ecd544ffe68b5`
+     (anche in `.sha256` accanto).
+   - **Fogli dei lettori** (`fogli_faq.py`, cartella `lettura\`): colonna
+     fissa in più `domanda_originale`; 15 parti da 3 righe (l'ultima 2), da
+     24 a 38 mila gettoni stimati ciascuna; istruzioni con la forma della
+     domanda, senza la frase sulle righe con la stessa domanda.
+     `unisci_chiave_faq.py` aggiornato e riprovato su fogli finti. Possibili
+     dati personali (posta, telefono) in 6 righe: elenco in
+     `lettura\riscontri_da_guardare.txt`, da guardare prima di dare i fogli
+     ai lettori; opzione `--maschera` di `fogli_faq.py` pronta, non
+     applicata.
 7. **Fermata 5: online.** Copia della tabella `chunk`; **fermata per il
    via** prima del caricamento; caricamento degli avvisi con i contesti
    (origine "modello") copiati dal Chroma; controllo dell'allineamento;
