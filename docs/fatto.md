@@ -1180,3 +1180,13 @@ baseline viene dopo il passo 19: "Decisioni prese" (19/11/2026).
   del controllo e sulle 20 vere), non lanciata: regole, costo e comando in
   `piano-fermata-2.md`, 13.9. Dettaglio in `piano-fermata-2.md`, 13.8, e in
   `coda.md`, "Fermata 2 del 19e, gemelli e preparazione della 2.3".
+- (30/11/2026) Fermata 2 del 19e, sotto-fermata 2.3: router dell'app sulle
+  147 domande del controllo e sulle 20 vere del 25/11, lanciato da chi
+  mantiene il progetto (167 su 167, 1,043 $). Regola rispettata: zero
+  filtri su un bando diverso da quello del fatto; 3 filtri sulle vere,
+  giusti. Filtrate 58 su 147; fatti trovati a k=10 A 109, B 119, app 115,
+  il primo numero dell'app con il router che sceglie da solo (recupero,
+  non qualità delle risposte). Letta per intero senza modello; preparata
+  la seconda corsa (149 domande, tetto 1 $), non lanciata; proposta sulla
+  parola sola per la 2.4. Dettaglio in `piano-fermata-2.md`, 13.10-13.13,
+  e in `coda.md`, "Fermata 2 del 19e, esito della 2.3".

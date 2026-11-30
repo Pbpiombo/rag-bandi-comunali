@@ -935,7 +935,8 @@ di linguaggio.**
   sola (decisione 11).
 - Giri: 0,5 più il lancio.
 - (30/11/2026) Corretta dalla 13.8 (filtro sui gemelli spento) e dalla
-  13.9 (regole scritte prima del lancio).
+  13.9 (regole scritte prima del lancio). Esito nella 13.10; seconda corsa
+  preparata nella 13.11.
 
 **2.4 Chiusura**: come la sezione 8; in più la decisione sulla parola sola
 (decisione 11), con il numero della 2.3. Giri: 0,5.
@@ -1336,4 +1337,232 @@ Poi, senza modello:
 
 **Stato (30/11/2026)**: decisione sui gemelli nel codice e misurata
 (13.8); 2.3 preparata e non lanciata. Il lancio spetta a chi mantiene il
-progetto.
+progetto. (30/11/2026) Lanciata: esito nella 13.10.
+
+### 13.10 Esito della 2.3 (30/11/2026)
+
+Lanciata da chi mantiene il progetto il 30/11/2026 alle 11:01, dopo il
+commit `9ae499b` (quello con `FILTRO_SUI_GEMELLI`): 167 domande su 167,
+1,043 $, uscita in `..\dati-grezzi\prova\19e\fermata-2\router_2026-11-25\`.
+Conti con `router_filtro_conti.py` (`conti.json` nella stessa cartella);
+lettura, senza modello, con `router_2_3_lettura.py` e uscita accanto
+(`router_2_3_lettura_uscita.txt`). Qui solo identificativi e conteggi
+delle domande del controllo.
+
+**Meta.** Commit, modello (`claude-sonnet-5`, quello di `MODEL_NAME`; lo
+script non salva il modello dichiarato dalla risposta), data fissata
+(2026-11-25), impronta delle istruzioni del router (`fdfc4e1a9dcc`), del
+repertorio, dello stato dell'archivio e dello script uguali a quelle
+ricalcolate sul codice di oggi. Nessuna modifica non salvata, nessun
+errore, 167 `end_turn`, uscita massima 313 token. Durata 3 minuti e 24
+secondi. Niente che non torni. L'uscita a schermo dei conti non è stata
+salvata: i numeri sono quelli di `conti.json`.
+
+**Regola: rispettata.** Zero filtri su un bando diverso da quello del
+fatto sulle 147 del controllo; sulle 20 vere, 3 filtri, letti a mano e
+giudicati giusti (sotto). Il filtro dell'app (`FILTRO_PER_BANDO` con i
+gemelli spenti) passa la 2.3.
+
+**Le 147 del controllo.**
+
+| | domande |
+|---|---|
+| con `dettaglio_bando` (una chiamata ciascuna; mai due) | 140 |
+| con `bando_per_nome` | 98 |
+| **filtrano**, tutte sul bando del fatto | **58** (fogli 35 su 98, a mano 23 su 49: 39%) |
+| non filtrano: il bando trovato ha un gemello, Pmi | 15 (tutte del Pmi EU-Blending) |
+| non filtrano: il bando trovato ha un gemello, Cultura e Sport | 25 (Cultura 12, Sport 13) |
+| non filtrano: bando trovato senza avvisi | 0 |
+| non filtrano: due o tre bandi trovati | 1 (risorse genetiche agrarie e forestali) |
+| non filtrano: il testo cercato non trova nessun titolo | 41 |
+| senza `dettaglio_bando` (6 senza interrogazioni, 1 con `bandi_per_beneficiario`) | 7 |
+
+- Filtri per bando: progetti sui dati 14, risorse genetiche 14, parcheggi
+  9, educazione musicale 9, Punti Digitale Facile 6, fondo strade 6.
+- **Sui gemelli il bando trovato per nome è sempre quello del fatto**:
+  Pmi 15 su 15, Cultura e Sport 25 su 25. Con il filtro sul bando solo
+  sarebbero stati 40 filtri giusti; la coppia li contiene tutti.
+- **Nessun titolo trovato, 41**: apistici 19 su 19, Pmi 50 mila 15 su 15,
+  educazione musicale 3, Punti Digitale Facile 3, progetti sui dati 1. Il
+  router descrive il bando con parole che non sono nel titolo; per il Pmi
+  50 mila e per gli apistici il filtro non scatta mai. Tre casi di Punti
+  Digitale Facile sono il limite delle parole simili: "punto" e "punti"
+  non hanno le stesse 5 lettere iniziali.
+- `documenti=false`: 0 nel controllo, 9 nelle vere.
+
+**Fatti trovati a k=10** (come descrizione): A 109, B 119, **app 115**. I
+58 filtrati danno i primi 10 di B posto per posto (58 su 58).
+- **+6 su A** è un saldo: 7 fatti guadagnati (parcheggi 2, progetti sui
+  dati 3, risorse genetiche 1, educazione musicale 1), tutti filtrati sul
+  bando giusto, dove B trova e A no; 1 perso (educazione musicale), il
+  caso "A sì, B no" della 2.2 che il filtro porta nell'app.
+- **−4 su B** è un saldo: 9 persi, tutti di domande non filtrate (gemelli
+  3: Cultura 1, Pmi EU-Blending 2; nessun titolo trovato 4: Pmi 50 mila 2,
+  Punti Digitale Facile 1, apistici 1; senza `dettaglio_bando` 2: Punti
+  Digitale Facile 1, progetti sui dati 1); 5 ripresi, dove A trova e B no
+  (gemelli 3: Cultura 1, Pmi EU-Blending 2; nessun titolo 2: Pmi 50 mila
+  1, apistici 1). **Per causa: gemelli 0, nessun titolo −2, senza
+  `dettaglio_bando` −2.** Sul controllo, spegnere il filtro sui gemelli
+  non è costato fatti; quello che manca per arrivare a B dipende da come il
+  router nomina il bando.
+- **115 su 147 è il primo numero dell'app con il router che sceglie da
+  solo**, con i gemelli senza filtro. Vale per il recupero (il fatto è tra
+  i primi 10 frammenti dati al modello), non per la qualità delle risposte,
+  che non sono state generate né lette.
+
+**Parola sola** (decisione 11): 17 chiamate di `dettaglio_bando` su 149
+hanno una sola parola significativa.
+
+| parola | volte | passo | bando | filtra |
+|---|---|---|---|---|
+| "parcheggi" | 4 (controllo) | testo intero | parcheggi | sì, giusto (4) |
+| "dati" | 4 (controllo) | testo intero | progetti sui dati | sì, giusto (4) |
+| "apicoltori" | 3 (controllo) | nessuno | — | no |
+| "apisti" | 2 (controllo) | nessuno | — | no |
+| "mila" ("50 mila", V06) | 1 (vere) | testo intero | Pmi 50 mila, giusto | no: gemello |
+| "cloud" (V07) | 1 (vere) | testo intero | bando cloud, giusto | no: senza avvisi |
+| "musica" (V10) | 1 (vere) | testo intero | Tax Credit musica 2025, **sbagliato** | no: scaduto, blocco della 6a |
+| "miele" (V16) | 1 (vere) | nessuno | — | no |
+
+Otto filtri di una parola, tutti giusti; due dei fatti guadagnati su A
+vengono da lì (un "parcheggi" e un "dati"). Il caso pericoloso è "musica":
+una parola sola trova un solo titolo per intero, ed è il bando sbagliato
+(la banda chiede dell'educazione musicale di base). Non filtra solo perché
+quel bando è scaduto e senza avvisi: la stessa fortuna della sezione 2.
+
+**Le 20 domande vere** (V01-V20, in ordine nel documento del 25/11).
+
+| | interrogazioni | testo cercato | bando trovato | filtro | giudizio |
+|---|---|---|---|---|---|
+| V01 | `bandi_per_beneficiario`, documenti=false | — | — | no | — |
+| V02 | `bandi_per_tema` | — | — | no | — |
+| V03 | `bandi_aperti_per_ente`, documenti=false | — | — | no | — |
+| V04 | `dettaglio_bando` | Cultura Missione Comune | Cultura | no (gemello) | bando giusto |
+| V05 | `dettaglio_bando` | Sport Missione Comune | Sport | no (gemello) | bando giusto |
+| V06 | `dettaglio_bando` | 50 mila | Pmi 50 mila | no (gemello) | bando giusto |
+| V07 | `dettaglio_bando` | cloud | bando cloud (senza avvisi) | no | bando giusto |
+| V08, V09 | `bandi_per_beneficiario`, documenti=false | — | — | no | — |
+| V10 | `dettaglio_bando` | musica | Tax Credit musica 2025 (scaduto) | no | **bando sbagliato**, non per nome |
+| V11 | `dettaglio_bando` | rievocazioni 2027 | rievocazione 2027 | **sì** | **giusto** |
+| V12 | `dettaglio_bando` | Punti Digitale Facile | Punti Digitale Facile | **sì** | **giusto** |
+| V13, V14 | per tema, per beneficiario, documenti=false | — | — | no | — |
+| V15 | `bandi_per_beneficiario` | — | — | no | — |
+| V16 | `dettaglio_bando` | miele | nessuno | no | limite noto |
+| V17, V18, V20 | per beneficiario o per tema, documenti=false | — | — | no | — |
+| V19 | `dettaglio_bando` | Punti Digitale Facile | Punti Digitale Facile | **sì** | **giusto, con un dubbio** |
+
+- V11 e V12: la domanda nomina il bando e chiede di una spesa o di chi può
+  partecipare; la risposta sta nell'avviso. Giusti.
+- V19: il bando è nominato e il filtro è giusto per la domanda com'è
+  scritta (la risposta è probabilmente "no"). Dubbio: chi chiede vuole le
+  telecamere, e con il filtro il modello non vede altri bandi che le
+  finanziano. È il caso della tappa 7 ("cosa non so") più che del filtro.
+- V04, V05, V06: la domanda nomina il bando senza ambiguità ("Cultura
+  Missione Comune", "Sport Missione Comune", "il bando sui 50 mila"), il
+  router lo passa e il bando trovato è quello giusto; il filtro non scatta
+  per i gemelli. Sono i casi della nota del 30/11/2026 sui gemelli
+  (`docs/piano-19e.md`, tappa 7).
+- V10: il solo errore di bando della corsa, senza filtro per caso (sopra).
+
+**Punteggio T e B sulla domanda intera** (sezione 12.2, soglie del 28/11:
+T 0,25, B 0,50), calcolato dopo il lancio a costo zero, come descrizione:
+- controllo: T dà il primo giusto in 107 e filtrerebbe in 93 (92 giusti,
+  1 sbagliato), come nella 12.3; delle 58 filtrate dall'app, T mette primo
+  lo stesso bando in 52 (in zona 1 in 46), B in 51 (in zona 1 in 7);
+- vere: T in zona 1 in 6 (V04, V05, V06, V11, V12, V19), sempre sul bando
+  che la domanda nomina, e d'accordo con i 3 filtri dell'app; B in zona 1
+  in 3: V10 sull'educazione musicale (il bando giusto, dove la ricerca per
+  nome ha sbagliato), V20 sulla rievocazione 2027 (pertinente), V18 su
+  Cultura con distacco 1 (sbagliato).
+
+### 13.11 Seconda corsa del router: regole scritte prima del lancio (30/11/2026)
+
+Il router non è deterministico (temperatura di default): zero filtri
+sbagliati su una corsa sola non bastano. Scritte prima della seconda
+corsa, che non è lanciata.
+
+- **Cosa si rifà**: le 149 domande che nella prima corsa hanno scelto
+  `dettaglio_bando` (140 del controllo, 91 dei fogli e 49 a mano; 9 vere),
+  stesso testo, stessa data fissata (25/11/2026), con `router_filtro.py
+  --rifai`. Lo script controlla prima di partire che la prima corsa sia
+  vera e finita, che tra il suo commit e quello di oggi `src/` e `app/` non
+  siano cambiati, e che le impronte delle istruzioni del router, del
+  repertorio, dello stato dell'archivio e i bandi con avvisi siano uguali.
+  Uscita in `..\dati-grezzi\prova\19e\fermata-2\router_2026-11-25_seconda\`.
+- **Non si rifanno** le 7 del controllo e le 11 vere senza
+  `dettaglio_bando`: con le 7 la spesa attesa sale a 0,97 $, e il tetto,
+  che tiene da parte il costo massimo di una chiamata (0,026 $), fermerebbe
+  probabilmente le ultime domande. Se si vogliono, serve un tetto di 1,05 $
+  o una corsa a parte.
+- **Regola**: zero filtri dell'app su un bando diverso da quello del fatto
+  anche nella seconda corsa, sulle 140 del controllo; per le 9 vere i
+  filtri si leggono a mano, e uno giudicato sbagliato vale come un filtro
+  sbagliato. **Uno solo e il filtro resta spento**, e il caso si porta a
+  chi mantiene il progetto.
+- **Riportati senza soglia**: quante domande cambiano interrogazione o
+  parametro tra le due corse; quante cambiano filtro (comparsi, spariti,
+  cambiati di bando); la parola sola nella seconda corsa. I fatti trovati
+  sulle 140, con `router_filtro_conti.py` sulla cartella nuova, solo se
+  chi mantiene il progetto lo chiede: non entrano nella regola.
+- **Script**: `router_filtro.py` con le opzioni nuove `--rifai`,
+  `--per-intero` e `--controlla` (la versione della prima corsa è salvata
+  accanto, `router_filtro_prima_corsa.py`, impronta `105606136c4a`);
+  `router_filtro_confronto.py`, senza modello, per la regola e i cambi.
+  Provati: `--controlla` sulla prima corsa (tutti a posto) e con tre
+  errori voluti (corsa finta, data diversa, cartella esistente: rifiuto);
+  `--rifai --finto` su 149 domande in una cartella temporanea; il
+  confronto della prima corsa con sé stessa (zero cambi, regola
+  rispettata) e con la corsa finta (22 filtri sbagliati trovati, regola
+  "NO").
+- **Costo stimato**: 0,93 $ (le stesse 149 domande nella prima corsa);
+  0,70-1,33 $ dalla lunghezza dei messaggi con 80-500 token in uscita.
+  **Tetto 1 $**; margine dopo la riserva di una chiamata: 0,04 $.
+
+**Comando**, dalla cartella del progetto, dopo il commit di questi
+documenti (con modifiche non salvate lo script si rifiuta):
+
+```
+.venv\Scripts\python.exe -X utf8 ..\dati-grezzi\prova\19e\fermata-2\router_filtro.py --data 2026-11-25 --rifai ..\dati-grezzi\prova\19e\fermata-2\router_2026-11-25 --tetto-dollari 1 --controlla
+.venv\Scripts\python.exe -X utf8 ..\dati-grezzi\prova\19e\fermata-2\router_filtro.py --data 2026-11-25 --rifai ..\dati-grezzi\prova\19e\fermata-2\router_2026-11-25 --tetto-dollari 1
+```
+
+Poi, senza modello:
+
+```
+.venv\Scripts\python.exe -X utf8 ..\dati-grezzi\prova\19e\fermata-2\router_filtro_confronto.py --prima ..\dati-grezzi\prova\19e\fermata-2\router_2026-11-25 --seconda ..\dati-grezzi\prova\19e\fermata-2\router_2026-11-25_seconda
+```
+
+### 13.12 Sotto-fermata 2.4, la parola sola: proposta (30/11/2026)
+
+Proposta, non decisa e non implementata. Numeri della 13.10: 8 filtri di
+una parola nel controllo ("parcheggi" 4, "dati" 4), tutti giusti; nelle
+vere un caso di parola sola sul bando sbagliato ("musica"), senza filtro
+per caso.
+
+| strada | cosa toglie di giusto (2.3) | cosa toglie di sbagliato (2.3) |
+|---|---|---|
+| (1) lasciare com'è | niente | niente; "musica" filtrerebbe se quel bando fosse aperto e con avvisi |
+| (2) almeno due parole significative | gli 8 filtri, con 2 fatti guadagnati su A (app da 115 a 113) | nessun filtro sbagliato; toglierebbe "musica" |
+| (3) parola presente in un solo bando dell'archivio (titolo, testo di SQLite o frammenti; 12.2, misura d, ii) | gli 8: "parcheggi" è nei frammenti di 2 bandi (anche Sport), "dati" di 12 | come la (2) |
+| (4) altro: la parola sola, confrontata con le parole simili come nel passo del titolo, deve stare nel titolo di un solo bando | niente: "parcheggi", "dati", "mila", "cloud" stanno ciascuna in un solo titolo | "musica": il testo intero trova solo il Tax Credit, le parole simili tre titoli (anche Sistema Musicale ed educazione musicale) |
+
+**Proposta: la (4)**, se chi mantiene il progetto vuole agire ora;
+altrimenti la (1), con il limite scritto. La (2) e la (3) tolgono tutti i
+filtri giusti di una parola e nessuno sbagliato. La (4) è stata pensata
+dopo aver visto "musica": è un caso solo, delle domande vere, e la regola
+si misura su domande nuove (le 116 dei titoli, le 36 parole, i 12
+parametri e le 40 della strada C, come nella 2.1), non si giudica sulla
+2.3. Il caso "dati" resta: chi scrive "dati" per un altro argomento e
+viene preso per un nome. Nella 2.3 il router l'ha passato solo per il
+bando dei dati.
+
+### 13.13 Stato della fermata 2 (30/11/2026)
+
+- 2.0, 2.1, 2.2 fatte; decisione sui gemelli (13.8); **2.3 fatta, regola
+  rispettata** (13.10).
+- Seconda corsa del router preparata e non lanciata (13.11). Se dà un
+  filtro sbagliato, il filtro resta spento.
+- 2.4: decisione sulla parola sola (13.12), poi chiusura con la roadmap.
+  `FILTRO_PER_BANDO`, `FILTRO_SUI_GEMELLI` e `ORDINE_C_LR` restano spenti.
+- Numero da citare per il recupero con il router: 115 su 147 a k=10 (A
+  109, B 119), gemelli senza filtro.

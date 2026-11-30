@@ -337,6 +337,30 @@ andare online da sola.
   e da lì si filtra sul bando solo. È il motivo per cui il filtro sui
   gemelli (`FILTRO_SUI_GEMELLI`) resta spento fino ad allora
   (`docs/piano-fermata-2.md`, 13.8).
+- (30/11/2026) Requisito di chi mantiene il progetto, **le tre voci di ogni
+  bando proposto**: per ogni bando proposto l'app mostra tre voci con
+  l'etichetta in grassetto, scritte dal codice e sempre nello stesso
+  ordine: "Perché te lo propongo", "Cosa va verificato", "Cosa non so".
+  Ogni affermazione porta la fonte. Le voci compaiono sempre, anche vuote
+  ("niente da segnalare"). "Cosa non so" non si toglie mai. L'elenco dei
+  bandi è ordinato per pertinenza, senza punteggio numerico mostrato: un
+  numero verrebbe letto come probabilità di ottenere il contributo e non
+  avrebbe una fonte. Vale anche per la scheda per bando (passo 22 della
+  roadmap; `docs/coda.md`, "Disegno dell'app (22/11/2026)").
+- (30/11/2026) Annotazione di chi mantiene il progetto, **non tutte le
+  coppie per titolo sono ambigue allo stesso modo**. Linee dello stesso
+  bando (i due Pmi): stesso pubblico e stesso oggetto, l'utente può
+  intendere l'una o l'altra. Bandi con lo stesso schema e oggetti diversi
+  (Cultura e Sport Missione Comune): la parola che li distingue è
+  l'argomento della domanda. Da distinguere guardando gli interventi nei
+  dati strutturati, non solo il titolo. L'app non chiede "quale intendi?"
+  quando la domanda permette già di capirlo. Numero della 2.3
+  (`docs/piano-fermata-2.md`, 13.10): sulle 147 domande del controllo il
+  router ha trovato per nome Cultura o Sport in 25 domande, e in **25 su
+  25** era il bando del fatto (Pmi: 15 su 15, tutte del Pmi EU-Blending);
+  tra le 20 vere, "Cultura Missione Comune" e "Sport Missione Comune"
+  (V04, V05) e "il bando sui 50 mila" (V06) nominano il bando senza
+  ambiguità. Oggi nessuno di questi filtra, per la decisione 13.8.
 - **Punto di arresto**: esito dei test e una decina di schermate o
   testi letti.
 

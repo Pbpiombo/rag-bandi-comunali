@@ -296,6 +296,16 @@ Conseguenze:
     chiuso. Voce vicina, più vecchia: la prima di "Prossimi passi, voci
     numerate", qui sotto (per chi è e per cosa si può usare, con le
     clausole citate).
+  - (30/11/2026) Requisito di chi mantiene il progetto, per la scheda e
+    per l'elenco dei bandi: per ogni bando proposto l'app mostra tre voci
+    con l'etichetta in grassetto, scritte dal codice e sempre nello stesso
+    ordine: "Perché te lo propongo", "Cosa va verificato", "Cosa non so".
+    Ogni affermazione porta la fonte. Le voci compaiono sempre, anche
+    vuote ("niente da segnalare"). "Cosa non so" non si toglie mai.
+    L'elenco dei bandi è ordinato per pertinenza, senza punteggio numerico
+    mostrato: un numero verrebbe letto come probabilità di ottenere il
+    contributo e non avrebbe una fonte. Lo stesso testo sta nella tappa 7
+    di `docs/piano-19e.md`.
 - **Domande che escono dal bando** (esempio: "quali sono le risorse
   genetiche iscritte ai Repertori regionali?"): la risposta giusta oggi è
   "il bando rimanda a quel documento, che non è tra quelli caricati".
@@ -5274,6 +5284,55 @@ omonima.
   modifiche non salvate non è stato provato eseguendolo: il comando di
   prova avrebbe portato il tetto vero, e si è preferito non lanciarlo; il
   controllo sta prima di ogni import del modello, letto a mano.
+- (30/11/2026) Annotazione di chi mantiene il progetto, **non tutte le
+  coppie per titolo sono ambigue allo stesso modo**. Linee dello stesso
+  bando (i due Pmi): stesso pubblico e stesso oggetto, l'utente può
+  intendere l'una o l'altra. Bandi con lo stesso schema e oggetti diversi
+  (Cultura e Sport): la parola che li distingue è l'argomento della
+  domanda. Da distinguere guardando gli interventi nei dati strutturati,
+  non solo il titolo. L'app non chiede "quale intendi?" quando la domanda
+  permette già di capirlo. Numero della 2.3 (`docs/piano-fermata-2.md`,
+  13.10): Cultura o Sport trovati per nome in 25 domande del controllo,
+  **25 su 25 sul bando del fatto**; i Pmi in 15, 15 su 15. Lo stesso testo
+  sta nella tappa 7 di `docs/piano-19e.md`.
+
+## Fermata 2 del 19e, esito della 2.3 (30/11/2026)
+
+- (30/11/2026) Sotto-fermata 2.3 lanciata da chi mantiene il progetto:
+  167 domande su 167, 1,043 $, meta in ordine. **Regola rispettata**: zero
+  filtri su un bando diverso da quello del fatto sulle 147 del controllo;
+  3 filtri sulle 20 vere, giudicati giusti a mano (V11, V12, V19; V19 con
+  un dubbio). Filtrate 58 su 147 (39%). Fatti trovati a k=10: A 109, B 119,
+  app 115. Dettaglio in `docs/piano-fermata-2.md`, 13.10.
+- (30/11/2026) **115 su 147 è il primo numero dell'app con il router che
+  sceglie da solo**, con i gemelli senza filtro. Vale per il recupero, non
+  per la qualità delle risposte, che non sono state generate.
+- (30/11/2026) **Quello che manca per arrivare a B non sono i gemelli**:
+  sul controllo, per causa, gemelli 0 fatti, testo cercato che non trova
+  nessun titolo −2, router senza `dettaglio_bando` −2. In 41 domande su
+  147 il router descrive il bando con parole che non sono nel titolo: per
+  gli apistici (19 su 19) e per il Pmi 50 mila (15 su 15) il filtro non
+  scatta mai. Idea, non misurata: dare al router l'elenco dei bandi con
+  avvisi con il loro id (passo dell'identificativo, il più affidabile).
+  Cambia l'ingresso del router, quindi va misurata sulla taratura prima di
+  tutto; non tocca `ISTRUZIONI_ROUTER` se passa dallo stato dell'archivio,
+  ma serve comunque una regola scritta prima.
+- (30/11/2026) **"Punto" e "punti" non sono parole simili** (le 5 lettere
+  iniziali differiscono): tre domande su Punti Digitale Facile non trovano
+  il titolo. Limite di `_simili`, che tocca `trova_bandi`: una correzione
+  va misurata sui quattro insiemi della 2.1.
+- (30/11/2026) **La parola sola può trovare il bando sbagliato**: "musica"
+  (V10) trova per testo intero solo il Tax Credit musica 2025, mentre la
+  domanda è sull'educazione musicale di base. Nessun filtro perché quel
+  bando è scaduto (blocco della 6a) e senza avvisi. Proposta per la 2.4
+  in `docs/piano-fermata-2.md`, 13.12.
+- (30/11/2026) Nove delle 20 vere hanno `documenti=false` (nessuna nel
+  controllo): per quelle il router chiede solo i dati strutturati, tutte
+  domande che non nominano un bando. Fuori dalla fermata 2; da guardare
+  con la tappa 7, che mostra i candidati.
+- (30/11/2026) Seconda corsa del router preparata e non lanciata (149
+  domande, 0,93 $ attesi, tetto 1 $): regole e comando in
+  `docs/piano-fermata-2.md`, 13.11.
 
 ## Parcheggio
 
