@@ -330,6 +330,13 @@ andare online da sola.
   (`docs/piano-fermata-2.md`, sezione 13) sono il primo pezzo; l'ordine
   dei candidati viene dal punteggio per bando della 6b (decisione 10 dello
   stesso piano). Non cambia l'ordine delle tappe.
+- (30/11/2026) Requisito di chi mantiene il progetto: quando il bando
+  trovato ha un gemello, l'app presenta entrambi con una breve descrizione
+  in parole semplici delle differenze, fondata sui dati strutturati e con
+  le fonti, senza dire quale convenga; l'utente sceglie quale approfondire,
+  e da lì si filtra sul bando solo. È il motivo per cui il filtro sui
+  gemelli (`FILTRO_SUI_GEMELLI`) resta spento fino ad allora
+  (`docs/piano-fermata-2.md`, 13.8).
 - **Punto di arresto**: esito dei test e una decina di schermate o
   testi letti.
 

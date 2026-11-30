@@ -5242,6 +5242,39 @@ omonima.
   solo, protetta dal test di uguaglianza già scritto e da una rimisura
   dell'identità in B.
 
+## Fermata 2 del 19e, gemelli e preparazione della 2.3 (30/11/2026)
+
+- (30/11/2026) Decisione di chi mantiene il progetto, con le sue parole:
+  "La regola della coppia è stata rispettata sulla taratura con margine zero
+  (57 contro una soglia di 57). Sul controllo, guardato come descrizione, la
+  coppia trova 39 fatti contro i 44 della ricerca generale; sommando le due
+  metà fa 96 contro 95, mentre il bando solo fa 108. La regola non si ritocca.
+  Chi mantiene il progetto decide comunque, nella direzione prudente e dopo
+  aver visto anche il controllo, di non accendere il filtro sui gemelli: il
+  filtro agisce solo sui bandi senza gemelli, dove l'identità con la misura è
+  piena. Sui gemelli si cerca in tutto l'archivio fino alla tappa 7, quando
+  l'utente sceglierà il bando e si filtrerà sul bando solo."
+  Nel codice: `FILTRO_SUI_GEMELLI = False` in `src/config.py`; spento, un
+  bando trovato con un gemello non dà nessun filtro. Il codice della coppia
+  resta. R2 22 su 22, catena 49 su 49 (`docs/piano-fermata-2.md`, 13.8).
+- (30/11/2026) **Ipotesi non verificata, da guardare alla tappa 7, senza
+  misurarla ora**: sulla coppia la domanda si ripulisce con le parole di
+  tutti e due i titoli, comprese quelle che distinguono i gemelli ("50
+  mila", "EU-Blending", "Cultura", "Sport"). Il riordinatore perde proprio
+  le parole che direbbero quale dei due bandi è chiesto, e i frammenti del
+  gemello sbagliato restano in gara alla pari. Potrebbe spiegare perché la
+  coppia va peggio della ricerca generale sul controllo (39 contro 44).
+  Con il bando scelto dall'utente (tappa 7) il filtro torna sul bando solo
+  e la questione non si pone; si pone se un giorno si riaccende la coppia.
+- (30/11/2026) Sotto-fermata 2.3 preparata e non lanciata: regole, costo
+  stimato (1,06 $ con le medie dei lotti 1-3, tetto 2 $) e comando in
+  `docs/piano-fermata-2.md`, 13.9. Le 20 domande vere stanno in
+  `..\dati-grezzi\prova\risposte-vere\2026-11-25\20_domande_rag.docx`. Gli
+  script sono stati provati solo con un router finto. Il rifiuto con
+  modifiche non salvate non è stato provato eseguendolo: il comando di
+  prova avrebbe portato il tetto vero, e si è preferito non lanciarlo; il
+  controllo sta prima di ogni import del modello, letto a mano.
+
 ## Parcheggio
 
 Idee che non interrompono il lavoro in corso (nuova, 21/11/2026). Regola:

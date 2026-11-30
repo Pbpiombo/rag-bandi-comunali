@@ -20,6 +20,7 @@ from src.chains.router import (
 from src.config import (
     CANDIDATI_RIORDINO,
     FILTRO_PER_BANDO,
+    FILTRO_SUI_GEMELLI,
     MODEL_NAME,
     ORDINE_C_LR,
     SPOSTAMENTI_VICINI,
@@ -81,7 +82,9 @@ def recupera_riordinati(
     )
 
 
-def bando_del_filtro(esiti: list, con_avvisi, gemelli_di) -> frozenset[str]:
+def bando_del_filtro(
+    esiti: list, con_avvisi, gemelli_di, *, sui_gemelli: bool = False
+) -> frozenset[str]:
     """I bandi su cui restringere la ricerca dei frammenti; vuoto: nessun filtro.
 
     Fermata 2 del 19e (docs/piano-fermata-2.md, sezione 13). Si guardano
@@ -89,11 +92,14 @@ def bando_del_filtro(esiti: list, con_avvisi, gemelli_di) -> frozenset[str]:
     - nessuna chiamata, o le chiamate non danno tutte lo stesso
       bando_per_nome (regola stretta; due o tre bandi trovati lo lasciano
       vuoto): nessun filtro;
-    - il bando e i suoi gemelli diretti (gemelli_di(id), per titolo): il
-      filtro è su tutti insieme, solo se tutti hanno avvisi. Se anche uno
-      solo non ne ha, nessun filtro: restringere ai soli bandi con avvisi
-      sarebbe proprio il filtro che rischia il gemello sbagliato (decisione
-      13 del 28/11/2026, confermata il 30/11/2026).
+    - un bando con gemelli (gemelli_di(id), per titolo) e sui_gemelli falso
+      (FILTRO_SUI_GEMELLI spento, decisione del 30/11/2026, sezione 13.8):
+      nessun filtro, si cerca in tutto l'archivio;
+    - il bando e i suoi gemelli diretti, con sui_gemelli vero: il filtro è
+      su tutti insieme, solo se tutti hanno avvisi. Se anche uno solo non ne
+      ha, nessun filtro: restringere ai soli bandi con avvisi sarebbe
+      proprio il filtro che rischia il gemello sbagliato (decisione 13 del
+      28/11/2026, confermata il 30/11/2026).
     con_avvisi: gli id dei bandi con frammenti di avviso (bandi_con_avvisi di
     src/recupero_documenti.py, calcolati una volta dal motore): mai id_bando
     da solo, quindi mai mercati-rionali-2026 (decisione 2).
@@ -108,18 +114,25 @@ def bando_del_filtro(esiti: list, con_avvisi, gemelli_di) -> frozenset[str]:
     if len(per_nome) != 1 or None in per_nome:
         return frozenset()
     bando = per_nome.pop()
-    insieme = frozenset({bando, *gemelli_di(bando)})
+    gemelli = gemelli_di(bando)
+    if gemelli and not sui_gemelli:
+        return frozenset()
+    insieme = frozenset({bando, *gemelli})
     if not insieme <= frozenset(con_avvisi):
         return frozenset()
     return insieme
 
 
 def bandi_da_filtrare(esiti: list, motore) -> frozenset[str]:
-    """bando_del_filtro con i bandi con avvisi del motore e i gemelli da SQLite."""
+    """bando_del_filtro con i bandi con avvisi del motore, i gemelli da SQLite
+    e FILTRO_SUI_GEMELLI."""
     conn = connetti()
     try:
         return bando_del_filtro(
-            esiti, motore.bandi_con_avvisi, lambda i: gemelli_per_titolo(conn, i)
+            esiti,
+            motore.bandi_con_avvisi,
+            lambda i: gemelli_per_titolo(conn, i),
+            sui_gemelli=FILTRO_SUI_GEMELLI,
         )
     finally:
         conn.close()

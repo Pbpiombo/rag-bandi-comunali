@@ -934,6 +934,8 @@ di linguaggio.**
   dell'app (147 del controllo), quante volte il parametro è di una parola
   sola (decisione 11).
 - Giri: 0,5 più il lancio.
+- (30/11/2026) Corretta dalla 13.8 (filtro sui gemelli spento) e dalla
+  13.9 (regole scritte prima del lancio).
 
 **2.4 Chiusura**: come la sezione 8; in più la decisione sulla parola sola
 (decisione 11), con il numero della 2.3. Giri: 0,5.
@@ -1207,3 +1209,131 @@ sottile, non un guadagno sicuro.
 Tempi: R2 3 esecuzioni in 98 s; identità veloce 335 s; taratura 1262 s;
 controllo 869 s; catena 24 s di avvio più 49 domande (riordino mediana
 6,0 s), fine alle 10:06.
+
+### 13.8 Decisione sui gemelli (30/11/2026)
+
+Decisione di chi mantiene il progetto del 30/11/2026, presa dopo l'esito
+della 2.2 (13.7), con le sue parole:
+
+"La regola della coppia è stata rispettata sulla taratura con margine zero
+(57 contro una soglia di 57). Sul controllo, guardato come descrizione, la
+coppia trova 39 fatti contro i 44 della ricerca generale; sommando le due
+metà fa 96 contro 95, mentre il bando solo fa 108. La regola non si ritocca.
+Chi mantiene il progetto decide comunque, nella direzione prudente e dopo
+aver visto anche il controllo, di non accendere il filtro sui gemelli: il
+filtro agisce solo sui bandi senza gemelli, dove l'identità con la misura è
+piena. Sui gemelli si cerca in tutto l'archivio fino alla tappa 7, quando
+l'utente sceglierà il bando e si filtrerà sul bando solo."
+
+**Cosa è cambiato nel codice.**
+- `src/config.py`: `FILTRO_SUI_GEMELLI = False`.
+- `src/chains/rag.py`: `bando_del_filtro` ha l'argomento `sui_gemelli`
+  (falso di default): falso, un bando trovato che ha un gemello per titolo
+  non dà nessun filtro, e si cerca in tutto come senza filtro (percorso
+  c-LR di `recupera_riordinati`, cioè A). Il codice della coppia resta e
+  torna attivo solo con l'interruttore acceso. `bandi_da_filtrare` passa
+  `FILTRO_SUI_GEMELLI`.
+- `tests/test_filtro_bando.py`: 5 test nuovi (interruttore spento; gemelli
+  senza filtro a interruttore spento; senza gemelli l'interruttore non
+  cambia il filtro; i due Pmi e Cultura e Sport senza filtro, con i titoli
+  veri; nella catena, con il filtro per bando acceso e i gemelli spenti, un
+  gemello cerca in tutto), visti fallire con 6 mutazioni
+  (`..\dati-grezzi\prova\19e\fermata-2\mutazioni_gemelli.py` e uscita
+  accanto). 5 test esistenti sulla coppia adattati perché accendano
+  l'interruttore (autorizzato nella consegna del 30/11/2026):
+  `test_bando_con_gemello_tutti_e_due_con_avvisi_filtra_sulla_coppia`,
+  `test_gemello_senza_avvisi_nessun_filtro`,
+  `test_gemelli_non_transitivi_solo_quelli_diretti`,
+  `test_i_pmi_filtrano_sulla_coppia` (in tutti `sui_gemelli=True` nella
+  chiamata a `bando_del_filtro`, asserzioni uguali) e
+  `test_filtro_acceso_su_un_gemello_cerca_nella_coppia` (`gemelli=True`
+  nella catena finta, che ha l'argomento nuovo `gemelli`, falso di
+  default).
+
+**Misure** (senza modello di linguaggio, Chroma vero mai aperto, impronte
+uguali al riferimento del 28/11 all'inizio e alla fine; script e registri
+in `..\dati-grezzi\prova\19e\fermata-2\`).
+
+| misura | esito |
+|---|---|
+| R2, interruttori spenti (`r2_gemelli\`, copia degli script della 2.2) | 22 su 22 identiche in contesto, documenti, origini, recupero e dati, contro l'ultimo commit (`bb570aa`) eseguito due volte, senza differenze nemmeno tra le due; `src.motore` non importato. **Rispettata** |
+| catena, modalità veloce (`catena_gemelli.py`) | 49 a mano del controllo, `ORDINE_C_LR` e `FILTRO_PER_BANDO` accesi, `FILTRO_SUI_GEMELLI` spento: 30 fatti dei bandi senza gemelli con i primi 10 di B e 19 dei gemelli, senza filtro, con i primi 10 di A, nello stesso ordine; scarto dei voti contro la 1.2 0,0 in A e in B. **49 su 49** |
+
+Chi è gemello, nella modalità veloce, si decide da SQLite
+(`gemelli_per_titolo`), non dall'esito della catena: i due Pmi, Cultura e
+Sport.
+
+### 13.9 Regole della 2.3, scritte prima del lancio (30/11/2026)
+
+Sostituiscono, dove differiscono, la sezione 5 e la 13.1. Scritte prima di
+qualunque chiamata al modello; gli script sono stati provati solo con un
+router finto.
+
+- **Cosa si misura.** Il router dell'app, una chiamata per domanda, sulle
+  98 domande dei fogli e le 49 a mano della metà di controllo e sulle 20
+  domande vere del 25/11/2026
+  (`..\dati-grezzi\prova\risposte-vere\2026-11-25\20_domande_rag.docx`, i
+  paragrafi che cominciano con "# "). Data fissata al 25/11/2026, tetto 2
+  $. Il filtro misurato è quello dell'app con `FILTRO_SUI_GEMELLI` spento
+  (13.8); quello sulla coppia si riporta solo come descrizione.
+- **Regola.** Zero filtri su un bando diverso da quello del fatto, sulle
+  147 del controllo. **Uno solo e il filtro resta spento**, e il caso si
+  porta a chi mantiene il progetto.
+- **Riportati senza soglia**: la quota delle domande filtrate, per insieme
+  e per bando; quante volte il parametro di `dettaglio_bando` è una sola
+  parola significativa e se la domanda filtra (decisione 11); errori del
+  router, risposte non interpretabili, `documenti=false`.
+- **Fatti trovati a k=10, come descrizione**, accanto ad A e a B del
+  riferimento: con un filtro, `recupera_nel_bando` dell'app (riordinatore
+  vero, Chroma in copia); senza filtro, l'ordine di A del riferimento (la
+  catena senza filtro lo dà identico: 13.8, modalità veloce); con
+  `documenti=false` il fatto conta non trovato. Prova di partenza sul
+  router finto: A 109 e B 119 sulle 147, come il riferimento; i 34 filtri
+  finti sul bando del fatto danno esattamente i primi 10 di B.
+- **Le 20 domande vere** non hanno un bando del fatto: l'elenco dei filtri
+  (domanda, testo cercato, passo, bando del filtro) si legge a mano, e un
+  filtro che chi legge giudica sbagliato vale come un filtro sbagliato del
+  controllo.
+- **Non si calcola** il punteggio T e B sulla domanda intera previsto dalla
+  13.1 come descrizione: la consegna del 30/11/2026 non lo chiede. Si può
+  aggiungere dopo il lancio allo script dei conti, a costo zero, sulle
+  decisioni salvate.
+
+**Script** (fuori dal repository, in `..\dati-grezzi\prova\19e\fermata-2\`):
+- `router_filtro.py`: chiama il modello solo per il router (`decidi` con il
+  profilo dell'ente e lo stato dell'archivio, come l'app), poi
+  `esegui_interrogazioni` su una copia di SQLite; salva per domanda le
+  interrogazioni con i parametri, l'esito di ogni `dettaglio_bando` (testo
+  cercato, passo, bandi trovati, `trovato`, `bando_per_nome`, parole
+  significative), il filtro dell'app, quello sulla coppia, se il bando
+  trovato ha un gemello e l'esito contro il bando del fatto. Commit, modello
+  e impronta delle istruzioni del router in `meta.json`. Opzioni `--data`,
+  `--stima`, `--tetto-dollari` (senza, non chiama il modello), `--finto`.
+  Si rifiuta di partire con modifiche non salvate (tranne con `--finto`) e
+  se la cartella di uscita esiste.
+- `router_filtro_conti.py`: senza modello, legge le decisioni e fa i conti
+  delle regole qui sopra.
+
+**Costo stimato** (`--stima`, 30/11/2026): con le medie per chiamata del
+router misurate sui lotti 1-3 (546 chiamate: 2.652 token in ingresso, 106
+in uscita) **1,06 $** per le 167 domande; dalla lunghezza dei messaggi 0,79
+$ con 80 token in uscita e 1,49 $ con 500; 4,07 $ al massimo dei token del
+router (2048), caso in cui il tetto ferma la corsa prima di 2 $.
+
+**Comando**, dalla cartella del progetto, **dopo il commit** (con modifiche
+non salvate lo script si rifiuta, e il commit registrato in `meta.json`
+deve essere quello con `FILTRO_SUI_GEMELLI`):
+
+```
+.venv\Scripts\python.exe -X utf8 ..\dati-grezzi\prova\19e\fermata-2\router_filtro.py --data 2026-11-25 --tetto-dollari 2
+```
+
+Poi, senza modello:
+
+```
+.venv\Scripts\python.exe -X utf8 ..\dati-grezzi\prova\19e\fermata-2\router_filtro_conti.py --cartella ..\dati-grezzi\prova\19e\fermata-2\router_2026-11-25 --copia <cartella temporanea vuota>
+```
+
+**Stato (30/11/2026)**: decisione sui gemelli nel codice e misurata
+(13.8); 2.3 preparata e non lanciata. Il lancio spetta a chi mantiene il
+progetto.

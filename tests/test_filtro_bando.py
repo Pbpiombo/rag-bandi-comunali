@@ -4,7 +4,9 @@
 stretta), i gemelli per titolo e la funzione che decide su cosa filtrare
 (bando_del_filtro). 2.2: la ricerca ristretta a un insieme di bandi
 (cerca_nei_bandi), recupera_nel_bando e il ramo di prepara, che filtra solo
-con FILTRO_PER_BANDO e ORDINE_C_LR accesi. Nessun modello vero.
+con FILTRO_PER_BANDO e ORDINE_C_LR accesi. 30/11/2026: FILTRO_SUI_GEMELLI,
+spento, toglie il filtro quando il bando trovato ha un gemello; i test sulla
+coppia lo accendono. Nessun modello vero.
 """
 
 import json
@@ -23,7 +25,7 @@ from src import motore as mo
 from src.chains import rag
 from src.chains.rag import bando_del_filtro
 from src.chains.router import formatta_dati
-from src.config import FILTRO_PER_BANDO, SOGLIA_GEMELLI
+from src.config import FILTRO_PER_BANDO, FILTRO_SUI_GEMELLI, SOGLIA_GEMELLI
 from src.database import interrogazioni_bandi as ib
 from src.database.modelli import Risultato
 from src.motore import Frammenti, Motore
@@ -86,6 +88,11 @@ def nessun_gemello(_id):
 
 def test_interruttore_spento():
     assert FILTRO_PER_BANDO is False
+
+
+def test_interruttore_dei_gemelli_spento():
+    # decisione del 30/11/2026 (docs/piano-fermata-2.md, sezione 13.8)
+    assert FILTRO_SUI_GEMELLI is False
 
 
 # --- il passo della ricerca per nome ---
@@ -252,12 +259,15 @@ def test_un_bando_solo_con_avvisi_filtra_su_quello():
 
 
 def test_bando_con_gemello_tutti_e_due_con_avvisi_filtra_sulla_coppia():
-    filtro = bando_del_filtro([esito("A")], {"A", "B"}, lambda i: ["B"])
+    filtro = bando_del_filtro(
+        [esito("A")], {"A", "B"}, lambda i: ["B"], sui_gemelli=True
+    )
     assert filtro == {"A", "B"}
 
 
 def test_gemello_senza_avvisi_nessun_filtro():
-    assert bando_del_filtro([esito("A")], {"A"}, lambda i: ["B"]) == frozenset()
+    filtro = bando_del_filtro([esito("A")], {"A"}, lambda i: ["B"], sui_gemelli=True)
+    assert filtro == frozenset()
 
 
 def test_due_o_tre_bandi_trovati_nessun_filtro(db):
@@ -295,14 +305,20 @@ def test_piu_chiamate_filtrano_solo_se_danno_lo_stesso_bando():
 def test_gemelli_non_transitivi_solo_quelli_diretti():
     # A gemello di B, B di C, A non di C
     gemelli = {"A": ["B"], "B": ["A", "C"], "C": ["B"]}
+
+    def filtro(bando, con_avvisi):
+        return bando_del_filtro(
+            [esito(bando)], con_avvisi, gemelli.get, sui_gemelli=True
+        )
+
     con_avvisi = {"A", "B", "C"}
-    assert bando_del_filtro([esito("A")], con_avvisi, gemelli.get) == {"A", "B"}
-    assert bando_del_filtro([esito("B")], con_avvisi, gemelli.get) == {"A", "B", "C"}
-    assert bando_del_filtro([esito("C")], con_avvisi, gemelli.get) == {"B", "C"}
+    assert filtro("A", con_avvisi) == {"A", "B"}
+    assert filtro("B", con_avvisi) == {"A", "B", "C"}
+    assert filtro("C", con_avvisi) == {"B", "C"}
     # se C non ha avvisi, cercando B nessun filtro; cercando A sì
     solo_ab = {"A", "B"}
-    assert bando_del_filtro([esito("B")], solo_ab, gemelli.get) == frozenset()
-    assert bando_del_filtro([esito("A")], solo_ab, gemelli.get) == {"A", "B"}
+    assert filtro("B", solo_ab) == frozenset()
+    assert filtro("A", solo_ab) == {"A", "B"}
 
 
 def test_i_pmi_filtrano_sulla_coppia(db):
@@ -310,9 +326,55 @@ def test_i_pmi_filtrano_sulla_coppia(db):
     esiti = [("dettaglio_bando", ib.dettaglio_bando(db, "fino 50 mila euro"))]
     assert esiti[0][1].bando_per_nome == PMI_50
     filtro = bando_del_filtro(
-        esiti, {PMI_50, PMI_EU}, lambda i: ib.gemelli_per_titolo(db, i)
+        esiti,
+        {PMI_50, PMI_EU},
+        lambda i: ib.gemelli_per_titolo(db, i),
+        sui_gemelli=True,
     )
     assert filtro == {PMI_50, PMI_EU}
+
+
+# --- FILTRO_SUI_GEMELLI spento (decisione del 30/11/2026, sezione 13.8) ---
+
+
+def test_gemelli_con_l_interruttore_spento_nessun_filtro():
+    # di default e con sui_gemelli=False: nessun filtro, anche con tutti e
+    # due i bandi con avvisi
+    assert bando_del_filtro([esito("A")], {"A", "B"}, lambda i: ["B"]) == frozenset()
+    spento = bando_del_filtro(
+        [esito("A")], {"A", "B"}, lambda i: ["B"], sui_gemelli=False
+    )
+    assert spento == frozenset()
+
+
+def test_senza_gemelli_l_interruttore_non_cambia_il_filtro():
+    for sui_gemelli in (False, True):
+        filtro = bando_del_filtro(
+            [esito("A")], {"A", "B"}, nessun_gemello, sui_gemelli=sui_gemelli
+        )
+        assert filtro == {"A"}
+
+
+def test_i_pmi_e_cultura_con_l_interruttore_spento_nessun_filtro(db):
+    con_titoli_veri(db)
+    con_avvisi = {
+        PMI_50,
+        PMI_EU,
+        "cultura-missione-comune-2026",
+        "sport-missione-comune-2026",
+    }
+    for cercato, atteso in (
+        ("fino 50 mila euro", PMI_50),
+        ("EU-Blending", PMI_EU),
+        ("Cultura Missione Comune 2026", "cultura-missione-comune-2026"),
+        ("Sport Missione Comune 2026", "sport-missione-comune-2026"),
+    ):
+        r = ib.dettaglio_bando(db, cercato)
+        assert r.bando_per_nome == atteso
+        filtro = bando_del_filtro(
+            [("dettaglio_bando", r)], con_avvisi, lambda i: ib.gemelli_per_titolo(db, i)
+        )
+        assert filtro == frozenset()
 
 
 # --- quali bandi hanno avvisi: sha256, mai id_bando da solo ---
@@ -545,7 +607,9 @@ def router_dettaglio(*id_bandi) -> str:
     )
 
 
-def catena_finta(monkeypatch, router, *, ordine, filtro, motore=None, riordino=None):
+def catena_finta(
+    monkeypatch, router, *, ordine, filtro, gemelli=False, motore=None, riordino=None
+):
     """La catena con router fisso, modello finto e gli interruttori dati."""
     ricevuti: list = []
 
@@ -559,6 +623,7 @@ def catena_finta(monkeypatch, router, *, ordine, filtro, motore=None, riordino=N
     monkeypatch.setattr(rag, "ChatAnthropic", lambda **_: RunnableLambda(modello))
     monkeypatch.setattr(rag, "ORDINE_C_LR", ordine)
     monkeypatch.setattr(rag, "FILTRO_PER_BANDO", filtro)
+    monkeypatch.setattr(rag, "FILTRO_SUI_GEMELLI", gemelli)
     catena = rag.costruisci_catena(
         "11111111111",
         recupero=motore or motore_con_tre_bandi(),
@@ -580,7 +645,11 @@ def test_filtro_acceso_cerca_solo_nel_bando_trovato(db_con_bandi, monkeypatch):
 
 def test_filtro_acceso_su_un_gemello_cerca_nella_coppia(db_con_bandi, monkeypatch):
     catena, _ = catena_finta(
-        monkeypatch, router_dettaglio("cultura-2026"), ordine=True, filtro=True
+        monkeypatch,
+        router_dettaglio("cultura-2026"),
+        ordine=True,
+        filtro=True,
+        gemelli=True,
     )
     esito = catena.invoke("Quali spese sono ammesse?")
     assert esito["filtro_bando"] == ["cultura-2026", "sport-2026"]
@@ -588,6 +657,31 @@ def test_filtro_acceso_su_un_gemello_cerca_nella_coppia(db_con_bandi, monkeypatc
         "cultura-2026",
         "sport-2026",
     }
+
+
+def test_filtro_acceso_gemelli_spento_su_un_gemello_cerca_in_tutto(
+    db_con_bandi, monkeypatch
+):
+    monkeypatch.setattr(rag, "recupera_nel_bando", vietata("recupera_nel_bando"))
+    chiamate: list = []
+    riordinati_veri = rag.recupera_riordinati
+
+    def riordinati_registrati(*a, **o):
+        chiamate.append(1)
+        return riordinati_veri(*a, **o)
+
+    monkeypatch.setattr(rag, "recupera_riordinati", riordinati_registrati)
+    catena, _ = catena_finta(
+        monkeypatch, router_dettaglio("cultura-2026"), ordine=True, filtro=True
+    )
+    esito = catena.invoke("Quali spese sono ammesse?")
+    assert chiamate == [1]
+    assert esito["filtro_bando"] is None
+    assert not any(o[0].startswith("bando: ") for o in esito["origini"])
+    assert any(
+        d.metadata.get("id_bando") not in {"cultura-2026", "sport-2026"}
+        for d in esito["documenti"]
+    )
 
 
 def test_filtro_acceso_mai_sui_bandi_senza_avvisi(db_con_bandi, monkeypatch):

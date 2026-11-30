@@ -1169,3 +1169,14 @@ baseline viene dopo il passo 19: "Decisioni prese" (19/11/2026).
   fallire con 18 mutazioni; zero giri di correzione. Dettaglio in
   `piano-fermata-2.md`, 13.6 e 13.7, e in `coda.md`, "Fermata 2 del 19e,
   sotto-fermata 2.2".
+- (30/11/2026) Fermata 2 del 19e: filtro sui gemelli spento per decisione
+  di chi mantiene il progetto (coppia passata sulla taratura con margine
+  zero, sotto la ricerca generale sul controllo). `FILTRO_SUI_GEMELLI =
+  False` in `src/config.py`: un bando trovato con un gemello non dà nessun
+  filtro, il codice della coppia resta. R2 22 su 22; catena, modalità
+  veloce, 49 su 49 (30 in B, 19 dei gemelli in A). 5 test nuovi visti
+  fallire con 6 mutazioni, 5 test della coppia adattati perché accendano
+  l'interruttore. Preparata la sotto-fermata 2.3 (router sulle 147 domande
+  del controllo e sulle 20 vere), non lanciata: regole, costo e comando in
+  `piano-fermata-2.md`, 13.9. Dettaglio in `piano-fermata-2.md`, 13.8, e in
+  `coda.md`, "Fermata 2 del 19e, gemelli e preparazione della 2.3".

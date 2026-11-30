@@ -80,10 +80,17 @@ REVISIONE_EMBEDDING = "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
 # Filtro per bando (fermata 2 del 19e, docs/piano-fermata-2.md, sezione 13):
 # con un bando trovato per nome (regola stretta) e con avvisi, la ricerca dei
 # frammenti si restringe a quel bando, o al bando con i suoi gemelli per
-# titolo. Spento. Nella sotto-fermata 2.1 non è collegato a niente: esiste
-# solo bando_del_filtro di src/chains/rag.py; prepara e il motore lo
-# useranno dalla 2.2, e solo con ORDINE_C_LR acceso (decisione 4).
+# titolo. Spento. Collegato a prepara di src/chains/rag.py dalla 2.2, e
+# solo con ORDINE_C_LR acceso e un motore (decisione 4).
 FILTRO_PER_BANDO = False
+# Filtro sulla coppia quando il bando trovato ha un gemello per titolo.
+# Spento per decisione di chi mantiene il progetto del 30/11/2026
+# (docs/piano-fermata-2.md, sezione 13.8): la coppia ha passato la regola
+# sulla taratura con margine zero e sul controllo trova meno della ricerca
+# generale. Spento, un bando con un gemello non dà nessun filtro e si cerca in
+# tutto l'archivio; il filtro agisce solo sui bandi senza gemelli. Resta così
+# fino alla tappa 7, quando l'utente sceglierà il bando (docs/piano-19e.md).
+FILTRO_SUI_GEMELLI = False
 # Due bandi sono gemelli per titolo se la quota delle parole di un titolo con
 # una simile nell'altro, nella direzione più alta, è almeno questa
 # (quota_titoli in src/database/interrogazioni_bandi.py; decisione 6 del
