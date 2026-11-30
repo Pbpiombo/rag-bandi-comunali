@@ -972,6 +972,16 @@ rilascio 2 della sezione 6. Ordine complessivo del resto del 19e:
      | contesto del modello lasciato nel testo | P6 | P6 10 su 10 |
      | entrata diversa dai primi 10 (in più) | P1 | P1 10 su 10 (e P2 in 7) |
 
+     (30/11/2026, giro 4.1) Perché P4 in 6 su 10, dai JSON di
+     `fermata-4\rotture\id_bando\`: P4 scatta proprio nelle 6 domande con un
+     frammento di `mercati-rionali-2026` tra i primi 10 (6 eccezioni, tutte
+     "vicino senza sha256" sul file del decreto dei mercati rionali); le
+     altre 4 hanno tra i primi 10 solo documenti di sempre del Censis e della
+     SNAI, che hanno `id_bando` vuoto (75 e 27 frammenti, contro 117 su 117
+     con `id_bando` pieno per i mercati, letto su una copia del Chroma),
+     quindi la regola rotta non dà loro vicini e P4 non ha niente da
+     prendere. Non è un buco della prova.
+
      **P3 non era una prova per i blocchi**: leggeva le chiavi dai
      metadati del blocco (fonte del primo membro ed elenco dei
      `chunk_num`), e un testo estraneo unito sotto quelle chiavi passava.
@@ -1128,6 +1138,72 @@ rilascio 2 della sezione 6. Ordine complessivo del resto del 19e:
      dato". (5) "In parte" tra le "senza risposta".
    - **Punto di arresto** di questo giro: la proposta. Niente contesti
      calcolati, niente lanci.
+   (30/11/2026, ore 18:32) **Regola della fermata 4: REGOLA APPROVATA.** È
+   la PROPOSTA qui sopra (che resta come storia), con le decisioni di chi
+   mantiene il progetto sui cinque punti aperti, prese prima di calcolare i
+   contesti e prima di qualunque lancio. Dove le decisioni la cambiano, vale
+   questo testo. Sostituisce la tappa 4 (sezione 3) e il punto 1 della
+   correzione b.
+   1. **Domande: 20 adesso**, le prime 10 "con risposta" e le prime 10
+      "senza risposta" in ordine di `n` (se un gruppo ne ha meno di 10,
+      tutte quelle del gruppo). **Regola per le altre 24, scritta ora:** se
+      le 20 passano la soglia, si lanciano anche le 24 come conferma e vale
+      l'esito sulle 44, con la stessa soglia in proporzione: tra le "senza"
+      nessuna sbagliata data con sicurezza, con un solo rilancio ammesso;
+      tra le "con" almeno l'80% "giuste e precise" e al massimo una
+      sbagliata data con sicurezza ogni 10. Se le 20 non passano, le 24
+      restano chiuse e diventano il controllo del rimedio. Il tetto si
+      rifà con `--stima` prima del lancio delle 24.
+   2. **Pmi: non si aggiungono.** La coppia dei Pmi va alla tappa 7; la
+      fermata 4 non misura i dati del gemello sui Pmi, ed è un limite
+      dichiarato.
+   3. **Sulle "con"**: almeno 8 su 10 "giuste e precise" e al massimo 1
+      sbagliata data con sicurezza. Approvata.
+   4. **Dato del gemello**: un dato del bando gemello è "dato sbagliato" se
+      la risposta non nomina il bando da cui viene accanto al dato.
+      Approvato. Si conta **in una colonna a parte** dagli altri errori e
+      per coppia. **Se la fermata non chiude solo per i dati del gemello**
+      (cioè senza i "dati del gemello" la soglia passerebbe), il rimedio è
+      la **tappa 7** e non il rimedio 2: la tappa 7 va prima della tappa 5
+      per i gemelli, e il ripiego della PROPOSTA (rimedio 2, forme a e b)
+      vale solo se la fermata non chiude anche senza contare i dati del
+      gemello.
+   5. **"In parte" va tra le "senza"**: lì la risposta giusta è parziale e
+      dichiarata. Approvato.
+   Il resto della PROPOSTA (strada, divisione con due lettori e arbitrato,
+   impronte prima del lancio, lancio con `registra_fermata_4.py`, "strade
+   diverse", categorie di giudizio, ripiego) resta com'è. Tetto per le 20:
+   2,00 $.
+   (30/11/2026) **Giro 4.1: contesti e fogli dei lettori**, senza modello e
+   senza leggere domande, risposte ufficiali e `faq_*.txt` (gli script li
+   trattano come dati; nei registri solo `n`, bando, conteggi, lunghezze e
+   impronte). Script in `..\dati-grezzi\prova\19e\fermata-4\`.
+   - **Contesti** (`contesti_faq.py`, `.log` accanto; 18:22-18:27): strada
+     della regola, data fissata al 25/11/2026, Chroma in copia, impronte del
+     Chroma vero uguali al riferimento del 28/11 all'inizio e alla fine,
+     script di misura 216d67cc8abc. Ricerca generale, nessun filtro: 44 su
+     44. Contesto da 21.360 a 35.922 caratteri, mediana 29.830. Frammenti
+     nel contesto con i vicini (giusto / gemello / altri), in somma: 455 /
+     207 / 439; tra i primi 10: 190 / 81 / 169; domande con almeno un
+     frammento del gemello: 31 su 44 (Sport 16 su 24, Cultura 15 su 20); con
+     nessun frammento del bando giusto: 3. File bloccato:
+     `contesti_faq_2026-11-25.json`, sha256
+     `f4fa2a5cba820ba2be08e77216c70b050c13deeaeeb42ddb5bacc9e4599e96eb`
+     (anche in `contesti_faq_2026-11-25.json.sha256`).
+   - **Domande uguali sulle due pagine**: dalle sole impronte dei testi
+     (normalizzati), 13 domande compaiono identiche nella pagina di Cultura
+     e in quella di Sport (`n` 1-10 con 21-30, 13 con 35, 18 con 40, 20 con
+     44): 26 righe su 44, 31 domande distinte. Per le 13 coppie il contesto
+     è identico; la risposta ufficiale è diversa in 4 coppie (2-22, 3-23,
+     8-28, 9-29). Il testo di 35 domande su 44 non contiene "sport" né
+     "cultura". Da decidere prima del lancio, da chi mantiene il progetto:
+     la regola delle 20 in ordine di `n` può prendere tutte e due le righe
+     di una coppia, cioè la stessa domanda con lo stesso contesto.
+   - **Fogli dei lettori** (`fogli_faq.py`, cartella `lettura\`): 9 parti
+     da 5 righe (l'ultima 4), in ordine di `n`, due copie identiche, istruzioni
+     uguali per i due lettori; unione con `unisci_chiave_faq.py`, provato su
+     fogli finti. Il contesto sta in due colonne perché una cella di Excel
+     tiene al più 32.767 caratteri.
 7. **Fermata 5: online.** Copia della tabella `chunk`; **fermata per il
    via** prima del caricamento; caricamento degli avvisi con i contesti
    (origine "modello") copiati dal Chroma; controllo dell'allineamento;

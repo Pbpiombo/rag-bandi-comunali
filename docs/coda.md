@@ -5420,6 +5420,22 @@ omonima.
   0,018 $; le uscite non sono stimate. In cambio, fatti trovati nel
   contesto 160 contro 145 sulla taratura, 128 contro 109 sul controllo.
 
+## Fonte per ogni membro nei blocchi (30/11/2026)
+
+- (30/11/2026) Proposta del giro 4.0 della fermata 4 del 19e. `_blocco`
+  in `src/recupero_documenti.py` tiene i metadati del primo frammento,
+  quindi una sola `fonte`, e in `vicini` i soli `chunk_num` dei membri:
+  chi legge le chiavi del blocco dai metadati non vede un membro di un
+  altro documento unito sotto quella fonte. È il motivo per cui P3 della
+  Prova 3 non scattava sulla rottura "vicino di un altro documento unito
+  dentro un blocco" (`docs/piano-19e.md`, fermata 3, giro 4.0); oggi lo
+  script di prova lo prende dal testo. Proposta: `_blocco` scrive nei
+  metadati anche la coppia (fonte, `chunk_num`) di ogni membro, e
+  `con_vicini` controlla che siano tutti dello stesso documento. È una
+  modifica in `src/`: **non si fa ora**, da valutare dopo la fermata 5,
+  con la regola R2 (contesto, documenti e dati identici) e un test che
+  fallisca senza la modifica.
+
 ## Parcheggio
 
 Idee che non interrompono il lavoro in corso (nuova, 21/11/2026). Regola:
