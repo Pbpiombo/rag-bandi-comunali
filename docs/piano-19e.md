@@ -361,6 +361,14 @@ andare online da sola.
   tra le 20 vere, "Cultura Missione Comune" e "Sport Missione Comune"
   (V04, V05) e "il bando sui 50 mila" (V06) nominano il bando senza
   ambiguità. Oggi nessuno di questi filtra, per la decisione 13.8.
+- (30/11/2026) Caso da tenere, **il filtro è giusto ma l'utente cerca
+  altro**: la domanda vera V19 del 25/11 ("Il bando Punti Digitale Facile
+  serve a installare nuove telecamere nel nostro comune?") nomina il bando,
+  e il filtro su quel bando è giusto in tutte e due le corse della 2.3;
+  ma chi chiede vuole le telecamere, e con il filtro il modello non vede
+  gli altri bandi. L'app deve poter dire "questo bando no" e indicare dove
+  cercare (la voce "Cosa non so" e i candidati della 6b). Dettaglio in
+  `docs/coda.md`, "Fermata 2 del 19e, chiusura".
 - **Punto di arresto**: esito dei test e una decina di schermate o
   testi letti.
 
@@ -722,10 +730,58 @@ rilascio 2 della sezione 6. Ordine complessivo del resto del 19e:
    router per le 147 domande del controllo (lanciato da chi mantiene il
    progetto, con `--stima` e `--tetto-dollari`, tetto superiore 6 $).
    Arresto: casi filtrati letti a mano, tabella del router.
+   (30/11/2026) **Fermata 2 fatta.** Filtro per bando nell'app dietro
+   `FILTRO_PER_BANDO` (con `ORDINE_C_LR`), solo sui bandi trovati per nome
+   con la regola stretta, con avvisi e **senza gemelli**; sui gemelli
+   (`FILTRO_SUI_GEMELLI`) nessun filtro fino alla tappa 7. I tre
+   interruttori restano spenti fino alla fermata 5. Identità in B 209 su
+   209; router dell'app in due corse: zero filtri sbagliati (147 e 140
+   domande del controllo), 3 filtri giusti sulle vere in tutte e due;
+   fatti trovati a k=10 sul controllo 115 su 147, contro 109 senza filtro
+   e 119 con il bando dato. Sette giri contro i 4,5-5,5 stimati, zero giri
+   di correzione. Decisioni ancora aperte: la parola sola (la regola
+   proposta non toglie nessun filtro oggi); il controllo di coerenza dopo
+   il filtro con i voti del riordinatore (il rimedio 2 applicato al
+   filtro: ferma il 16,3% dei filtri sbagliati simulati sulla taratura,
+   quasi nessuno sui gemelli, quindi non regge nella forma misurata);
+   l'elenco dei bandi con avvisi passato al router (con la tappa 6b);
+   "punto" e "punti" nelle parole simili; la fusione di `cerca_nel_bando`;
+   la regola della fermata 3 (sotto). Dettaglio in
+   `docs/piano-fermata-2.md`, 13.15-13.17.
 5. **Fermata 3: vicini accesi.** Regola di chiusura della tappa 3 (20
    su 20 contesti identici a V1, con gli ordini calcolati dall'app;
    testo dei frammenti non oltre il doppio). Con il motore in memoria
    non serve una query nuova su Postgres. Arresto: esito del confronto.
+   (30/11/2026) **La regola va riscritta prima di cominciare**, con le
+   regole scritte prima di misurare. Motivi, verificati sui file il
+   30/11/2026:
+   - i 20 contesti V1 del 24/11 sono tutti in B, con il bando del fatto
+     dato (`ordini_c-LR_24-11.json`, "c-LR tutte in B"), e 10 delle 20
+     domande sono di bandi gemelli (Pmi 8, Cultura 1, Sport 1): con il
+     filtro sui gemelli spento l'app per quelle dà la ricerca generale
+     (A), quindi i contesti non possono essere identici a V1 per
+     costruzione. I vicini non sono mai stati misurati in A (sezione 2,
+     punto 5), e in A passa oggi la maggior parte delle domande (82 su
+     140 non filtrate nella seconda corsa della 2.3);
+   - il codice del 24/11 dava i vicini ai frammenti con `id_bando`, cioè
+     anche al documento di sempre `mercati-rionali-2026`; dal 27/11/2026
+     (`e_frammento_di_avviso`, commit `95b1b94`) li dà solo ai frammenti
+     con `sha256`. Sui 20 contesti V1 la differenza non pesa (in B i
+     mercati rionali non compaiono mai tra i primi 10: 0 ordini su 336
+     del riferimento), ma in A sì: compaiono tra i primi 10 in 12 ordini
+     su 336. Un confronto in A va fatto contro la regola di oggi, non
+     contro il codice del 24/11;
+   - "con gli ordini calcolati dall'app" va precisato: con il router
+     fisso e il bando del fatto dato (B per i bandi senza gemelli, A per i
+     gemelli) o con le decisioni salvate della 2.3;
+   - la soglia "non oltre il doppio" (1,90 misurato) è anch'essa misurata
+     solo in B, su 10 frammenti di un bando solo; in A i frammenti vengono
+     da più documenti e il rapporto può essere diverso.
+   Proposta da approvare: identità contro V1 solo per le domande dei bandi
+   senza gemelli (10 delle 20), con gli ordini calcolati dall'app; per i
+   gemelli e per la ricerca generale una misura nuova del rapporto del
+   testo e dei vicini dati ai mercati rionali (attesi zero), con una
+   regola scritta prima.
 6. **Fermata 4: misura del "non lo trovo"** sulle domande delle pagine
    di domande frequenti (correzione b), con la regola della tappa 4.
    Arresto: rapporto dei giudizi. Se non passa, il rimedio 2 diventa

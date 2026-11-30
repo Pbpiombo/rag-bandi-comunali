@@ -5334,6 +5334,71 @@ omonima.
   domande, 0,93 $ attesi, tetto 1 $): regole e comando in
   `docs/piano-fermata-2.md`, 13.11.
 
+## Fermata 2 del 19e, chiusura (30/11/2026)
+
+- (30/11/2026) **Seconda corsa del router**, lanciata da chi mantiene il
+  progetto: 149 domande su 149, 0,935 $. Regola rispettata: zero filtri su
+  un bando diverso da quello del fatto, 58 giusti come nella prima; 14
+  domande cambiano parametro, nessuna cambia filtro. Sulle vere gli stessi
+  3 filtri giusti. Dettaglio in `docs/piano-fermata-2.md`, 13.14.
+- (30/11/2026) **Il router descrive lo stesso bando ogni volta in modo
+  diverso**: nelle 14 domande cambiate il parametro cambia per parole
+  aggiunte o tolte, quasi mai con le parole del titolo; in un caso
+  aggiunge una parola che non c'è né nel titolo né nella domanda ("sport e
+  periferie missione comune", con "Sport e Periferie" che è un altro fondo
+  nazionale), e il bando per nome si perde. Dato a sostegno della voce
+  "elenco dei bandi con avvisi passato al router" (voce dell'esito della
+  2.3, qui sopra): con l'id in mano il router non ricostruisce il nome a
+  parole. **Da decidere con la tappa 6b.**
+- (30/11/2026) **Correzione su "musica" (V10)**: il resoconto della 2.3
+  diceva che non filtra "solo perché quel bando è scaduto". Vero è che
+  `bando_per_nome` è vuoto per il blocco dei candidati non scaduti della
+  tappa 6a (che si aggiunge perché il bando trovato è scaduto, e che
+  contiene proprio il bando giusto, educazione musicale di base); una
+  scadenza senza candidati aperti non toglierebbe il filtro (decisione 5).
+  La mancanza di avvisi è una seconda condizione indipendente. Riga datata
+  nella 13.10 del piano.
+- (30/11/2026) **La parola sola, regola (4) della 13.12 misurata**
+  (`docs/piano-fermata-2.md`, 13.15): sui quattro insiemi della 2.1 e sulle
+  due corse della 2.3 non toglie nessun filtro, né giusto né sbagliato
+  (tutte le parole sole che danno un bando per nome stanno in un solo
+  titolo). Esito "buono" secondo la regola scritta prima: no, perché non
+  toglie nemmeno un filtro sbagliato o dubbio. Innocua oggi, senza un caso
+  su cui servire; "musica" la toccherebbe (3 titoli), ma oggi è già fuori
+  per il blocco della 6a. **Decisione di chi mantiene il progetto.**
+- (30/11/2026) **Tappa 7, caso "il filtro è giusto ma l'utente cerca
+  altro"**: la domanda vera V19 del 25/11 ("Il bando Punti Digitale Facile
+  serve a installare nuove telecamere nel nostro comune?") filtra sul bando
+  nominato, giustamente, in tutte e due le corse; ma chi chiede vuole le
+  telecamere, e con il filtro il modello non vede altri bandi. L'app deve
+  poter dire "questo bando no" e indicare dove cercare: la voce "Cosa non
+  so" e i candidati della tappa 6b. Lo stesso testo sta nella tappa 7 di
+  `docs/piano-19e.md`.
+- (30/11/2026) **Fermata 3: la regola di chiusura va riscritta prima di
+  cominciare** (`docs/piano-19e.md`, correzione a, punto 5). I 20 contesti
+  V1 del 24/11 sono in B con il bando dato, e 10 delle 20 domande sono di
+  bandi gemelli, per cui oggi l'app dà la ricerca generale: identità
+  impossibile per costruzione. Il codice del 24/11 dava i vicini anche ai
+  mercati rionali (`id_bando` senza `sha256`): sui 20 contesti non pesa
+  (in B i mercati non compaiono tra i primi 10, 0 ordini su 336), in A sì
+  (12 ordini su 336).
+- (30/11/2026) **Controllo di coerenza dopo il filtro** (idea di chi
+  mantiene il progetto: il rimedio 2 applicato al filtro), misurato senza
+  modello (`docs/piano-fermata-2.md`, 13.16; regole alle 11:46, prima
+  misura alle 11:49). Soglia sul voto più alto del riordinatore che lascia
+  passare il 95% dei casi con il bando giusto (taratura): 0,0114. Ferma
+  **35 casi sbagliati su 215 sulla taratura (16,3%)**, contro l'80%
+  richiesto: segnale non utile. Sul controllo, come descrizione, 36 su 164
+  (22,0%). Sui gemelli quasi niente (6 su 98 e 5 su 72): i voti non
+  distinguono il gemello sbagliato, come atteso. Tornare alla ricerca
+  generale sotto soglia costerebbe poco (taratura 2 fatti persi e 1
+  ripreso; controllo 1 e 1; sulle 58 filtrate dall'app nella 2.3, 51
+  trovati contro 50). Proposta non misurata, un confronto relativo con il
+  voto più alto della ricerca generale: piano, 13.17. **Decisione di chi
+  mantiene il progetto.**
+- (30/11/2026) Decisioni aperte della fermata 2, elenco in
+  `docs/piano-fermata-2.md`, 13.17.
+
 ## Parcheggio
 
 Idee che non interrompono il lavoro in corso (nuova, 21/11/2026). Regola:

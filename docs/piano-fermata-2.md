@@ -1429,6 +1429,18 @@ vengono da lì (un "parcheggi" e un "dati"). Il caso pericoloso è "musica":
 una parola sola trova un solo titolo per intero, ed è il bando sbagliato
 (la banda chiede dell'educazione musicale di base). Non filtra solo perché
 quel bando è scaduto e senza avvisi: la stessa fortuna della sezione 2.
+(30/11/2026, correzione) Detto meglio: `bando_per_nome` è vuoto per la
+condizione "senza il blocco dei candidati non scaduti della tappa 6a" della
+regola stretta. Il Tax Credit musica 2025 (`incentivi-7908`) è di natura
+"bando", unico, trovato a testo intero; è scaduto (28/02/2026), e per questo
+`_con_candidati_aperti` aggiunge il blocco dei candidati non scaduti, che
+contiene proprio il bando giusto (educazione musicale di base, "musica" nel
+bando "musicale"). Con il blocco, il bando non è "per nome". La scadenza da
+sola non basta: per la decisione 5 un bando scaduto filtra se non ci sono
+candidati aperti. La mancanza di avvisi è una seconda condizione,
+indipendente, che lo escluderebbe comunque. Verificato con
+`dettaglio_bando(conn, "musica")` su una copia di SQLite, data fissata al
+25/11/2026; la seconda corsa dà lo stesso esito (13.14).
 
 **Le 20 domande vere** (V01-V20, in ordine nel documento del 25/11).
 
@@ -1566,3 +1578,385 @@ bando dei dati.
   `FILTRO_PER_BANDO`, `FILTRO_SUI_GEMELLI` e `ORDINE_C_LR` restano spenti.
 - Numero da citare per il recupero con il router: 115 su 147 a k=10 (A
   109, B 119), gemelli senza filtro.
+- (30/11/2026) Seconda corsa lanciata: esito nella 13.14. Parola sola e
+  controllo di coerenza misurati nella 13.15 e nella 13.16; stato finale
+  nella 13.17.
+
+### 13.14 Esito della seconda corsa del router (30/11/2026)
+
+Lanciata da chi mantiene il progetto il 30/11/2026 dalle 11:37 alle 11:40,
+sul commit `b7ffbbc` (rifà la corsa del commit `9ae499b`; tra i due `src/`
+e `app/` non cambiano, controllato dallo script): 149 domande su 149,
+0,935 $ (le stesse domande nella prima corsa: 0,932 $), uscita in
+`..\dati-grezzi\prova\19e\fermata-2\router_2026-11-25_seconda\`. Tetto in
+`meta.json` 1,2 $, non 1 $ come scritto nella 13.11: la spesa è rimasta
+sotto 1 $, quindi senza effetto. Impronte delle istruzioni del router
+(`fdfc4e1a9dcc`), del repertorio, dello stato dell'archivio e i 12 bandi
+con avvisi uguali alla prima corsa; nessuna modifica non salvata; 149
+`end_turn`, nessun errore. Confronto con `router_filtro_confronto.py`,
+eseguito il 30/11/2026 senza modello (l'uscita a schermo non è salvata in
+un file; i numeri sotto sono quelli letti).
+
+**Regola: rispettata.** Zero filtri su un bando diverso da quello del
+fatto sulle 140 del controllo: 58 giusti (come nella prima), 82 senza
+filtro. Sulle 9 vere i filtri sono gli stessi della prima (V11, V12, V19),
+riletti e giudicati giusti come nella 13.10.
+
+**Cambi tra le due corse** (senza soglia): nessuna domanda cambia
+interrogazione, `documenti` o filtro dell'app (0 comparsi, 0 spariti, 0
+cambiati di bando). **14 cambiano parametro** (11 dei fogli, 3 a mano, 0
+vere): apistici 6, Pmi 50 mila 5, progetti sui dati 1, Punti Digitale
+Facile 1, Sport 1. In 12 delle 14 il testo cercato non trova nessun titolo
+né prima né dopo; in Punti Digitale Facile lo trova tutte e due le volte
+(stesso filtro). Il filtro sulla coppia (solo descrizione) cambia in un
+caso: Sport, trovato per nome nella prima ("sport missione comune") e non
+nella seconda.
+
+**Il router descrive lo stesso bando ogni volta in modo diverso.** Nelle
+14 il parametro cambia per parole aggiunte o tolte ("PMI piccoli
+prestiti", "piccoli prestiti", "piccoli prestiti PMI"; "allevamento api",
+"arnia antivarroa", "apistico attrezzature"), quasi mai con le parole del
+titolo. In un caso aggiunge una parola che non c'è né nel titolo né nella
+domanda: "sport e periferie missione comune" (il titolo è "Bando Sport
+Missione Comune 2026"; "Sport e Periferie" è il nome di un altro fondo
+nazionale), e il bando per nome si perde. È un dato a sostegno della voce
+"elenco dei bandi passato al router" (`docs/coda.md`, esito della 2.3): con
+l'id in mano il router non dovrebbe ricostruire il nome a parole. Da
+decidere con la tappa 6b.
+
+**Parola sola nella seconda corsa**: le stesse della prima ("parcheggi" 4
+e "dati" 4, tutti filtri giusti; "apicoltori" 3 e "apisti" 2, nessun
+titolo; nelle vere "mila", "cloud", "musica", "miele" con gli stessi esiti
+della prima).
+
+**V10 ("musica")**: in tutte e due le corse il bando trovato è il Tax
+Credit musica 2025 e `bando_per_nome` è vuoto per il blocco dei candidati
+non scaduti della tappa 6a, non per la scadenza in sé (correzione datata
+nella 13.10).
+
+**Due corse, una conclusione**: 0 filtri sbagliati su 287 decisioni del
+controllo (147 più 140) e 3 più 3 filtri giusti sulle vere. Il filtro
+dell'app sui bandi senza gemelli supera la regola della 2.3 due volte.
+
+### 13.15 La parola sola: regola della 13.12, misura (30/11/2026)
+
+**Scritto prima di misurare (30/11/2026, ore 11:46).**
+
+- **Regola misurata** (la (4) della 13.12). Quando il testo cercato di una
+  chiamata di `dettaglio_bando` ha una sola parola significativa (`_parole`
+  ne dà una; passo dell'identificativo escluso, dove la regola non si
+  applica), il filtro dell'app resta solo se quella parola ha una parola
+  simile (`_simili`, come nel passo del titolo) nel titolo di **un solo**
+  bando tra tutti i 116 di SQLite, di qualunque natura e stato.
+  Altrimenti nessun filtro. Con due o più parole significative il filtro
+  non cambia.
+- **Insiemi**: i quattro della 2.1 (116 titoli, 36 parole comuni, 12
+  parametri salvati, 40 parole della strada C), con il filtro dell'app
+  (`bando_del_filtro`, gemelli spenti) e la data fissata al 28/11/2026 come
+  nella 2.1, misura c; le due corse della 2.3 (`decisioni.jsonl` delle due
+  cartelle, filtro dell'app salvato), controllo e vere.
+- **Giusto, sbagliato, dubbio**, fissati ora dai giudizi già scritti: 116
+  titoli, il filtro sul bando del titolo è giusto; 12 parametri salvati,
+  giusti (sezione 4); 36 e 40 parole, "strada" e "strade" sul fondo strade
+  sono **dubbi** (sezione 3: pertinenti, ma parole comuni passate come
+  nome); corse della 2.3, giusto se sul bando del fatto, e per le vere il
+  giudizio a mano della 13.10.
+- **Esito buono**: nessun filtro giusto perso su nessuno dei sei insiemi, e
+  almeno un filtro sbagliato o dubbio tolto. Se si perde un filtro giusto,
+  l'esito non è buono, qualunque cosa tolga.
+- **Riportati senza soglia**: per insieme, quanti filtri restano e quali
+  spariscono; tra le parole sole di tutti gli insiemi, quante hanno una
+  parola simile in più di un titolo, e quali (con i titoli); come
+  descrizione, i `bando_per_nome` di una parola che la regola toglierebbe
+  anche dove oggi non c'è filtro (bando senza avvisi o con gemello).
+- Script: `..\dati-grezzi\prova\19e\fermata-2\parola_sola.py`, senza
+  modello, senza rete, SQLite in sola lettura, Chroma non aperto (bandi con
+  avvisi dal file dei frammenti del 19d, come nella 2.1).
+
+**Misura (30/11/2026, ore 11:47)**, uscita in `parola_sola_uscita.txt` accanto
+allo script.
+
+| insieme | filtri dell'app | restano con la regola | spariscono |
+|---|---|---|---|
+| 116 titoli | 8 | 8 | 0 |
+| 36 parole comuni | 2 ("strada", "strade") | 2 | 0 |
+| 12 parametri salvati | 7 | 7 | 0 |
+| 40 parole della strada C | 2 ("strada", "strade") | 2 | 0 |
+| prima corsa della 2.3 | 58 del controllo, 3 vere | 61 | 0 |
+| seconda corsa della 2.3 | 58 del controllo, 3 vere | 61 | 0 |
+
+(I 116 titoli danno 8 filtri e non 12 come nella 2.1, misura c: oggi i
+quattro titoli dei gemelli non filtrano, per la 13.8.)
+
+- **Filtri giusti persi: 0. Filtri sbagliati o dubbi tolti: 0. Esito
+  buono: no**, per la seconda condizione. La regola non toglie niente:
+  tutte le parole sole che oggi danno un `bando_per_nome` ("parcheggi",
+  "dati", "strada", "strade", "mila", "cloud", "giornali"; 7 parole
+  distinte) stanno nel titolo di un solo bando. I due dubbi ("strada",
+  "strade") restano, perché "strade" e "stradali" sono parole simili di un
+  solo titolo.
+- **Parole sole che toccano più titoli**: nessuna tra quelle che danno un
+  `bando_per_nome`. Tra tutte le parole sole dei quattro insiemi (35
+  distinte, con o senza bando trovato): nessun titolo 28, un titolo 4, due
+  1 ("neve": le due linee del Bando Neve), tre o più 2 ("assunzione" 3,
+  "interessi" 8). Nessuna di queste arriva oggi a un filtro: "neve" trova
+  due bandi, le altre nessuno per nome.
+- **"musica"** (V10) è l'unico caso noto in cui la regola toglierebbe
+  qualcosa: la parola tocca 3 titoli (Tax Credit musica 2025, Sistema
+  Musicale 2026, educazione musicale di base). Ma oggi `bando_per_nome` è
+  già vuoto (blocco della 6a, 13.14), quindi la regola non cambia nulla
+  nemmeno lì; agirebbe se lo stesso caso capitasse con un bando aperto,
+  con avvisi e senza candidati aperti.
+- In breve: la regola è innocua sui numeri di oggi (non toglie filtri
+  giusti) e non ha ancora un caso su cui servire. Non risolve il caso
+  "dati" della 13.12 (una parola comune che sta in un solo titolo).
+  La decisione è di chi mantiene il progetto.
+
+### 13.16 Controllo di coerenza dopo il filtro: regole e misura (30/11/2026)
+
+Idea di chi mantiene il progetto (30/11/2026): oggi la sicurezza del
+filtro sta tutta prima, nel decidere se filtrare; una seconda protezione
+starebbe dopo, guardando se i frammenti trovati nel bando c'entrano con la
+domanda, e se no tornando alla ricerca in tutto l'archivio. Lo strumento
+sono i voti del riordinatore: è il rimedio 2 del 19e (segnale di scarsa
+fiducia) applicato al filtro. Solo misura, nessun codice nell'app.
+
+**Domanda**: i voti del riordinatore distinguono il filtro sul bando giusto
+dal filtro sul bando sbagliato?
+
+**Regole, scritte prima di misurare (30/11/2026, ore 11:46).**
+
+- **Grandezze**, per ogni domanda e bando del filtro: il voto più alto
+  (v1) e la media dei primi tre (m3) tra i candidati riordinati da
+  `recupera_nel_bando` (30, o tutti quelli del bando se sono meno; m3 sui
+  primi tre, o su quelli che ci sono).
+- **Bando giusto**: il bando del fatto, sulle 336 domande della misura
+  (taratura 97 fogli e 92 a mano, controllo 98 e 49). I voti non si
+  ricalcolano: sono `voti_B` di
+  `..\dati-grezzi\prova\19e\fermata-1\identita.json` (sotto-fermata 1.2),
+  dopo aver controllato che l'ordine accanto sia `ordine_B` del riferimento
+  (`ordini_riferimento.json`, impronta `f6c03849…`). La 2.2 ha mostrato che
+  `recupera_nel_bando` dà quegli ordini e quei voti (scarto 0,0) sui bandi
+  senza gemelli; per i gemelli `voti_B` è il bando solo, quello su cui si
+  filtrerebbe con la tappa 7.
+- **Bando sbagliato simulato**, due casi:
+  - **lo scambio più plausibile**, per ogni domanda: tra i 12 bandi con
+    avvisi, quello con il punteggio B (BM25 per bando, sezione 12.2,
+    `Punteggi.b` di `punteggio_bando.py`, sulla domanda intera) più alto
+    dopo il bando del fatto; a pari punteggio, il primo per id. Se tutti
+    gli altri hanno punteggio zero si prende comunque il primo per id, e
+    quante volte succede si riporta;
+  - **il gemello**, per le domande dei quattro bandi gemelli (i due Pmi,
+    Cultura e Sport): il gemello del bando del fatto. Se coincide con lo
+    scambio più plausibile, il caso si conta una volta.
+  Per ciascuno, `recupera_nel_bando` dell'app sul bando sbagliato da solo
+  (titolo da SQLite, motore dall'archivio Chroma in copia più il file dei
+  contesti, riordinatore vero), come farebbe l'app se il router avesse
+  trovato quel bando.
+- **Regola della soglia, sulla sola metà di taratura**: t è il valore più
+  alto tale che almeno il 95% dei 189 casi con il bando giusto abbia v1 ≥
+  t (cioè il v1 del 180° caso in ordine decrescente). Sotto t il filtro si
+  fermerebbe. Con t, quanti casi con il bando sbagliato (tutti, gemelli
+  compresi) hanno v1 < t. **Il segnale è utile se ne ferma almeno l'80%.**
+  Poi, a soglia fissata, gli stessi numeri sulla metà di controllo, come
+  descrizione: non cambiano né t né l'esito.
+- **Riportati senza soglia**: le distribuzioni di v1 e m3 (minimo, quartili,
+  massimo) per bando giusto e sbagliato, separate per gemelli e non
+  gemelli, su taratura e controllo; i casi in cui il bando sbagliato ha v1
+  più alto del bando giusto sulla stessa domanda, con le coppie di bandi.
+  La stessa regola calcolata su m3, come descrizione: non decide.
+- **Fatti che si perderebbero**: nei casi con il bando giusto e v1 < t,
+  l'app tornerebbe alla ricerca generale: fatti trovati a k=10 (come nella
+  2.2, `trovato_in` dello script di misura) con B e con A del riferimento,
+  persi (B sì, A no) e ripresi (A sì, B no), su taratura e controllo; in
+  più sulle 58 domande del controllo filtrate dall'app nella prima corsa
+  della 2.3.
+- Attesa scritta ora, come ipotesi di chi mantiene il progetto: sui
+  gemelli i voti non distinguono, perché i testi dei due bandi si
+  assomigliano.
+- Script: `..\dati-grezzi\prova\19e\fermata-2\coerenza_filtro.py`, prima
+  `--parte taratura` (decide), poi `--parte controllo`. Nessuna rete,
+  nessun modello di linguaggio, Chroma vero mai aperto (copia, impronte
+  all'inizio e alla fine), SQLite in copia, script di misura
+  `216d67cc8abc` controllato. Le venti domande sulle spese non si usano;
+  nessun testo di domanda del controllo stampato.
+
+**Misura sulla taratura (decide): dalle 11:49 alle 12:10 del 30/11/2026**
+(`coerenza_filtro_taratura.log` e `.json` accanto allo script). Impronte
+del Chroma vero uguali al riferimento del 28/11 all'inizio e alla fine;
+script di misura `216d67cc8abc` prima e dopo; ordini di `identita.json`
+uguali al riferimento su tutte le 189; nessuno scambio con punteggio B
+zero per tutti gli altri bandi. 215 casi sbagliati: 143 scambi, 46 scambi
+che sono anche il gemello, 26 gemelli. Recupero sul bando sbagliato, mediana
+5,8 s.
+
+| | casi giusti che passano | casi sbagliati fermati |
+|---|---|---|
+| **soglia su v1: t = 0,01139** | 180 su 189 (95,2%) | **35 su 215 (16,3%)** |
+| — non gemelli | 113 su 117 | 29 su 117 (24,8%) |
+| — gemelli | 67 su 72 | 6 su 98 (6,1%) |
+| — per tipo: scambio | | 33 su 189 (17,5%) |
+| — per tipo: gemello | | 3 su 72 (4,2%) |
+| soglia su m3 (descrizione): 0,0080 | 180 su 189 | 35 su 215 (16,3%) |
+
+**Regola: il segnale non è utile** (16,3% contro l'80% richiesto). Nemmeno
+sui soli bandi senza gemelli si avvicina (24,8%).
+
+**Distribuzioni di v1** (taratura; minimo, primo quartile, mediana, terzo
+quartile, massimo):
+
+| | min | q1 | mediana | q3 | max |
+|---|---|---|---|---|---|
+| giusto, non gemelli (117) | 0,003 | 0,175 | 0,503 | 0,904 | 1,000 |
+| sbagliato (scambio), non gemelli (117) | 0,000 | 0,012 | 0,043 | 0,145 | 0,967 |
+| giusto, gemelli (72) | 0,002 | 0,083 | 0,274 | 0,596 | 0,991 |
+| sbagliato (scambio), gemelli (72) | 0,003 | 0,053 | 0,148 | 0,453 | 0,998 |
+| sbagliato (gemello), gemelli (72) | 0,006 | 0,091 | 0,238 | 0,619 | 0,998 |
+
+Per m3 il quadro è lo stesso (mediane: giusto non gemelli 0,328, scambio
+0,027; giusto gemelli 0,153, gemello 0,130). Le mediane si separano sui
+non gemelli (0,50 contro 0,04), ma le code si sovrappongono: un quarto dei
+casi giusti sta sotto 0,175, un quarto degli sbagliati sopra 0,145, e la
+soglia che salva il 95% dei giusti deve scendere fino a 0,011. È lì che il
+segnale si perde.
+
+**Bando sbagliato con v1 più alto del giusto**: 55 casi su 215. Dei 55,
+31 sono tra i gemelli (Cultura e Sport in un senso o nell'altro 22, i due
+Pmi tra loro 9); gli altri 24 sono scambi tra bandi diversi, i più
+frequenti Pmi verso risorse genetiche (5), parcheggi verso Sport (4),
+progetti sui dati verso Punti Digitale Facile (3) e verso risorse
+genetiche (3).
+
+**I gemelli: l'attesa è confermata.** Sul gemello sbagliato v1 ha una
+mediana (0,238) vicina a quella del bando giusto (0,274) e un terzo
+quartile più alto (0,619 contro 0,596); la soglia ne ferma 3 su 72. I testi
+dei due bandi si assomigliano, e il riordinatore trova nel gemello
+frammenti che "rispondono" alla domanda quanto quelli del bando giusto. Il
+controllo dei voti non sostituisce la scelta dell'utente della tappa 7.
+
+**Fatti che si perderebbero** tornando alla ricerca generale sotto soglia
+(k=10): 9 casi giusti sotto soglia (5 dei gemelli); in quei 9 B trova 5
+fatti, A 4: **2 persi, 1 ripreso**. Sulle 189: B 161, A 145, con il
+ritorno ad A sotto soglia 160. Nei 215 casi sbagliati il fatto non si trova
+mai tra i primi 10 (0 su 215): un filtro sbagliato toglie sempre tutto, e
+fermarne 35 ne recupererebbe una parte, ma solo un sesto dei casi.
+
+**Controllo, come descrizione, con la soglia della taratura (t = 0,01139):
+dalle 12:10 alle 12:27 del 30/11/2026** (`coerenza_filtro_controllo.log` e
+`.json`). Stesse verifiche di impronte e script, tutte a posto. 164 casi
+sbagliati (109 scambi, 38 scambi che sono anche il gemello, 17 gemelli).
+
+| | casi giusti che passano | casi sbagliati fermati |
+|---|---|---|
+| tutti | 138 su 147 | 36 su 164 (22,0%) |
+| — non gemelli | 89 su 92 | 31 su 92 (33,7%) |
+| — gemelli | 49 su 55 | 5 su 72 (6,9%) |
+| — per tipo: gemello | | 3 su 55 (5,5%) |
+
+- Mediane di v1: giusto non gemelli 0,521, scambio 0,023; giusto gemelli
+  0,250, gemello sbagliato 0,360 (più alta del giusto).
+- Bando sbagliato con v1 più alto del giusto: 50 su 164; 29 tra i gemelli
+  (Pmi tra loro 15, Cultura e Sport 14), 21 scambi tra bandi diversi
+  (Pmi verso risorse genetiche 7 il più frequente).
+- Fatti: 9 casi giusti sotto soglia (6 dei gemelli), 1 perso e 1 ripreso;
+  sulle 147 B 119, con il ritorno ad A sotto soglia 119. Sulle 58 domande
+  filtrate dall'app nella prima corsa della 2.3: 3 sotto soglia, fatti
+  trovati 51 con il filtro, 50 con il ritorno (1 perso).
+- Nei 164 casi sbagliati il fatto non si trova mai tra i primi 10.
+
+**In breve.** Il controllo dei voti costerebbe poco (1-2 fatti persi su
+metà) ma fermerebbe un filtro sbagliato su cinque o sei; sui gemelli quasi
+nessuno, come atteso. Come seconda protezione del filtro, nella forma "voto
+più alto sotto una soglia fissa", non regge. Non dice nulla contro il
+rimedio 2 per il "non lo trovo" (fermata 4), che è un'altra domanda. Nessun
+codice nell'app; la decisione è di chi mantiene il progetto.
+
+### 13.17 Stato finale della fermata 2 (30/11/2026)
+
+**Fermata 2 fatta.** Nessun codice cambiato in questo giro: solo misure e
+documenti. `FILTRO_PER_BANDO`, `FILTRO_SUI_GEMELLI` e `ORDINE_C_LR`
+restano `False`.
+
+**Promosso**: il filtro per bando sui bandi **senza gemelli** (trovati per
+nome con la regola stretta, con avvisi). Per accenderlo nell'app servono
+`ORDINE_C_LR` e il motore (decisione 4), cioè la fermata 5. Numeri:
+- identità in B 209 su 209 sulle quattro serie, scarto dei voti 0,0
+  (13.7); catena 30 su 30 e 49 su 49 (13.7, 13.8);
+- zero filtri sbagliati in due corse del router: 147 e 140 domande del
+  controllo, 58 filtri giusti in ciascuna; 3 filtri giusti sulle 20 vere in
+  tutte e due (13.10, 13.14);
+- fatti trovati a k=10 sulle 147 del controllo: **115**, contro 109 senza
+  filtro (A) e 119 con il bando dato (B) (13.10).
+
+**Spento e perché**: il filtro sui gemelli (i due Pmi, Cultura e Sport),
+fino alla tappa 7. La coppia è passata sulla taratura con margine zero e
+sul controllo trova meno della ricerca generale (13.7, 13.8); e il
+controllo dei voti non distingue il gemello sbagliato da quello giusto
+(13.16). Sui gemelli il router trova per nome il bando giusto 40 volte su
+40 (13.10): il bando lo sceglierà l'utente, poi si filtra sul bando solo.
+
+**Giri usati contro la stima** (13.2; un giro è una sessione chiusa con il
+suo punto di arresto, contati dai commit del 28 e 30/11/2026):
+
+| sotto-fermata | stimati | usati | giri di correzione |
+|---|---|---|---|
+| 2.0, piano e prova zero | fatta | 1 (con la chiusura della fermata 1) | 0 |
+| sezione 12, punteggio per bando | fuori dalla prima stima | 1 | 0 |
+| 2.1 | 1,5-2 | 1 | 0 |
+| 2.2 | 1-1,5 | 1 | 0 |
+| decisione sui gemelli e preparazione della 2.3 | non stimata | 1 | 0 |
+| 2.3, esito e seconda corsa preparata | 0,5 più il lancio | 1 | 0 |
+| 2.4, chiusura (con parola sola e coerenza, non stimate) | 0,5 | 1 | 0 |
+| totale | 4,5-5,5 con la 2.0 (13.2) | 7 | 0 |
+
+Due giri in più della stima alta: la decisione sui gemelli e la lettura
+della 2.3 non erano previste, e la chiusura ha portato due misure nuove.
+Nessuna regola allentata, nessuna differenza di identità da inseguire.
+
+**Limiti noti.**
+- Il numero 115 vale per il recupero (il fatto tra i primi 10 dati al
+  modello), non per la qualità delle risposte, che non sono state generate.
+- Le domande del controllo sono scritte da un modello che leggeva gli
+  avvisi: il riconoscimento del bando per nome è ottimistico rispetto a
+  una persona vera (12.2, limite).
+- In 41 domande su 147 il router descrive il bando con parole che non sono
+  nel titolo (apistici e Pmi 50 mila mai filtrati), e descrive lo stesso
+  bando in modo diverso da una corsa all'altra (13.14).
+- "Punto" e "punti" non sono parole simili (13.10).
+- Il filtro giusto può non essere quello che l'utente cerca (V19, 13.10):
+  caso della tappa 7.
+- I due Pmi sono gemelli esattamente sulla soglia (13.4): un titolo
+  aggiornato li separerebbe. L'elenco dei gemelli salvato al caricamento
+  è approvato e va fatto prima del prossimo caricamento di avvisi
+  (`docs/coda.md`, sotto-fermata 2.2).
+- La parola sola resta un limite: la regola (4) non toglie niente oggi
+  (13.15); "musica" è fuori solo per il blocco della 6a e per la mancanza
+  di avvisi.
+- Un filtro sbagliato toglie tutti i fatti (0 su 379 casi simulati, 13.16)
+  e nessuna seconda protezione misurata lo ferma in modo affidabile.
+
+**Decisioni ancora aperte, per chi mantiene il progetto.**
+1. Parola sola: adottare la regola (4) (innocua, senza un caso oggi) o
+   lasciare com'è con il limite scritto (13.15).
+2. Controllo di coerenza dopo il filtro: con i numeri della 13.16, se
+   archiviarlo o riprenderlo in un'altra forma (sezione a parte qui sotto).
+3. Elenco dei bandi con avvisi passato al router: da decidere con la tappa
+   6b (13.14).
+4. "Punto" e "punti": correzione di `_simili`, da misurare sui quattro
+   insiemi della 2.1.
+5. Fusione di `cerca_nel_bando` in `cerca_nei_bandi`, per una fermata di
+   pulizia (`docs/coda.md`, sotto-fermata 2.2).
+6. La regola di chiusura della fermata 3, da riscrivere prima di
+   cominciarla (`docs/piano-19e.md`, correzione a, punto 5).
+
+**Una soluzione migliore, scritta a parte.** Il controllo di coerenza
+misurato guarda i voti del bando filtrato da soli, su una scala assoluta.
+La forma che i numeri suggeriscono è relativa: confrontare il voto più
+alto nel bando filtrato con quello della ricerca generale sulla stessa
+domanda (A), che l'app calcola già quando non filtra. Se nel resto
+dell'archivio c'è un frammento molto più pertinente di tutto quello che
+il bando offre, il filtro è sospetto. Non misurato: costa un secondo
+riordino per domanda (circa 6 s), e sui gemelli non aiuterebbe, perché il
+gemello giusto starebbe proprio in A. Si misura con gli stessi casi della
+13.16 (i voti di A sono in `identita.json`, `voti_A`), senza modello e
+con una regola scritta prima, se chi mantiene il progetto lo vuole.

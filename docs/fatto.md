@@ -1190,3 +1190,19 @@ baseline viene dopo il passo 19: "Decisioni prese" (19/11/2026).
   la seconda corsa (149 domande, tetto 1 $), non lanciata; proposta sulla
   parola sola per la 2.4. Dettaglio in `piano-fermata-2.md`, 13.10-13.13,
   e in `coda.md`, "Fermata 2 del 19e, esito della 2.3".
+- (30/11/2026) Fermata 2 del 19e chiusa. Seconda corsa del router,
+  lanciata da chi mantiene il progetto (149 domande, 0,935 $): zero filtri
+  su un bando diverso da quello del fatto, 58 giusti come nella prima, 14
+  domande con il parametro cambiato e nessuna con il filtro cambiato.
+  Promosso il filtro per bando sui bandi senza gemelli (identità in B 209
+  su 209; zero filtri sbagliati in due corse; 115 fatti su 147 contro 109
+  senza filtro e 119 con il bando dato); spento sui gemelli fino alla
+  tappa 7; i tre interruttori restano spenti fino alla fermata 5. Misurate
+  senza modello la regola sulla parola sola (non toglie nessun filtro, né
+  giusto né sbagliato) e il controllo di coerenza dopo il filtro con i voti
+  del riordinatore (ferma il 16,3% dei filtri sbagliati simulati sulla
+  taratura contro l'80% richiesto; quasi nessuno sui gemelli). Corretta la
+  spiegazione di "musica" (V10): blocco dei candidati della 6a. Sette giri
+  contro i 4,5-5,5 stimati, zero di correzione. Dettaglio in
+  `piano-fermata-2.md`, 13.14-13.17, e in `coda.md`, "Fermata 2 del 19e,
+  chiusura".
