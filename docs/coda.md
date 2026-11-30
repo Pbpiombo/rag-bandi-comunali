@@ -5408,6 +5408,17 @@ omonima.
   partenza: i numeri della Prova 3b della fermata 3 (dimensione del testo
   con i vicini in ricerca generale, gettoni e costo in più per domanda),
   quando ci saranno.
+- (30/11/2026) I numeri della Prova 3b (`docs/piano-19e.md`, fermata 3
+  fatta), sulla taratura (189 domande) e sul controllo (147), in ricerca
+  generale con i vicini `(-1, 1)`: testo dei frammenti 2,04 e 2,03 volte
+  quello senza vicini (rapporto delle medie; 1,90 il 24/11 in B); mediana
+  per domanda 1,99 e 2,02, massimo 2,96 e 2,80; contesto intero con le
+  intestazioni 1,79 e 1,77 (sulla taratura da circa 15.000 a 26.900
+  caratteri). In più per domanda, stimati dai V0 e V1 del 24/11 (stesso
+  modello, 0,407 gettoni per carattere, 2 $ per milione in ingresso):
+  circa 4.800 e 4.700 gettoni in ingresso, 0,0097 e 0,0094 $, al massimo
+  0,018 $; le uscite non sono stimate. In cambio, fatti trovati nel
+  contesto 160 contro 145 sulla taratura, 128 contro 109 sul controllo.
 
 ## Parcheggio
 

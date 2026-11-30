@@ -25,9 +25,13 @@ originale, in `docs/coda.md`.
   nome, con avvisi e senza gemelli, dietro `FILTRO_PER_BANDO`, spento
   fino alla fermata 5; sui gemelli nessun filtro fino alla tappa 7. Zero
   filtri sbagliati in due corse del router; sul controllo 115 fatti su 147
-  (109 senza filtro, 119 con il bando dato). Prossima: la fermata 3,
-  vicini accesi, dopo aver riscritto la sua regola di chiusura
-  (`docs/piano-19e.md`, correzione a, punto 5). Obiettivo: un'app che il consulente pilota possa
+  (109 senza filtro, 119 con il bando dato). Fatta il 30/11/2026 la
+  fermata 3, vicini accesi (`docs/piano-19e.md`, correzione a, punto 5):
+  contesti identici a V1 20 su 20 al livello del motore e 10 su 10 per i
+  bandi senza gemelli nell'app; in ricerca generale nessuna eccezione
+  alle proprietà certe su 189 e 147 domande; testo circa il doppio (2,04),
+  circa 0,01 $ in più a domanda; `SPOSTAMENTI_VICINI` vuoto fino alla
+  fermata 5. Prossima: la fermata 4, il "non lo trovo". Obiettivo: un'app che il consulente pilota possa
   provare tra gennaio e febbraio 2027, con buone fonti e buona qualità di
   risposta. La chiamata della prima settimana di dicembre serve a
   raccogliere informazioni (cosa chiede, da quali fonti), non a mostrare

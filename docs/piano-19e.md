@@ -875,6 +875,72 @@ rilascio 2 della sezione 6. Ordine complessivo del resto del 19e:
    `densa #5` nell'altra), con contesto, documenti e dati identici 22 su 22.
    Rumore di Chroma: R2 rispettata. La condizione di arresto del giro, più
    stretta della regola, aveva fermato il giro prima delle prove 1 e 2.
+   (30/11/2026) **Fermata 3 fatta**, con la regola delle 12:42, la
+   correzione delle 12:48 e la precisazione di R2 delle 13:50, senza
+   cambiarle. Esiti:
+   - **Prova 1 e Prova 2** (giro 3.1, fine 13:55,
+     `..\dati-grezzi\prova\19e\fermata-3\prove_1_2.py`, `.log` e `.json`
+     accanto): Prova 1, contesti identici a V1 20 su 20, gemelli compresi;
+     Prova 2, per i bandi senza gemelli filtro sul bando e contesto
+     identico a V1 10 su 10; per i gemelli nessun filtro 10 su 10, lista
+     che entra in `con_vicini` uguale a `ordine_A[:10]` del riferimento 10
+     su 10, contesto uguale a `con_vicini` sull'ordine in A 10 su 10 (uguale
+     a V1 in 0 su 10, per costruzione: V1 è in B).
+   - **R2**: rispettata, 22 su 22 (sopra, esito del giro 3.1).
+   - **Prova 3, ricerca generale** (giro 3.2,
+     `..\dati-grezzi\prova\19e\fermata-3\prova_3_generale.py`, `.log` e
+     `.json` per metà accanto): catena dell'app con router fisso senza
+     interrogazioni, quindi `recupera_riordinati` su `avvolgi` del motore,
+     due passaggi per domanda (vicini spenti, poi `(-1, 1)`), interruttori
+     cambiati solo sul modulo `rag`. Taratura 189 domande, 14:11-14:51;
+     controllo 147, 14:51-15:24. Impronte del Chroma vero, dei file del
+     24/11 e dello script di misura (216d67cc8abc) uguali all'inizio e alla
+     fine in tutte e due le corse.
+
+     | proprietà (3a) | taratura | controllo |
+     |---|---|---|
+     | entrata di `con_vicini` = primi 10 a vicini spenti | 189 su 189 | 147 su 147 |
+     | primi 10 una volta sola, nessuno perso, blocchi per rango | 189 su 189 | 147 su 147 |
+     | vicini dello stesso documento, adiacenti, blocchi contigui | 189 su 189 | 147 su 147 |
+     | vicini solo agli avvisi (`sha256`) | 189 su 189 | 147 su 147 |
+     | nessun frammento ripetuto | 189 su 189 | 147 su 147 |
+     | testo pulito, nessun contesto del modello (R3) | 189 su 189 | 147 su 147 |
+
+     Messe alla prova (taratura / controllo): blocchi con due o più dei
+     primi 10 uniti, 186 / 142 domande; vicini aggiunti, 2.601 / 1.949;
+     vicini già tra i primi 10, 170 / 129 domande; un frammento di
+     `mercati-rionali-2026` tra i primi 10, 6 / 6 domande; un altro
+     documento di sempre tra i primi 10, 4 / 8 domande (5 / 9 frammenti);
+     frammenti non di avviso con un frammento accanto che esiste nel
+     documento, quindi un vicino che una regola sbagliata avrebbe aggiunto,
+     11 / 15. I primi 10 a vicini spenti sono uguali a `ordine_A[:10]` del
+     riferimento del 28/11 in 189 su 189 e 147 su 147.
+
+     Dimensione (3b, sola descrizione), taratura / controllo: rapporto
+     delle medie sul solo testo dei frammenti 2,04 / 2,03 (1,90 il 24/11,
+     in B); mediana dei rapporti per domanda 1,99 / 2,02, massimo 2,96 /
+     2,80, quartili 1,84-2,25 / 1,83-2,24; sopra 2,5 16 / 6 domande, sotto
+     1,5 3 / 7; contesto intero con le intestazioni 1,79 / 1,77 (da 14.992
+     a 26.863 caratteri in media sulla taratura). Gettoni in più per
+     domanda, dai V0 e V1 del 24/11 (0,407 gettoni per carattere di
+     contesto in più; stesso modello, `claude-sonnet-5`; 2 $ per milione
+     in ingresso, coerente con il costo dei 40 file): media circa 4.800 /
+     4.700, massimo 8.200 / 9.100; costo in più circa 0,0097 / 0,0094 $
+     a domanda, massimo 0,016 / 0,018 $. Le uscite non sono stimate.
+
+     Descrizione (3c), taratura / controllo: l'ordine dei primi 10 nel
+     contesto cambia in 184 / 141 domande (i blocchi uniscono i frammenti
+     contigui in ordine di documento); i vicini aggiungono qualcosa in
+     tutte; fatti trovati 145 senza vicini e 160 nel contesto con i vicini
+     / 109 e 128, nessuno perso.
+   - **Giri**: tre (3.0 regola e dubbi, 3.1 R2 e prove 1 e 2, 3.2 prova 3
+     e chiusura) contro i 3-4 stimati, nessun giro di correzione.
+   - **Resta spento**: `SPOSTAMENTI_VICINI` vuoto in `src/config.py` fino
+     alla fermata 5, come gli altri tre interruttori.
+   - **Si giudica alla fermata 5**: l'effetto dei vicini sulle risposte,
+     sulle venti domande sulle spese prima e dopo; il contesto diverso che
+     ricevono i gemelli finché il filtro su di loro è spento (ricerca
+     generale con i vicini, non il bando con i vicini di V1).
 6. **Fermata 4: misura del "non lo trovo"** sulle domande delle pagine
    di domande frequenti (correzione b), con la regola della tappa 4.
    Arresto: rapporto dei giudizi. Se non passa, il rimedio 2 diventa

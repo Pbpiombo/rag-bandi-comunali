@@ -1206,3 +1206,17 @@ baseline viene dopo il passo 19: "Decisioni prese" (19/11/2026).
   contro i 4,5-5,5 stimati, zero di correzione. Dettaglio in
   `piano-fermata-2.md`, 13.14-13.17, e in `coda.md`, "Fermata 2 del 19e,
   chiusura".
+- (30/11/2026) Fermata 3 del 19e chiusa, vicini accesi, con la regola
+  delle 12:42, la correzione delle 12:48 e la precisazione di R2 delle
+  13:50, senza cambiarle. Prova 1: contesti identici a V1 20 su 20, con il
+  bando dato al motore. Prova 2: per i bandi senza gemelli filtro e
+  contesto identico a V1 10 su 10; per i gemelli nessun filtro e contesto
+  uguale a `con_vicini` sull'ordine in A 10 su 10. R2 rispettata, 22 su
+  22. Prova 3, ricerca generale sulla strada dell'app: nessuna eccezione
+  alle sei proprietà certe, 189 su 189 sulla taratura e 147 su 147 sul
+  controllo (mercati rionali tra i primi 10 in 6 e 6 domande, mai con
+  vicini). Testo dei frammenti 2,04 e 2,03 volte quello senza vicini,
+  circa 4.800 gettoni e 0,01 $ in più a domanda; fatti trovati nel
+  contesto 160 contro 145 e 128 contro 109. Tre giri contro i 3-4 stimati,
+  nessuno di correzione. `SPOSTAMENTI_VICINI` resta vuoto fino alla
+  fermata 5. Dettaglio in `piano-19e.md`, correzione a, punto 5.
