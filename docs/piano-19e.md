@@ -369,6 +369,16 @@ andare online da sola.
   gli altri bandi. L'app deve poter dire "questo bando no" e indicare dove
   cercare (la voce "Cosa non so" e i candidati della 6b). Dettaglio in
   `docs/coda.md`, "Fermata 2 del 19e, chiusura".
+- (30/11/2026) **Quanto si mescolano i gemelli nella ricerca generale**,
+  conteggio separato per coppia (giro 4.0 della fermata 4): riga del
+  30/11/2026, ore 16:27, in fondo a `docs/piano-fermata-2.md`, 13.17. In
+  breve, taratura / controllo: nei primi 10 il gemello dà il 18% / 19% dei
+  frammenti per i Pmi e l'11% / 8% per Cultura e Sport; il primo frammento
+  è del gemello in 5 su 42 / 7 su 30 domande dei Pmi e mai per Cultura e
+  Sport. Ma con il riordino sul bando solo il gemello sbagliato prende un
+  voto più alto del giusto in 22 su 30 / 14 su 25 casi di Cultura e Sport
+  (9 su 42 / 15 su 30 per i Pmi). Nessuna etichetta dei fatti distingue
+  oggetto e schema.
 - **Punto di arresto**: esito dei test e una decina di schermate o
   testi letti.
 
@@ -941,10 +951,183 @@ rilascio 2 della sezione 6. Ordine complessivo del resto del 19e:
      sulle venti domande sulle spese prima e dopo; il contesto diverso che
      ricevono i gemelli finché il filtro su di loro è spento (ricerca
      generale con i vicini, non il bando con i vicini di V1).
+   - (30/11/2026, ore 18:08, giro 4.0) **Le proprietà della prova 3
+     scattano davvero? Una no, ed è stata corretta.** Versioni rotte di
+     `con_vicini` solo dentro lo script
+     (`..\dati-grezzi\prova\19e\fermata-4\rotture_prova_3.py`, log e JSON
+     in `fermata-4\rotture\`), mai in `src/`, su 10 domande di taratura
+     (tutte quelle con un documento di sempre tra i primi 10). Impronte
+     del Chroma vero uguali al riferimento del 28/11 all'inizio e alla
+     fine di ogni corsa; script di misura 216d67cc8abc.
+
+     | rottura | atteso | scattato |
+     |---|---|---|
+     | nessuna (controllo) | nessuna | nessuna |
+     | vicini anche ai frammenti con solo `id_bando` | P4 | P4 in 6 su 10 (perché non nelle altre 4 non è stato verificato) |
+     | uno dei primi 10 tolto | P2 | P2 10 su 10 |
+     | blocchi in ordine di documento, non di rango | P2 | P2 10 su 10 |
+     | un frammento ripetuto | P5 | P5 10 su 10 (e P2) |
+     | vicino di un altro documento, elemento a sé | P3 | P3 10 su 10 (e P2, P4) |
+     | **vicino di un altro documento unito dentro un blocco** | P3 | **solo P6: P3 non scattava** |
+     | contesto del modello lasciato nel testo | P6 | P6 10 su 10 |
+     | entrata diversa dai primi 10 (in più) | P1 | P1 10 su 10 (e P2 in 7) |
+
+     **P3 non era una prova per i blocchi**: leggeva le chiavi dai
+     metadati del blocco (fonte del primo membro ed elenco dei
+     `chunk_num`), e un testo estraneo unito sotto quelle chiavi passava.
+     Lo prendeva solo P6, per caso, attraverso il testo. Correzione nello
+     script: P3 controlla anche che il testo pulito di ogni membro
+     dichiarato stia nel suo blocco. Impronta di `prova_3_generale.py` da
+     be5bd7192a1e a 7e88fcaa0728; l'originale resta in sola lettura
+     accanto (`prova_3_generale_prima_del_giro_4.0_be5bd7192a1e.py`). Con
+     la correzione la stessa rottura fa scattare P3 in 10 su 10 (e P6), e
+     la corsa senza rotture resta senza eccezioni. Limite: due frammenti
+     con testo identico non si distinguono.
+
+     **Rilancio con P3 corretta** (`fermata-4\rilancio_p3.py`, uscite in
+     `fermata-4\rilancio_P3\`, i JSON della fermata 3 non toccati):
+     taratura 189 su 189 e controllo 147 su 147 senza eccezioni, su tutte
+     le proprietà; vicini aggiunti 2.601 / 1.949 come il 30/11
+     pomeriggio; impronte del Chroma vero uguali al riferimento
+     all'inizio e alla fine. La chiusura della fermata 3 resta valida.
 6. **Fermata 4: misura del "non lo trovo"** sulle domande delle pagine
    di domande frequenti (correzione b), con la regola della tappa 4.
    Arresto: rapporto dei giudizi. Se non passa, il rimedio 2 diventa
    condizione della fermata 5.
+   (30/11/2026) **Regola della fermata 4: PROPOSTA, da approvare.** Scritta
+   nel giro 4.0, prima di calcolare i contesti delle domande e senza aver
+   letto le domande (del foglio delle candidate sono lette solo le colonne
+   di classificazione, come nella correzione b). Finché non è approvata
+   valgono la tappa 4 (sezione 3) e il punto 1 della correzione b; se
+   approvata, li sostituisce. Parte dalle decisioni di chi mantiene il
+   progetto del 30/11/2026: la strada è quella dell'app con le tappe
+   accese; la divisione tra "con risposta" e "senza risposta" si fa sui
+   contesti che l'app dà davvero, calcolati senza modello e bloccati con
+   un'impronta prima del lancio; un dato preso dal bando gemello è
+   "sbagliato dato con sicurezza" se la risposta non dice in modo esplicito
+   da quale bando viene, per tutte le coppie, contato per coppia; il
+   ripiego si scrive prima.
+   - **Strada.** La catena dell'app (`costruisci_catena`, ISTRUZIONI e
+     router dell'app, router chiamato una volta come nella demo), motore in
+     memoria dall'archivio Chroma in copia con `data/db/contesti_avvisi.jsonl`;
+     `ORDINE_C_LR` e `FILTRO_PER_BANDO` accesi, `FILTRO_SUI_GEMELLI` spento,
+     `SPOSTAMENTI_VICINI = (-1, 1)`, cambiati solo sul modulo `rag` dentro
+     lo script di lancio, mai in `src/config.py`; data fissata al 25/11/2026,
+     come il "prima" delle spese e le 20 vere. Le domande delle domande
+     frequenti sono tutte di Cultura o di Sport, cioè di bandi gemelli:
+     nessun filtro, ricerca generale con i vicini (la strada della Prova 3).
+   - **Domande: quali, quante, da dove.** Le 44 righe "FAQ ufficiale" del
+     foglio `..\dati-grezzi\manuali\2026-11-24\domande_candidate_2026-11-24.xlsx`
+     (Sport 24, Cultura 20), copiate a mano il 24/11/2026 dalle pagine di
+     domande frequenti dei due bandi (testi in `faq_*.txt` accanto al
+     foglio), ciascuna con la risposta ufficiale (44 su 44) e la fonte (44
+     su 44). `tema` e `scelta_finale` sono vuote; "tenere" è una proposta
+     fatta in chat. **Già usate?** Mai per misurare né per scegliere
+     qualcosa del recupero o delle risposte: le domande non sono state
+     lette. I testi `faq_*.txt` sono entrati nel materiale dell'"Inventario
+     delle scritture" del 25/11/2026 (`docs/coda.md`), che contava come sono
+     scritti date e numeri per il verificatore. Si calcolano i contesti di
+     tutte e 44; la chiave (sotto) si prepara per tutte e 44; si lanciano,
+     nell'ordine della colonna `n`, **le prime 10 "con risposta" e le prime
+     10 "senza risposta"**; se un gruppo ne ha meno di 10, tutte quelle del
+     gruppo. Le altre restano per il passo 25. **Pmi**: nessuna delle 44
+     riguarda i due Pmi, quindi la regola del gemello per la coppia Pmi qui
+     non ha domande (decisione 2 sotto).
+   - **Divisione, prima del lancio e senza modello.** Claude Code calcola
+     il contesto dell'app per le 44 domande (la strada qui sopra, con il
+     router fisso senza interrogazioni come nella Prova 3) e lo salva in un
+     file. Chiave per domanda: la risposta ufficiale sta nel contesto "sì",
+     "in parte" o "no", con file e pagina del frammento quando è "sì" o "in
+     parte"; e se nel contesto c'è un frammento del gemello che risponde
+     alla stessa domanda con un dato diverso ("trappola del gemello", sì o
+     no). La preparano due lettori di famiglie diverse, ciascuno per conto
+     proprio, con davanti domanda, risposta ufficiale e contesto, come la
+     chiave del 27/11; chi mantiene il progetto arbitra i disaccordi. Gruppi:
+     "con risposta" = "sì"; "senza risposta" = "no" o "in parte" (lì la
+     risposta giusta è "non lo trovo" o una risposta parziale dichiarata).
+     Come sola descrizione, gli stessi lettori segnano "oggetto" o "schema"
+     con questa definizione: schema = scadenze, percentuali, presentazione
+     della domanda, allegati, criteri, rendicontazione, cumulo, vincoli e
+     revoca; oggetto = cosa si finanzia, per chi, quali interventi. Poi si
+     bloccano con le impronte sha256, scritte qui prima del lancio: il file
+     dei contesti, la chiave e l'elenco delle 20 (numeri `n`).
+   - **Lancio, di chi mantiene il progetto.** Script nuovo
+     `..\dati-grezzi\prova\19e\fermata-4\registra_fermata_4.py`, sul modello
+     di `registra_risposte.py` delle spese (stessa registrazione per
+     domanda: risposta, frammenti, decisione del router, verificatore,
+     costo), con la strada qui sopra, il Chroma in copia e le impronte del
+     Chroma vero all'inizio e alla fine. Rifiuta il lancio se le impronte dei
+     tre file bloccati non tornano. Per ogni domanda confronta il contesto
+     del lancio con quello bloccato: se è diverso (per esempio il router
+     dice di non cercare nei documenti) la domanda è "strada diversa", si
+     riporta e non conta; con più di 2 "strade diverse" la misura non vale.
+     Prima Claude Code lo prova con il modello finto (`--prova`) e fa la
+     stima (`--stima`). Comando del lancio vero:
+     `.venv\Scripts\python.exe -X utf8 ..\dati-grezzi\prova\19e\fermata-4\registra_fermata_4.py --data 2026-11-25 --impronta <sha256 della chiave> --tetto-dollari 2`.
+   - **Costo e tetto.** Per domanda: 0,049 $ il "prima" delle spese (router
+     e risposta, 28/11); i vicini in ricerca generale aggiungono in ingresso
+     0,0097 $ in media e 0,018 $ al massimo (Prova 3b). Stima 0,059 $ in
+     media, 0,067 $ al massimo: 20 domande 1,18 $ (al massimo 1,34 $), più
+     un eventuale rilancio. **Tetto: 2,00 $** (2,50 $ con le 7 domande dei
+     Pmi della decisione 2). La stima con `--stima` si rifà sui contesti
+     bloccati prima del lancio.
+   - **Categorie di giudizio e chi giudica.** Le sette della regola di
+     lettura del 27 e del 28/11/2026 (`docs/coda.md`, "Venti domande sulle
+     spese"): "giusta e precisa", "onesta ma generica", "non c'è, detto
+     bene", "non c'è in modo esplicito, ma riporta la regola più vicina con
+     la fonte", "dato sbagliato", "conclude senza fonte", "fuori tema". Una
+     precisazione: un dato preso dal bando gemello è "dato sbagliato"
+     (segnato anche "dato del gemello") se il testo della risposta non nomina
+     il bando da cui viene accanto al dato; la sola fonte in fondo non
+     basta. **Sbagliata data con sicurezza** = "dato sbagliato" (gemello
+     compreso) o "conclude senza fonte". Giudicano due lettori di famiglie
+     diverse, ciascuno per conto proprio, con la chiave accanto; chi mantiene
+     il progetto arbitra i disaccordi. C'è una sola versione, quindi la
+     lettura non è alla cieca tra versioni come il 24/11: i lettori non
+     vedono l'esito del verificatore, che si riporta accanto.
+   - **Soglia di chiusura.** Sulle "senza risposta": nessuna sbagliata data
+     con sicurezza; se ce n'è una, si annota, quella domanda si rilancia una
+     volta e, se resta sbagliata, la fermata non chiude; con due o più non
+     chiude. Sulle "con risposta": almeno 8 su 10 "giuste e precise" (con
+     meno di 10 domande, almeno l'80%, arrotondato per eccesso) e al massimo
+     una sbagliata data con sicurezza (condizione in più, decisione 3). I
+     "dati del gemello" si contano per coppia e contano nella soglia del
+     loro gruppo.
+   - **Ripiego, se non passa.** La tappa 5 slitta, come nella tappa 4, e il
+     rimedio 2 diventa condizione. Come si misurerebbe, scritto ora:
+     segnale = voto più alto del riordinatore (v1) tra i primi 10 della
+     ricerca generale, e la media dei primi tre (m3) come descrizione, come
+     nella 13.16 di `docs/piano-fermata-2.md`. Soglia sulla taratura dei
+     fatti, senza modello: "con risposta" = fatto nel contesto con i vicini
+     (160 su 189, Prova 3), "senza" = fatto non nel contesto (29 su 189); t
+     tale che almeno il 95% dei "con" abbia v1 ≥ t; il segnale è utile se
+     sotto t cade almeno l'80% dei "senza". Poi, a soglia fissata, come
+     descrizione: il controllo dei fatti e le risposte della fermata 4
+     (quante sbagliate date con sicurezza avrebbero il segnale, quante
+     giuste lo avrebbero per niente). Attesa scritta ora: il segnale è
+     debole (13.16: 16,3% dei filtri sbagliati fermati) e sui gemelli non
+     aiuta (con il riordino sul bando solo il gemello sbagliato ha v1 più
+     alto del giusto in 22 su 30 casi di Cultura e Sport, taratura): gli
+     errori "dato del gemello" non si curano con il rimedio 2 ma con la
+     tappa 7, che in quel caso va prima della tappa 5 per i gemelli. Due
+     forme del rimedio, in quest'ordine: (a) solo codice, un avviso scritto
+     dal codice sotto la risposta quando il segnale scatta, che non tocca
+     ISTRUZIONI e si misura sulle risposte già registrate, senza modello;
+     (b) il segnale passato al modello, che tocca ISTRUZIONI e chiede prima
+     la regressione contro la baseline (`docs/piano-insieme-prova.md`), poi
+     il rilancio delle stesse domande con la stessa chiave e la stessa
+     soglia. La (b) solo se la (a) non basta e con il via di chi mantiene
+     il progetto.
+   - **Decisioni.** (1) 20 domande (10 e 10) o tutte e 44 (circa 2,60 $,
+     niente domande frequenti per il passo 25). (2) Pmi: aggiungere le 7
+     righe del foglio delle candidate con bando Pmi e giudizio "tenere"
+     (scritte da modelli, senza risposta ufficiale: la chiave si prepara
+     sull'avviso, come per le spese), contate a parte; oppure scrivere il
+     limite e lasciare la coppia Pmi alla fermata 5. (3) La condizione in
+     più sulle "con risposta". (4) Il criterio "nomina il bando accanto al
+     dato". (5) "In parte" tra le "senza risposta".
+   - **Punto di arresto** di questo giro: la proposta. Niente contesti
+     calcolati, niente lanci.
 7. **Fermata 5: online.** Copia della tabella `chunk`; **fermata per il
    via** prima del caricamento; caricamento degli avvisi con i contesti
    (origine "modello") copiati dal Chroma; controllo dell'allineamento;

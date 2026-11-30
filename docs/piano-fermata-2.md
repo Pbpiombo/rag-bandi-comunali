@@ -1960,3 +1960,66 @@ riordino per domanda (circa 6 s), e sui gemelli non aiuterebbe, perché il
 gemello giusto starebbe proprio in A. Si misura con gli stessi casi della
 13.16 (i voti di A sono in `identita.json`, `voti_A`), senza modello e
 con una regola scritta prima, se chi mantiene il progetto lo vuole.
+
+(30/11/2026, ore 16:27) **Quanto si mescolano i gemelli nella ricerca
+generale** (giro 4.0 della fermata 4 del 19e, parte 2). Solo conteggio sui
+dati già salvati, senza riordinatore e senza modello di linguaggio:
+`..\dati-grezzi\prova\19e\fermata-4\gemelli_mescolati.py`, `.log` e `.json`
+accanto. Primi 10 a vicini spenti: `ordine_A[:10]` degli ordini di
+riferimento del 28/11 (uguali ai primi 10 della Prova 3 in 189 su 189 e 147
+su 147); vicini accesi: `con_vicini` di `src/` su quei 10, con i frammenti da
+una copia del Chroma, blocchi e "fatto trovato" uguali a quelli salvati
+della Prova 3 in 127 domande su 127. Origine di un frammento dai file di
+`documenti_del_fatto` dello script di misura (bando giusto, gemello, altri).
+Impronte del Chroma vero uguali al riferimento all'inizio e alla fine,
+script di misura `216d67cc8abc`. Domande dei gemelli: taratura 72 (Pmi 42,
+Cultura 16, Sport 14), controllo 55 (Pmi 30, Cultura 12, Sport 13).
+
+| taratura / controllo | Pmi | Cultura e Sport |
+|---|---|---|
+| domande | 42 / 30 | 30 / 25 |
+| primi 10, dal bando giusto | 318 su 420 (76%) / 209 su 300 (70%) | 252 su 300 (84%) / 226 su 250 (90%) |
+| primi 10, dal gemello | 76 (18%) / 58 (19%) | 34 (11%) / 21 (8%) |
+| primi 10, da altri documenti | 26 (6%) / 33 (11%) | 14 (5%) / 3 (1%) |
+| frammenti nel contesto con i vicini: giusto, gemello, altri | 794, 213, 70 / 510, 149, 90 | 573, 88, 35 / 523, 48, 7 |
+| primo frammento del gemello | 5 / 7 | 0 / 0 |
+| fatto nel contesto, vicini spenti | 30 / 21 | 21 / 23 |
+| fatto nel contesto, vicini accesi | 35 / 26 | 25 / 24 |
+| almeno un frammento del gemello nel contesto | 29 / 23 | 21 / 15 |
+| fatto e gemello nel contesto, vicini accesi | 22 / 20 | 17 / 14 |
+| gemello nel contesto senza il fatto, vicini accesi | 7 / 3 | 4 / 1 |
+| la frase del fatto anche in un frammento del gemello nel contesto, vicini accesi | 4 / 9 | 8 / 3 |
+| più frammenti del gemello che del giusto nei primi 10 | 4 / 2 | 1 / 0 |
+
+- Il primo frammento è lo stesso con i vicini spenti e accesi (i blocchi
+  seguono il rango, Prova 3a). Nei primi 10 per bando: Cultura 25 su 160 dal
+  gemello (taratura) e 13 su 120 (controllo), Sport 9 su 140 e 8 su 130.
+- **Come si riconosce il frammento del gemello scambiabile per la
+  risposta.** Meccanicamente solo in un caso: la frase del fatto si trova,
+  pezzo per pezzo (`trovato_in` dello script di misura), anche in un
+  frammento del gemello nel contesto; lì il dato è lo stesso e lo scambio
+  sbaglia la fonte, non il valore (riga "la frase del fatto anche in un
+  frammento del gemello"). Un frammento del gemello con un dato diverso che
+  sembra la risposta non si riconosce senza leggere: per quello ci sono
+  solo i conteggi dei contesti con il gemello.
+- **Etichette dei fatti.** Nessuna etichetta distingue l'oggetto del bando
+  dallo schema. C'è `tipo_fatto` (otto tipi, per esempio "procedura",
+  "spesa ammessa o esclusa"), ma nessun documento dice quali tipi sono
+  oggetto e quali schema: i conti per tipo stanno nel `.json`, senza
+  raggruppamento. C'è anche la colonna `gemello`, calcolata da
+  `scripts/diagnostica/controlla_fatti.py`: "sì" se la frase del fatto sta
+  anche nel documento gemello. Fatti con la frase anche nel gemello: Pmi 14
+  su 42 / 14 su 30, Cultura e Sport 14 su 30 / 7 su 25. Solo tra questi la
+  frase compare in un frammento del gemello nel contesto (Pmi 4 / 9,
+  Cultura e Sport 8 / 3); tra gli altri, 0.
+- **Voti del riordinatore della 13.16 per coppia** (v1 sul bando solo, dai
+  file di `coerenza_filtro.py`; i totali delle due coppie insieme rifanno
+  0,274 / 0,238 e 0,250 / 0,360 della 13.16, con 31 e 29 gemelli sopra il
+  giusto):
+
+| taratura / controllo | Pmi | Cultura e Sport |
+|---|---|---|
+| casi | 42 / 30 | 30 / 25 |
+| mediana di v1, bando giusto | 0,288 / 0,133 | 0,249 / 0,398 |
+| mediana di v1, gemello sbagliato | 0,129 / 0,090 | 0,672 / 0,794 |
+| gemello con v1 più alto del giusto | 9 / 15 | 22 / 14 |
