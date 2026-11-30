@@ -8,7 +8,10 @@ Test della sezione 7 di docs/piano-fermata-1.md rimasti alla 1.4:
   come prima; i vicini vengono dopo il riordino;
 - a interruttore spento niente del motore si carica (né modelli né file dei
   contesti), e importare src.motore non carica modelli;
-- l'archivio dell'app si costruisce sempre dal file dei contesti.
+- l'archivio dell'app si costruisce sempre dal file dei contesti;
+- fermata 3 del 19e: con i vicini accesi, sulla strada generale e su quella
+  filtrata i vicini arrivano dal motore attraverso avvolgi, con il testo
+  pulito; un frammento con id_bando senza sha256 resta senza vicini.
 
 Nessun modello vero, database su file temporaneo (db_su_file di conftest).
 """
@@ -28,7 +31,13 @@ from langchain_core.runnables import RunnableLambda
 from src import motore as mo
 from src.chains import rag
 from src.config import CANDIDATI_RIORDINO
+from src.recupero_documenti import unisci_testi
 from src.verification.controllo import verifica
+from tests.test_filtro_bando import (
+    db_con_bandi,  # noqa: F401 - fixture
+    motore_con_tre_bandi,
+    router_dettaglio,
+)
 from tests.test_motore import motore_finto
 from tests.test_vicini import db_con_ente  # noqa: F401 - fixture
 
@@ -377,3 +386,137 @@ def test_carica_motore_legge_il_file_dei_contesti(monkeypatch, tmp_path):
     assert riordino.modello == "rr"
     with pytest.raises(mo.ErroreContesti):
         mo.carica_motore("non-si-apre", file_contesti=tmp_path / "manca.jsonl")
+
+
+# --- fermata 3 del 19e: vicini accesi attraverso la catena ---
+
+
+class RiordinoScelto:
+    """Tiene solo i candidati dati, in quell'ordine; registra i candidati visti."""
+
+    def __init__(self, *chiavi) -> None:
+        self.chiavi = list(chiavi)
+        self.visti: list = []
+
+    def riordina_candidati(self, domanda, candidati, contesti, k):
+        per_chiave = {
+            (d.metadata["fonte"], d.metadata["chunk_num"]): (d, o)
+            for d, _, o in candidati
+        }
+        self.visti.append(list(per_chiave))
+        mancanti = [c for c in self.chiavi if c not in per_chiave]
+        assert not mancanti, f"candidati mancanti: {mancanti}"
+        return [
+            (per_chiave[c][0], 0.5, [*per_chiave[c][1], f"riordino #{n}"])
+            for n, c in enumerate(self.chiavi, start=1)
+        ]
+
+
+def chiavi_e_vicini(esito) -> list:
+    return [
+        (d.metadata["fonte"], d.metadata["chunk_num"], d.metadata.get("vicini"))
+        for d in esito["documenti"]
+    ]
+
+
+CONTESTO_DEL_VICINO = "Contesto scritto dal modello 314159"
+
+
+def test_vicini_accesi_strada_generale_dal_motore_con_testo_pulito(
+    db_con_ente,  # noqa: F811
+    monkeypatch,
+):
+    ricevuti = con_router_e_modello(monkeypatch)
+    monkeypatch.setattr(rag, "ORDINE_C_LR", True)
+    monkeypatch.setattr(rag, "SPOSTAMENTI_VICINI", (-1, 1))
+    contesti = {
+        ("avviso.pdf", 1): CONTESTO_DEL_VICINO,
+        ("avviso.pdf", 3): CONTESTO_DEL_VICINO,
+    }
+    motore = motore_finto(contesti=contesti)
+    riordino = RiordinoScelto(("avviso.pdf", 2), ("sempre.pdf", 0))
+    esito = rag.costruisci_catena(
+        "11111111111", recupero=motore, riordino=riordino
+    ).invoke("beta")
+    # i primi due della strada generale: i vicini 1 e 3 non c'erano
+    assert ("avviso.pdf", 1) not in riordino.chiavi
+    # il frammento di avviso diventa il blocco 1-3; quello di sempre resta solo
+    assert chiavi_e_vicini(esito) == [
+        ("avviso.pdf", 1, [1, 2, 3]),
+        ("sempre.pdf", 0, None),
+    ]
+    blocco = esito["documenti"][0]
+    testi = [motore.frammento("avviso.pdf", n).page_content for n in (1, 2, 3)]
+    assert blocco.page_content == unisci_testi(
+        unisci_testi(testi[0], testi[1]), testi[2]
+    )
+    assert esito["origini"][0][-1] == "vicini: 1, 2, 3"
+    # il contesto dei vicini non entra nel testo, né arriva al modello
+    assert CONTESTO_DEL_VICINO not in blocco.page_content
+    assert CONTESTO_DEL_VICINO not in repr(blocco.metadata)
+    assert CONTESTO_DEL_VICINO not in esito["contesto"]
+    assert testi[0] in esito["contesto"] and testi[2] in esito["contesto"]
+    assert len(ricevuti) == 1
+    assert CONTESTO_DEL_VICINO not in ricevuti[0]
+
+
+def test_vicini_accesi_strada_filtrata_dal_motore_con_testo_pulito(
+    db_con_bandi,  # noqa: F811
+    monkeypatch,
+):
+    ricevuti = con_router_e_modello(monkeypatch)
+    monkeypatch.setattr(
+        rag,
+        "costruisci_router",
+        lambda: RunnableLambda(lambda _e: router_dettaglio("parcheggi-2026")),
+    )
+    monkeypatch.setattr(rag, "ORDINE_C_LR", True)
+    monkeypatch.setattr(rag, "FILTRO_PER_BANDO", True)
+    monkeypatch.setattr(rag, "SPOSTAMENTI_VICINI", (-1, 1))
+    contesti = {
+        ("parcheggi.pdf", 1): CONTESTO_DEL_VICINO,
+        ("parcheggi.pdf", 3): CONTESTO_DEL_VICINO,
+    }
+    motore = motore_con_tre_bandi(contesti=contesti)
+    riordino = RiordinoScelto(("parcheggi.pdf", 2))
+    esito = rag.costruisci_catena(
+        "11111111111", recupero=motore, riordino=riordino
+    ).invoke("Quali spese sono ammesse?")
+    # la strada filtrata: candidati solo del bando
+    assert esito["filtro_bando"] == ["parcheggi-2026"]
+    assert {c[0] for c in riordino.visti[0]} == {"parcheggi.pdf"}
+    assert esito["origini"][0][0].startswith("bando: ")
+    assert chiavi_e_vicini(esito) == [("parcheggi.pdf", 1, [1, 2, 3])]
+    blocco = esito["documenti"][0]
+    testi = [motore.frammento("parcheggi.pdf", n).page_content for n in (1, 2, 3)]
+    assert blocco.page_content == unisci_testi(
+        unisci_testi(testi[0], testi[1]), testi[2]
+    )
+    assert esito["origini"][0][-1] == "vicini: 1, 2, 3"
+    assert CONTESTO_DEL_VICINO not in blocco.page_content
+    assert CONTESTO_DEL_VICINO not in esito["contesto"]
+    assert len(ricevuti) == 1
+    assert CONTESTO_DEL_VICINO not in ricevuti[0]
+
+
+def test_vicini_accesi_id_bando_senza_sha256_resta_senza_vicini(
+    db_con_bandi,  # noqa: F811
+    monkeypatch,
+):
+    con_router_e_modello(monkeypatch)
+    monkeypatch.setattr(rag, "ORDINE_C_LR", True)
+    monkeypatch.setattr(rag, "SPOSTAMENTI_VICINI", (-1, 1))
+    motore = motore_con_tre_bandi()
+    # come mercati-rionali-2026: id_bando, ma nessuna impronta del PDF
+    assert motore.frammento("mercati.pdf", 2).metadata.get("sha256") is None
+    riordino = RiordinoScelto(("mercati.pdf", 1), ("parcheggi.pdf", 2))
+    esito = rag.costruisci_catena(
+        "11111111111", recupero=motore, riordino=riordino
+    ).invoke("spese")
+    # il frammento di avviso ha i vicini (i vicini sono accesi), quello con
+    # il solo id_bando no: mercati.pdf 2 non entra
+    assert chiavi_e_vicini(esito) == [
+        ("mercati.pdf", 1, None),
+        ("parcheggi.pdf", 1, [1, 2, 3]),
+    ]
+    assert not any(o.startswith("vicini") for o in esito["origini"][0])

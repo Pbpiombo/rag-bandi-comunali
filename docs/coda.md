@@ -5399,6 +5399,16 @@ omonima.
 - (30/11/2026) Decisioni aperte della fermata 2, elenco in
   `docs/piano-fermata-2.md`, 13.17.
 
+## Abbassare i costi, se possibile (30/11/2026)
+
+- (30/11/2026) Da fare **dopo la fermata 5** del 19e, e solo dopo aver
+  visto che l'app risponde bene: prima si fa funzionare l'app, poi si vede
+  come abbassare i costi (decisione di chi mantiene il progetto, correzione
+  della regola della fermata 3, `docs/piano-19e.md`, ore 12:48). Punto di
+  partenza: i numeri della Prova 3b della fermata 3 (dimensione del testo
+  con i vicini in ricerca generale, gettoni e costo in più per domanda),
+  quando ci saranno.
+
 ## Parcheggio
 
 Idee che non interrompono il lavoro in corso (nuova, 21/11/2026). Regola:

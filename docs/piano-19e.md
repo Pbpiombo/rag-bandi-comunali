@@ -830,6 +830,51 @@ rilascio 2 della sezione 6. Ordine complessivo del resto del 19e:
    (`con_vicini` unisce in un blocco i frammenti contigui, in ordine di
    documento, quindi i primi 10 possono cambiare posto nel contesto, anche
    due non contigui se un vicino li collega). Finché non si decide, la regola resta com'è scritta qui sopra.
+   (30/11/2026, ore 12:48) **Correzione della regola della fermata 3**,
+   decisa da chi mantiene il progetto prima di qualunque misura della
+   fermata; scioglie i due punti qui sopra. Il testo delle 12:42 resta come
+   storia; dove questa correzione lo contraddice, vale la correzione.
+   - **Prova 3b non è più una soglia di chiusura.** Decisione del
+     30/11/2026, presa prima di qualunque misura: prima si fa funzionare
+     l'app, poi si vede come abbassare i costi. La dimensione del testo si
+     misura e si riporta come sola descrizione, sulla metà di taratura in
+     ricerca generale: il rapporto delle medie sul solo testo dei frammenti
+     (blocchi uniti senza sovrapposizione), come il 24/11, accanto all'1,90
+     di allora; la mediana dei rapporti per domanda, il massimo, la
+     distribuzione; il rapporto sul contesto intero con le intestazioni; la
+     stima di gettoni e di costo in più per domanda. Il giudizio
+     sull'effetto dei vicini sulle risposte si dà alla fermata 5, sulle
+     venti domande sulle spese prima e dopo.
+   - **Prova 3a**: al posto di "l'ordine dei primi 10 è identico a quello
+     con i vicini spenti" e di "i fatti trovati a k=10 non cambiano", due
+     condizioni: (i) la lista che entra in `con_vicini` è identica, posto
+     per posto, ai primi 10 con i vicini spenti; (ii) nel contesto ogni
+     frammento dei primi 10 compare una volta sola, nessuno si perde, e i
+     blocchi seguono il rango del loro frammento migliore. Come sola
+     descrizione: in quante domande l'ordine dei frammenti nel contesto
+     cambia, e quanti fatti in più si trovano nel contesto con i vicini. Le
+     altre proprietà della 3a restano, e restano condizioni di chiusura.
+   - **Prova 2, gemelli**: oltre a "non filtrata", il contesto dell'app è
+     uguale a `con_vicini` applicato all'ordine in A del riferimento
+     (atteso 10 su 10). Se per una domanda l'identità in A attraverso la
+     catena non è dimostrabile con i file che ci sono, lo si dice e la
+     prova non si adatta.
+   - **Prova 1 e Prova 2 con uno script solo**, che per ogni domanda segue
+     tutte e due le strade e le confronta con V1 e tra loro.
+   - La voce "Abbassare i costi, se possibile" è in `docs/coda.md`
+     (30/11/2026), da fare dopo la fermata 5.
+   (30/11/2026, ore 13:50) **Precisazione della regola R2**
+   (`docs/piano-fermata-2.md`, 13.6), decisa da chi mantiene il progetto:
+   "identico" vale per contesto, documenti e dati; origini e recupero si
+   confrontano con le due corse del codice di prima, e una differenza che
+   compare anche tra quelle due è rumore di Chroma e non ferma il giro.
+   Esito di R2 del giro 3.1 (30/11/2026, 13:33-13:35): codice di oggi
+   identico alla prima corsa del codice di prima in tutti i campi, 22 su 22;
+   tra le due corse del codice di prima una differenza alla domanda 5, solo
+   in origini e recupero (lo stesso frammento, `densa #6` in una corsa e
+   `densa #5` nell'altra), con contesto, documenti e dati identici 22 su 22.
+   Rumore di Chroma: R2 rispettata. La condizione di arresto del giro, più
+   stretta della regola, aveva fermato il giro prima delle prove 1 e 2.
 6. **Fermata 4: misura del "non lo trovo"** sulle domande delle pagine
    di domande frequenti (correzione b), con la regola della tappa 4.
    Arresto: rapporto dei giudizi. Se non passa, il rimedio 2 diventa
