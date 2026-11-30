@@ -782,6 +782,54 @@ rilascio 2 della sezione 6. Ordine complessivo del resto del 19e:
    gemelli e per la ricerca generale una misura nuova del rapporto del
    testo e dei vicini dati ai mercati rionali (attesi zero), con una
    regola scritta prima.
+   (30/11/2026) Proposta superata dalla regola qui sotto; resta come riga
+   storica.
+   (30/11/2026, ore 12:42) **Regola di chiusura della fermata 3**, decisa
+   da chi mantiene il progetto e scritta prima di qualunque misura e di
+   qualunque codice della fermata. Sostituisce la regola della tappa 3
+   (sezione 3) e quella del punto 5 qui sopra. Tre prove.
+   - **Prova 1, il codice dei vicini (livello motore).** Con il bando del
+     fatto dato direttamente al motore, senza passare dalla decisione
+     dell'app sul filtro, e con i valori di `SPOSTAMENTI_VICINI` del 24/11
+     (`(-1, 1)`): i contesti delle 20 domande devono essere identici ai 20
+     contesti V1 del 24/11 (`..\dati-grezzi\prova\19e\risposte\V1\`).
+     Atteso 20 su 20, gemelli compresi, perché a questo livello i gemelli
+     non contano. Se una differenza viene solo dalla regola del 27/11
+     (vicini solo ai frammenti con `sha256`) va dimostrato frammento per
+     frammento, e si riporta: non si aggiusta niente.
+   - **Prova 2, la strada dell'app.** Con router fisso (nessun modello),
+     `ORDINE_C_LR`, `FILTRO_PER_BANDO` e i vicini accesi solo dentro lo
+     script di prova, mai in `src/config.py`: per le 10 domande dei bandi
+     senza gemelli il contesto prodotto dall'app è identico a V1 (atteso 10
+     su 10); per le 10 dei gemelli l'app non filtra e fa la ricerca
+     generale (atteso 10 su 10 non filtrate).
+   - **Prova 3, la ricerca generale.** Su tutte le domande della metà di
+     taratura, in ricerca generale con i vicini accesi:
+     a) proprietà certe, attese senza eccezioni: ogni vicino aggiunto è
+        dello stesso documento ed è adiacente (`chunk_num`) a un frammento
+        dei primi 10; i vicini vanno solo ai frammenti di avviso
+        (`sha256`); zero vicini ai frammenti di `mercati-rionali-2026` e
+        agli altri documenti di sempre; nessun frammento ripetuto nel
+        contesto; l'ordine dei primi 10 è identico a quello con i vicini
+        spenti; i fatti trovati a k=10 non cambiano;
+     b) dimensione: rapporto tra il testo del contesto con i vicini e
+        senza. La soglia è la stessa della tappa 3: mediana non oltre il
+        doppio. Si riporta anche il massimo, la distribuzione, e la stima
+        di gettoni e di costo in più per domanda con il modello dell'app.
+        Se la soglia non passa non si corregge niente: si riportano i
+        numeri e decide chi mantiene il progetto.
+     Poi, a regola invariata, gli stessi numeri sulla metà di controllo
+     come sola descrizione.
+   - **Regressione**: con `SPOSTAMENTI_VICINI` vuoto tutto resta identico
+     (regola R2, `docs/piano-fermata-2.md`, 13.6) e pytest invariato a
+     parte i test nuovi.
+   (30/11/2026) Due punti della regola segnalati nel giro 3.0, da
+   sciogliere da chi mantiene il progetto prima delle misure: la misura
+   della soglia in b (la tappa 3 misurava il rapporto delle medie sul solo
+   testo dei frammenti, non la mediana) e "l'ordine dei primi 10" in a
+   (`con_vicini` unisce in un blocco i frammenti contigui, in ordine di
+   documento, quindi i primi 10 possono cambiare posto nel contesto, anche
+   due non contigui se un vicino li collega). Finché non si decide, la regola resta com'è scritta qui sopra.
 6. **Fermata 4: misura del "non lo trovo"** sulle domande delle pagine
    di domande frequenti (correzione b), con la regola della tappa 4.
    Arresto: rapporto dei giudizi. Se non passa, il rimedio 2 diventa
