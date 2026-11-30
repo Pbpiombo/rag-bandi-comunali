@@ -1273,6 +1273,52 @@ rilascio 2 della sezione 6. Ordine complessivo del resto del 19e:
      `lettura\riscontri_da_guardare.txt`, da guardare prima di dare i fogli
      ai lettori; opzione `--maschera` di `fogli_faq.py` pronta, non
      applicata.
+   (30/11/2026, ore 19:08) **Definizione di contesto** (giro 4.3), decisione
+   di chi mantiene il progetto su proposta del giro 4.2, scritta prima di
+   rifare i fogli e **prima che un lettore abbia visto un foglio** (i fogli
+   del giro 4.2 non sono stati dati ai lettori). Completa la REGOLA
+   APPROVATA; il resto vale com'è.
+   - **Definizione.** Nella regola della fermata 4, "contesto" vuol dire
+     tutto quello che l'app passa al modello per rispondere: i frammenti
+     (campo `contesto` del file bloccato) e il blocco dei dati (il
+     dettaglio del bando da SQLite e la popolazione dell'ente, campo
+     `dati` dello stesso file). La divisione tra "con" e "senza" si fa su
+     tutto questo.
+   - **Motivo.** Una risposta ufficiale che sta nel blocco dei dati e non
+     nei frammenti verrebbe segnata "no", e la divisione ne uscirebbe
+     falsata. Errore di chi ha preparato il compito del giro 4.1, che aveva
+     chiesto ai lettori i soli frammenti.
+   - **Bando giusto nel blocco dei dati.** Un dato del blocco dei dati
+     vale come presente "nel bando giusto" solo se appartiene al bando
+     della riga. Controllo sul file bloccato, senza leggere i valori (solo
+     intestazioni, etichette e confronti con i titoli di `bandi.csv`): in
+     44 righe su 44 il blocco ha due parti, `[D1] dettaglio_bando` con una
+     sola riga di bando (`[D1.1]`, il titolo del bando della riga) e `[D2]`
+     con la popolazione, che non è un bando. Un bando per riga, il suo;
+     nessun blocco di candidati della tappa 6a. Il titolo e l'`id_bando`
+     del gemello non compaiono in nessuna riga. Il blocco è lo stesso per
+     tutte le righe di un bando (impronte `4e7eca204836…` Cultura,
+     `5a1ea91f6d06…` Sport). Nella riga `[D1.1]` la parola che distingue
+     il gemello ("Sport" nel blocco di Cultura, "Cultura" in quello di
+     Sport) compare due volte, una nel testo e una nella fonte, non seguita
+     da "Missione": non è il titolo del gemello; da guardare a mano da chi
+     mantiene il progetto.
+   (30/11/2026) **Giro 4.3: fogli rifatti** con la definizione delle 19:08,
+   dallo stesso file bloccato (`7f9f0e0f…`, impronta controllata; il Chroma
+   non si apre, i contesti non si ricalcolano). `fogli_faq.py`: colonna
+   fissa `dati` dopo `contesto_2`, colonna da compilare `dove_sta`
+   (frammenti / dati / tutti e due, vuota se "no"), istruzioni aggiornate
+   (il contesto è `contesto_1`, `contesto_2` e `dati` letti insieme; la
+   trappola del gemello vale anche per il blocco dei dati). 15 parti da 3
+   righe (l'ultima 2), da 27 a 43 mila gettoni stimati ciascuna (giro 4.2:
+   da 24 a 38). Le colonne fisse ricompongono il file bloccato in 44 righe
+   su 44. Nessuna maschera (`maschera.txt` non c'è). Dati personali
+   possibili: i 30 riscontri del giro 4.2 (6 righe, `contesto_1`) e 132
+   nuovi nella colonna `dati` (posta 2 e telefono 1 in ognuna delle 44
+   righe, tutti nella riga `[D1.1]` del bando, e tutti già presenti nei
+   CSV di `data/processed/`). `unisci_chiave_faq.py` aggiornato (`dove_sta`
+   come descrizione, non arbitrata) e riprovato su fogli finti, sei casi su
+   sei. I fogli del giro 4.2 sono in `superati_giro_4.2\`.
 7. **Fermata 5: online.** Copia della tabella `chunk`; **fermata per il
    via** prima del caricamento; caricamento degli avvisi con i contesti
    (origine "modello") copiati dal Chroma; controllo dell'allineamento;

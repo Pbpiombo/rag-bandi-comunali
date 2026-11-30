@@ -2455,6 +2455,10 @@ il 23/11/2026):
      personali. Un "sì, ha risposto" non vuol dire che la risposta era
      giusta (voce del 28/11 sull'imparare dall'uso, in "Ricerca per nome
      e parole comuni (25/11/2026)").
+   - (30/11/2026) I due comandi stanno nella stessa schermata della
+     selezione dei bandi proposti (caselle o icone davanti a ogni bando):
+     idee di prodotto in "Domanda vaga e bandi selezionati, tappa 7
+     (30/11/2026)".
 - (era la voce 9 dei Prossimi passi) **Newsletter come segnali**: casella dedicata iscritta alle newsletter di
    Regione, fondazioni e GAL; i link estratti passano dalla verifica sulla
    pagina ufficiale.
@@ -4906,6 +4910,10 @@ dopo" (insieme generato) e "Ricerca per nome e parole comuni
   ogni mancato ha una causa leggibile; i **ruoli** da far indossare ai
   modelli si ricavano dai beneficiari nei dati strutturati
   (`beneficiari_bando`), non da un elenco scritto a mano.
+- (30/11/2026) Da misurare qui: quanto sbaglia il modello nel riempire le
+  tre voci della domanda (chi chiede, cosa vuole fare, quale bando), con
+  domande in cui le voci sono segnate a mano prima. Idee di prodotto in
+  "Domanda vaga e bandi selezionati, tappa 7 (30/11/2026)".
 
 ## Fermata 1 del 19e: motore in `src/` (28/11/2026)
 
@@ -5435,6 +5443,51 @@ omonima.
   modifica in `src/`: **non si fa ora**, da valutare dopo la fermata 5,
   con la regola R2 (contesto, documenti e dati identici) e un test che
   fallisca senza la modifica.
+
+## Domanda vaga e bandi selezionati, tappa 7 (30/11/2026)
+
+Idee di prodotto di chi mantiene il progetto (30/11/2026), scritte durante
+il giro 4.3 della fermata 4 del 19e. Non si costruisce niente ora. Vanno
+con la tappa 7 di `docs/piano-19e.md` (scelta del bando quando è incerto);
+richiamate al passo 20 ("Tasto di segnalazione sulla risposta", in
+"Prossimi passi, voci numerate") e al passo 25 ("Insieme di domande
+nuovo, passo 25 (28/11/2026)").
+
+- (30/11/2026) **Domanda troppo vaga**: è quella che non contiene
+  informazioni utili, cioè nessuna di queste tre voci: **chi chiede**
+  (tipo di azienda, di ente, di persona); **cosa vuole fare** (attività o
+  intervento); **quale bando**, se è già noto. La domanda si scompone in
+  queste voci, senza pretesa di rigore: basta capire se una voce c'è o
+  manca. Il modello legge e riempie le voci; il codice applica la regola
+  (tutte vuote: domanda vaga) e scrive il consiglio, dicendo quali voci
+  mancano. È lo stesso meccanismo dei requisiti estratti dalla domanda
+  deciso il 25/11/2026 (voce "requisiti dell'utente" in "Ricerca per nome
+  e parole comuni (25/11/2026)"); vale la stessa regola: una voce vuota
+  non esclude mai un bando.
+- (30/11/2026) Davanti a una domanda vaga l'app **non rifiuta**: consiglia
+  come farla (per esempio: aggiungi la tua attività e gli interventi che
+  vuoi fare).
+- (30/11/2026) **Domanda di dettaglio senza bando** ("chi può presentare
+  la domanda?"): ha senso al secondo giro. Prima l'utente seleziona i
+  bandi che gli interessano, poi la domanda viene risposta per i bandi
+  selezionati. L'app deve ricordare i bandi selezionati tra una domanda e
+  la successiva: lo stesso stato serve alla scelta tra gemelli della
+  tappa 7, e si progetta una volta sola.
+- (30/11/2026) **Selezione dei bandi** con caselle o icone selezionabili
+  davanti a ogni bando proposto. Un bando selezionato o scartato è un
+  segnale forte, del tipo da cui l'app può imparare (decisione del
+  28/11/2026, voce "imparare dall'uso" in "Ricerca per nome e parole
+  comuni (25/11/2026)").
+- (30/11/2026) Nella stessa schermata, i due controlli già previsti per il
+  passo 20: "ha risposto alla tua domanda?" e "segnala un errore"
+  (requisito del 28/11/2026 nella voce "Tasto di segnalazione sulla
+  risposta").
+- (30/11/2026) **Da misurare al passo 25**, con domande in cui le tre voci
+  sono segnate a mano prima: quanto sbaglia il modello nel riempirle.
+- (30/11/2026) **Esempio misurato**: le 44 domande frequenti della fermata
+  4 (35 senza il nome del bando) davano 455 frammenti del bando giusto su
+  1.101; con il bando nella domanda, 820 su 983 (`docs/piano-19e.md`,
+  fermata 4, giri 4.1 e 4.2).
 
 ## Parcheggio
 
