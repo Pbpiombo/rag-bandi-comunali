@@ -36,8 +36,21 @@ originale, in `docs/coda.md`.
   sulle 20 domande lanciate le "con" passano (9 giuste e precise su 10,
   nessuna sbagliata data con sicurezza), le "senza" no (3 sbagliate date
   con sicurezza, una per dato del gemello; non passa nemmeno senza il
-  gemello). Le altre 24 restano chiuse come controllo del rimedio. La
-  fermata 5 (avvisi online) aspetta il rimedio, da scegliere.
+  gemello). Le altre 24 restano chiuse come controllo del rimedio.
+  Rimedio scelto: la versione 1 di `ISTRUZIONI`. **Esito definitivo sulle
+  20: non passa, per n 1** (decisione delle 16:46, giro 4.11): porta da 2
+  a 0 le conclusioni senza il passo che decide; non tocca lo scambio di
+  due momenti vicini (n 1), assegnato a tappa 7, recupero e soluzione
+  strutturale. Niente rilancio, niente versione 2. La versione 1 va alla
+  regressione sul suo merito: confronto appaiato sulle 43 domande dei
+  lotti 1-3 (il lotto 4 resta chiuso), Chroma locale in copia con la
+  strada della fermata 4; strumenti pronti e provati, lancio di chi
+  mantiene il progetto (decisioni delle 16:53). Se passa, la versione 1
+  entra dietro un interruttore in `src/config.py`, spento fino alla
+  fermata 5. Le 24 si lanciano una volta
+  sola, dopo un rimedio del secondo difetto nell'app. La fermata 5 (avvisi
+  online) aspetta la decisione di chi mantiene il progetto dopo la
+  regressione.
   Obiettivo: un'app che il consulente pilota possa
   provare tra gennaio e febbraio 2027, con buone fonti e buona qualità di
   risposta. La chiamata della prima settimana di dicembre serve a

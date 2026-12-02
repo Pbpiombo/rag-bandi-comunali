@@ -5479,6 +5479,15 @@ omonima.
   esplicito". Il modello cita, il codice conclude, come per il repertorio
   chiuso. Tocca catena, `ISTRUZIONI` e verificatore: regola di misura da
   scrivere prima.
+  (02/12/2026) **Variante della parola chiave.** Prima di un sì o un no
+  il modello copia il passo che decide; il codice controlla che in quel
+  passo compaia la parola chiave della domanda, con le parole simili come
+  nella tappa 6b (`docs/piano-19e.md`: stemmer italiano); se non compare,
+  niente verdetto: citazione e "I documenti trovati non dicono". È il
+  rimedio per il difetto "scambia due momenti o concetti vicini e crede di
+  avere il passo" (n 1 della fermata 4; decisione delle 16:46 in
+  `docs/piano-19e.md`, fermata 4). Rischio da misurare: un sinonimo
+  nell'avviso blocca una risposta giusta.
 - (02/12/2026) **Segnale S2 nel verificatore** (d1 del giro 4.8): una
   frase della risposta che copia un frammento diverso da quello citato
   (sequenze di 5 parole). Sulle 20 prendeva n 3 senza falsi allarmi, ma le
@@ -5516,6 +5525,10 @@ omonima.
      chiesto.
   4. Con i bandi generici "di' che non ci sono bandi specifici in
      archivio": l'app vede solo l'esito delle interrogazioni scelte.
+  5. (02/12/2026) Nella "Risposta parziale", la riga finale "che dice quale
+     bando o documento servirebbe" può far scrivere che un documento manca
+     quando è solo non recuperato. Con "non ci sono bandi specifici in
+     archivio" (punto 4) le affermazioni sono cinque.
   **Da correggere con una misura a parte**, non insieme alla versione 1:
   la frase del punto 1 è usata da controlli e test (il segnale "Non
   trovo" della regressione, regola delle 14:37; `tests/test_bandi_citati.py`,
@@ -5532,6 +5545,114 @@ omonima.
   citazione (richiamo di un dato già citato) viene attribuito alla prima citazione del
   paragrafo dopo (`frammenti_citati` guarda oltre l'a capo, salvo negli
   elenchi), che non lo contiene. Da aggiungere ai casi della voce d2.
+- (02/12/2026, giro 4.11) **Decisione sul rilancio e sulla versione 1**
+  (`docs/piano-19e.md`, fermata 4, voce delle 16:46). Il rilancio di n 1
+  non si fa. La versione 1 non passa le 20, per n 1, in modo definitivo.
+  Due difetti distinti: "conclude senza avere il passo che decide" (n 13,
+  e n 3 per il gemello), portato dalla versione 1 da 2 casi a 0; "scambia
+  due momenti o concetti vicini e crede di avere il passo" (n 1), non
+  toccato, assegnato a tappa 7, recupero (d3) e soluzione strutturale con
+  la variante della parola chiave. La fermata 4 resta aperta, la soglia
+  non cambia; le 24 si lanciano una volta sola, dopo che almeno un rimedio
+  del secondo difetto è nell'app. La versione 1 va alla regressione sul
+  suo merito (2 migliorate, 18 uguali, 0 peggiorate); niente versione 2.
+  La preparazione della regressione è ferma: la baseline comprende il
+  lotto 4. (02/12/2026, ore 16:53) Decisione di chi mantiene il progetto:
+  lotto 4 chiuso, regressione sui lotti 1-3 (43 domande), Chroma locale in
+  copia; la versione 1, se passa, entra dietro un interruttore spento fino
+  alla fermata 5 (`docs/piano-19e.md`, fermata 4, voci delle 16:53).
+- (02/12/2026) **Elenchi chiusi dei bandi come tabelle** (beneficiari,
+  comuni ammessi, colture o varietà, codici di attività, voci di spesa):
+  quando la domanda chiede se una voce c'è, risponde il codice e non il
+  modello. Ogni tabella porta la fonte e dice se l'avviso presenta
+  l'elenco come tassativo o come esempio: un elenco non dichiarato
+  tassativo non si tratta come chiuso. Legata al passo 22 (scheda per
+  bando) e all'errore di n 13 della fermata 4.
+  (02/12/2026, ore 16:53, decisione di chi mantiene il progetto) **Fatto
+  dalla ricognizione qui sotto**: "tassativo" non compare in nessuno dei 17
+  avvisi in archivio. Quindi una tabella dirà "chiuso per forma" o "con
+  esempi", mai "tassativo".
+  **Ricognizione del 02/12/2026** (Claude Code, senza modello): testo
+  estratto dai 17 PDF con `uso` "frammenti" di
+  `data/processed/documenti_bandi.csv` (12 bandi), cercato per parole spia
+  ("tassativ", "esemplificativ", "esclusivamente", "elenc", "ATECO", "sono
+  ammissibili", "non sono ammissibili", "ad esempio", "ecc.") e letto nei
+  passi trovati, non per intero. Classificazione da verificare a mano.
+  - **"Tassativo"**: 0 avvisi su 17 file. Nessun avviso dichiara un elenco
+    tassativo con questa parola; dove l'elenco è chiuso lo dice la forma
+    ("sono i seguenti", "limitatamente alle seguenti categorie", "sono:"),
+    dove è aperto lo dicono "a titolo esemplificativo e non esaustivo" o
+    "ecc.".
+  - **Beneficiari**, elenco nel testo dell'avviso: 9 bandi. Cultura
+    Missione Comune 2026 e Bando Sport Missione Comune 2026 (Comuni,
+    Unioni, Comuni in forma associata, Città Metropolitane, Province,
+    Regioni); Bando parcheggi 2026 ("i comuni toscani"); Contributi agli
+    enti locali per lo sviluppo di progettualità sui dati: il bando 2026
+    (enti "di seguito indicati"); Rete dei Punti Digitale Facile (enti
+    locali ed enti del Terzo Settore iscritti al RUNTS); Sostegno a
+    progetti di promozione ed educazione musicale di base - Anno 2026 (due
+    voci); Contributi per uso e gestione sostenibile delle risorse
+    genetiche agrarie (sei voci con codice, CR01-CR05 e CR07); Sostegno
+    agli investimenti strutturali nelle aziende apistiche (apicoltori con
+    i requisiti, esclusi autoconsumo e "Allevamento familiare"); Fondo
+    nazionale rievocazione storica (enti locali, soggetti pubblici e
+    altri enti, con requisiti). I due Bando 2026 Pmi non sono stati
+    classificati qui (imprese con codice ATECO, sotto).
+  - **Comuni ammessi**: nessun avviso contiene l'elenco dei comuni. Fondo
+    investimenti stradali nei piccoli Comuni: soglia di 5.000 abitanti
+    dalla popolazione ISTAT al 31/12/2024 ed esclusi i beneficiari delle
+    annualità 2023-2025 (dati esterni all'avviso). Toscana diffusa
+    (Allegato A della deliberazione del Consiglio regionale n. 10 del
+    12/03/2025) richiamata come priorità nel bando delle risorse genetiche
+    e in quello apistico, senza elenco nel testo: sono requisiti citati e
+    non contenuti (voce sotto).
+  - **Colture, varietà o razze**: nessun avviso contiene un elenco di
+    varietà o razze. **Il bando sulle risorse genetiche agrarie** non ha
+    l'elenco: rimanda ai Repertori regionali della LR 64/2004 (banca dati
+    sul sito della Regione, 946 risorse genetiche locali, 921 vegetali e
+    25 animali, di cui 820 a rischio di estinzione) e all'Anagrafe
+    nazionale della L. 194/2015. Nel testo c'è un elenco chiuso per forma,
+    non detto tassativo, dei settori e degli obiettivi finanziabili: specie
+    erbacee (A.1-A.3), specie legnose da frutto (B.1-B.3), risorse
+    genetiche autoctone animali solo bovini (C.1) e ovini (C.2); dentro
+    A.1 le colture sono esempi ("leguminose da granella, frumento, ecc.").
+    Il bando apistico (azione B3) chiede api della razza italiana (apis
+    mellifera ligustica): un requisito, non un elenco.
+  - **Codici di attività**: 2 bandi, i due Bando 2026 Pmi (codice ATECO
+    primario della sede; settori esclusi dall'elenco dei codici NACE della
+    BEI, Allegato 6). Gli elenchi dei codici sono allegati a parte: uno è
+    nel registro come `elenco_codici` (236 pagine, `solo_registro`), non
+    nell'archivio dei frammenti.
+  - **Voci di spesa**, elenco chiuso per forma: 3 bandi. Apistico, quattro
+    avvisi (azioni B1, B3, B4, B5): "Le spese ammissibili … sono:" con
+    massimali per voce numerata (21, 22, 36 e 40 voci); le spese non
+    ammissibili rimandano a un regolamento europeo e a un decreto
+    ministeriale. Risorse genetiche: spese di gestione "limitatamente alle
+    seguenti categorie" (7). Progettualità sui dati: tipologie di attività
+    "costituite dalle seguenti", a costi forfettari. Elenchi **aperti** o
+    con esempi: Cultura e Sport (spese che "dovranno ricomprendere" voci
+    con "ecc."; in Cultura gli interventi "a titolo esemplificativo e non
+    esaustivo"); parcheggi ("tutte le spese … ricomprese nel quadro
+    economico"); educazione musicale ("Rientrano tra le spese ammissibili",
+    più un elenco esplicito di non ammissibili).
+- (02/12/2026) **Requisiti che il bando cita ma non contiene**
+  (caratteristiche dei comuni e dei territori): si aggiungono via via,
+  ognuno con fonte ufficiale e data, a partire da quelli richiesti da più
+  bandi; se è di un bando solo, si cerca e si lega a quel bando. Quando il
+  dato non c'è in tabella l'app lo dice ("il bando richiede questo
+  requisito; non ho questo dato per il tuo ente: verificalo qui") e quelle
+  risposte diventano l'elenco delle tabelle da costruire per prime. Si
+  appoggia al meccanismo della popolazione dell'ente (il blocco dei dati
+  con la popolazione, `[D2]` nei contesti della fermata 4). Voce vicina:
+  "Profilo dei comuni (24/11/2026)", che ha già Toscana diffusa e aree
+  interne per i tre comuni. Casi dalla ricognizione qui sopra: Toscana
+  diffusa (due bandi), soglia di popolazione con l'anno ISTAT (fondo
+  strade), iscrizione nei Repertori regionali (risorse genetiche).
+  (02/12/2026, ore 16:53, decisione di chi mantiene il progetto) **Primo
+  esempio concreto**: il bando sulle risorse genetiche agrarie rimanda a
+  repertori esterni (Repertori regionali della LR 64/2004 e Anagrafe
+  nazionale della L. 194/2015) e non contiene l'elenco delle varietà e
+  delle razze: è un requisito che il bando cita ma non contiene.
 
 ## Domanda vaga e bandi selezionati, tappa 7 (30/11/2026)
 

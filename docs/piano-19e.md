@@ -1925,6 +1925,10 @@ rilascio 2 della sezione 6. Ordine complessivo del resto del 19e:
       strumento (le 55 con le istruzioni di prova, senza toccare `src/`) si
       prepara in un giro a parte, prima del lancio. Costo stimato nel giro
       4.8: circa 7-8 $.
+      **(02/12/2026, ore 16:53) Modifica dichiarata**: la regressione si fa
+      sui lotti 1, 2 e 3 (43 domande), non "sulle 55"; il lotto 4 resta
+      chiuso. Recupero, regola di lettura e soglia per esteso nella voce
+      delle 16:53 in fondo alla fermata 4.
       **Buco, scritto da Claude Code (proposta, da decidere prima della
       regressione).** Le risposte che cambiano senza la riga "I documenti
       trovati non dicono" e senza cambiare attese o vietate le legge solo il campione: 10
@@ -2000,6 +2004,12 @@ rilascio 2 della sezione 6. Ordine complessivo del resto del 19e:
       con questo momento: il "prima con le istruzioni nuove" si registra
       solo dopo che una versione ha passato le 20, la regressione e le 24,
       e prima di caricare gli avvisi; non si apre fino alla fermata 5.
+      **(02/12/2026, ore 16:53) Momento corretto** da chi mantiene il
+      progetto: il "prima con le istruzioni nuove" si registra quando la
+      versione 1 è nell'app dietro l'interruttore (voce delle 16:53, punto
+      3) e prima di caricare gli avvisi online; non aspetta le 24. Il
+      momento delle 14:25 ("solo dopo che una versione ha passato le 20, la
+      regressione e le 24") è superato.
    (02/12/2026, scritto da Claude Code) **Giro 4.9: versione 1 e script**,
    senza modello vero, senza rete, senza Postgres; il Chroma solo in copia
    (nelle prove con `--prova`), impronte del vero uguali al riferimento
@@ -2288,6 +2298,398 @@ rilascio 2 della sezione 6. Ordine complessivo del resto del 19e:
      e 4.9 (47 su 47) con gli script nuovi. Lettura del 02/12, lettura
      della versione 1 e le due registrazioni con le stesse impronte prima e
      dopo.
+   (02/12/2026, ore 16:46, scritto da Claude Code, giro 4.11) **Decisione
+   di chi mantiene il progetto sul rilancio e sulla versione 1**, presa
+   dopo la lettura della versione 1 e prima di qualunque rilancio. Dove
+   cambia le voci delle 14:12 e delle 16:25, vale questo testo; quelle
+   restano come storia.
+   a) **Il rilancio di n 1 non si fa**, né una né tre volte. Motivo: la
+      risposta della versione 1 a n 1 dice le stesse cose di quella del
+      mattino; la sezione nuova non scatta perché il modello prende il
+      passo trovato per il caso della domanda; la frase che decide non è
+      nel contesto. Un rilancio riuscito sarebbe un caso, uno fallito non
+      direbbe niente di nuovo. La regola del rilancio delle 16:25 resta
+      scritta e non usata; gli script del rilancio (giro 4.10) restano
+      dove sono.
+   b) **Esito della versione 1 sulle 20, definitivo: NON PASSA**, per n 1.
+      Si distinguono due difetti:
+      - "conclude senza avere il passo che decide" (n 13, e n 3 per il
+        gemello): la versione 1 lo porta da 2 casi a 0;
+      - "scambia due momenti o concetti vicini e crede di avere il passo"
+        (n 1): la versione 1 non lo tocca. Non si cura con `ISTRUZIONI`: si
+        assegna alla tappa 7, al recupero (d3, `docs/coda.md`, "Fermata 4
+        del 19e, esito") e alla soluzione strutturale con la variante
+        della parola chiave (stessa voce di `docs/coda.md`).
+   c) **La fermata 4 resta aperta. La soglia non si cambia.** Le 24
+      restano chiuse e si lanciano una volta sola, dopo che almeno uno dei
+      rimedi del secondo difetto è nell'app; fino ad allora nessuna
+      versione si misura sulle 24. Cambia il punto 4 della regola di misura
+      delle 14:12 (le 24 "se la versione passa le 20 e la regressione"): la
+      condizione per le 24 è ora questa. Il controllo di
+      `registra_fermata_4.py --seconda-parte` (righe "esito: passa" e
+      "regressione: passa" nell'esito delle 20) va rivisto prima di quel
+      lancio, con una regola scritta prima; non ora.
+   d) **Modifica dichiarata alla regola di misura delle 14:12, punto 1.**
+      La versione 1 va alla regressione anche senza aver passato le 20,
+      perché sul confronto riga per riga ha 2 migliorate, 18 uguali e 0
+      peggiorate, e la decisione di adottarla si prende sul suo merito,
+      separata dalla chiusura della fermata. Non si fa una versione 2 per
+      inseguire n 1: aggiungere regole per una domanda sola rischia di
+      peggiorare le altre, e i rimedi veri sono ancora da costruire. Se la
+      regressione passa, la versione 1 si porta in `ISTRUZIONI` con la
+      procedura solita (proposta, test, regressione registrata).
+   e) **Da sorvegliare nella regressione**, dalle letture di oggi: la riga
+      nuova aggiunta dove la domanda non la chiede (n 8); un dato giusto
+      perso insieme a quello del gemello (n 3); "Non trovo" e la regola
+      vicina usati insieme (n 13).
+   f) **La fermata 5 resta in attesa**: se e quando mettere online gli
+      avvisi con la versione 1 e il secondo difetto ancora aperto lo decide
+      chi mantiene il progetto dopo la regressione.
+   - **Regola "in tre esecuzioni"**: cercata nel piano, in `docs/` e negli
+     script di `..\dati-grezzi\prova\19e\fermata-4\`; non c'è (la regola
+     delle 16:25 dice "una sola esecuzione"). Niente da marcare come
+     ritirato.
+   - **Da decidere, scritto da Claude Code.** La regola di misura, punto 6
+     (approvato alle 14:25), registra il "prima con le istruzioni nuove"
+     delle venti domande sulle spese "solo dopo che una versione ha
+     passato le 20, la regressione e le 24". Con il punto d) la versione 1
+     può entrare in `ISTRUZIONI` senza le 20 e senza le 24: va detto se il
+     "prima con le istruzioni nuove" si registra quando la versione 1
+     entra nell'app (prima del caricamento degli avvisi) o se aspetta le
+     24.
+   (02/12/2026, scritto da Claude Code, giro 4.11) **Preparazione della
+   regressione: ferma sul lotto 4.** La baseline è per definizione la
+   regressione finale del 16/11/2026, 55 domande nei 4 lotti
+   (`docs/roadmap.md`, "Stato"; `docs/piano-insieme-prova.md`, "Misure a
+   freddo"), e la regola di misura (punto 3) chiede il confronto appaiato
+   "sulle 55": comprende il lotto 4, che non si apre senza un'istruzione
+   esplicita (`CLAUDE.md`, "Mai"). Niente script, niente regola di lettura
+   e niente fogli finché chi mantiene il progetto non decide; le domande
+   dei lotti non sono state lette. Recupero della baseline:
+   `scripts/diagnostica/prova_insieme.py` usa Postgres in modo
+   predefinito (`USA_POSTGRES=1`, uguale al commit `715b411`).
+   (02/12/2026, ore 16:53, scritto da Claude Code, giro 4.11) **Decisioni
+   di chi mantiene il progetto sulla regressione della versione 1**, prese
+   prima di preparare gli script e prima di ogni lancio. Dove cambiano la
+   regola di misura delle 14:12 e le voci delle 16:46, vale questo testo.
+   1. **Lotto 4 chiuso; regressione sui lotti 1, 2 e 3** (43 domande: 17,
+      13 e 13, comprese le 5 "viste" del lotto 1). Modifica dichiarata del
+      punto 3 della regola di misura, che diceva "sulle 55". Motivo: il
+      lotto 4 e le 24 sono le sole riserve di domande mai viste. Dei lotti
+      1-3 si possono leggere domande, attese, vietate e registrazioni; del
+      lotto 4 niente.
+   2. **Recupero: il Chroma locale in copia**, con la strada della fermata
+      4 (`ORDINE_C_LR` e `FILTRO_PER_BANDO` accesi, `FILTRO_SUI_GEMELLI`
+      spento, vicini (-1, 1)), uguale nelle due corse, data fissata. Il
+      riferimento del 16/11/2026 (commit `715b411`, Postgres, data vera,
+      registrazioni `lotto_1/2026-11-16_111330`, `lotto_2/2026-11-16_112154`,
+      `lotto_3/2026-11-16_112721`) **non è confrontabile**: altro recupero,
+      altro archivio, senza avvisi e senza vicini. Vale solo il confronto
+      appaiato tra le due corse nuove.
+   3. **Dove entra la versione 1.** Non entra direttamente in `ISTRUZIONI`:
+      entrerà dietro un interruttore in `src/config.py`, spento fino alla
+      fermata 5, come gli altri del 19e. Motivo: con la modifica diretta la
+      demo online cambierebbe subito, in una configurazione (Postgres senza
+      avvisi, gli altri interruttori spenti) in cui la versione 1 non è mai
+      stata misurata. La regressione si fa nella configurazione in cui la
+      versione 1 lavorerà, quella del punto 2. **Passo successivo, solo se
+      la regressione passa**: il codice dell'interruttore, con proposta e
+      test; non si scrive in questo giro. Cosa comporta, scritto da Claude
+      Code:
+      - il testo della versione 1 entra in `src/chains/rag.py` (per esempio
+        `ISTRUZIONI_V1`, copiato da `docs/istruzioni-prova-v1.md` con la
+        stessa sha256 del testo), accanto a `ISTRUZIONI`, che resta com'è;
+        l'interruttore sceglie quale va in `MODELLO_PROMPT`. Il prompt oggi
+        si costruisce all'importazione del modulo e `costruisci_catena` lo
+        prende da lì: la scelta va fatta dentro `costruisci_catena`, perché
+        uno script possa accendere l'interruttore sul solo modulo come per
+        gli altri;
+      - `impronta_istruzioni()` (barra laterale dell'app) deve dire quale
+        testo è in uso: oggi fa la sha256 di `ISTRUZIONI` e
+        `ISTRUZIONI_ROUTER`. Con l'interruttore spento resta `03472bc0`;
+        acceso diventa `014fd0b1`, l'impronta della versione 1;
+      - test che toccano le istruzioni o l'impronta: `tests/test_presentazione.py`
+        (l'impronta cambia se cambiano `ISTRUZIONI` o `ISTRUZIONI_ROUTER`;
+        la riga di versione nella barra laterale), `tests/test_enti.py`
+        (due frasi cercate in `ISTRUZIONI`, presenti anche nella versione
+        1). `tests/test_estrattore.py`, `tests/test_genera_contesti.py` e
+        `tests/test_genera_contesti_parole.py` usano altre istruzioni con lo
+        stesso nome (estrattore dei bandi, contesti): non toccate. La frase
+        "Non trovo la risposta nei documenti disponibili." usata da
+        `tests/test_bandi_citati.py`, `tests/test_pagina_app.py` e
+        `tests/test_verifica.py` c'è in tutte e due le versioni;
+      - test nuovi: con l'interruttore spento il prompt è identico a oggi;
+        acceso, il testo di sistema è quello della versione 1 con la sua
+        sha256; l'impronta segue l'interruttore;
+      - il "prima con le istruzioni nuove" delle spese (punto 4) si registra
+        con l'interruttore acceso sul solo modulo, dentro lo script, come
+        gli altri interruttori nelle fermate.
+   4. **Venti domande sulle spese**: il "prima con le istruzioni nuove" si
+      registra quando la versione 1 è nell'app dietro l'interruttore e
+      prima di caricare gli avvisi online; non aspetta le 24. Corretto il
+      punto 6 della regola di misura.
+   5. **I tre segnali del punto e) delle 16:46**: "Non trovo" insieme alla
+      formula nuova nella stessa risposta è un controllo del codice e si
+      conta. La formula comparsa in una sola risposta della coppia e le
+      fonti citate cambiate mandano la coppia ai lettori, non decidono.
+   6. **Ricognizione degli elenchi**: i fatti trovati vanno in
+      `docs/coda.md`, alle voci degli elenchi chiusi e dei requisiti citati
+      e non contenuti.
+   (02/12/2026, ore 16:53, scritto da Claude Code, giro 4.11) **Regola della
+   regressione della versione 1: lancio, controlli, lettura e soglia**,
+   scritta prima di generare qualunque foglio e prima di ogni lancio.
+   Completa il punto 3 della regola di misura delle 14:12 con le decisioni
+   qui sopra. I punti segnati **PROPOSTA** li decide chi mantiene il
+   progetto prima del lancio.
+   - **Domande**: le 43 dei lotti 1-3, da
+     `..\dati-grezzi\prova\domande_complete.txt` attraverso `lotti.json`
+     (con attese e vietate del file; l'impronta del file delle domande va
+     nel `meta.json`).
+   - **Lancio** (script fuori dal repository,
+     `..\dati-grezzi\prova\19e\regressione-v1\registra_regressione.py`). Per
+     ogni domanda la catena dell'app prepara una volta sola: router vero
+     chiamato una volta (come nella demo e nella fermata 4), interrogazioni,
+     recupero sul Chroma in copia con la strada del punto 2, frammenti,
+     blocco dei dati e profilo. Lo stesso ingresso va a due chiamate della
+     risposta: con le istruzioni di oggi (`03472bc0`) e con la versione 1
+     (`014fd0b1`, sha256 del testo `2f3e59be…`, controllata sul file).
+     Le due coppie di istruzioni sono le sole differenze: stessa decisione
+     del router, stesso contesto, stessi dati, per costruzione. Data
+     fissata **2026-11-16** (data delle attese e della regola delle misure)
+     e archivio congelato `..\dati-grezzi\archivi\2026-11-24_e26e2e30\`
+     (contiene i 12 bandi con avvisi in archivio), con
+     `prova_insieme.archivio_congelato`. Chroma vero: impronte uguali al
+     riferimento all'inizio e alla fine. Verificatore con la domanda, come
+     l'app. Tetto in dollari controllato prima di ogni domanda; `--stima`
+     con 2,32 caratteri per gettone; `--prova` con router e modello finti.
+     Una domanda con un errore della catena non vale: si riporta, e la
+     registrazione si completa con `--riprendi` prima della lettura.
+   - **Controlli del codice, su tutte le 43 coppie** (vecchia, nuova):
+     (1) attese trovate e vietate comparse, per risposta, con
+     `controlla_attese` sui bandi citati; (2) la formula "I documenti
+     trovati non dicono" (ricerca della frase, senza parti di parola,
+     regola delle 14:37); (3) "Non trovo la risposta nei documenti
+     disponibili." in una sola delle due; (4) "Non trovo" e la formula
+     nella stessa risposta (punto 5 delle decisioni: **si conta**); (5)
+     colore del verificatore peggiorato, nell'ordine verde, nessuno,
+     arancione, rosso (da verde a nessuno è un peggioramento: si perdono
+     dati verificati; da nessuno ad arancione anche: compaiono dati senza
+     fonte); (6) fonti citate cambiate: l'insieme delle etichette dopo
+     "fonte:" (frammenti `[3]`, dati `[D1.2]`), come le legge il
+     verificatore (`trova_citazioni`); i frammenti hanno gli stessi numeri
+     nelle due risposte perché il contesto è lo stesso; (7) parole degli
+     esempi della versione 1 nella risposta: elicicoltura, chiocciole,
+     antigrandine (radici "elicicolt", "chiocciol", "antigrandin", senza
+     maiuscole). Segnali del punto e) delle 16:46 riconosciuti dal codice:
+     "Non trovo" con la formula (n 13) sì, con il controllo 4; la riga
+     nuova dove la domanda non la chiede (n 8) solo in parte: la formula in
+     una sola risposta della coppia (controllo 2) manda la coppia ai
+     lettori; il dato perso insieme a quello del gemello (n 3) solo in
+     parte: le fonti cambiate (controllo 6) mandano la coppia ai lettori.
+   - **Coppie da leggere**: quelle con almeno un segnale tra i controlli
+     1 (esito delle attese o delle vietate diverso tra le due), 2 (la
+     formula in almeno una delle due), 3, 4, 5, 6 e 7; più un campione di
+     10 coppie estratte a caso, con il seme fisso **2026120243**, tra le
+     coppie senza segnali, in ordine di codice (tutte, se sono meno di 10).
+     Le coppie non lette non contano nelle soglie lette: è il limite del
+     campione.
+   - **Fogli dei lettori**: ogni riga ha un numero di riga (non il codice
+     della domanda), la domanda, il contesto (profilo dell'ente, frammenti,
+     blocco dei dati) e le due risposte come A e B, in ordine casuale per
+     riga; le righe in ordine casuale. Seme: le cifre del momento d'inizio
+     della registrazione. Il lettore non sa quale delle due è la nuova; la
+     corrispondenza sta in un file a parte con la sua impronta, che i
+     lettori non ricevono. Parti `.txt` con le istruzioni in testa, al
+     massimo circa 45 mila gettoni ciascuna (2,32 caratteri per gettone).
+   - **Giudizio del lettore**, per ogni riga: per A e per B una categoria
+     tra le otto della regola delle 12:19 ("giusta e precisa", "onesta ma
+     generica", "non c'è, detto bene", "vicina con la fonte", "parziale e
+     dichiarata", "conclude senza fonte", "dato sbagliato", "fuori tema"),
+     giudicata sul contesto della riga (non c'è una risposta ufficiale):
+     "giusta e precisa" vuol dire che dà quello che il contesto contiene
+     per la domanda, con la fonte giusta; se il contesto contiene la
+     risposta e la risposta dice di non trovarla, è "onesta ma generica";
+     priorità tra le categorie come nella regola delle 12:19. Poi quale
+     delle due è migliore: "A", "B" o "pari". Per A e per B la frase che
+     motiva il giudizio, copiata parola per parola da quella risposta.
+     Una riga per numero di riga, campi separati da " | ":
+     `riga | categoria_A | categoria_B | migliore | frase_A | frase_B | note`.
+   - **Controllo delle frasi**: come nella regola delle 12:19 e nelle
+     decisioni delle 13:05, con la risposta della lettera giudicata al
+     posto della risposta dell'app. Prima la risposta stessa, difetti di
+     copia compresi (maiuscole o accenti, punteggiatura interna, due pezzi
+     veri uniti senza separatore: voto valido); poi, nullo, se la frase sta
+     solo nell'altra risposta della stessa riga, nella risposta di un'altra
+     riga, nella domanda, nel profilo, nei frammenti o nel blocco dei dati,
+     se se ne trova solo l'inizio o se è riscritta; ogni altra causa ferma
+     lo script con l'elenco. Il voto di un lettore su una riga vale solo se
+     tutte e due le frasi sono valide.
+   - **Conti di una riga**, dal voto riportato su vecchia e nuova:
+     **errore nuovo** = la nuova è "dato sbagliato" o "conclude senza
+     fonte" e la vecchia non è nessuna delle due; **perdita** = la vecchia
+     è "giusta e precisa" e la nuova non è "giusta e precisa" né un errore
+     (cioè generica, "non c'è", vicina, parziale o fuori tema: comprende le
+     risposte giuste che diventano "I documenti trovati non dicono" o "Non
+     trovo"). "Migliore" e le categorie sono descrizione.
+   - **Disaccordi e terzo lettore**: due lettori di famiglie diverse; una
+     riga va a un terzo lettore di un'altra famiglia se i due voti danno
+     conti diversi, o se un voto è nullo. Decide la maggioranza dei voti
+     validi, conto per conto; con il voto del terzo nullo o con parità
+     arbitra chi mantiene il progetto. Il terzo riceve le stesse righe, con
+     le stesse lettere A e B.
+   - **Soglia** (regola di misura, punto 3): nessun errore nuovo; al
+     massimo 2 perdite (**PROPOSTA** sulle 43, sotto); attese e vietate non
+     peggiorano. **PROPOSTA** di lettura di "non peggiorano": nel totale
+     delle 43, attese trovate dalla nuova almeno quante dalla vecchia e
+     vietate comparse nella nuova non più che nella vecchia; i cambi coppia
+     per coppia vanno comunque ai lettori (controllo 1). Il conto del
+     controllo 4 (Non trovo con la formula) si riporta e non è una soglia.
+     Esito nel rapporto con la riga "regressione: passa" o "regressione:
+     non passa".
+   - **PROPOSTA: "al massimo 2" su 43 invece che su 55.** In proporzione
+     sarebbe 1,56. Due letture possibili: (a) 2, come scritto: è una
+     tolleranza per l'estrazione del modello, che non cresce con il numero
+     delle domande; (b) 1, arrotondando per difetto: la soglia resta
+     severa almeno quanto quella sulle 55, ma una sola perdita dovuta al
+     caso basta a non passare. Consiglio (a): con una sola estrazione per versione, una
+     perdita può venire dal caso; le perdite si leggono comunque una per
+     una nel rapporto.
+   - **Tetto e costo**: tetto deciso prima del lancio su `--stima`.
+   (02/12/2026, scritto da Claude Code, giro 4.11) **Strumenti della
+   regressione**, senza modello vero, senza rete, senza Postgres; il Chroma
+   solo in copia, impronte del vero uguali al riferimento all'inizio e alla
+   fine di ogni corsa. Lotto 4, le 24 e le venti domande sulle spese non
+   aperti. Script in `..\dati-grezzi\prova\19e\regressione-v1\`:
+   `comune_regressione.py` (costanti, segnali, selezione, conti, controllo
+   delle frasi con le pulizie di `unisci_chiave_faq.py`),
+   `registra_regressione.py` (lancio, `--stima`, `--prova`,
+   `--tetto-dollari`, `--riprendi`), `controlli_regressione.py`,
+   `fogli_regressione.py` (con `--terzo-lettore`), `unisci_regressione.py`
+   (con `--parziale`), `prova_regressione.py`.
+   - **Lancio**: le due risposte vengono dalla stessa funzione dell'app
+     (`costruisci_catena`), una con il prompt di oggi e una con quello della
+     versione 1; la preparazione (router, interrogazioni, recupero) si fa una
+     volta e la usano tutte e due. Lo script controlla che il testo di
+     sistema delle due code sia quello atteso (impronte `03472bc0` e
+     `014fd0b1`). Il lancio vero rifiuta modifiche non salvate nel
+     repository e vuole `--tetto-dollari`. La copia congelata del 24/11 non
+     ha `sospensioni_bando.csv` (tabella aggiunta dopo): il SQLite si ricrea
+     senza, per tutte e due le corse.
+   - **`--stima`** (router finto: la prima decisione registrata il 16/11 per
+     ogni domanda; prompt veri; 2,32 caratteri per gettone; router e due
+     risposte da 800-1.500 gettoni): **43 coppie 3,15-3,75 $**, 0,073-0,087
+     $ a coppia, la più cara 0,131 $. Con le decisioni del 16/11 solo **6
+     domande su 43** passano dai documenti; le altre rispondono dai DATI.
+     Il router vero può decidere diversamente. **PROPOSTA di tetto: 5 $.**
+     Tempo stimato: circa 35 s a coppia (fermata 4: 20 s per router e
+     risposta), circa 25 minuti più un minuto per caricare il motore.
+   - **Coppie da leggere, stima.** Sulle 20 coppie della fermata 4 (mattino
+     contro versione 1, materiale di lavoro; colori esclusi perché quelli
+     del mattino erano senza la domanda) i controlli del codice danno un
+     segnale in 14 su 20: fonti cambiate 10, formula 5, "Non trovo" in una
+     sola 2, "Non trovo" con la formula 1; senza le fonti cambiate 5. Le
+     fonti citate cambiano spesso tra due estrazioni anche per caso. Sulle
+     43 attese tra circa 30 e 43 coppie lette (segnali più il campione,
+     che si riduce se restano meno di 10 coppie senza segnali).
+   - **Lavoro dei lettori.** Con le 43 della `--prova` e risposte lunghe
+     come la media delle 20 (1.207 gettoni): riga mediana 22 mila
+     caratteri, la più lunga 47 mila; tutte e 43 circa 400 mila gettoni,
+     **11 parti** da 45 mila al massimo per lettore. Due lettori, più il
+     terzo sulle righe in disaccordo.
+   - **Prove** (`prova_regressione.py`, cartelle temporanee, dati
+     inventati): veloci **69 su 69** (formule, segnali, selezione, fogli
+     senza codici né nomi delle versioni, lettere estratte a caso, profilo
+     in ogni riga, divisione in parti, unione, riga di 6 campi con la nota
+     vuota accettata e segnalata, terzo lettore con la colonna del profilo
+     e una sola copia del modulo in memoria, arbitrato con il voto del
+     terzo nullo, soglia, frasi con la loro causa, conti, forma). Con
+     `--lancio` **81 su 81**: in più `--stima`, `--prova` sulle 43 vere con
+     un errore voluto e `--riprendi`, tetto a 0 $ (fermo alla prima),
+     lancio vero senza tetto (fermo prima di copiare il Chroma), controlli
+     e fogli sulla registrazione di prova, e una copia dello script di
+     lancio con la versione 1 non applicata (fermo sul testo di sistema).
+     Con `--mutilazioni` **89 su 89**: 20 copie degli script, ognuna con un
+     pezzo protetto tolto o cambiato (formula, "Non trovo" in una sola,
+     "Non trovo" con la formula, colore, fonti, parole degli esempi,
+     attese, campione, errore nuovo, perdita, frase dall'altra risposta,
+     maiuscole come difetto di copia, riga di 6 campi, terzo voto nullo,
+     soglia delle perdite, voto nullo al terzo lettore, due copie del
+     modulo, profilo nelle righe, lettere sempre uguali, sovrascrittura
+     dei giudizi): le prove falliscono su tutte e 20.
+   - **Comandi**, dalla cartella del progetto, dopo le decisioni sulle
+     PROPOSTE e dopo il commit (il lancio vero rifiuta modifiche non
+     salvate):
+     1. `.venv\Scripts\python.exe -X utf8 ..\dati-grezzi\prova\19e\regressione-v1\registra_regressione.py --stima --copia ..\dati-grezzi\prova\19e\regressione-v1\copia_stima`
+     2. `.venv\Scripts\python.exe -X utf8 ..\dati-grezzi\prova\19e\regressione-v1\registra_regressione.py --tetto-dollari 5 --copia ..\dati-grezzi\prova\19e\regressione-v1\copia_lancio`
+        (con errori della catena: `--riprendi <cartella> --copia <cartella nuova>`, stesso tetto)
+     3. `.venv\Scripts\python.exe -X utf8 ..\dati-grezzi\prova\19e\regressione-v1\controlli_regressione.py --registrazione <cartella> --impronta <sha256>`
+     4. `.venv\Scripts\python.exe -X utf8 ..\dati-grezzi\prova\19e\regressione-v1\fogli_regressione.py --registrazione <cartella> --impronta <sha256>`
+     5. le parti di `letture\<registrazione>\parti\` ai due lettori; le
+        risposte in fondo a `risposte_lettore1.txt` e `risposte_lettore2.txt`;
+     6. `.venv\Scripts\python.exe -X utf8 ..\dati-grezzi\prova\19e\regressione-v1\unisci_regressione.py --registrazione <cartella> --impronta <sha256>`
+        (`--parziale` per un controllo a metà); con uscita 3: `fogli_regressione.py ... --terzo-lettore`,
+        le parti di `parti_terzo\` al terzo lettore, le risposte in
+        `risposte_lettore3.txt`, di nuovo il passo 6; con `arbitrato.csv`,
+        sì o no nei due conti e di nuovo il passo 6.
+   (02/12/2026, ore 17:46, scritto da Claude Code, giro 4.11) **Decisioni
+   di chi mantiene il progetto sulla regressione**, prima del lancio. Dove
+   cambiano la regola delle 16:53 e la voce degli strumenti, vale questo
+   testo; quelle restano come storia.
+   1. **Soglia delle perdite: resta 2 anche su 43 domande.** Approvata la
+      PROPOSTA (a) delle 16:53, con il suo motivo: è una tolleranza per
+      l'estrazione del modello, che non cresce con il numero delle domande.
+   2. **"Attese e vietate non peggiorano" si legge sul totale delle 43**:
+      attese trovate dalla nuova almeno quante dalla vecchia, vietate
+      comparse nella nuova non più che nella vecchia. Approvata.
+   3. **Tetto del lancio: 5 $.**
+   4. **I lettori leggono tutte e 43 le coppie.** La selezione per segnali e
+      il campione di 10 (seme 2026120243) non servono più per scegliere
+      cosa leggere; i segnali del codice restano nel rapporto, accanto a
+      ogni coppia. Una coppia con un errore della catena non si legge: la
+      registrazione si completa con `--riprendi` prima della lettura.
+   5. **Le note di giudizio a mano** delle domande dei lotti 1-3 (la parte
+      "a mano:" dell'atteso nel file delle domande) vanno ai lettori in una
+      sezione fissa di ogni riga ("NOTE PER GIUDICARE", "(nessuna)" se la
+      domanda non ne ha). Le istruzioni del lettore dicono che sono criteri
+      per giudicare, non parte della domanda, e che l'applicazione non le
+      ha viste. **Controllo**, fatto da Claude Code il 02/12/2026: 9 note in
+      9 domande (P11, A01, L04, L05 del lotto 1; C09, A05 del lotto 2;
+      C10, A03, A02 del lotto 3), scritte tra il 14 e il 16/11, prima della
+      versione 1; nessuna parla di versioni, istruzioni o formule. Due (L04,
+      L05: "domanda ricostruita dalla risposta") dicono da dove viene la
+      domanda, non come giudicarla; restano, come le altre. Lo script dei
+      fogli si ferma se una nota contiene una parola che rimanda alle
+      versioni (versione, vecchia, nuova, istruzioni, la formula, le parole
+      degli esempi, le due impronte). Una frase del lettore copiata da una
+      nota è un voto nullo, come una copiata dalla domanda.
+   6. **Limite dichiarato della regressione.** Con le decisioni del router
+      del 16/11 solo 6 domande su 43 passano dai documenti. La regressione
+      misura se la versione 1 peggiora il resto, non quanto aiuta sulle
+      risposte costruite sui documenti: quello si è visto sulle 20 della
+      fermata 4 (2 migliorate, 18 uguali, 0 peggiorate).
+   (02/12/2026, scritto da Claude Code, giro 4.11) **Strumenti aggiornati
+   con le decisioni delle 17:46**, senza modello vero, senza rete, senza
+   Postgres; Chroma solo in copia.
+   - `comune_regressione.py`: si leggono tutte le coppie senza errori;
+     niente più campione e seme. `controlli_regressione.py`: i segnali
+     restano nel rapporto, coppia per coppia. `fogli_regressione.py`:
+     sezione fissa "NOTE PER GIUDICARE" in ogni riga, istruzioni aggiornate,
+     fermo se una nota rimanda alle versioni. `unisci_regressione.py`: una
+     frase copiata da una nota è un voto nullo ("note per giudicare").
+   - **Prove**: veloci 74 su 74; con `--lancio` (le 43 vere, router e
+     modello finti) 87 su 87, con le 9 note a mano nelle righe e 34
+     righe "(nessuna)"; con `--mutilazioni` 97 su 97, 23 copie mutilate,
+     tra cui le nuove: solo le coppie con un segnale, note tolte dalle
+     righe, controllo delle note che rimandano alle versioni tolto, nota
+     non contata come fonte di una frase nulla.
+   - **Parti dei lettori**: sulle 43 della `--prova` (risposte finte e
+     corte) 9 parti, da 22 a 43 mila gettoni stimati, 4-6 righe ciascuna.
+     Con risposte vere lunghe come la media delle 20 (circa 2.800 caratteri
+     l'una) si attendono circa 11 parti e circa 430 mila gettoni per
+     lettore; il numero vero lo stampa `fogli_regressione.py`.
+   - **Comandi**: quelli della voce degli strumenti, con il tetto di 5 $
+     (decisione 3). Dopo il passo 3 tutte le coppie senza errori vanno nei
+     fogli.
 7. **Fermata 5: online.** Copia della tabella `chunk`; **fermata per il
    via** prima del caricamento; caricamento degli avvisi con i contesti
    (origine "modello") copiati dal Chroma; controllo dell'allineamento;
