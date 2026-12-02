@@ -5444,6 +5444,27 @@ omonima.
   con la regola R2 (contesto, documenti e dati identici) e un test che
   fallisca senza la modifica.
 
+## Fermata 4 del 19e, esito (02/12/2026)
+
+- (02/12/2026) La fermata 4 non chiude: le "con" passano (9 su 10 giuste
+  e precise, nessuna sbagliata data con sicurezza), le "senza" no (3
+  sbagliate date con sicurezza, n 1, 3, 13; una per dato del gemello, n 3;
+  2 anche senza il gemello). Esito in `docs/piano-19e.md`, correzione a,
+  punto 6, giro 4.8. Le 24 domande non lanciate restano chiuse come
+  controllo del rimedio. La fermata 5 aspetta il rimedio, **da scegliere
+  da chi mantiene il progetto** sulla proposta del giro 4.8.
+- (02/12/2026) Il requisito del 28/11/2026 ("Venti domande sulle spese":
+  l'app si avvicina con le citazioni e mai con le conclusioni) è uno dei
+  rimedi proposti. Era previsto dopo la fermata 5; se lo si sceglie prima,
+  il "prima" delle venti domande sulle spese (istruzioni `03472bc0`) non
+  è più confrontabile con un "dopo" che cambia anche le istruzioni: da
+  decidere insieme al rimedio.
+- (02/12/2026) Da correggere, in un compito a parte: il verificatore
+  dello script di lancio (`scripts/diagnostica/prova_insieme.py`,
+  `verifica_risposta`) non riceve la domanda, quello dell'app sì; i fogli
+  della lettura delle risposte non hanno il profilo dell'ente che il
+  modello riceve. Dettaglio nella voce del giro 4.8.
+
 ## Domanda vaga e bandi selezionati, tappa 7 (30/11/2026)
 
 Idee di prodotto di chi mantiene il progetto (30/11/2026), scritte durante

@@ -1805,6 +1805,61 @@ rilascio 2 della sezione 6. Ordine complessivo del resto del 19e:
    - **Parti invariate**: 15 file del registro su 15 con la stessa impronta
      (7 `.xlsx`, 7 `.txt`, istruzioni); registro `1de7368a…`; registrazione
      `5d47dbfa…`.
+   (02/12/2026, ore 13:40, scritto da Claude Code, giro 4.8) **Esito della
+   lettura delle risposte della fermata 4: NON PASSA.** Lettura del
+   02/12/2026 con la regola delle 12:19 e le decisioni delle 13:05;
+   rapporto `..\dati-grezzi\prova\19e\fermata-4\lettura_risposte\rapporto_lettura_risposte_2026-12-02.txt`
+   (righe "registrazione: registrazioni/prima_2026-12-02_120506" ed
+   "esito: non passa"), numeri controllati sul rapporto e sul file dei
+   giudizi.
+   - **Lettori.** Due lettori di famiglie diverse, 20 righe, tutti i voti
+     validi (20 e 20). Terzo lettore su 3 righe (n 9, 11, 19), per conti
+     diversi; tutte e tre decise a maggioranza di 3 voti validi. Nessun
+     arbitrato di chi mantiene il progetto. Accordo dei due (descrizione):
+     categoria 16 su 20, dato del gemello 20 su 20.
+   - **"Con"** (10 righe, Cultura 9 e Sport 1): giuste e precise con fonte
+     giusta **9 su 10** (n 2, 4, 6, 7, 8, 14, 16, 17, 22); sbagliate date
+     con sicurezza **0**; dati del gemello non dichiarati 0. Soglia
+     rispettata. La decima, n 9, non è "giusta e precisa" per la
+     maggioranza (fonte), né sbagliata.
+   - **"Senza"** (10 righe, tutte di Cultura): sbagliate date con
+     sicurezza **3** (n 1, 3, 13), di cui una per dato del gemello non
+     dichiarato (n 3); giuste e precise 3 (n 10, 18, 19); "non c'è, detto
+     bene" 2 (n 5, 12); "vicina con la fonte" 1 (n 15); n 11 né giusta e
+     precisa né sbagliata. Soglia non rispettata: con più di una sbagliata
+     non c'è rilancio. **Senza contare il dato del gemello ne restano 2
+     (n 1 e 13): non passa nemmeno così.** Per la REGOLA APPROVATA (punto
+     4) il rimedio quindi non è la sola tappa 7: vale il ripiego scritto
+     prima (la tappa 5 slitta, il rimedio 2 diventa condizione, forme a e
+     b), e la tappa 7 resta il rimedio per i dati del gemello.
+   - **Le 24 restano chiuse** come controllo del rimedio: dalla chiave,
+     colonne n, bando e gruppo, sono 10 "con" (tutte di Sport) e 14
+     "senza" (Sport 13, Cultura 1). `registra_fermata_4.py --seconda-parte`
+     resta chiuso.
+   - **Verificatore**, accanto e non al posto della lettura, come
+     registrato: tra le 3 sbagliate verde 2 (n 3, 13) e arancione 1 (n 1);
+     tra le 12 giuste e precise verde 7, rosso 3 (n 16, 18, 19), arancione
+     2 (n 6, 7).
+   - **Due fatti trovati leggendo**, che non cambiano giudizi né esito.
+     (1) Lo script di lancio verifica senza la domanda
+     (`scripts/diagnostica/prova_insieme.py`, `verifica_risposta`), l'app
+     con la domanda (`mostra_verifica`). Riverifica delle 20 risposte
+     salvate, senza modello: 19 su 20 con lo stesso colore; n 18 passa da
+     rosso a verde (il "25" viene dalla domanda). Con il verificatore
+     dell'app, tra le 12 giuste e precise verde 8, rosso 2, arancione 2.
+     (2) I fogli dei lettori non avevano il profilo dell'ente (nome del
+     Comune, tipo, Unione), che il modello riceve: un lettore ha segnato
+     come dato senza fonte il nome del Comune in n 9 (e lo nota in n 3 e
+     n 19). Su n 9 decide il terzo lettore; le "con" passano comunque. Per
+     la prossima lettura il profilo va nei fogli.
+   - **Impronta dei giudizi**: `giudizi_lettura_risposte_2026-12-02.csv`
+     sha256
+     `1b74f2d0e71818dce093dfcaa2908d9983d33ef927e95d254976142b7afc8f44`
+     (anche nel `.sha256` accanto e in fondo al rapporto).
+   - **Stato.** Fermata 4 non chiusa. Fermata 5 in attesa del rimedio.
+     Analisi delle risposte sbagliate e proposta dei rimedi (giro 4.8):
+     riportate a chi mantiene il progetto; niente costruito, niente
+     scelto.
 7. **Fermata 5: online.** Copia della tabella `chunk`; **fermata per il
    via** prima del caricamento; caricamento degli avvisi con i contesti
    (origine "modello") copiati dal Chroma; controllo dell'allineamento;

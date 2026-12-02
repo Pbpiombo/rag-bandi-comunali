@@ -2,7 +2,7 @@
 
 I documenti scritti prima del 18/11/2026 citano sezioni di questa roadmap che oggi stanno in docs/coda.md con il loro numero originale (Difetti del 14/11, Dopo la demo, Prossimi passi, In coda, priorità del consulente pilota, indicazioni del revisore tecnico) e in docs/fatto.md.
 
-Stato al 30 novembre 2026. Da aggiornare alla fine di ogni passo.
+Stato al 2 dicembre 2026. Da aggiornare alla fine di ogni passo.
 
 Qui stanno solo stato, principi, ordine dei passi e decisioni prese. Il
 lavoro chiuso è in `docs/fatto.md`; le voci in attesa, con il loro numero
@@ -31,7 +31,14 @@ originale, in `docs/coda.md`.
   bandi senza gemelli nell'app; in ricerca generale nessuna eccezione
   alle proprietà certe su 189 e 147 domande; testo circa il doppio (2,04),
   circa 0,01 $ in più a domanda; `SPOSTAMENTI_VICINI` vuoto fino alla
-  fermata 5. Prossima: la fermata 4, il "non lo trovo". Obiettivo: un'app che il consulente pilota possa
+  fermata 5. La fermata 4, il "non lo trovo", **non è chiusa**
+  (02/12/2026; `docs/piano-19e.md`, correzione a, punto 6, giro 4.8):
+  sulle 20 domande lanciate le "con" passano (9 giuste e precise su 10,
+  nessuna sbagliata data con sicurezza), le "senza" no (3 sbagliate date
+  con sicurezza, una per dato del gemello; non passa nemmeno senza il
+  gemello). Le altre 24 restano chiuse come controllo del rimedio. La
+  fermata 5 (avvisi online) aspetta il rimedio, da scegliere.
+  Obiettivo: un'app che il consulente pilota possa
   provare tra gennaio e febbraio 2027, con buone fonti e buona qualità di
   risposta. La chiamata della prima settimana di dicembre serve a
   raccogliere informazioni (cosa chiede, da quali fonti), non a mostrare
