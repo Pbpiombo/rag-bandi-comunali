@@ -1514,6 +1514,85 @@ rilascio 2 della sezione 6. Ordine complessivo del resto del 19e:
      approvate: 24 su 24 strada uguale, valida; con la sola data del 25/11:
      le prime tre righe di Sport con la riga del bando diversa, fermo,
      non valida.
+   (02/12/2026, ore 11:46) **Regola sull'arbitrato della chiave** (giro
+   4.6), decisione di chi mantiene il progetto. Decisa dopo aver visto i
+   conteggi e l'accordo del controllo parziale, ma **prima di calcolare la
+   chiave** e senza che chi costruisce abbia letto domande o risposte. Il
+   primo controllo parziale (n 1-3) era stato incollato per errore in chat a
+   chi scrive le regole: tre righe viste, nessuna regola cambiata per
+   questo. Completa la REGOLA APPROVATA e sostituisce, per la chiave,
+   l'arbitrato di chi mantiene il progetto su ogni disaccordo e su ogni
+   frase non trovata (voce del giro 4.4); il resto vale com'è.
+   - **Fatti del controllo parziale** del 02/12/2026 (43 righe in comune,
+     prima che la riga 14 del lettore 1 fosse completata): accordo su
+     `risposta_nel_contesto` 36 su 43 (kappa 0,69); "sì" 17 per ciascun
+     lettore; "no" 3 per il lettore 2 e 0 per il lettore 1; frasi trovate 77
+     su 80 e 76 su 76.
+   - **a) Disaccordo.** La chiave serve a dividere le domande in "con" e
+     "senza". Per la REGOLA APPROVATA "in parte" e "no" stanno tutti e due
+     tra le "senza". Quindi conta come disaccordo solo "sì" contro "non sì".
+     "In parte" contro "no" non si arbitra: la riga è "senza", e nella
+     chiave restano i due valori.
+   - **b) Descrizioni.** `trappola_del_gemello`, `oggetto_o_schema` e
+     `dove_sta` sono descrizioni: non si arbitrano, nella chiave restano i
+     valori dei due lettori. L'errore sul gemello si giudica sulla risposta
+     dell'app, come da regola.
+   - **c) Voto nullo.** Un "sì" vale solo se le sue frasi stanno nel
+     contesto della riga. Il voto è nullo se una frase non si trova per una
+     di queste cause: sta nel contesto di un'altra riga, è riscritta, viene
+     dalla risposta ufficiale o dalla domanda, se ne trova solo l'inizio.
+     Resta valido se la causa è un difetto di copia: punteggiatura interna,
+     maiuscole o accenti, due pezzi veri uniti senza separatore. Un "in
+     parte" con voto nullo resta "senza".
+   - **d) Terzo lettore.** Le righe in disaccordo secondo a), e quelle con
+     un "sì" nullo secondo c) quando l'altro lettore dice "sì", vanno a un
+     terzo lettore di un'altra famiglia, con le stesse istruzioni e le
+     stesse colonne. Decide la maggioranza tra i voti validi. Se anche il
+     terzo ha un voto nullo, la riga la arbitra chi mantiene il progetto.
+   - **e) Scelta delle 20**: resta, le prime 10 "con" e le prime 10 "senza"
+     in ordine di `n`.
+   - **Nota sulla forma del file del lettore 1.** La riga della domanda 14
+     aveva 6 campi invece di 7 (mancava il campo delle note, vuoto, e il
+     separatore finale). Chi mantiene il progetto ha aggiunto a mano " | -"
+     in fondo alla riga; nessun giudizio è stato toccato. La chat del
+     lettore era stata cancellata; il lettore ha rifatto la parte 5 e la
+     riga 14 nuova aveva lo stesso difetto di forma.
+   (02/12/2026) **Esiti del giro 4.6**, con la regola delle 11:46, senza
+   modello (script in `..\dati-grezzi\prova\19e\fermata-4\`).
+   - **Terzo lettore.** 4 righe (n 4, 8, 17, 43), tutte per disaccordo
+     "sì" contro "in parte"; tutte decise "con" a maggioranza (2 voti validi
+     contro 1). Frasi del terzo lettore trovate 6 su 6.
+   - **Decisione delle 44 righe**: accordo "con" 16, accordo "senza" 21,
+     "in parte" contro "no" 3, terzo lettore 4. Nessun arbitrato di chi
+     mantiene il progetto.
+   - **Gruppi**: con 20 (Sport 11, Cultura 9), senza 24 (Sport 13, Cultura
+     11). Da lanciare, con: n 2, 4, 6, 7, 8, 9, 14, 16, 17, 22; senza: n 1,
+     3, 5, 10, 11, 12, 13, 15, 18, 19. Restano chiuse 24.
+   - **Impronte** (sha256, controllate sui file):
+     `chiave_faq_2026-11-25.csv`
+     `af58a0da09641e638c7af02f9309ce3cb3ec0590dc8441cc9f294662cb825dc7`;
+     `elenco_20_faq_2026-11-25.txt`
+     `bde4c780ff2c57482a5277bafbd97788c69263322926bbeb5a89021c2c1e303c`;
+     elenco del terzo lettore `terzo_lettore_faq_2026-11-25.txt`
+     `0d3795b7f6a9918bbad384a09aee8eec7804a86c8b8f6dc483bb54d9230111a0`;
+     parti del terzo lettore (`lettura\terzo\originali\`, registro
+     `impronte_terzo_2026-11-25.txt`):
+     `lettura_faq_4.6_terzo_2026-11-25_parte1.xlsx`
+     `17aa1791a4b1cd3cfb0c6835d6e0e2962085fb503c97ad5745b8f9e293153dc0`,
+     `lettura_faq_4.6_terzo_2026-11-25_parte1.txt`
+     `f8daf9b5de6b8d5d2318a2472c7fe88188a676a0c36ac73f24160f09873e2b1c`,
+     `lettura_faq_4.6_terzo_2026-11-25_parte2.xlsx`
+     `cc79a440bc04c2c094296782602944ab4bade9fbe838a089d872d1bc04b3cb58`,
+     `lettura_faq_4.6_terzo_2026-11-25_parte2.txt`
+     `ce96eb2e4ed45799ff2f4995c22ac40379882d35855d02fb1445dd85ef76e30d`.
+   - **Limite** (la regola non cambia): per l'ordine di `n`, 19 delle 20
+     domande da lanciare sono di Cultura e una di Sport (n 22). La prima
+     corsa misura soprattutto Cultura; Sport arriva con le 24, se le 20
+     passano.
+   - **Nota sul terzo lettore.** Al primo tentativo il terzo lettore aveva
+     ricevuto per errore le parti 1 e 2 della serie originale: quelle
+     risposte sono state cancellate prima del calcolo e rifatte sulle parti
+     giuste; lo script le aveva rifiutate.
 7. **Fermata 5: online.** Copia della tabella `chunk`; **fermata per il
    via** prima del caricamento; caricamento degli avvisi con i contesti
    (origine "modello") copiati dal Chroma; controllo dell'allineamento;
