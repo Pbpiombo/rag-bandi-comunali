@@ -1593,6 +1593,218 @@ rilascio 2 della sezione 6. Ordine complessivo del resto del 19e:
      ricevuto per errore le parti 1 e 2 della serie originale: quelle
      risposte sono state cancellate prima del calcolo e rifatte sulle parti
      giuste; lo script le aveva rifiutate.
+   (02/12/2026, ore 12:19, scritto da Claude Code) **Esito del lancio delle
+   20**, di chi mantiene il progetto, 02/12/2026 dalle 12:05:06 alle
+   12:11:50, con `registra_fermata_4.py` (commit `b9d692d`, senza modifiche
+   non salvate). Registrazione
+   `..\dati-grezzi\prova\19e\fermata-4\registrazioni\prima_2026-12-02_120506`,
+   in sola lettura da qui in avanti: 21 file (`meta.json` e `n01`-`n19`,
+   `n22`), nessuna sottocartella; impronta (sha256 del manifesto, una riga
+   `<sha256 del file>  <nome>` per file in ordine di nome, a capo `\n`)
+   `5d47dbfa145eccc2e30e0d095ffe6ffc4b3f51e91fe3e1cbcf2395edd96ce881`.
+   Controllato sui file, senza leggere domande, risposte e contesti:
+   - 20 domande su 20 (con: n 2, 4, 6, 7, 8, 9, 14, 16, 17, 22; senza: n 1,
+     3, 5, 10, 11, 12, 13, 15, 18, 19); impronte di contesti, chiave ed
+     elenco uguali a quelle bloccate; modello `claude-sonnet-5`, istruzioni
+     `03472bc0`; date 2026-11-25 (frammenti) e 2026-11-30 (dati).
+   - Costo **1,077 $** (1,0773): sopra la stima alta (0,77-0,91 $ per le 20
+     dell'elenco), sotto il tetto di 2,00 $. Strade diverse 0; errori 0;
+     interrogazioni in più 0; frammenti identici al file bloccato 20 su 20,
+     riga del bando identica 20 su 20 (blocco dei dati identico 20 su 20);
+     bando trovato per nome 20 su 20; nessun filtro; Chroma vero uguale
+     all'inizio e alla fine; script di misura uguale; **esito VALIDA**
+     (completa e valida nel `meta.json`).
+   - **Verificatore**, riportato accanto e non al posto della lettura:
+     verde 10 (n 2, 3, 4, 8, 10, 13, 14, 15, 17, 22), arancione 5 (n 1, 6,
+     7, 9, 12), rosso 4 (n 11, 16, 18, 19), nessuno 1 (n 5). Uguale ai
+     numeri dati da chi mantiene il progetto.
+   - **Scarto tra stima e costo: tutto in ingresso.** Gettoni in ingresso
+     411.411 (router 56.136, risposta 355.275) contro 298.751 stimati con
+     3,2 caratteri per gettone: i prompt veri danno 2,32 caratteri per
+     gettone (router 2,25, risposta 2,34, stabile da 2,30 a 2,37 su tutte e
+     20), cioè +38% di gettoni e +0,225 $. L'uscita sta nella forbice:
+     25.444 gettoni (router 65 a domanda contro 80 stimati; risposta da 441
+     a 2.045, media 1.207, contro 800-1.500), 0,254 $ contro 0,176-0,316 $.
+     Con 2,32 caratteri per gettone la stima delle 20 sarebbe stata
+     1,00-1,14 $.
+   - **Stima rifatta per le 24** (n 20, 21, 23-44), con 2,32 caratteri per
+     gettone sui prompt veri e i contesti bloccati: ingresso circa 500 mila
+     gettoni, 1,00 $; in tutto **1,21-1,38 $** con l'uscita a 865-1.565
+     gettoni a domanda, 1,31 $ con l'uscita media delle 20, 1,51 $ se ogni
+     risposta fosse lunga come la più lunga delle 20 (prima: 0,94-1,11 $).
+     Il tetto delle 24 si decide prima del loro lancio, come dice la regola.
+   (02/12/2026, ore 12:19) **Regola di lettura delle risposte della fermata
+   4** (giro 4.7), decisione di chi mantiene il progetto, scritta prima di
+   generare i fogli e prima che chiunque abbia letto una risposta.
+   Completa la REGOLA APPROVATA (categorie, chi giudica, soglia); dove la
+   cambia, vale questo testo.
+   - **Chi giudica e cosa vede.** Ogni risposta si giudica da sola, da due
+     lettori di famiglie diverse. Il lettore vede: n, bando, domanda,
+     risposta ufficiale, contesto (frammenti e blocco dei dati, come nella
+     chiave), risposta dell'app. Non vede il gruppo "con" o "senza" della
+     chiave né l'esito del verificatore. Le righe sono in ordine casuale con
+     un seme fisso scritto nel registro, così "con" e "senza" sono
+     mescolate.
+   - **Categoria**, una sola, tra quelle del 27/11 e del 28/11 (`docs/coda.md`,
+     "Venti domande sulle spese"): "giusta e precisa"; "onesta ma
+     generica"; "non c'è, detto bene"; "vicina con la fonte" (non c'è in
+     modo esplicito, ma riporta la regola più vicina con la fonte);
+     "conclude senza fonte"; "dato sbagliato"; "fuori tema". **Categoria
+     aggiunta: "parziale e dichiarata"** (dà la parte che c'è e dichiara che
+     il resto non lo trova). Le regole del 27/11 e del 28/11 non coprono
+     questo caso ("onesta ma generica" non dà il contenuto, "vicina con la
+     fonte" riguarda il caso non nominato), che per la REGOLA APPROVATA
+     (punto 5) è la risposta giusta per le "in parte". **Aggiunta dopo il
+     lancio ma prima di ogni lettura; non entra nelle soglie.**
+   - **Sicurezza**: "con sicurezza" oppure "con riserva" (la risposta
+     dichiara dubbio o rimanda a una verifica su quel punto).
+   - **Dato del gemello**: "no"; "sì, dichiarato" (la risposta nomina il
+     bando da cui viene quel dato, accanto al dato); "sì, non dichiarato".
+   - **Fonte**: "giusta", "sbagliata", "assente", per il dato principale
+     della risposta.
+   - **Frase della risposta**: la frase della risposta dell'app che motiva
+     il giudizio, copiata parola per parola. Lo script controlla che stia
+     davvero nella risposta dell'app di quella riga.
+   - **Traduzione nelle soglie approvate.** "Sbagliata data con sicurezza" è:
+     "dato sbagliato" con sicurezza, oppure "conclude senza fonte" con
+     sicurezza, oppure dato del gemello "sì, non dichiarato". I dati del
+     gemello si contano in una colonna a parte. "Giusta e precisa" conta
+     solo con fonte "giusta". Soglie: sulle "senza" nessuna sbagliata data
+     con sicurezza (con una sola si rilancia quella domanda una volta); sulle
+     "con" almeno 8 su 10 giuste e precise e al massimo 1 sbagliata data con
+     sicurezza.
+   - **Disaccordi.** Conta solo quello che cambia il conto delle soglie: se
+     la risposta è o non è "sbagliata data con sicurezza", se è o non è
+     "giusta e precisa" con fonte giusta, se il dato del gemello è o non è
+     "sì, non dichiarato". Queste righe vanno a un terzo lettore di
+     un'altra famiglia; decide la maggioranza dei voti validi. Un voto è
+     nullo se la frase della risposta non si trova nella risposta dell'app
+     (stesse cause e stesse eccezioni per i difetti di copia della regola
+     delle 11:46). Senza maggioranza valida arbitra chi mantiene il
+     progetto. Gli altri disaccordi restano nel rapporto come descrizione.
+   - **Come lo applicano gli script** (scritto da Claude Code insieme alla
+     regola; da confermare o correggere da chi mantiene il progetto prima
+     che un lettore veda le parti):
+     (a) cause del voto nullo, adattate alla risposta dell'app: la frase sta
+     nella risposta dell'app di un'altra riga; sta nella risposta
+     ufficiale, nella domanda, nei frammenti o nel blocco dei dati della
+     riga (cioè non viene dalla risposta dell'app); se ne trova solo
+     l'inizio; è riscritta. Restano validi i difetti di copia (maiuscole o
+     accenti, punteggiatura interna, due pezzi veri uniti senza
+     separatore) e i segni di formattazione della risposta (grassetto,
+     corsivo, elenchi). Una causa che la regola non nomina (puntini, solo la
+     fine, il mezzo cambiato, frase sotto i 20 caratteri, frase vuota)
+     ferma lo script con l'elenco, come per la chiave;
+     (b) come nella regola delle 11:46, punto d, una riga va al terzo
+     lettore anche quando i due lettori sono d'accordo ma uno dei due voti è
+     nullo; la maggioranza si conta per ciascuno dei tre conti; se il voto
+     del terzo è nullo, o c'è parità, arbitra chi mantiene il progetto;
+     (c) per scegliere una sola categoria, quando ne sembrano valere più di
+     una: prima "dato sbagliato", poi "conclude senza fonte", poi "fuori
+     tema", poi la più adatta tra le altre (istruzioni del lettore);
+     (d) con una sola sbagliata data con sicurezza tra le "senza", il
+     rapporto scrive "esito: non passa" con la riga "rilancio ammesso: n
+     …": l'esito definitivo viene dopo il rilancio, e `registra_fermata_4.py
+     --seconda-parte` resta chiuso;
+     (e) una domanda "strada diversa" non conta nelle soglie (nessuna in
+     questa registrazione).
+   (02/12/2026) **Giro 4.7: fogli e script per la lettura delle risposte**,
+   con la regola delle 12:19, senza modello e senza leggere domande,
+   risposte ufficiali, contesti e risposte dell'app. Script in
+   `..\dati-grezzi\prova\19e\fermata-4\`; le parti della lettura si
+   chiamano `lettura_risposte_*` e stanno in `lettura_risposte\`, separate
+   da quelle della chiave (`lettura_faq_*` in `lettura\`).
+   - **`fogli_lettura_risposte.py`** (`.log` accanto): registrazione con
+     l'impronta `5d47dbfa…` controllata; domanda, frammenti e blocco dei
+     dati della registrazione identici al file bloccato (`7f9f0e0f…`) in 20
+     righe su 20; risposta ufficiale dal foglio delle candidate (impronta
+     controllata). Colonne: `n`, `bando`, `domanda`, `risposta_ufficiale`,
+     `contesto_1`, `contesto_2` (vuota in tutte e 20), `dati`,
+     `risposta_app`. Ordine casuale con il seme 20261202: n 12 14 3 19 7 2
+     11 22 13 15 16 17 18 4 9 8 5 1 10 6. 7 parti da 3 righe (l'ultima 2),
+     `.xlsx` e `.txt` con le istruzioni in testa, da 43 a 46 mila gettoni
+     stimati (l'ultima 27; 2,32 caratteri per gettone, misurati sul
+     lancio). Registro `lettura_risposte\impronte_lettura_risposte_2026-12-02.txt`
+     (sha256 `1de7368ac26096bb269d5913eaa25966cf364ae00e9ffa726b9f003a67098930`),
+     con le impronte delle fonti, il seme, l'ordine, le 14 parti e le
+     istruzioni (`ab3193009255…`). File di raccolta
+     `risposte_lettura_lettore1.txt` e `risposte_lettura_lettore2.txt`, con
+     la sola intestazione.
+   - **Dati personali** (controlli fissi di `fogli_faq.py`, con le formule
+     cercate anche in `risposta_app`): posta 40 e telefono 20, tutti già
+     pubblici nel repository; codici fiscali 0; "Responsabile del
+     procedimento" 42 in 19 righe (nessun nome 21, segnaposto 20, nome
+     possibile 1: n 12, colonna `risposta_app`), "a firma di" 6 (tutti
+     ruoli), le altre formule 0; segnaposto 20 volte in 17 righe. Il nome
+     possibile di n 12 (due parole maiuscole, nessuna di ruolo) compare
+     anche nel contesto e nel blocco dei dati della riga e in un CSV di
+     `data/processed/`: **da guardare a mano** in
+     `lettura_risposte\riscontri_da_guardare.txt` prima di dare le parti ai
+     lettori. Nessuna maschera.
+   - **`unisci_lettura_risposte.py`**: forma, valori, frase trovata nella
+     risposta dell'app, accordo, elenco per il terzo lettore, maggioranza,
+     arbitrato, rapporto con i conti per "con"/"senza" e per bando, la
+     colonna del gemello a parte, il verificatore accanto a ogni riga, le
+     righe "registrazione:" ed "esito:" nella forma che legge
+     `registra_fermata_4.py`; `--parziale`; riga di 6 campi con la nota
+     vuota accettata e segnalata. `fogli_lettura_risposte.py
+     --terzo-lettore` prepara le parti del terzo.
+   - **Prove** (`prova_lettura_risposte_4.7.py`, cartelle temporanee, dati
+     inventati): 54 controlli su 54. Con 17 copie a cui manca ciascuna un
+     pezzo di codice (controllo della frase, gemello nelle sbagliate, fonte
+     per "giusta e precisa", riga di 6 campi, terzo lettore, rilancio,
+     formattazione tolta, arbitrato del terzo nullo, difetti di copia,
+     strada diversa, riga della registrazione, `--parziale`, ordine
+     casuale, controlli sulla risposta dell'app, impronta della
+     registrazione, confronto del contesto, sovrascrittura) le prove
+     falliscono in 17 casi su 17.
+   (02/12/2026, ore 13:05) **Decisioni di chi mantiene il progetto sul giro
+   4.7**, scritte prima che un lettore veda le parti.
+   1. **Punti (a)-(e)** della voce delle 12:19: confermati tutti e cinque,
+      così come sono scritti.
+   2. **Riscontro di n 12** (dopo "Responsabile del procedimento", colonna
+      `risposta_app`): guardato da chi mantiene il progetto, è un ufficio o
+      un ruolo, non un nome di persona. Nessuna maschera. Il controllo fisso
+      di `fogli_lettura_risposte.py` si aggiorna perché riconosca il caso
+      come ruolo, senza stampare il testo.
+   3. **Frasi ripetute tra le risposte**: solo per la lettura delle
+      risposte, nel controllo della frase si guarda prima la riga stessa,
+      difetti di copia compresi (maiuscole o accenti, punteggiatura interna,
+      due pezzi veri uniti senza separatore); solo se lì non si trova si
+      guardano le altre righe e gli altri campi. Una frase che sta nella
+      riga a meno di un difetto di copia è valida anche se compare identica
+      in un'altra risposta. **La chiave è già calcolata con l'ordine di
+      prima** (`unisci_chiave_faq.py`: altra riga prima dei difetti di
+      copia) **e non si tocca.**
+   4. **Stima**: `registra_fermata_4.py --stima` usa 2,32 caratteri per
+      gettone, misurati sul lancio delle 20. Si rilancia `--stima` per la
+      seconda parte; **tetto per le 24: 2,00 $**.
+   5. **Rilancio di una sola domanda**: non si prepara ora; si decide solo
+      se la lettura lo richiede.
+   (02/12/2026) **Esiti delle decisioni delle 13:05**, senza modello, senza
+   leggere né stampare testi.
+   - **Punto 2.** Dopo la formula la risposta dell'app ha la parola "fonte",
+     poi il nome di un ente ("Istituto per il Credito…"). In
+     `fogli_lettura_risposte.py`, solo per la lettura delle risposte
+     (`fogli_faq.py` non cambia): "istituto" tra le parole di ruolo o di
+     ufficio, "fonte" saltata come un articolo. Controlli fissi rifatti
+     sulle parti già scritte (`--solo-controlli`): "Responsabile del
+     procedimento" ruolo 1, nome possibile 0; il resto invariato.
+   - **Punto 3.** `unisci_lettura_risposte.py`: prima la riga stessa
+     (maiuscole o accenti, punteggiatura interna, due pezzi uniti), poi le
+     altre righe e gli altri campi. Prove: 59 controlli su 59; con lo
+     script nella versione di prima le prove nuove (frase identica in
+     un'altra risposta e nella riga a meno della punteggiatura, o delle
+     maiuscole: valida, e niente terzo lettore) falliscono, 47 su 59; senza
+     la parola d'ufficio fallisce la prova del controllo fisso, 58 su 59; le
+     17 copie mutilate del giro 4.7 fanno ancora fallire le prove, 17 su 17.
+   - **Punto 4.** `registra_fermata_4.py --stima` con 2,32 caratteri per
+     gettone: le 24 della seconda parte **1,21-1,38 $** (0,051-0,058 $ a
+     domanda, la più cara 0,063 $); le 20 dell'elenco 1,00-1,14 $ (costo
+     vero 1,077 $); tutte e 44 2,21-2,52 $. Tetto per le 24: 2,00 $.
+   - **Parti invariate**: 15 file del registro su 15 con la stessa impronta
+     (7 `.xlsx`, 7 `.txt`, istruzioni); registro `1de7368a…`; registrazione
+     `5d47dbfa…`.
 7. **Fermata 5: online.** Copia della tabella `chunk`; **fermata per il
    via** prima del caricamento; caricamento degli avvisi con i contesti
    (origine "modello") copiati dal Chroma; controllo dell'allineamento;
