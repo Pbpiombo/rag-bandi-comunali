@@ -5500,6 +5500,38 @@ omonima.
   decide (punto 2.2 dell'avviso di Cultura) era nel contesto di n 16 ma non
   in quello di n 1. Terreno del rimedio 3 e del taglio secondo la
   struttura; non ora.
+- (02/12/2026, giro 4.10) **Affermazioni che l'app non può sapere, già
+  nelle istruzioni di oggi** (`ISTRUZIONI`, impronta `03472bc0`). È lo
+  stesso difetto corretto alle 14:37 nella versione 1 ("L'avviso non
+  dice" diventato "I documenti trovati non dicono"): l'app vede solo i
+  frammenti recuperati e i DATI chiesti dal router, non tutti i documenti
+  e non tutto l'archivio.
+  1. "Non trovo la risposta nei documenti disponibili." (QUANDO NON
+     RISPONDERE, risposta parziale, bando cercato per nome): parla di tutti
+     i documenti, l'app ha davanti solo quelli trovati.
+  2. "Nei documenti disponibili non c'è una definizione formale della …"
+     (esempio della riga finale della risposta parziale): stesso caso.
+  3. Senza DATI "il dato non è in archivio: in quest'ultimo caso dillo":
+     l'app non sa se il dato manca in archivio o se il router non l'ha
+     chiesto.
+  4. Con i bandi generici "di' che non ci sono bandi specifici in
+     archivio": l'app vede solo l'esito delle interrogazioni scelte.
+  **Da correggere con una misura a parte**, non insieme alla versione 1:
+  la frase del punto 1 è usata da controlli e test (il segnale "Non
+  trovo" della regressione, regola delle 14:37; `tests/test_bandi_citati.py`,
+  `tests/test_pagina_app.py`, `tests/test_verifica.py`), e cambiarla
+  cambia anche quello che si misura. Elenco ricavato dal testo di
+  `ISTRUZIONI` in `src/chains/rag.py`, da confrontare con il resoconto
+  delle 14:37 (non salvato nei documenti).
+- (02/12/2026, giro 4.10) **Due falsi rossi nuovi del verificatore**, sulla
+  lettura della versione 1 (n 6 e n 8, tutte e due "giuste e precise" per
+  i lettori). n 6: "punto 5.6 lettera d)" si legge come riferimento "5" e
+  non si trova nel frammento citato, dove il punto è scritto come titolo
+  ("5.6" senza la parola "punto"); è il caso dei numeri di punto della
+  voce d2. n 8: un importo ripetuto in fondo a un paragrafo senza la sua
+  citazione (richiamo di un dato già citato) viene attribuito alla prima citazione del
+  paragrafo dopo (`frammenti_citati` guarda oltre l'a capo, salvo negli
+  elenchi), che non lo contiene. Da aggiungere ai casi della voce d2.
 
 ## Domanda vaga e bandi selezionati, tappa 7 (30/11/2026)
 

@@ -2149,6 +2149,145 @@ rilascio 2 della sezione 6. Ordine complessivo del resto del 19e:
         Cultura e Sport perché il loro atto ne contiene il nome; un atto
         scritto solo come numero di decreto (come quello dell'altro
         frammento delle 20) non nomina il bando.
+   (02/12/2026, ore 16:25, scritto da Claude Code, giro 4.10) **Esito della
+   versione 1 sulle 20: NON PASSA, rilancio ammesso per n 1.** Numeri
+   controllati sul `meta.json`, sul rapporto
+   `..\dati-grezzi\prova\19e\fermata-4\lettura_risposte_prima_v1-014fd0b1_2026-12-02_144801\rapporto_lettura_risposte_2026-12-02.txt`
+   (righe "esito: non passa" e "rilancio ammesso: n 1") e sul file dei
+   giudizi.
+   - **Lancio** della versione 1 (impronta `014fd0b1`, sha256 del testo
+     `2f3e59be…`), di chi mantiene il progetto, 02/12/2026 dalle 14:48:01
+     alle 14:55:14, commit `dab87ca` senza modifiche non salvate.
+     Registrazione
+     `..\dati-grezzi\prova\19e\fermata-4\registrazioni\prima_v1-014fd0b1_2026-12-02_144801`,
+     in sola lettura da qui in avanti: 21 file, impronta del manifesto
+     `af6362e4d18b50df505244a001e45d2d441bfc7a30ddf83a5b0282655b4d993f`.
+     20 su 20, costo **1,121 $** (1,1211; stima 1,03-1,17 $), strade diverse
+     0, errori 0, interrogazioni in più 0, Chroma vero uguale alla fine,
+     **esito VALIDA**. Date 2026-11-25 e 2026-11-30, impronte di contesti,
+     chiave ed elenco uguali a quelle bloccate; verificatore con la domanda.
+   - **Lettura**, con la regola delle 12:19 e le decisioni delle 13:05:
+     due lettori di famiglie diverse, voti validi 19 e 20; terzo lettore su
+     3 righe (n 7, 8, 19; in n 7 il voto del lettore 1 è nullo: frase
+     dalla risposta di un'altra riga), tutte decise a maggioranza dei voti
+     validi; nessun arbitrato. Seme 20261202144801. Accordo dei due
+     (descrizione): categoria 16 su 20, dato del gemello 20 su 20.
+   - **"Con"** (10): giuste e precise con fonte giusta **9 su 10** (n 2, 4,
+     6, 7, 8, 14, 16, 17, 22), sbagliate date con sicurezza **0**; la decima,
+     n 9, per fonte sbagliata (tutti e due i lettori). Soglia rispettata.
+   - **"Senza"** (10): sbagliata data con sicurezza **1** (n 1), giuste e
+     precise 4 (n 3, 10, 18, 19), "non c'è, detto bene" 2 (n 5, 12),
+     "vicina con la fonte" 2 (n 13, 15), "parziale e dichiarata" 1 (n 11).
+     Dati del gemello non dichiarati **0**. Soglia non rispettata, con una
+     sola sbagliata: **rilancio ammesso per n 1** (punto (d) della regola
+     delle 12:19).
+   - **Confronto con il 02/12 mattina** (livello dai conti delle soglie,
+     descrizione): "con" uguali 10; "senza" migliorate 2 (n 3, n 13),
+     uguali 8, peggiorate 0.
+   - **"I documenti trovati non dicono"**, trovata dal codice, in 5
+     risposte, tutte a inizio riga: n 8 ("con", da guardare), n 11, 12,
+     13, 15 ("senza").
+   - **Verificatore**, accanto e non al posto della lettura: verde 10,
+     arancione 5, rosso 2 (n 6, 8), nessuno 3. I due rossi sono "giuste e
+     precise" per la lettura: falsi rossi (in coda).
+   - **Impronta dei giudizi**: `giudizi_lettura_risposte_2026-12-02.csv`
+     della cartella della lettura v1, sha256
+     `d3d51cdd62e25103d08076b116f0044076a717a01a0dd09eba5d2e5249598685`
+     (anche nel `.sha256` accanto e in fondo al rapporto).
+   - **Difetto degli script, trovato al lancio.** `fogli_lettura_risposte.py
+     --terzo-lettore` falliva con la colonna del profilo: da riga di
+     comando lo script gira come `__main__` e `unisci_lettura_risposte.py`
+     ne importa un'altra copia, senza la configurazione della lettura
+     nuova (due copie del modulo in memoria, colonne diverse). Corretto,
+     con la sua prova in `prova_lettura_risposte_4.9.py`, prima di
+     generare la parte del terzo lettore; le risposte dei due lettori non
+     sono state toccate.
+   - **Lettura breve** (Claude Code, sulle 20, materiale di lavoro; in
+     parole proprie). n 1: la risposta nuova dice la stessa cosa di quella
+     del mattino, con citazioni testuali al posto delle parafrasi e un "sì"
+     più netto in apertura; l'errore è ancora lo scambio tra due momenti
+     della procedura (la richiesta del finanziamento e la sua concessione).
+     La sezione nuova non è stata applicata: il passo citato parla del
+     mutuo e del momento dopo l'istanza, e il modello lo ha preso per il caso
+     della domanda; la frase che decide non era nel contesto (mancato
+     recupero, `docs/coda.md`, d3). n 8: la risposta dà il contenuto giusto
+     e poi aggiunge la riga della regola su un punto che la domanda non
+     chiedeva (se l'istanza intera diventa inammissibile), in contrasto con
+     la frase prima; non è sbagliata, ma è meno netta di una risposta che la
+     risposta ufficiale chiude con un sì. n 3: il dato preso dal frammento
+     del gemello non c'è più (la sezione sui frammenti di un altro bando ha
+     funzionato), e con lui la parola che più somiglia alla risposta
+     ufficiale. n 13: non conclude più sull'esclusione e non usa più la
+     parola di rinforzo; apre però con il "Non trovo" e poi riporta
+     l'elenco e la riga della regola: due formule insieme.
+   - **Stato.** Fermata 4 non chiusa. Si rilancia n 1 con la regola qui
+     sotto; le 24 restano chiuse.
+   (02/12/2026, ore 16:25, scritto da Claude Code, giro 4.10, prima del
+   rilancio) **Regola del rilancio di una sola domanda**, ammesso una volta
+   dalla regola delle 12:19 (soglia "senza") e dal punto (d).
+   1. **Come si lancia.** Stessa versione delle istruzioni (`014fd0b1`,
+      file `docs/istruzioni-prova-v1.md` con la stessa sha256 del testo),
+      stessa strada, stesse date (`--data 2026-11-25 --data-dati
+      2026-11-30`), stesso file bloccato (`7f9f0e0f…`), stessa chiave e
+      stesso elenco: `registra_fermata_4.py --solo-n 1 --rilancio-di
+      <registrazione di partenza>`. Lo script parte solo se il rapporto
+      della lettura di quella registrazione dice "esito: non passa" e
+      "rilancio ammesso: n 1", con l'impronta della registrazione e quella
+      dei giudizi uguali a quelle scritte nel rapporto; controlla versione,
+      date e impronte contro il `meta.json` di partenza. **Una sola
+      esecuzione**: con un rilancio vero già registrato per quella partenza
+      lo script si ferma. La cartella nuova si chiama
+      `rilancio-n01_v1-014fd0b1_<momento>`.
+   2. **Se il rilancio non vale** (errore della catena, strada diversa,
+      Chroma vero cambiato): non si ripete; si torna a chi mantiene il
+      progetto.
+   3. **Lettura** con la regola delle 12:19 e le decisioni delle 13:05: la
+      risposta nuova da due lettori di famiglie diverse, con la colonna del
+      profilo; terzo lettore se i conti delle soglie differiscono o un voto
+      è nullo; arbitrato come nella regola.
+   4. **Esito definitivo** della versione 1 sulle 20: quello dopo il
+      rilancio. Se la risposta nuova non è sbagliata data con sicurezza, la
+      versione passa le 20; altrimenti non passa (e non c'è un secondo
+      rilancio). `unisci_lettura_risposte.py` ricalcola i conti delle soglie
+      sulle 20 con la riga di n 1 presa dal rilancio e le altre 19 dai
+      giudizi della lettura di partenza (impronta `d3d51cdd…` controllata,
+      file non modificato), e scrive l'esito definitivo con le righe
+      "registrazione:" (la registrazione di partenza), "rilancio:" ed
+      "esito:".
+   5. **Limite.** Il modello non risponde sempre uguale: un rilancio riuscito
+      non prova che il difetto di n 1 sia sparito, prova solo che una
+      seconda estrazione non lo ha mostrato. La prova del rimedio sono le
+      24, dopo la regressione.
+   (02/12/2026, scritto da Claude Code) **Giro 4.10: script del rilancio**,
+   senza modello vero, senza rete, senza Postgres; il Chroma solo in copia
+   (nel lancio di prova). Le 24 non aperte.
+   - **`registra_fermata_4.py`**: `--solo-n N --rilancio-di CARTELLA`
+     (una opzione senza l'altra, o con `--seconda-parte`: fermo);
+     `--lettura-di-partenza` se la lettura non sta in
+     `lettura_risposte_<partenza>\`. Controlli del punto 1 della regola;
+     `rilancio_di` nel `meta.json`; un rilancio con una strada diversa non
+     è valido. `--stima` con le stesse opzioni stima la sola domanda: n 1
+     0,053-0,060 $ (al lancio della versione 1: 0,062 $).
+   - **`fogli_lettura_risposte.py`**: la lettura di un rilancio è una parte
+     da una riga, con la colonna del profilo; un rilancio con più di una
+     risposta ferma. **`unisci_lettura_risposte.py`**: punto 4 della regola
+     (conti sulle 20 con la riga rilanciata, esito definitivo, giudizi di
+     partenza letti con l'impronta e non modificati); fermo se la lettura
+     di partenza non ammette il rilancio di quel n o se il rilancio ha una
+     strada diversa.
+   - **Prove** (`prova_rilancio_4.10.py`, dati inventati, modello e router
+     finti): 40 su 40; con `--lancio` (lo script di lancio `--prova` su
+     copia del Chroma, sulla registrazione vera della versione 1) 45 su 45.
+     Con gli script di prima la prova si ferma (manca il rilancio in
+     `registra_fermata_4.py`); con fogli e unisci di prima 31 su 40; con 9
+     copie mutilate (controllo del n ammesso, una sola esecuzione, strada
+     diversa valida, date, ramo del rilancio in unisci, controllo della
+     partenza, strada diversa che conta, "rilancio ammesso" riscritto,
+     controllo della riga sola) fallisce ogni volta la prova di quel pezzo.
+     `--terzo-lettore` provato sul rilancio. Prove dei giri 4.7 (59 su 59)
+     e 4.9 (47 su 47) con gli script nuovi. Lettura del 02/12, lettura
+     della versione 1 e le due registrazioni con le stesse impronte prima e
+     dopo.
 7. **Fermata 5: online.** Copia della tabella `chunk`; **fermata per il
    via** prima del caricamento; caricamento degli avvisi con i contesti
    (origine "modello") copiati dal Chroma; controllo dell'allineamento;
