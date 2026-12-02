@@ -1860,6 +1860,295 @@ rilascio 2 della sezione 6. Ordine complessivo del resto del 19e:
      Analisi delle risposte sbagliate e proposta dei rimedi (giro 4.8):
      riportate a chi mantiene il progetto; niente costruito, niente
      scelto.
+   (02/12/2026, ore 14:12, scritto da Claude Code, giro 4.9) **Decisione
+   sul rimedio**, di chi mantiene il progetto, presa sull'analisi del giro
+   4.8 e prima di ogni lancio con istruzioni diverse da quelle dell'app.
+   - **Decisione.** Il rimedio è la modifica di `ISTRUZIONI` secondo il
+     requisito del 28/11/2026 (`docs/coda.md`, "Venti domande sulle spese":
+     davanti a un caso che l'avviso non nomina, l'app si avvicina con le
+     citazioni e mai con le conclusioni), cioè la strada b del giro 4.8.
+   - **Si scosta dal ripiego scritto prima** (PROPOSTA del 30/11, "Ripiego,
+     se non passa", e REGOLA APPROVATA, punto 4: rimedio 2, segnale dal voto
+     del riordinatore, forme a e b). Motivi, dall'analisi del giro 4.8:
+     (1) in n 1 e n 13 i frammenti erano in tema (bando giusto, regole
+     vicine al punto chiesto): un segnale di scarsa fiducia del riordinatore
+     non sarebbe scattato (ipotesi: il voto non è nelle registrazioni);
+     (2) un avviso scritto dal codice (forma a) non cambia il testo della
+     risposta, che resta con la conclusione; (3) i tre errori (n 1, 3, 13)
+     sono domande sì/no in cui manca il punto che decide: il difetto sta
+     nel modo di rispondere, ed è lì che agisce la modifica di `ISTRUZIONI`.
+   - **La tappa 7 resta** il rimedio per i dati del gemello (n 3), come
+     nella REGOLA APPROVATA, punto 4.
+   - **In coda** (`docs/coda.md`, "Fermata 4 del 19e, esito", 02/12/2026):
+     la soluzione strutturale (dopo la b, obbligata se le 24 non passano),
+     il segnale S2 nel verificatore, i falsi rossi del verificatore (d2), la
+     divisione di "in parte" per il passo 25 (d4), il mancato recupero di
+     n 1 (d3).
+   (02/12/2026, ore 14:12, scritto da Claude Code, giro 4.9) **Regola di
+   misura del rimedio**, decisione di chi mantiene il progetto sulla
+   proposta del giro 4.8, scritta prima di ogni lancio. Completa la REGOLA
+   APPROVATA e la regola di lettura delle 12:19; dove le cambia, vale
+   questo testo.
+   1. **Sulle 20** (materiale di lavoro, già lette): al più 2 versioni delle
+      istruzioni, una alla volta; la seconda solo se la prima non passa.
+      Stessa strada, stesse date (`--data 2026-11-25 --data-dati
+      2026-11-30`), stesso file bloccato (`7f9f0e0f…`), stessa chiave e
+      stesso elenco, lancio con `registra_fermata_4.py --istruzioni <file
+      della versione>`. Lettura con la regola delle 12:19: due lettori di
+      famiglie diverse, terzo lettore sui disaccordi che contano, fogli con
+      la colonna del profilo dell'ente (decisione di questo giro), ordine
+      casuale con un seme nuovo (le cifre del momento d'inizio della
+      registrazione). Si passa alla regressione solo se la versione rispetta
+      le soglie approvate su "con" e "senza". Se nessuna delle due versioni
+      le rispetta, ci si ferma e si torna a chi mantiene il progetto.
+      **Passare sulle 20 è necessario ma non prova niente**: le 20 sono
+      note a chi ha scritto la versione.
+   2. **Da riportare sulle 20, oltre alle soglie**: quante risposte
+      contengono la riga "I documenti trovati non dicono" (trovata dal
+      codice, a inizio riga o in mezzo), su quali n, e se sono domande in cui
+      la chiave dice "con". Un "con" che diventa "I documenti trovati non
+      dicono" è il rischio da guardare. (Formula aggiornata alle 14:37: era
+      "L'avviso non dice".) Accanto, il confronto riga per riga con i giudizi del 02/12
+      (migliorata, uguale, peggiorata, dai conti delle soglie), come
+      descrizione.
+   3. **Regressione contro la baseline, alleggerita**
+      (`docs/piano-insieme-prova.md`): confronto appaiato sulle 55, vecchie
+      e nuove istruzioni, stesso archivio, stessa data. Il codice controlla
+      attese e vietate su tutte e 110 le risposte e trova le risposte in cui
+      la regola nuova è scattata (la riga "I documenti trovati non dicono";
+      formula aggiornata alle 14:37, era "L'avviso non dice"). I lettori
+      leggono solo: quelle; le coppie in cui l'esito di attese o vietate
+      cambia; un campione casuale di 10 coppie a seme fisso, scritto prima
+      del lancio. Soglia: nessun "dato sbagliato" e nessun "conclude senza
+      fonte" nuovo; al massimo 2 risposte giuste che diventano "I documenti
+      trovati non dicono", "Non trovo" o generiche; attese e vietate non peggiorano. Lo
+      strumento (le 55 con le istruzioni di prova, senza toccare `src/`) si
+      prepara in un giro a parte, prima del lancio. Costo stimato nel giro
+      4.8: circa 7-8 $.
+      **Buco, scritto da Claude Code (proposta, da decidere prima della
+      regressione).** Le risposte che cambiano senza la riga "I documenti
+      trovati non dicono" e senza cambiare attese o vietate le legge solo il campione: 10
+      coppie su 55, circa una su cinque. Proprio i cambi che la soglia
+      conta possono avvenire così: una risposta giusta che diventa "Non
+      trovo" o generica (la versione rende il modello più prudente, senza
+      obbligarlo a scrivere la riga), un dato sbagliato o una conclusione
+      nuova dovuti alle altre aggiunte (la sezione sui frammenti di un altro
+      bando, la regola sulle parole di rinforzo), e attese e vietate
+      guardano i bandi citati, non il contenuto. Una soglia "nessuno nuovo"
+      su righe non lette passa perché non si guarda. Rimedio proposto,
+      tutto dal codice e senza lettori in più se non scatta: si leggono
+      anche le coppie in cui (a) "Non trovo la risposta" compare in una sola
+      delle due risposte; (b) il livello del verificatore (con la domanda)
+      peggiora; (c) cambia l'insieme delle fonti citate (frammenti ed
+      etichette dei dati); (d) compaiono parole degli esempi della versione
+      (per la v1: elicicoltura, chiocciole, antigrandine). Il campione di 10
+      resta, per i cambi che nessun segnale vede. Inoltre le due serie sono
+      due estrazioni del modello: anche con le istruzioni vecchie una
+      risposta può cambiare rispetto al 16/11, per questo il confronto è
+      appaiato e una coppia si legge sempre per intero (vecchia e nuova).
+      **(02/12/2026, ore 14:25) Aggiunta approvata** da chi mantiene il
+      progetto: oltre alle coppie qui sopra, i lettori leggono anche le
+      coppie in cui il codice vede almeno uno di questi segnali: "Non
+      trovo" in una sola delle due risposte; colore del verificatore (con
+      la domanda) peggiorato; fonti citate cambiate (frammenti ed etichette
+      dei dati); parole degli esempi della versione nella risposta (per la
+      versione 1: elicicoltura, chiocciole, antigrandine). Il campione di
+      10 coppie resta.
+      **(02/12/2026, ore 14:37) Le due frasi nei controlli.** Il segnale
+      "Non trovo" cerca la frase esatta di QUANDO NON RISPONDERE, "Non trovo
+      la risposta nei documenti disponibili."; la riga della regola nuova si
+      cerca come "I documenti trovati non dicono". Nessuna delle due frasi
+      contiene l'altra, e non si usa una ricerca per parti di parola (per
+      esempio "trov"), che le confonderebbe. Provato in
+      `prova_lettura_risposte_4.9.py`: una risposta con il "Non trovo" e con
+      la formula vecchia non conta come riga della regola nuova.
+   4. **Sulle 24, una volta sola**, se la versione passa le 20 e la
+      regressione: stessa chiave, stessa regola di lettura, soglie in
+      proporzione. Sulle 14 "senza" (Sport 13, Cultura 1) nessuna sbagliata
+      data con sicurezza, con un solo rilancio se ce n'è una; sulle 10 "con"
+      (tutte di Sport) almeno 8 giuste e precise e al massimo una sbagliata
+      data con sicurezza. I dati del gemello si contano a parte, per coppia;
+      se le 24 non passano solo per i dati del gemello vale la REGOLA
+      APPROVATA, punto 4 (tappa 7). Tetto 2,00 $ (decisione delle 13:05),
+      con `--stima` rifatta con la versione. `registra_fermata_4.py
+      --seconda-parte` con le istruzioni di prova parte solo se l'esito
+      delle 20 indica una registrazione con le stesse istruzioni e ha le
+      righe "esito: passa" e "regressione: passa".
+   5. **Se le 24 non passano**: il rimedio non è confermato e la fermata 4
+      resta aperta. Le 24 diventano materiale di lavoro e nessuna versione
+      nuova si misura sulle 44; serve un insieme chiuso nuovo (passo 25), e
+      la tappa 5 resta ferma finché non decide chi mantiene il progetto. In
+      più si passa alla soluzione strutturale (`docs/coda.md`, voce del
+      02/12/2026).
+   6. **Le venti domande sulle spese** (non aperte). Il loro "prima" è
+      registrato con le istruzioni `03472bc0`; il "dopo" della fermata 5
+      cambierebbe insieme l'archivio online (gli avvisi) e le istruzioni.
+      **Proposta di Claude Code, da decidere**: tre registrazioni invece di
+      due. (a) Il "prima" del 28/11, com'è. (b) Un "prima con le istruzioni
+      nuove": stesso script (`registra_risposte.py`), stessa data fissata,
+      stesso recupero (Postgres prima del caricamento degli avvisi), con le
+      istruzioni nuove già in `src/`, registrato dopo che la versione è
+      entrata nell'app e prima del caricamento; costo circa 1 $; le
+      risposte non si aprono fino alla fermata 5, come il "prima". (c) Il
+      "dopo" della fermata 5. La regola di chiusura della fermata 5 (nessun
+      dato sbagliato nuovo, nessuna "conclude senza fonte" nuova) si
+      applica a (c) contro (b), dove cambia una cosa sola, l'archivio; (a)
+      contro (b) descrive l'effetto delle istruzioni sulle spese, senza
+      soglia. La lettura resta alla cieca a coppie; con tre serie si leggono
+      due coppie per domanda.
+      **(02/12/2026, ore 14:25) Approvata** da chi mantiene il progetto,
+      con questo momento: il "prima con le istruzioni nuove" si registra
+      solo dopo che una versione ha passato le 20, la regressione e le 24,
+      e prima di caricare gli avvisi; non si apre fino alla fermata 5.
+   (02/12/2026, scritto da Claude Code) **Giro 4.9: versione 1 e script**,
+   senza modello vero, senza rete, senza Postgres; il Chroma solo in copia
+   (nelle prove con `--prova`), impronte del vero uguali al riferimento
+   all'inizio e alla fine. Le 24 non aperte.
+   - **Versione 1** in `docs/istruzioni-prova-v1.md`: il testo intero di
+     `ISTRUZIONI` di oggi più le aggiunte (bozza del giro 4.8 corretta:
+     esempi su un argomento inventato, l'elicicoltura, con nessuna
+     occorrenza nei CSV di `data/processed/`, nei contesti dell'archivio e
+     nelle 20 risposte; parole di rinforzo come regola generale con due
+     esempi inventati), confronto riga per riga in testa. Impronte: oggi
+     `03472bc0` (sha256 del testo `9e00cd74…`), versione 1 `1beb96d9`
+     (sha256 del testo
+     `d36ce7de5a44a2eb7a87eb8f39f5ac2cd49d0b4ad7d2f0a6b062964382e2c3ce`).
+     +330 parole (da 1.984 a 2.314), +1.989 caratteri, circa 857 gettoni in
+     ingresso in più a domanda, circa 0,0017 $; `--stima` per le 20
+     dell'elenco 1,03-1,17 $ (con le istruzioni dell'app 1,00-1,14 $; costo
+     vero del 02/12 1,077 $).
+   - **`registra_fermata_4.py`**: `--istruzioni FILE` sostituisce
+     `ISTRUZIONI` e `MODELLO_PROMPT` sul solo modulo `rag`, dentro lo
+     script, dopo aver controllato la sha256 del testo dichiarata nel file;
+     versione e impronte nel `meta.json` (`istruzioni`) e nel nome della
+     cartella (`prima_v1-1beb96d9_<momento>`); vale anche per `--stima`.
+     Senza l'opzione tutto resta come prima. **Il verificatore dello script
+     ora riceve la domanda, come quello dell'app** (difetto trovato nel giro
+     4.8): i colori della registrazione del 02/12
+     (`prima_2026-12-02_120506`) erano calcolati senza, e restano come
+     registrati.
+   - **Fogli dei lettori** (`fogli_lettura_risposte.py --registrazione
+     <cartella> --impronta <sha256>`): lettura di un'altra registrazione in
+     una cartella sua (`lettura_risposte_<nome della registrazione>\`),
+     colonna fissa `profilo` dopo `risposta_ufficiale` (il profilo
+     dell'ente che il modello riceve, dal campo `profilo` della
+     registrazione), istruzioni per il lettore con il profilo (colonna,
+     contesto, fonte "profilo dell'ente"). Senza l'opzione, colonne e
+     istruzioni del giro 4.7.
+   - **`unisci_lettura_risposte.py --registrazione <cartella> --impronta
+     <sha256>`**: lavora sulla cartella della lettura nuova, rifiuta
+     `lettura_risposte\` del 02/12; nel rapporto il conto delle risposte con
+     "L'avviso non dice" (n, gruppo, i "con" in evidenza) e il confronto riga
+     per riga con i giudizi del 02/12 (impronta `1b74f2d0…` controllata);
+     una frase del lettore copiata dal profilo è un voto nullo.
+   - **Prove.** `prova_lettura_risposte_4.7.py`: 59 su 59, con gli script
+     nuovi. `prova_lettura_risposte_4.9.py` (nuovo): 40 su 40; con gli
+     script di prima si ferma (manca la configurazione della lettura nuova);
+     con tre copie mutilate (verificatore senza la domanda, controllo della
+     riga "regressione: passa" tolto, profilo tolto dalle cause del voto
+     nullo) fallisce la prova di ciascuna. Il verificatore con la domanda,
+     su n 18 del 02/12: rosso senza, verde con, come l'app. I file di
+     `lettura_risposte\` del 02/12 hanno le stesse impronte prima e dopo le
+     prove. `registra_fermata_4.py --prova` senza e con `--istruzioni
+     docs\istruzioni-prova-v1.md`: 20 su 20, strade diverse 0, frammenti
+     identici 20 su 20, valida; nel `meta.json` della seconda la versione v1
+     con le sue impronte.
+   (02/12/2026, ore 14:25, scritto da Claude Code) **Decisioni di chi
+   mantiene il progetto sul giro 4.9**, prima di ogni lancio.
+   1. **I due contrasti della versione 1 si correggono ora.** La versione
+      non è mai stata lanciata: resta "versione 1", con un'impronta nuova.
+      **Il testo è stato corretto prima di ogni lancio**: impronta di prima
+      `1beb96d9` (sha256 del testo `d36ce7de…`), impronta nuova `fc4a4dc0`
+      (sha256 del testo
+      `017d57cf6beb5a6045a978d7955c80e31e33524a7e25a58051978f1695c87b7c`).
+      Le impronte della voce del giro 4.9 qui sopra sono superate; la nota
+      è anche in testa a `docs/istruzioni-prova-v1.md`.
+      a) In CASI CHE I DOCUMENTI NON NOMINANO, dopo il primo capoverso:
+         "Una regola vicina è una regola sulla stessa cosa della domanda: lo
+         stesso bando e lo stesso argomento, ma un soggetto, un momento o
+         una spesa diversi da quelli chiesti. Se i documenti parlano di un
+         argomento diverso, vale QUANDO NON RISPONDERE." Il titolo
+         richiamato è quello vero della sezione di `ISTRUZIONI`.
+      b) Il passo 3 diventa "3. dove verificarlo: la pagina del bando." e
+         l'esempio finisce con "va verificato sulla pagina del bando.".
+         COSA PUÒ FARE L'APP non prescrive una formula per il rimando (ammette
+         "Se vuole un controllo mirato, rifaccia la domanda indicando …"
+         oppure "il rimando alla pagina del bando"); "va verificato sulla
+         pagina del bando" è la formula già usata in BANDI CON LA SCADENZA
+         PASSATA.
+      Lunghezza della versione corretta: +366 parole (da 1.984 a 2.350),
+      +2.204 caratteri, circa 950 gettoni in ingresso in più a domanda,
+      circa 0,0019 $.
+   2. **Regressione alleggerita**: approvata l'aggiunta dei segnali del
+      codice, scritta nella regola al punto 3.
+   3. **Venti domande sulle spese**: approvate le tre registrazioni, con il
+      momento del "prima con le istruzioni nuove" scritto nella regola al
+      punto 6.
+   (02/12/2026, ore 14:37, scritto da Claude Code) **Decisioni di chi
+   mantiene il progetto sui contrasti della versione 1**, prima di ogni
+   lancio. La versione non è mai stata lanciata: resta "versione 1", con
+   un'impronta nuova, `014fd0b1` (sha256 del testo
+   `2f3e59be58f9a7d6adcd4829a1944075a355c2c70b547177534155f3bdf37f2d`);
+   prima `1beb96d9` (13:56) e `fc4a4dc0` (14:25), tutte e due superate. Le
+   tre impronte in ordine sono in testa a `docs/istruzioni-prova-v1.md`.
+   1. **La formula del passo 2.** "L'avviso non dice" può essere falso:
+      nella domanda 1 la frase che decide stava nell'avviso e non è stata
+      recuperata. L'app può parlare solo di quello che ha davanti: la riga
+      del passo 2 comincia con "I documenti trovati non dicono" e nomina il
+      caso preciso della domanda, per ogni tipo di fonte; anche l'esempio.
+      Aggiornati la regola di misura (punti 2 e 3, con la nota sulle due
+      frasi nei controlli), `unisci_lettura_risposte.py` (l'unico script che
+      cerca la formula: lo script di lancio e i fogli non la contengono) e
+      le prove.
+   2. **CHI CHIEDE contro CASI: riga di precedenza in CASI.** CHI CHIEDE
+      oggi: quando la domanda può venire dall'ente o da un soggetto privato
+      del territorio, si risponde per il privato e si aggiunge al più "Se a
+      chiedere è il Comune, questi bandi non lo ammettono: sono riservati a
+      <beneficiari del bando> (fonte: …)". Si appoggia ai DATI: le righe dei
+      bandi (per esempio da `bandi_per_beneficiario`) hanno il campo
+      "beneficiari", da una lista chiusa di tipi (`beneficiari_bando.csv`),
+      con la fonte della riga; un bando senza classificazione è "beneficiari
+      non ancora classificati" e lì vale BENEFICIARI DEI BANDI. Riga scritta
+      in CASI, dopo la definizione di regola vicina: "Quando il campo dei
+      beneficiari di un bando nei DATI elenca i tipi di soggetto ammessi e
+      il tipo di chi chiede non è tra questi, vale CHI CHIEDE: l'esclusione
+      è un dato con la sua fonte, non una deduzione. Questa sezione vale
+      quando la domanda riguarda un soggetto o un caso particolare che i
+      documenti non nominano: lì non scrivere né che è ammesso né che è
+      escluso." Il testo di CHI CHIEDE non serve toccarlo per questa
+      precedenza (vedi i limiti sotto).
+   3. **L'intestazione dei frammenti.** Verifica sui contesti delle 20
+      domande lanciate (registrazione del 02/12; le 24 restano chiuse):
+      l'intestazione mostra ente, tipo, livello, atto, pagina e stato del
+      bando; il titolo del bando (salvo quando manca l'atto),
+      l'identificativo e il nome del file non compaiono. 120 frammenti: 89
+      del bando della domanda, 30 del gemello (in 15 domande su 20), 1 di un
+      altro bando. L'ente è lo stesso per i due gemelli ("Istituto per il
+      Credito Sportivo e Culturale", che contiene tutte e due le parole);
+      il tipo (avviso, proroga) non distingue. **L'atto da solo basta in 30
+      frammenti del gemello su 30**: contiene il nome del proprio bando
+      (maiuscole a parte) e mai quello del bando della domanda; nessun atto
+      è uguale tra i due bandi (due atti per bando: l'avviso e la proroga).
+      FRAMMENTI DI UN ALTRO BANDO si appoggia ora al campo "atto"
+      dell'intestazione, e dice che l'ente non basta.
+   4. **Limiti noti della versione 1**, non corretti ora, da riguardare dopo
+      la lettura delle 20:
+      - BENEFICIARI DEI BANDI contro CASI: per i bandi con un beneficiario
+        generico ("le imprese", "le Pmi") la regola dice di nominarli come
+        possibili; per CASI "un elenco che non nomina il soggetto chiesto"
+        è una regola vicina. Non è scritto quale valga quando l'elenco usa
+        una categoria generica che contiene il soggetto.
+      - ENTE DI RIFERIMENTO, esempio della soglia, che chiude con "quindi
+        rientra nella soglia": il confine tra un confronto di due dati
+        citati e "un riepilogo che dice più delle frasi citate" non è
+        scritto.
+      - "Argomento vicino" resta in "Risposta parziale" ("anche vicino, la
+        risposta resta Non trovo") accanto a "regola vicina": la definizione
+        li distingue, ma i due termini restano simili.
+      - In più, dalla verifica del punto 3: l'atto distingue i gemelli di
+        Cultura e Sport perché il loro atto ne contiene il nome; un atto
+        scritto solo come numero di decreto (come quello dell'altro
+        frammento delle 20) non nomina il bando.
 7. **Fermata 5: online.** Copia della tabella `chunk`; **fermata per il
    via** prima del caricamento; caricamento degli avvisi con i contesti
    (origine "modello") copiati dal Chroma; controllo dell'allineamento;

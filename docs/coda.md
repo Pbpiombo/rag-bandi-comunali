@@ -5464,6 +5464,42 @@ omonima.
   `verifica_risposta`) non riceve la domanda, quello dell'app sì; i fogli
   della lettura delle risposte non hanno il profilo dell'ente che il
   modello riceve. Dettaglio nella voce del giro 4.8.
+- (02/12/2026) Rimedio scelto da chi mantiene il progetto (giro 4.9): la
+  modifica di `ISTRUZIONI` secondo il requisito del 28/11/2026, misurata
+  con la regola del giro 4.9 (`docs/piano-19e.md`, fermata 4). Versione di
+  prova 1 in `docs/istruzioni-prova-v1.md`. Lo script di lancio e i fogli
+  dei lettori sono corretti (verificatore con la domanda, colonna del
+  profilo) solo negli script della fermata 4, fuori dal repository.
+- (02/12/2026) **Soluzione strutturale**, da fare dopo la modifica di
+  `ISTRUZIONI` e **obbligata se le 24 non passano**. Per le domande sì/no
+  il modello indica, nella stessa chiamata, il passo che decide, copiato
+  parola per parola; il codice controlla che stia nel frammento citato e
+  che il frammento sia del bando giusto; se non c'è, il codice toglie il
+  verdetto e lascia le citazioni con "L'avviso non lo dice in modo
+  esplicito". Il modello cita, il codice conclude, come per il repertorio
+  chiuso. Tocca catena, `ISTRUZIONI` e verificatore: regola di misura da
+  scrivere prima.
+- (02/12/2026) **Segnale S2 nel verificatore** (d1 del giro 4.8): una
+  frase della risposta che copia un frammento diverso da quello citato
+  (sequenze di 5 parole). Sulle 20 prendeva n 3 senza falsi allarmi, ma le
+  soglie sono state scelte dopo aver visto le risposte: **va misurato a
+  parte**, con soglie scritte prima e domande nuove.
+- (02/12/2026) **Falsi rossi del verificatore** (d2 del giro 4.8): "n. 42
+  del 2004" contro "42/2004"; i numeri di punto come "5.7" non riconosciuti
+  anche quando stanno nel frammento citato; un dato ripetuto dopo un'altra
+  citazione cercato nella fonte sbagliata. La domanda non passata al
+  verificatore dallo script di lancio è corretta nel giro 4.9, solo nello
+  script; `scripts/diagnostica/prova_insieme.py` (`verifica_risposta`)
+  resta da correggere in un compito a parte.
+- (02/12/2026) **Divisione di "in parte"** per le chiavi del passo 25 (d4
+  del giro 4.8): "manca un dettaglio" (una risposta giusta e precisa è
+  possibile) e "manca il punto che decide" (la risposta giusta è solo
+  parziale e dichiarata). Nella fermata 4 le due situazioni stavano
+  insieme: n 10 e n 18 nella prima, n 1, n 13 e n 19 nella seconda.
+- (02/12/2026) **Mancato recupero di n 1** (d3 del giro 4.8): la frase che
+  decide (punto 2.2 dell'avviso di Cultura) era nel contesto di n 16 ma non
+  in quello di n 1. Terreno del rimedio 3 e del taglio secondo la
+  struttura; non ora.
 
 ## Domanda vaga e bandi selezionati, tappa 7 (30/11/2026)
 
