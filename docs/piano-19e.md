@@ -1319,6 +1319,201 @@ rilascio 2 della sezione 6. Ordine complessivo del resto del 19e:
    CSV di `data/processed/`). `unisci_chiave_faq.py` aggiornato (`dove_sta`
    come descrizione, non arbitrata) e riprovato su fogli finti, sei casi su
    sei. I fogli del giro 4.2 sono in `superati_giro_4.2\`.
+   (02/12/2026) **Giro 4.4: flusso dei lettori alleggerito e script di
+   lancio pronto**, senza modello vero e senza lancio, dallo stesso file
+   bloccato (`7f9f0e0f…`, impronta controllata). Script in
+   `..\dati-grezzi\prova\19e\fermata-4\`; le versioni del giro 4.3 e la
+   sua cartella `lettura\` sono in `superati_giro_4.3\`.
+   - **Parola del gemello nella riga `[D1.1]`** (controllo rimasto dal giro
+     4.3). Nel blocco di Cultura "Sport" con la maiuscola compare due volte,
+     tutte e due nella parola "Sportivo" del nome dell'ente che pubblica il
+     bando: una nel primo campo della riga (`«titolo» (ente)`), una nel campo
+     `fonte`. Senza distinguere le maiuscole se ne aggiungono cinque, tutte
+     di parole che non nominano il bando gemello: "sportello" (due, nel
+     secondo campo e in `nota`), e il dominio dell'ente nel campo `url` e
+     nei due indirizzi del campo `contatti`. Nel blocco di Sport "Cultura"
+     compare due volte, nella parola "Culturale" del nome dell'ente, nel
+     primo campo e nel campo `fonte`. Nessuna occorrenza è un dato del
+     gemello.
+   - **Controlli fissi sui dati personali** (`fogli_faq.py`, ogni volta che
+     scrive le parti, o da soli con `--solo-controlli`), con i dintorni in
+     `lettura\riscontri_da_guardare.txt`, non stampati: (1) contatti,
+     separati tra "già pubblici nel repository" (stesso indirizzo, o stesso
+     numero a meno dei separatori, in un CSV di `data/processed/`) e gli
+     altri; (2) formule che accompagnano un nome (Dott., Dott.ssa, Ing.,
+     Avv., Arch., "Responsabile del procedimento", "RUP è", "firmato da",
+     "Il Direttore", "Il Dirigente", "Presidente", "a firma di") nelle
+     colonne `contesto_1`, `contesto_2` e `dati`, con l'indicazione
+     meccanica di cosa segue nei 60 caratteri dopo (segnaposto, due parole
+     maiuscole di seguito, niente); (3) il segnaposto "[nome omesso]",
+     messo da `togli_contatti` (`src/ingestion/avvisi.py`) quando l'avviso
+     entra nel Chroma. Esito sulle parti del giro 4.4: posta 100, tutte già
+     pubbliche; telefono 62, di cui 50 già pubblici e 12 no, tutti e 12
+     subito dopo un'etichetta di codice d'impresa (CF, PI…), in `contesto_1`
+     delle righe 27, 30, 33, 34, 35, 40 (due ciascuna); codici fiscali 0.
+     Formule: "Responsabile del procedimento" 108 in 41 righe (57 seguite
+     dal segnaposto, 51 da nessun nome), "RUP è" 6 in 6 righe (tutte
+     seguite dal segnaposto), "a firma di" 22 in 21 righe (tutte seguite da
+     due parole maiuscole: **da guardare a mano** prima di dare le parti ai
+     lettori), le altre 0. Segnaposto: 57 volte in 34 righe, tutte in
+     `contesto_1`.
+   - **Flusso dei lettori**, decisione di chi mantiene il progetto: il
+     lettore riceve le stesse 15 parti (colonne fisse invariate: ricompongono
+     il file bloccato in 44 righe su 44; le colonne da compilare non ci sono
+     più) e risponde in chat con un blocco di testo, una riga per domanda,
+     campi separati da " | ": `n | risposta_nel_contesto | dove_sta |
+     trappola_del_gemello | oggetto_o_schema | dove | note`. In "dove" la
+     frase copiata parola per parola, su una riga, senza "|", più frasi
+     separate da " // "; esempio inventato nelle istruzioni (n 98 e 99).
+     Regole di giudizio invariate. Chi mantiene il progetto incolla ogni
+     risposta in fondo a `lettura\risposte_lettore1.txt` o
+     `lettura\risposte_lettore2.txt`. `unisci_chiave_faq.py` legge i due
+     file: ogni `n` da 1 a 44 una volta sola per lettore (dice quali
+     mancano, quali sono doppi), valori ammessi; poi accordo, righe da
+     arbitrare, chiave con impronta, come prima.
+   - **Controllo delle frasi**: per ogni riga con "sì" o "in parte" ogni
+     frase di "dove" deve trovarsi nel contesto (campo `contesto` del file
+     bloccato) o nel blocco dei dati (campo `dati`) della riga, a meno di
+     spazi, a capo, barre verticali, virgolette e apostrofi diversi; una
+     frase sotto i 20 caratteri non conta come trovata. Per lettore: quante
+     righe con tutte le frasi trovate e quante no, con gli `n`; se
+     `dove_sta` torna con il posto in cui le frasi sono state trovate. Una
+     frase non trovata non ferma lo script: la riga va nel rapporto e tra
+     quelle da arbitrare (motivo "frase non trovata"), anche con i due
+     lettori d'accordo. Provato con risposte finte: riga mancante, riga
+     doppia, valore non ammesso (fermo con l'elenco dei tre problemi), frase
+     inventata (non trovata, da arbitrare), frase giusta con spazi e
+     virgolette diversi (trovata), `dove_sta` sbagliato (segnalato),
+     riquadro di codice e righe a tabella (tollerati), concordato, chiave,
+     niente sovrascritture: 27 controlli su 27.
+   - **Date del file bloccato** (trovato in questo giro): `contesti_faq.py`
+     fissava solo `rag.data_di_oggi` (lo stato del bando nelle intestazioni
+     dei frammenti, al 25/11), non `data_fissata`; le interrogazioni hanno
+     usato il giorno vero del calcolo, il 30/11. Il blocco dei dati di
+     Cultura è lo stesso a ogni data; quello di Sport no: ricalcolato al
+     25/11 differisce da quello bloccato (un carattere in più, dal carattere
+     263, nella parte che dipende dalla data), al 30/11 è identico. La
+     regola diceva "data fissata al 25/11/2026": il file bloccato la
+     rispetta per i frammenti e non per il blocco dei dati. Lo script di
+     lancio tiene le due date separate (`--data` per i frammenti,
+     `--data-dati` per interrogazioni e router); **proposta, da decidere
+     prima del lancio**: `--data 2026-11-25 --data-dati 2026-11-30`, cioè
+     le condizioni del file su cui i lettori fanno la chiave. Con la sola
+     data del 25/11 le 24 righe di Sport sarebbero "strada diversa" e la
+     misura non varrebbe.
+   - **Strada diversa**, definizione scritta prima del lancio: una domanda
+     è "strada diversa" se vale almeno una di queste: (1) il router dice di
+     non cercare nei documenti; (2) scatta il filtro per bando, o la
+     ricerca non è quella generale; (3) i frammenti passati al modello non
+     sono identici a quelli bloccati (stessi blocchi, stessi numeri dei
+     frammenti, stesso ordine, stesso testo del contesto); (4) il blocco
+     dei dati passato al modello non è identico a quello bloccato (anche
+     solo per un'interrogazione in più o in meno, o un parametro che porta
+     a un altro bando). Si riporta e non conta; con più di 2 la misura non
+     vale, e lo script si ferma alla terza. Un errore della catena non è
+     "strada diversa": si riporta a parte e la parte non è completa finché
+     non si rilancia.
+   - **Script di lancio** `registra_fermata_4.py`, sul modello di
+     `registra_risposte.py`: chiave ed elenco solo con le impronte date
+     (`--impronta CHIAVE ELENCO`), elenco ricontrollato sulla chiave; le 20
+     senza opzioni, le 24 con `--seconda-parte`, solo se
+     `esito_20_faq_2026-11-25.txt` dice "esito: passa" e indica la
+     registrazione completa e valida delle 20; catena dell'app con
+     ISTRUZIONI, router (una chiamata) e verificatore veri, interruttori
+     sul solo modulo `rag`, Chroma in copia con le impronte del vero
+     all'inizio e alla fine, `comune.sqlite` in copia; per domanda
+     risposta, contesto e dati passati al modello, decisione del router,
+     bando per nome, filtro, strada, verificatore, gettoni, costo, momento,
+     confronto con il file bloccato; tetto in dollari prima di ogni
+     domanda; rifiuta modifiche non salvate nel repository.
+   - **Prove con `--prova`** (modello e router finti, nessuna rete; chiave
+     ed elenco finti del controllo di `unisci_chiave_faq.py`; il router
+     finto chiede `dettaglio_bando` con il titolo, come quello dei
+     contesti). Con `--data 2026-11-25 --data-dati 2026-11-30`: le 20, poi
+     le 24 con `--seconda-parte`, tutte e 44 con frammenti e blocco dei
+     dati identici al file bloccato, bando trovato per nome, nessun filtro,
+     ricerca generale; impronte del Chroma vero uguali al riferimento
+     all'inizio e alla fine di ogni prova; script di misura 216d67cc8abc.
+     Con la sola data del 25/11, seconda parte: la prima riga di Sport e le
+     due dopo "blocco dei dati diverso", fermo alla terza, "non valida".
+     Con 2 strade diverse volute: valida, contate 2; con 3: fermo alla
+     terza, "non valida" (motivi riconosciuti: niente documenti; nessuna
+     interrogazione; bando gemello). Seconda parte senza il file
+     dell'esito, o con "esito: non passa": rifiutata. Impronta sbagliata:
+     rifiutata. Il file dell'esito si legge anche con il BOM in testa.
+   - **Stima** (`--stima`, prompt veri e contesti bloccati, 3,2 caratteri
+     per gettone, uscita 80 gettoni per il router e 800-1.500 per la
+     risposta): 0,039-0,046 $ a domanda, la più cara 0,050 $; 20 domande
+     tra 0,75-0,89 $ (le 20 meno care) e 0,81-0,95 $ (le 20 più care); 44
+     domande 1,71-2,02 $. Il tetto di 2,00 $ per le 20 resta largo; per le
+     24 la stima va rifatta con la chiave vera, come dice la regola.
+   - **Comando del lancio** (sostituisce quello della PROPOSTA, che aveva
+     una sola impronta e una sola data), dopo la chiave e il commit:
+     `.venv\Scripts\python.exe -X utf8 ..\dati-grezzi\prova\19e\fermata-4\registra_fermata_4.py --impronta <sha256 chiave> <sha256 elenco> --data 2026-11-25 --data-dati 2026-11-30 --tetto-dollari 2 --copia ..\dati-grezzi\prova\19e\fermata-4\copia_lancio_20`.
+   (02/12/2026, ore 10:25) **Decisioni di chi mantiene il progetto sul giro
+   4.4**, scritte prima di ogni lancio e prima che un lettore abbia visto
+   una parte. Completano la REGOLA APPROVATA; dove cambiano la voce del giro
+   4.4 qui sopra (che resta come storia), vale questo testo.
+   1. **Date: approvata la proposta**, `--data 2026-11-25` (frammenti) e
+      `--data-dati 2026-11-30` (interrogazioni e router), perché il modello
+      deve ricevere quello che i lettori giudicano. **Difetto noto del file
+      bloccato** (`contesti_faq_4.2_2026-11-25.json`, `7f9f0e0f…`): i
+      frammenti sono al 25/11, il blocco dei dati al 30/11, giorno vero del
+      calcolo, perché `contesti_faq.py` fissava solo `rag.data_di_oggi` e
+      non `data_fissata`. Differenza misurata, senza leggere i valori: il
+      blocco di Cultura (4.010 caratteri, impronta `4e7eca204836`) è
+      identico al 25/11, al 30/11 e al 02/12; quello di Sport è identico
+      solo al 30/11 (3.676 caratteri, `5a1ea91f6d06`), al 25/11 ha un
+      carattere in più (3.677, `e1599be9548c`), al 02/12 lo stesso numero
+      di caratteri e un'altra impronta (`6a76dff2bf5d`); in tutti e due i
+      casi il primo carattere diverso è il 263, nella riga del bando, nella
+      parte che dipende dalla data. Il file non si rifà.
+   2. **"Strada diversa", punto 4 riscritto**: una domanda è su strada
+      diversa se la riga del bando nel blocco dei dati (la `[D1.1]` del
+      dettaglio del bando della riga, nel file bloccato) manca o non è
+      identica a quella bloccata; l'etichetta può cambiare se il router
+      chiede altre interrogazioni prima del dettaglio. Le interrogazioni in
+      più chieste dal router non contano come strada diversa: si registrano
+      per domanda e si riportano nel rapporto, con in evidenza quelle che
+      portano dati del bando gemello. I punti 1, 2 e 3 restano.
+   3. **Parti anche in testo semplice**: approvate. Accanto a ogni `.xlsx`
+      un `.txt` con lo stesso contenuto delle colonne fisse, riga per riga,
+      un'intestazione per campo, le istruzioni in testa.
+   4. **Le 22 occorrenze di "a firma di"**: chi mantiene il progetto ne ha
+      guardata una (n 16): la formula è "a firma del", seguita da un ruolo e
+      non da un nome; "nome possibile" scattava per le maiuscole del ruolo.
+      Verifica automatica su tutte e 22, se la prima parola dopo la formula
+      (o quella dopo un articolo) è una parola di ruolo (Dirigente,
+      Responsabile, Legale, Rappresentante, Sindaco, Presidente, Segretario,
+      Direttore, Tecnico, Progettista, Revisore, Funzionario, Titolare): se
+      tutte sono ruoli, niente maschera; se una no, niente maschera e le
+      righe a chi mantiene il progetto. Il controllo fisso di `fogli_faq.py`
+      distingue "ruolo" da "nome possibile" con lo stesso elenco.
+   (02/12/2026) **Esiti delle decisioni delle 10:25**, senza modello vero.
+   - **Punto 4**: 22 occorrenze in 21 righe (11, 12, 14, 15, 16, 20 due
+     volte, 21, 22, 23, 28, 29, 31, 32, 33, 34, 35, 37, 38, 41, 43, 44),
+     sempre nella forma "a firma del"; ruolo 22, non ruolo 0; un solo testo
+     distinto nei 60 caratteri dopo la formula. **Nessuna maschera.** Il
+     controllo fisso ora classifica "ruolo"; nel file da guardare restano
+     solo le formule seguite da un nome possibile: 0 (prima 136).
+   - **Punto 3**: 15 file `lettura_faq_4.4_2026-11-25_parteK.txt` in
+     `lettura\originali\`, da 69 a 109 KB (da 28 a 44 mila gettoni
+     stimati); uguali al foglio in ogni campo e ricomposti nel file bloccato
+     in 44 righe su 44; impronte in `lettura\impronte_testi_2026-11-25.txt`
+     (fuori dal registro delle parti `.xlsx`, che `unisci_chiave_faq.py`
+     controlla).
+   - **Punto 2**, `registra_fermata_4.py` aggiornato e riprovato con
+     `--prova`: due strade diverse volute (niente documenti; nessuna
+     interrogazione, cioè senza il dettaglio del bando) e quattro domande
+     con un'interrogazione in più (densità abitativa prima del dettaglio,
+     riga del bando ritrovata come `[D2.1]`; dettaglio del gemello dopo):
+     le due sono strada diversa, le quattro strada uguale con
+     l'interrogazione registrata, due in evidenza con i dati del gemello;
+     valida. Con tre strade diverse, la terza con il solo dettaglio del
+     gemello: fermo alla terza, non valida. Seconda parte con le date
+     approvate: 24 su 24 strada uguale, valida; con la sola data del 25/11:
+     le prime tre righe di Sport con la riga del bando diversa, fermo,
+     non valida.
 7. **Fermata 5: online.** Copia della tabella `chunk`; **fermata per il
    via** prima del caricamento; caricamento degli avvisi con i contesti
    (origine "modello") copiati dal Chroma; controllo dell'allineamento;

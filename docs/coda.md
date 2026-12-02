@@ -5488,6 +5488,11 @@ nuovo, passo 25 (28/11/2026)").
   4 (35 senza il nome del bando) davano 455 frammenti del bando giusto su
   1.101; con il bando nella domanda, 820 su 983 (`docs/piano-19e.md`,
   fermata 4, giri 4.1 e 4.2).
+- (30/11/2026) **Il controllo sulle tre voci vale solo al primo
+  gradino.** Una volta selezionati i bandi (o nominato un bando) la
+  domanda non è più vaga, e le voci date al primo giro restano valide per
+  le domande successive. Una risposta assente al secondo gradino non è
+  vaghezza: è il "non lo trovo" della fermata 4 (`docs/piano-19e.md`).
 
 ## Parcheggio
 
