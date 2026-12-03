@@ -2874,6 +2874,11 @@ rilascio 2 della sezione 6. Ordine complessivo del resto del 19e:
    una condizione in più: nessuna risposta "conclude senza fonte" nuova nel
    "dopo" (regola di lettura aggiornata il 28/11/2026, stessa voce di
    `coda.md`).
+   (03/12/2026) Prima di giudicare "nessun dato sbagliato nuovo" serve una
+   misura di quanto cambiano due risposte con le stesse istruzioni, fatta
+   con i segnali del codice e non con i lettori: condizione, forma
+   proposta e costo in `docs/piano-risposta-a-schema.md`, sezione 8
+   (PROPOSTA, da approvare).
 8. **Tappa 6b** e **tappa 7**, come nella sezione 3.
 
 ### Correzione b: le domande delle pagine di domande frequenti

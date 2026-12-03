@@ -2459,6 +2459,19 @@ il 23/11/2026):
      selezione dei bandi proposti (caselle o icone davanti a ogni bando):
      idee di prodotto in "Domanda vaga e bandi selezionati, tappa 7
      (30/11/2026)".
+   - (03/12/2026) **Salvataggio delle domande**, idea di chi mantiene il
+     progetto. Ogni risposta ha un identificativo; il tasto di giudizio
+     salva l'identificativo e il giudizio. Per ogni risposta si salvano:
+     domanda, risposta, data e ora, bandi selezionati, fonti citate,
+     colore del verificatore, impronta delle istruzioni, versione dei dati
+     e un identificativo di sessione casuale, non legato alla persona.
+     Niente nome, indirizzo di rete o account. Tutto nel database, mai in
+     un file del repository. **Da decidere, scritto da Claude Code**: la
+     voce del 19/11 qui sopra salva il testo della domanda "solo quando
+     l'utente preme il tasto", con la riga che dice cosa viene salvato;
+     questa idea salva ogni domanda. Vanno messe d'accordo (per esempio:
+     l'avviso sul salvataggio sempre visibile accanto alla casella della
+     domanda) prima di scrivere il passo 20.
 - (era la voce 9 dei Prossimi passi) **Newsletter come segnali**: casella dedicata iscritta alle newsletter di
    Regione, fondazioni e GAL; i link estratti passano dalla verifica sulla
    pagina ufficiale.
@@ -5488,6 +5501,10 @@ omonima.
   avere il passo" (n 1 della fermata 4; decisione delle 16:46 in
   `docs/piano-19e.md`, fermata 4). Rischio da misurare: un sinonimo
   nell'avviso blocca una risposta giusta.
+  (03/12/2026) **Piano**: `docs/piano-risposta-a-schema.md` (PROPOSTA, da
+  approvare), con le regole R1-R7 fissate da chi mantiene il progetto il
+  03/12/2026. Sulla carta la parola chiave prende n 3 (controllo
+  dell'atto) e n 13, ma probabilmente non n 1.
 - (02/12/2026) **Segnale S2 nel verificatore** (d1 del giro 4.8): una
   frase della risposta che copia un frammento diverso da quello citato
   (sequenze di 5 parole). Sulle 20 prendeva n 3 senza falsi allarmi, ma le
