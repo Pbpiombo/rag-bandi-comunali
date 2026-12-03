@@ -5723,6 +5723,18 @@ nuovo, passo 25 (28/11/2026)").
 - (03/12/2026) **Schema unico con la provenienza di ogni valore**, pochi
   campi fissi, per pagine e avvisi insieme; se ci sono entrambi vale
   l'avviso. Proposta e conteggi in `docs/ricognizione-voci-bandi.md`.
+  - (03/12/2026) **Tabella delle prove per campo**, da fare con lo
+    schema, non ora: `prove_bando` (bando, campo, prova, data di
+    estrazione), scritta da `valida` per ogni campo che ha una prova, ed
+    esportata in CSV come le altre (`TABELLE_DA_CSV`). Motivo: oggi la
+    prova di date e importi sta solo nelle risposte grezze, e su 515
+    valori di `bandi.csv` solo 22 hanno una prova salvata valida
+    (`docs/controllo-valore-nella-prova.md`). Con la tabella i controlli
+    "il valore compare nella sua prova" e "la prova ha più importi" si
+    applicano a ogni bando estratto da lì in poi. Una correzione a mano
+    del valore deve togliere o sostituire la prova, altrimenti la prova
+    resta di un altro valore (caso di `pubblicato_il` della rievocazione
+    2027).
 - (03/12/2026) **Regole delle istruzioni che potrebbe applicare il
   codice.** Cercare nelle istruzioni passate ai modelli (`ISTRUZIONI`,
   `ISTRUZIONI_ROUTER`, le istruzioni dell'estrattore e dei contesti) le
@@ -5765,6 +5777,17 @@ nuovo, passo 25 (28/11/2026)").
   (`docs/ricognizione-voci-bandi.md`, parte 4d, punto 2). Lo
   `Stanziamento_incentivo` solo dopo aver controllato che sia la
   dotazione del bando e non dell'intera misura.
+- (03/12/2026) **Il valore nella sua prova, due controlli misurati**:
+  `docs/controllo-valore-nella-prova.md`, script
+  `scripts/diagnostica/controlla_valore_prova.py`. Solo misura, nessun
+  dato corretto. La prova salvata c'è per 22 valori su 515 (misura 1:
+  attesi non stabiliti). Sulla pagina salvata (misura 2): C1p prende E2
+  ma ha il 12,5% di falsi allarmi (date senza anno), C2p non prende E3,
+  E4, E5 (celle di tabella senza "euro", massimali in frasi diverse):
+  tutti e due "non adottato così". Terza misura, fatta dopo i numeri:
+  la data con giorno e mese senza anno (C1v) rientra (1 su 32) ma va
+  confermata su bandi nuovi; le righe vicine (C2v) segnalano 66 importi
+  su 90.
 
 ## Parcheggio
 
