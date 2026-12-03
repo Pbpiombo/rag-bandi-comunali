@@ -5704,6 +5704,26 @@ nuovo, passo 25 (28/11/2026)").
   le domande successive. Una risposta assente al secondo gradino non è
   vaghezza: è il "non lo trovo" della fermata 4 (`docs/piano-19e.md`).
 
+## Idee di chi mantiene il progetto, da decidere (03/12/2026)
+
+- (03/12/2026) **Livelli di confidenza dichiarati dal modello**, con una
+  soglia, non come cancello. Motivo misurato il 02/12/2026: le tre
+  risposte sbagliate della fermata 4 erano date con sicurezza, e su n 1
+  la versione corretta delle istruzioni è stata ancora più netta. Al più,
+  un'informazione accanto alla risposta.
+- (03/12/2026) **Seconda lettura**: una seconda chiamata che riceve la
+  risposta e i passi citati e dice solo se la conclusione ne segue.
+  Indizio del 02/12/2026: entrambi i lettori hanno riconosciuto lo scambio
+  di n 1, ma avevano accanto la risposta ufficiale. Da misurare sulle 20
+  domande della fermata 4 senza la risposta ufficiale: deve segnalare n 1,
+  3 e 13 e non le altre. Costo circa doppio per risposta.
+- (03/12/2026) **Schemi di risposta controllati dal codice**: è la
+  soluzione strutturale già in coda (fermata 4, voce del 02/12/2026). Per
+  i campi: `docs/ricognizione-voci-bandi.md`, parte 4.
+- (03/12/2026) **Schema unico con la provenienza di ogni valore**, pochi
+  campi fissi, per pagine e avvisi insieme; se ci sono entrambi vale
+  l'avviso. Proposta e conteggi in `docs/ricognizione-voci-bandi.md`.
+
 ## Parcheggio
 
 Idee che non interrompono il lavoro in corso (nuova, 21/11/2026). Regola:
