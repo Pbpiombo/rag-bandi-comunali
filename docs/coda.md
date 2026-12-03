@@ -1,5 +1,8 @@
 # Coda
 
+Indice di una pagina delle modifiche in attesa per risposte e app, con il
+punto dell'ordine di lavoro: `docs/modifiche-in-attesa.md` (03/12/2026).
+
 Voci in attesa, spostate da `docs/roadmap.md` il 18 novembre 2026. Ogni
 voce conserva il suo numero originale tra parentesi, perché i documenti più
 vecchi la citano così. L'ordine di lavoro è in `docs/roadmap.md`, "Ordine
@@ -2472,6 +2475,16 @@ il 23/11/2026):
      questa idea salva ogni domanda. Vanno messe d'accordo (per esempio:
      l'avviso sul salvataggio sempre visibile accanto alla casella della
      domanda) prima di scrivere il passo 20.
+   - (03/12/2026, decisione di chi mantiene il progetto delle 14:44)
+     **Si salvano tutte le domande**, non solo quelle con il tasto
+     premuto. Chiude il contrasto segnalato qui sopra tra la voce del
+     19/11 ("il testo della domanda si salva solo quando l'utente preme
+     il tasto") e l'idea del 03/12: vale l'idea del 03/12. Resta della
+     voce del 19/11 la riga che dice che cosa viene salvato e di non
+     scrivere dati personali, da tenere sempre visibile accanto alla
+     casella della domanda. Il passo 20 minimo è il punto 3 dell'ordine
+     nuovo (`docs/roadmap.md`): salvataggio di tutte le domande e due
+     tasti ("segnala un errore", "ha risposto alla tua domanda?").
 - (era la voce 9 dei Prossimi passi) **Newsletter come segnali**: casella dedicata iscritta alle newsletter di
    Regione, fondazioni e GAL; i link estratti passano dalla verifica sulla
    pagina ufficiale.
@@ -5783,6 +5796,18 @@ nuovo, passo 25 (28/11/2026)").
   (03/12/2026) Inventario fatto: `docs/controllo-istruzioni-codice.md`
   (7 prompt, 191 regole: 47 A, 46 B, 50 C, 48 D; cinque candidate, tutte
   controlli dopo la risposta). Nessuna modifica ai prompt decisa.
+- (03/12/2026) **PDF di bandi scaduti come corpo di prova**, idea di chi
+  mantiene il progetto. Una ventina di avvisi di bandi già scaduti,
+  scaricati a mano dalle pagine ufficiali, scelti **prima** di
+  scaricarli per varietà di fonte (Regione, ministeri, GAL, camere di
+  commercio, fondazioni) e di tipo (contributo a fondo perduto,
+  prestito, sportello, graduatoria, per enti e per privati). È un corpo
+  separato dall'archivio dell'app: non entra nel Chroma dell'app né su
+  Postgres, e non cambia le misure in corso. Serve al punto 5 dell'ordine
+  nuovo (`docs/roadmap.md`): risposta sì o no a schema, le 24 domande
+  chiuse, poi i dati (schema dei campi, controlli sui valori,
+  `docs/ricognizione-voci-bandi.md`, parte 4). I PDF stanno in
+  `..\dati-grezzi\`, con il registro delle richieste come gli altri.
 
 ## Controllo dei dati contro gli avvisi (03/12/2026)
 

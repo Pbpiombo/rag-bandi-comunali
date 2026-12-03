@@ -2879,6 +2879,30 @@ rilascio 2 della sezione 6. Ordine complessivo del resto del 19e:
    con i segnali del codice e non con i lettori: condizione, forma
    proposta e costo in `docs/piano-risposta-a-schema.md`, sezione 8
    (PROPOSTA, da approvare).
+   (03/12/2026, decisione di chi mantiene il progetto delle 14:44)
+   **La fermata 5 si fa ora, su un'app di prova separata dalla demo**, con
+   la fermata 4 ancora aperta e dichiarata come limite noto
+   (`docs/roadmap.md`, "Decisioni prese"). **Regola di chiusura
+   riscritta prima di misurare**; sostituisce quella della tappa 5 e
+   quella scritta sopra in questo punto. Chiusura solo meccanica:
+   - **allineamento**: tutte le righe uguali tra Chroma e Postgres
+     (fonte, `chunk_num`, impronta del testo, impronta del contesto);
+   - **ordini online identici al locale** sulle 98 e 49 domande del
+     controllo;
+   - **tempo del recupero con il riordino** sotto 10 secondi di mediana
+     su 10 domande;
+   - **nessun riavvio dell'app per memoria** su 20 domande di fila.
+   La registrazione "dopo" delle venti domande sulle spese e delle 20
+   domande vere del 25/11, con la lettura, **esce dalla fermata 5** e va
+   al punto 4 dell'ordine nuovo (una sola lettura dell'insieme, poi la
+   consegna al consulente pilota), come descrizione senza soglia. Escono
+   con lei le condizioni "nessun dato sbagliato nuovo" e "nessuna
+   risposta 'conclude senza fonte' nuova" (voci del 27/11 e del 28/11
+   qui sopra) e la misura di quanto cambiano due risposte con le stesse
+   istruzioni (voce del 03/12 qui sopra), che non è più una condizione
+   della fermata 5. Tetto: 4 giri, compreso il 5.0 che scrive questa
+   voce. Piano, strade per non toccare la demo e decisioni per ogni
+   esito: `docs/piano-fermata-5.md`.
 8. **Tappa 6b** e **tappa 7**, come nella sezione 3.
 
 ### Correzione b: le domande delle pagine di domande frequenti

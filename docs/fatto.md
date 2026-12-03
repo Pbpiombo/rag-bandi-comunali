@@ -1220,3 +1220,91 @@ baseline viene dopo il passo 19: "Decisioni prese" (19/11/2026).
   contesto 160 contro 145 e 128 contro 109. Tre giri contro i 3-4 stimati,
   nessuno di correzione. `SPOSTAMENTI_VICINI` resta vuoto fino alla
   fermata 5. Dettaglio in `piano-19e.md`, correzione a, punto 5.
+
+## Spostato dalla roadmap il 3 dicembre 2026
+
+Testi tolti da `docs/roadmap.md` il 03/12/2026, parola per parola, quando
+la decisione di chi mantiene il progetto delle 14:44 ha cambiato l'ordine
+di lavoro e ribaltato la decisione del 23/11/2026 sugli avvisi online
+("solo con il filtro per bando e il 'non lo trovo'"); i rimandi interni
+sono quelli della roadmap. Fonte: `git show HEAD:docs/roadmap.md`, commit
+`40af82f`.
+
+**(erano i primi due punti di "Stato" della roadmap, righe 13-60)**
+
+- **Il 19d è chiuso dal 23/11/2026, sotto soglia** (`coda.md`, "Passo
+  19d", punto 13, voci 19-21): c-LR tutte è la configurazione degli
+  avvisi; gli avvisi vanno in produzione solo con il filtro per bando e
+  con il "non lo trovo"; il numero da citare è 77 su 98 (78,6%), B, k=10,
+  metà di controllo.
+- **Il 19e è in corso dal 25/11/2026**, secondo `docs/piano-19e.md`,
+  intero e senza perimetro ridotto (decisioni del 25/11/2026 nel piano).
+  Fatte la tappa 6a, la prova di memoria e, il 28/11/2026, la fermata 1
+  del rilascio 2: motore della misura in `src/motore.py`, collegato
+  all'app dietro `ORDINE_C_LR`, spento (`docs/piano-fermata-1.md`).
+  Fatta il 30/11/2026 la fermata 2, filtro per bando
+  (`docs/piano-fermata-2.md`, 13.17): filtro solo sui bandi trovati per
+  nome, con avvisi e senza gemelli, dietro `FILTRO_PER_BANDO`, spento
+  fino alla fermata 5; sui gemelli nessun filtro fino alla tappa 7. Zero
+  filtri sbagliati in due corse del router; sul controllo 115 fatti su 147
+  (109 senza filtro, 119 con il bando dato). Fatta il 30/11/2026 la
+  fermata 3, vicini accesi (`docs/piano-19e.md`, correzione a, punto 5):
+  contesti identici a V1 20 su 20 al livello del motore e 10 su 10 per i
+  bandi senza gemelli nell'app; in ricerca generale nessuna eccezione
+  alle proprietà certe su 189 e 147 domande; testo circa il doppio (2,04),
+  circa 0,01 $ in più a domanda; `SPOSTAMENTI_VICINI` vuoto fino alla
+  fermata 5. La fermata 4, il "non lo trovo", **non è chiusa**
+  (02/12/2026; `docs/piano-19e.md`, correzione a, punto 6, giro 4.8):
+  sulle 20 domande lanciate le "con" passano (9 giuste e precise su 10,
+  nessuna sbagliata data con sicurezza), le "senza" no (3 sbagliate date
+  con sicurezza, una per dato del gemello; non passa nemmeno senza il
+  gemello). Le altre 24 restano chiuse come controllo del rimedio.
+  Rimedio scelto: la versione 1 di `ISTRUZIONI`. **Esito definitivo sulle
+  20: non passa, per n 1** (decisione delle 16:46, giro 4.11): porta da 2
+  a 0 le conclusioni senza il passo che decide; non tocca lo scambio di
+  due momenti vicini (n 1), assegnato a tappa 7, recupero e soluzione
+  strutturale. Niente rilancio, niente versione 2. La versione 1 è andata
+  alla regressione sul suo merito: confronto appaiato sulle 43 domande dei
+  lotti 1-3 (il lotto 4 resta chiuso), Chroma locale in copia con la
+  strada della fermata 4. **Regressione: non passa** (lettura chiusa il
+  03/12/2026). Un errore nuovo (P18, soglia 0), una perdita (P13, al
+  massimo 2), attese e vietate invariate. La versione 1 non entra in
+  `src/` e non si fa una versione 1b. Come proseguire lo decide chi
+  mantiene il progetto dopo l'analisi senza modello (`docs/piano-19e.md`,
+  fermata 4, voce del 03/12/2026). Le 24 si lanciano una volta
+  sola, dopo un rimedio del secondo difetto nell'app. La fermata 5 (avvisi
+  online) aspetta la decisione di chi mantiene il progetto dopo la
+  regressione.
+  Obiettivo: un'app che il consulente pilota possa
+  provare tra gennaio e febbraio 2027, con buone fonti e buona qualità di
+  risposta. La chiamata della prima settimana di dicembre serve a
+  raccogliere informazioni (cosa chiede, da quali fonti), non a mostrare
+  una demo finita.
+
+**(era la riga "Ordine di esecuzione" della roadmap, sezione "Ordine dei
+passi", righe 106-120)**
+
+I numeri dei passi non cambiano. **Ordine di esecuzione** (25/11/2026; il
+precedente, del 23/11, è in `docs/fatto.md`, "Spostato dalla roadmap il
+25 novembre 2026"): 0, 1 (etichette), 2a, 17, 19a-19d (fatti); resto del
+19e secondo `docs/piano-19e.md` (tappa 6a, fatta il 25/11; prova di
+memoria su Streamlit e torch solo per processore, fatte il 25/11 e il
+27/11, `docs/prova-memoria.md`; rilascio 2 in cinque
+fermate, la prima fatta il 28/11, la seconda il 30/11; tappe 6b e 7); 20; 25 (insieme di domande nuovo); 24 (taglio a
+livelli); le altre fonti (C, in sequenza, non in parallelo, con la
+scansione regolare e il passo 23); 22; 21. Il passo 21 si fa comunque
+prima di dare il link della demo a chiunque oltre al consulente pilota.
+Restano da collocare, nell'ordine relativo di prima: 1 (resto: "chi
+atteso", domande A, attese con polarità), 2b, 4, 3, nuova baseline, 5,
+18, 8, 9; la loro posizione si decide dopo la chiamata con il consulente
+pilota. Perché la nuova baseline viene dopo il passo 19: "Decisioni
+prese" (19/11/2026).
+
+**(era la decisione del 23/11/2026 in "Decisioni prese" della roadmap,
+righe 370-374)**
+
+- **Configurazione degli avvisi: c-LR tutte** (23/11/2026, decisione 1
+  della regola di conferma). Avvisi in produzione solo con il filtro per
+  bando e il "non lo trovo" (decisione 2, sotto soglia). Numero da
+  citare: 77 su 98 (78,6%), B, k=10, metà di controllo (`coda.md`,
+  "Passo 19d", punto 13, voce 20).

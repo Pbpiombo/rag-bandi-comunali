@@ -1,0 +1,355 @@
+# Piano della fermata 5: avvisi online su un'app di prova (03/12/2026)
+
+Scritto da Claude Code il 03/12/2026, giro 5.0, dopo la decisione di chi
+mantiene il progetto delle 14:44 (`docs/roadmap.md`, "Decisioni prese").
+Sola lettura: nessuna chiamata al modello, nessuna rete, nessuna
+connessione a Postgres, nessuna scrittura su Chroma, nessuna modifica a
+`src/`, `app/`, `tests/`, `scripts/` e ai prompt.
+
+**Stato: PIANO, da approvare.** La regola di chiusura è quella scritta il
+03/12/2026 in `docs/piano-19e.md`, correzione a, punto 7: qui non si
+cambia, si dice solo come si misura. Le precisazioni proposte sono in
+riquadri **"Da approvare"**.
+
+Fonti lette: `src/pgstore.py`, `src/recupero_documenti.py`, `app/app.py`,
+`src/config.py`, `src/motore.py` (archivio, `Motore`, `carica_motore`),
+`src/chains/rag.py` (`costruisci_catena`), `src/retrieval.py`
+(`RecuperoIbrido.frammento`), `.gitignore`; `docs/piano-19e.md` (tappa 5,
+decisioni del 25/11, correzione a, punti 1-7, prova di memoria);
+`docs/prova-memoria.md` per intero dalla sezione 6; `docs/piano-fermata-1.md`,
+sotto-fermata 1.2.
+
+Tetto (regola d): **4 giri** per la fermata 5, compreso questo (5.0). I
+giri 5.1, 5.2 e 5.3 sono gli ultimi tre. Non c'è un giro di correzione:
+se una misura non passa, ci si ferma e decide chi mantiene il progetto.
+
+## 1. Il nodo: demo e app di prova leggono lo stesso database
+
+**Risposta: sì, la demo cambierebbe anche a interruttori spenti**, se gli
+avvisi entrassero nella tabella `chunk`.
+
+Perché, dal codice:
+- `app/app.py`, `recupero_e_riordino` (righe 143-144): con `USA_POSTGRES`
+  acceso, cioè sempre online (valore predefinito "1", riga 127), l'app
+  usa `RecuperoPostgres()` **prima** di guardare `ORDINE_C_LR`. Gli
+  interruttori della fermata 1-3 non entrano nel percorso della demo.
+- `src/pgstore.py`, `_densa` (righe 83-92) e `_lessicale` (righe 113-123):
+  cercano in **tutta** la tabella `chunk`, senza filtro se non quello
+  facoltativo sulla `fonte`. I frammenti degli avvisi entrerebbero nei
+  primi 20 di ciascuna ricerca e quindi, con la fusione RRF di `cerca`
+  (righe 141-162), nei primi 10 della risposta.
+- `src/pgstore.py`, `titoli` (righe 61-68): `SELECT DISTINCT` su tutta
+  `chunk`. I titoli degli avvisi entrerebbero in `documenti_nominati`
+  (`src/recupero_documenti.py`, righe 105-135): una domanda che nomina un
+  bando con avviso attiverebbe la ricerca ristretta al suo PDF
+  (`RecuperoPerDocumento.cerca`, righe 258-273), con 5 posti su 10. In
+  più, un titolo nuovo può togliere un documento di sempre dai
+  "nominati" (la regola dei sottoinsiemi, righe 125-131) o portarli oltre
+  `MASSIMO_DOCUMENTI`.
+- Non scatterebbero: i frammenti vicini (`RecuperoPostgres` non ha
+  `frammento`, `RecuperoPerDocumento.frammento` dà `None`, righe 249-256;
+  e `SPOSTAMENTI_VICINI` è vuoto) e il filtro per bando (in
+  `costruisci_catena` serve un riordino, cioè `ORDINE_C_LR` e un motore).
+
+Quindi la demo riceverebbe gli avvisi **senza** filtro, senza vicini,
+senza riordino e senza il "non lo trovo": la configurazione che il 19d ha
+misurato sotto soglia e che CLAUDE.md vieta online.
+
+**Un secondo nodo, che decide la strada.** Il motore ordina i frammenti
+per id (`Frammenti.da_righe`, `src/motore.py`): da lì dipendono i pari
+merito della ricerca esatta e l'ordine dell'indice BM25. L'identità degli
+ordini con il locale richiede quindi gli **id del Chroma** per tutte le
+1187 righe. In `chunk` l'id è il numero di Postgres (`id` in
+`_densa`), e i 316 documenti di sempre non portano l'id del Chroma. Anche
+caricando gli avvisi in `chunk`, il motore online non avrebbe lo stesso
+ordine per id del motore locale senza riscrivere le 316 righe della demo.
+
+### Le strade
+
+| Strada | Che cosa | Costo | Rischio per la demo | Altri rischi |
+|---|---|---|---|---|
+| **A. Tabella separata, nome in configurazione** | tabella nuova (proposta: `chunk_motore`) con id del Chroma, testo, metadati, vettore, contesto in colonna; **tutte** le 1187 righe copiate dal Chroma e dal file dei contesti; `TABELLA_MOTORE` in `src/config.py`; la legge solo il motore online | una tabella e uno script di copia; circa 2,5-5 MB sui 500 del piano gratuito; zero righe toccate in `chunk` | **nessuno per costruzione**: la demo non legge la tabella nuova e nessuna sua riga cambia | due archivi online finché la demo non passa al motore; il tieni-sveglio continua a toccare `chunk` (stesso progetto: basta) |
+| B. Secondo progetto Supabase | stessa tabella in un progetto a parte, `DATABASE_URL` diverso per l'app di prova | progetto nuovo, secrets nuovi, un secondo tieni-sveglio (il piano gratuito sospende i progetti fermi); limiti del piano gratuito per organizzazione **da verificare** | nessuno | più cose a mano e da ricordare; nessun vantaggio sulle misure rispetto ad A |
+| C. Stessa tabella `chunk` con un filtro | gli avvisi in `chunk`; in `RecuperoPostgres` un filtro "senza `sha256`" in `_densa`, `_lessicale` e `titoli` | piccolo in righe, ma tre query della demo cambiano | **alto**: la demo cambia codice; ogni query va rieseguita e la demo riprovata; un errore nel filtro porta gli avvisi online senza filtro per bando | resta il nodo degli id: servono l'id del Chroma anche sulle 316 righe, cioè una scrittura sulla tabella della demo |
+| D. Schema separato nello stesso progetto (`prova.chunk`) | come A, in uno schema a parte | come A, più i permessi dello schema | nessuno | come A; nessun vantaggio |
+
+**Consiglio: A.** È l'unica strada che lascia la demo identica senza
+toccare né il suo codice né le sue righe, e risolve anche il nodo degli
+id, perché la tabella nasce dal Chroma con i suoi id. Si torna indietro
+con una sola cancellazione della tabella. Il contesto sta in una colonna
+a parte, non nei metadati: `RecuperoPostgres` non la legge mai, e il
+motore la mette nel suo dizionario dei contesti, fuori da ogni `Document`
+(decisione 2 del 25/11/2026).
+
+## 2. L'app di prova
+
+**Ramo.** `prova-fermata-5`, creato nel giro 5.1 con il via. Contiene
+`main` più **un solo commit** che accende gli interruttori in
+`src/config.py`. Tutto il codice nuovo sta su `main`, spento: la demo lo
+importa ma non lo esegue. Se `main` cambia durante la fermata, il ramo si
+riallinea con un `git merge main` (approvato come ogni push).
+
+**Perché non dalle variabili d'ambiente.** Leggere gli interruttori dai
+secrets permetterebbe di far girare l'app di prova da `main`, ma
+introduce un modo di accendere la demo da un pannello, e dipende da un
+punto non verificato (se Streamlit Cloud espone i secrets come variabili
+d'ambiente, `docs/prova-memoria.md`, sezione 6, punto 2). Con il ramo gli
+interruttori restano costanti nel codice (decisione 3 del 28/11/2026, un
+solo interruttore per cosa).
+
+**File** (tutti nel giro 5.1; su `main` spenti):
+
+| File | Che cosa | Motivo |
+|---|---|---|
+| `src/config.py` | `TABELLA_MOTORE = "chunk_motore"`; `AVVISO_PROTOTIPO = False`; `DIAGNOSI_ONLINE = False` | nome della tabella in configurazione; riga fissa (sezione 3); riga di diagnosi per le misure 3 e 4 |
+| `src/motore.py` | `ArchivioPostgres`: legge la tabella in una transazione di sola lettura, vettori in forma binaria, conversione di `pgvector.Vector` con `matrice_di`; contesti dalla colonna, controllati con l'impronta del testo come `contesti_validi`; ordine per id fatto in Python da `Frammenti.da_righe`, mai con `ORDER BY`; `carica_motore(archivio=...)` | il motore online (un solo motore, due archivi) |
+| `app/app.py` | `recupero_e_riordino`: con Postgres **e** `ORDINE_C_LR` il motore su `ArchivioPostgres`; altrimenti come oggi, riga per riga. `avviso_ordine` aggiornato. Riga fissa e riga di diagnosi dietro i due interruttori | punto d'innesto unico |
+| `src/chains/rag.py` | in `prepara`, il tempo del recupero (dalla ricerca alla fine di vicini e riordino) in una chiave nuova dell'esito, `tempo_recupero` | misura 3; non tocca la richiesta al modello |
+| `scripts/ingestione/archivio_postgres.py` (nuovo) | `--stato` (sola lettura), `--copia-chunk` (copia di sicurezza di `chunk` in `..\dati-grezzi\backup\`, sola lettura), `--scrivi` (crea e riempie la tabella in una transazione), `--controlla` (allineamento, sola lettura), `--togli` (cancella la tabella). Si rifiuta se il nome della tabella è `chunk` | misura 1 e ritorno indietro |
+| `tests/test_archivio_postgres.py` (nuovo) | connessione finta: conversione dei vettori, ordine per id, contesti mai nei metadati, rifiuto di `chunk`, controllo dell'allineamento che scatta su un byte diverso | regole del progetto |
+| `tests/` della catena e dell'app (nuovi test, non modifiche) | con Postgres e interruttori spenti: `RecuperoPostgres` come oggi; con Postgres e `ORDINE_C_LR`: `carica_motore` con l'archivio Postgres | la demo non cambia |
+| `app/prova_ordini.py`, **solo sul ramo** (se approvato, sezione 5, misura 2) | pagina che riceve un file di domande caricato a mano e restituisce gli ordini dei primi 10, da scaricare | identità misurata nell'ambiente online |
+
+`src/pgstore.py` e `src/recupero_documenti.py` **non cambiano**.
+
+**Secrets dell'app di prova** (solo i nomi; i valori li mette chi
+mantiene il progetto nel pannello di Streamlit, mai in un file):
+- `ANTHROPIC_API_KEY`: obbligatoria (`src/config.py` si ferma senza);
+- `DATABASE_URL`: meglio di un utente con la sola lettura sulla tabella
+  `chunk_motore`, perché l'app di prova non legge `chunk`;
+- `HF_TOKEN`: consigliato (il modello degli embedding e il riordinatore
+  si scaricano a ogni avvio del contenitore);
+- `MODEL_NAME` e `USA_POSTGRES`: non servono (valori predefiniti).
+
+**Come si accendono gli interruttori solo lì.** Nel commit del ramo:
+`ORDINE_C_LR = True`, `FILTRO_PER_BANDO = True`,
+`SPOSTAMENTI_VICINI = (-1, 1)`, `AVVISO_PROTOTIPO = True`,
+`DIAGNOSI_ONLINE = True`. **`FILTRO_SUI_GEMELLI` resta `False`**, anche
+sul ramo. Su `main` restano tutti come oggi; un test su `main` controlla
+che siano spenti (oggi nessun test lo fa: è il punto in cui un merge al
+contrario, dal ramo verso `main`, passerebbe senza avviso).
+
+**Dove gira.** Streamlit Community Cloud, "Create app": stesso
+repository, ramo `prova-fermata-5`, file `app/app.py`, indirizzo diverso
+da quello della demo, visibilità ristretta se il piano la consente (non
+verificato). Il nome dell'app non deve contenere dati personali.
+
+## 3. La riga fissa di avviso
+
+**Dove.** In `main()` di `app/app.py`, subito sotto la didascalia del
+titolo ("Risponde solo sulla base dei documenti…"), prima degli esempi:
+`st.info(AVVISO_PROTOTIPO_TESTO)` se `AVVISO_PROTOTIPO` è acceso. È
+codice dell'interfaccia: il testo non arriva al modello, `ISTRUZIONI` non
+cambia e l'impronta resta `03472bc0`.
+
+**Testo proposto:**
+
+> Prototipo in prova: le risposte possono contenere errori. Prima di
+> usare un dato, verificalo sulla pagina ufficiale del bando.
+
+Un test controlla che con l'interruttore spento la pagina non mostri la
+riga (la demo non cambia) e che con l'interruttore acceso la mostri una
+volta, prima degli esempi.
+
+## 4. I giri 5.1, 5.2 e 5.3
+
+### 5.1. Codice, spento su `main` (modalità Auto)
+
+- **Che cosa**: i file della sezione 2; nessuna connessione a Postgres,
+  nessuna rete, nessun modello. Le query nuove (lettura della tabella,
+  `--stato`, `--controlla`, `--copia-chunk`) non si possono eseguire in
+  questo giro: CLAUDE.md chiede che ogni query nuova giri almeno una
+  volta, e la prima esecuzione è il passo 1 del giro 5.2, in sola
+  lettura. Lo si scrive nel rapporto.
+- **Prove senza rete**: ruff e pytest; ogni test nuovo visto fallire con
+  la modifica tolta; interruttori spenti identici al codice di prima
+  sulle 22 domande del 24/11 (la R2 delle fermate 1-3); import degli
+  script.
+- **Fermata F1, per il via**: diff, uscite di ruff e pytest. Con il via:
+  commit su `main`, creazione del ramo `prova-fermata-5` con il commit
+  degli interruttori, **nessun push** (il push è nel 5.2).
+
+### 5.2. Tabella su Postgres e app di prova (modalità **Manual**)
+
+È l'unico giro con scritture su Postgres: Claude Code non lancia nessun
+comando che si colleghi al database. Li lancia chi mantiene il progetto
+dal terminale, con `DATABASE_URL` nel suo `.env`, e incolla le uscite.
+
+1. `python -m scripts.ingestione.archivio_postgres --stato`: sola
+   lettura. Dice se la tabella esiste, quante righe ha `chunk` (attese
+   316) e quante il Chroma (attese 1187, 871 con `sha256`).
+2. `python -m scripts.ingestione.archivio_postgres --copia-chunk`: sola
+   lettura di `chunk` verso `..\dati-grezzi\backup\<data>\`. Serve solo
+   se qualcosa toccasse la demo per errore.
+3. **Fermata F2, per il via alla scrittura.**
+4. `python -m scripts.ingestione.archivio_postgres --scrivi`: crea
+   `chunk_motore` e copia le 1187 righe in una transazione sola; se la
+   tabella esiste già con righe, si ferma.
+5. `python -m scripts.ingestione.archivio_postgres --controlla`: misura 1.
+   **Fermata F3**: se non passa, `--togli` (con il via, è una scrittura)
+   e ci si ferma.
+6. Identità degli ordini dal PC, motore su `chunk_motore` contro motore
+   su Chroma, sulle 98 e 49 domande del controllo: lo script
+   `..\dati-grezzi\prova\19e\fermata-1\identita.py` con un'opzione per
+   l'archivio, aggiunta in questo giro fuori dal repository. Misurare la
+   metà di controllo richiede il **via esplicito** (CLAUDE.md, "Mai"):
+   Claude Code non legge le domande, confronta solo gli ordini.
+7. **Fermata F4, per il via al push**: push di `main` e del ramo.
+8. A mano: l'app di prova su Streamlit (sezione 2), con i secrets.
+
+### 5.3. Misure sull'app di prova (modalità Auto)
+
+Chi mantiene il progetto usa l'app di prova; Claude Code legge le uscite
+incollate, confronta e scrive l'esito. Nessuna scrittura su Postgres.
+
+1. Se approvata la pagina `app/prova_ordini.py`: ordini nell'ambiente
+   online sulle 98 e 49 domande, file scaricato e confrontato sul PC.
+2. Venti domande di fila dall'elenco fissato prima (sezione 5, misura 4);
+   le prime 10 dopo quella di riscaldamento danno la misura 3.
+3. Esito in `docs/piano-19e.md`, correzione a, punto 7; roadmap e
+   `docs/fatto.md`. Il README (correzione c) si aggiorna quando cambia la
+   demo, non per l'app di prova.
+
+### Come si torna indietro
+
+- App di prova: si cancella dal pannello di Streamlit. La demo non è mai
+  stata toccata.
+- Tabella: `--togli` (una cancellazione, con il via). `chunk` non è mai
+  stata scritta; la copia del passo 2 resta come prova.
+- Ramo: si cancella; su `main` il codice è spento e identico all'app di
+  oggi (R2 sulle 22 domande e i test della sezione 2). Se serve, si
+  annulla il commit del 5.1 con un commit inverso.
+
+## 5. Le misure: che cosa segue da ogni esito (regola b)
+
+1. **Allineamento** (tutte le righe uguali tra Chroma e Postgres: fonte,
+   `chunk_num`, impronta del testo, impronta del contesto).
+   - Passa: si misurano gli ordini.
+   - Non passa: gli ordini non si misurano (darebbero un numero su un
+     archivio diverso); si toglie la tabella e si cerca la causa nella
+     copia. Con il tetto di giri, la correzione è una decisione di chi
+     mantiene il progetto.
+   - Decisioni diverse: **la misura resta**.
+   > **Da approvare**: aggiungere all'allineamento i **byte dei vettori**
+   > (`Frammenti.differenze` li confronta già). Un vettore riscritto
+   > passando per il testo può cambiare l'ultima cifra e un pari merito;
+   > la misura 2 lo vedrebbe dopo, ma senza dire perché.
+2. **Ordini online identici al locale** sulle 98 e 49 domande.
+   - Passa: il 77 su 98 del 19d vale online (CLAUDE.md, "Mai": la
+     rimisura con il motore in memoria è l'identità degli ordini); gli
+     avvisi restano accesi nell'app di prova e si va alla tappa 7.
+   - Non passa: gli avvisi si spengono nell'app di prova (si spegne
+     `ORDINE_C_LR` sul ramo, e l'app torna quella della demo) finché la
+     causa non è nota; se la causa è l'ambiente e non l'archivio, serve
+     una regola nuova scritta prima (CLAUDE.md).
+   - Decisioni diverse: **la misura resta**.
+   > **Da approvare, prima del 5.1: dove si misura "online".** Dal PC
+   > con il motore sulla tabella di Postgres (5.2, passo 6) si prova
+   > l'archivio, non l'ambiente (Linux, Python 3.14, torch 2.15 per
+   > processore). L'ambiente è stato confrontato solo su una domanda con
+   > 30 coppie (`docs/prova-memoria.md`, sezioni 10 e 12: stesso ordine).
+   > Per misurarlo davvero serve la pagina `app/prova_ordini.py` sul ramo,
+   > che riceve le domande con un file caricato a mano: le domande del
+   > controllo passerebbero da Streamlit Cloud (mai nel repository). Se chi
+   > mantiene il progetto non lo vuole, la misura 2 resta "dal PC", e lo si
+   > scrive come limite.
+3. **Tempo del recupero con il riordino sotto 10 secondi di mediana su
+   10 domande**, nell'app di prova.
+   - Passa: nessuna modifica.
+   - Non passa: la consegna del punto 4 non parte con questa
+     configurazione; si sceglie tra thread di torch fissati alla quota del
+     contenitore (`docs/prova-memoria.md`, sezione 8), meno candidati (che
+     cambia gli ordini e chiede una misura nuova) o uno spazio a
+     pagamento. Decide chi mantiene il progetto.
+   - Decisioni diverse: **la misura resta**. Esito atteso "passa": il
+     riordino di 30 coppie stava a 2,5 s di mediana nella prova di
+     memoria.
+   > **Da approvare**: la domanda di riscaldamento, la prima dopo
+   > l'avvio, non conta (contiene l'avvio pigro di torch); il tempo è
+   > `tempo_recupero` (dalla ricerca alla fine di riordino e vicini, senza
+   > router e senza risposta), letto dalla riga di diagnosi.
+4. **Nessun riavvio dell'app per memoria su 20 domande di fila.**
+   - Passa: nessuna modifica; il margine di memoria si annota.
+   - Non passa: prima mossa il riordino in lotti più piccoli
+     (`docs/prova-memoria.md`, promemoria 3), che non cambia i voti;
+     oppure lo spazio a pagamento. Decide chi mantiene il progetto.
+   - Decisioni diverse: **la misura resta**.
+   > **Da approvare**: il riavvio si riconosce dalla riga di diagnosi
+   > (ora di avvio del processo e numero di domande dall'avvio, in
+   > `st.cache_resource`: un riavvio li azzera); la memoria massima del
+   > processo (`VmHWM`) si mostra come descrizione. Le 20 domande sono un
+   > elenco scritto prima da chi mantiene il progetto, fuori da ogni
+   > insieme di prova (proposta: 10 che nominano un bando con avvisi, 10
+   > generali); le risposte non si leggono: la chiusura è meccanica.
+
+**Nessuna misura tolta**: in tutte e quattro le decisioni divergono. Esce
+invece il **traffico per avvio**, che era nell'elenco della fermata 5 del
+25/11 e non ha una decisione legata: si legge se la riga di diagnosi lo
+mostra, non si lancia niente apposta (regola b).
+
+**Costo con il modello**: 21 domande (una di riscaldamento e 20), circa
+0,05 $ l'una con i vicini (0,04 $ delle venti sulle spese più 0,01 $
+della fermata 3): circa **1,05 $**. La misura 2 non chiama il modello.
+
+## 6. Che cosa può andare storto online e in locale non si è visto
+
+Da `docs/prova-memoria.md` e dal codice:
+
+1. **L'app vera non è la pagina.** La prova di memoria ha misurato una
+   pagina senza catena, LangChain, Anthropic, SQLite e sessioni; i circa
+   150 MB in più sono una stima mai misurata (sezione 12, "Limiti"). Il
+   massimo misurato era 1523,6 MB su 3072 di limite.
+2. **1187 righe invece di 316.** La tabella e l'indice costavano circa 12
+   MB per 316 righe; con 1187 ci si aspetta circa 45 MB. Piccolo, ma mai
+   misurato, come il tempo di lettura (4,2 s per 316 righe).
+3. **Più persone insieme.** Il primo riordino di 30 coppie aggiunge
+   370-390 MB di memoria di lavoro (sezioni 10 e 12). Due riordini insieme
+   possono sommarsi; la misura 4 è di una persona sola. Limite da
+   dichiarare alla consegna.
+4. **Vettori come oggetti `pgvector.Vector`** (sezione 9): l'errore che
+   ha fermato la prima prova online. `matrice_di` li converte già; il test
+   con la connessione finta deve usare proprio quel tipo.
+5. **Ordine per id e confronto di stringhe**: un `ORDER BY` in Postgres
+   segue la collazione del database, non l'ordine di Python. L'ordine va
+   fatto solo in `Frammenti.da_righe`.
+6. **Bit dei vettori**: se la copia passa dal testo, un numero può
+   cambiare nell'ultima cifra (precisazione della misura 1).
+7. **Scaricamento dei modelli a ogni avvio** senza `HF_TOKEN`: la prova è
+   riuscita senza, ma con limiti di frequenza più bassi; un rifiuto
+   all'avvio ferma l'app (non è tra gli `ERRORI_SERVIZIO`).
+8. **Ambiente diverso dal PC** (Linux, Python 3.14, torch 2.15 per
+   processore, 16 processori visti e 8 thread): pari merito e voti
+   possono differire oltre la sesta cifra, mai confrontata su più di una
+   domanda (misura 2).
+9. **Pausa e risveglio**: Streamlit ferma l'app dopo 12 ore senza uso, e
+   ogni risveglio rilegge la tabella e i modelli (traffico e attesa per
+   il primo utente). Supabase sospende i progetti fermi; il tieni-sveglio
+   tocca `chunk`, nello stesso progetto, e basta.
+10. **Pooler di Supabase**: in modalità a transazione le istruzioni
+    preparate di psycopg possono fallire se una query si ripete sulla
+    stessa connessione. La lettura del motore è una sola all'avvio; da
+    vedere se l'indirizzo dell'app di prova usa il pooler.
+11. **Requisiti**: Streamlit trova `requirements.txt` e `pyproject.toml` e
+    usa il primo (sezione 12); non è chiaro se un push che cambia i
+    requisiti reinstalli da solo (sezione 6, punto 8).
+12. **Data vera**: l'app online usa la data di oggi; gli ordini non ne
+    dipendono, lo stato dei bandi e il filtro per bando sì (bandi con
+    avvisi scaduti nel frattempo, per esempio gli apistici dal 04/12).
+13. **Il file dei contesti non è online** (`.gitignore`:
+    `data/db/contesti_avvisi.jsonl`): per questo i contesti vanno nella
+    colonna della tabella. Se la colonna fosse vuota, il motore deve
+    fermarsi come fa `ArchivioChroma` senza file, non partire con i
+    contesti vuoti.
+
+## Che cosa non è stabilito
+
+- Se i 316 documenti di sempre in `chunk` siano identici a quelli del
+  Chroma riga per riga: la prova di memoria ha confrontato solo i byte
+  totali del testo (352.682, uguali). Con la strada A non conta: la
+  tabella nuova nasce tutta dal Chroma.
+- Se il piano gratuito di Streamlit consenta la visibilità ristretta, e
+  se i secrets arrivino come variabili d'ambiente (non serve con il
+  ramo).
+- I limiti del piano gratuito di Supabase per un secondo progetto
+  (strada B).
+- Se l'indirizzo del database dell'app di prova passi dal pooler.

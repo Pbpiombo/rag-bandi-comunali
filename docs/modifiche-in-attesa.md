@@ -1,0 +1,189 @@
+# Modifiche in attesa (indice, 03/12/2026)
+
+Tutte le modifiche pensate per migliorare risposte e app e non ancora
+fatte, con il punto dell'ordine di lavoro del 03/12/2026
+(`docs/roadmap.md`, "Ordine dei passi"): **1** fermata 5 su app di
+prova; **2** tappa 7, selezione dei bandi; **3** passo 20 minimo; **4**
+una sola lettura dell'insieme e consegna al consulente pilota; **5**
+risposta sì o no a schema, le 24 domande chiuse, poi i dati; **P**
+parcheggio (nell'ordine relativo di prima, dopo il punto 5).
+
+Regola c del 03/12/2026: un'idea nuova va in `docs/coda.md` e qui, non
+in un giro, finché il passo in corso non è chiuso. Il dettaglio sta solo
+nella fonte; qui una riga. Le voci di `docs/coda.md` si citano per
+sezione e posizione ("voce 3" è il terzo punto della sezione), non per
+riga. Fonti lette per intero: `docs/coda.md`, la roadmap e le parti dei
+documenti del 03/12 che propongono modifiche. Righe raggruppate (una
+riga, più modifiche vicine) dove la fonte stessa le tratta insieme.
+
+Tipo: C codice, D dati, I istruzioni (prompt), U interfaccia; M misura
+che prepara una decisione.
+
+## Punto 1. Fermata 5
+
+| # | Che cosa | Difetto misurato | Dove | Tipo |
+|---|---|---|---|---|
+| 1 | Tabella separata `chunk_motore` copiata dal Chroma e motore in memoria letto da Postgres (`ArchivioPostgres`) | nessuno misurato; rischio tecnico (prova di memoria: `TypeError` sui vettori) | `piano-fermata-5.md` §1-2; `piano-19e.md`, tappa 5 | C |
+| 2 | Ordine c-LR, filtro per bando e vicini accesi sull'app di prova | 77 su 98 (19d); 115 contro 109 fatti (fermata 2); vicini V1 8 su 10 | `piano-19e.md`, correzione a, punti 3-5 | C |
+| 3 | Riga fissa di avviso: "prototipo: verifica sulla pagina del bando" | nessuno misurato | `piano-fermata-5.md` §3 | U |
+| 4 | Riga di diagnosi (avvio, domande dall'avvio, tempo del recupero, memoria massima) | nessuno misurato; serve alle misure 3 e 4 | `piano-fermata-5.md` §2 e §5 | U, C |
+| 5 | Memoria dell'app vera, non della pagina di prova | +150 MB stimati, mai misurati | `coda.md`, "Prova di memoria", voce 7; "Fermata 1", voce 16 | M |
+| 6 | Riordino in lotti più piccoli, solo se la misura 4 non passa | primo riordino +370-390 MB | `prova-memoria.md` §12, promemoria 3 | C |
+| 7 | `HF_TOKEN` nei secrets | nessuno misurato | roadmap, "Riempitivi e passi manuali" | C |
+
+## Punto 2. Tappa 7
+
+| # | Che cosa | Difetto misurato | Dove | Tipo |
+|---|---|---|---|---|
+| 8 | Selezione dei bandi da parte dell'utente; filtro sul bando scelto; scelta tra gemelli; "quale bando?" per le domande ambigue | n 3 (dato del gemello) e n 1 assegnati alla tappa 7; gemelli 39 contro 44 sul controllo | `piano-19e.md`, tappa 7; `coda.md`, "Domanda vaga", voci 3-4; "Passo 19d", punto 7 | U, C |
+| 9 | Domanda vaga: tre voci (chi, cosa, quale bando), consiglio su come farla, non un rifiuto | 455 frammenti giusti su 1.101 senza il bando, 820 su 983 con il bando | `coda.md`, "Domanda vaga", voci 1, 2, 7, 8 | I, C |
+| 10 | "Questo bando no" quando il filtro è giusto ma l'utente cerca altro | V19 | `coda.md`, "Fermata 2, chiusura", voce 5 | U |
+| 11 | Filtro sui gemelli riacceso, con la scelta dell'utente | 39 contro 44 | `coda.md`, "Fermata 2, gemelli", voci 1-4 | C |
+| 12 | Apistici: l'app chiede quale azione | 4 mancati su 11 | `coda.md`, "Passo 19d", punto 7 | U |
+
+## Punto 3. Passo 20 minimo
+
+| # | Che cosa | Difetto misurato | Dove | Tipo |
+|---|---|---|---|---|
+| 13 | Salvataggio di tutte le domande, con identificativo, su Supabase | nessuno misurato | `coda.md`, "Tasto di segnalazione", voci del 03/12 | C |
+| 14 | Due tasti: "segnala un errore", "ha risposto alla tua domanda?" | nessuno misurato | stessa voce, 28/11 e 30/11; roadmap, passo 20 | U |
+| 15 | Riga sempre visibile su che cosa si salva e di non scrivere dati personali | nessuno misurato | stessa voce, 19/11; `coda.md`, "In coda", voce 4 | U |
+
+## Punto 4. Lettura e consegna
+
+| # | Che cosa | Difetto misurato | Dove | Tipo |
+|---|---|---|---|---|
+| 16 | "Dopo" delle venti domande sulle spese e delle 20 vere, una lettura, descrizione senza soglia | difetto 1, profondità sulle spese (lettura del 25/11) | `piano-19e.md`, correzione a, punto 7, voce del 03/12; `coda.md`, "Venti domande sulle spese" | M |
+
+## Punto 5. Risposta a schema, 24 domande, dati
+
+| # | Che cosa | Difetto misurato | Dove | Tipo |
+|---|---|---|---|---|
+| 17 | Risposta sì o no a schema, scritta dal codice, con tre controlli (PROPOSTA) | n 1, 3, 13: sbagliate date con sicurezza | `piano-risposta-a-schema.md`; `coda.md`, "Fermata 4", voce 5; "Idee", voce 3 | C, I |
+| 18 | Controllo sui frammenti di un altro bando: l'atto del frammento tra gli atti del bando (campo "atto") | n 3 | `piano-risposta-a-schema.md` §4, controllo 2; `controllo-istruzioni-codice.md` 3c, candidata 5 | C |
+| 19 | Verdetto "non detto" al posto di una conclusione senza il passo che decide | n 1, n 13 | `piano-risposta-a-schema.md` §4 | I, C |
+| 20 | Parola chiave della domanda nel passo copiato | n 13 sì; n 1 probabilmente no | `piano-risposta-a-schema.md` §2; `coda.md`, "Fermata 4", voce 5 | C |
+| 21 | Parola chiave usata anche per cercare: frammenti del bando con le parole della domanda aggiunti al contesto | n 1: la frase del punto 2.2 non era nel contesto (d3) | `piano-risposta-a-schema.md`, "Una soluzione forse migliore", 1 | C |
+| 22 | Seconda lettura nel perimetro: domanda e passo, senza la risposta | n 1, 3, 13 | `coda.md`, "Idee", voce 2; `piano-risposta-a-schema.md`, soluzione 2 | C, I |
+| 23 | Scadenze e importi degli elenchi scritti dal codice dai DATI | anno sbagliato in 2 risposte su 12 (P18, P08) | `piano-risposta-a-schema.md` §7; `piano-19e.md`, fermata 4, analisi del 03/12, punto 1. **Non in `coda.md`** | C |
+| 24 | Le 24 domande chiuse della fermata 4, una volta sola | controllo del rimedio | `piano-19e.md`, fermata 4; `piano-risposta-a-schema.md` §9 | M |
+| 25 | Misura di quanto cambiano due risposte con le stesse istruzioni | P18 e P08: stesso anno sbagliato in una vecchia e una nuova | `piano-risposta-a-schema.md` §8; `coda.md`, "Fermata 4", voce 15. Regola b: manca la decisione che ne segue | M |
+| 26 | PDF di bandi scaduti come corpo di prova, separato dall'archivio | nessuno misurato | `coda.md`, "Idee", voce del 03/12 | D |
+| 27 | Schema dei campi con provenienza; prima la scheda a mano dei 12 bandi con avviso | E1-E5: 5 valori su 228 che cambiano una risposta | `ricognizione-voci-bandi.md` 4a-4d; `coda.md`, "Idee", voce 4 | D |
+| 28 | Tabella delle prove per campo, `prove_bando` | 22 valori su 515 con una prova salvata | `coda.md`, "Idee", voce 4; `controllo-valore-nella-prova.md`, soluzione 1 | D, C |
+| 29 | Correzioni K1-K8 e integrazioni I1-I6 | E1-E5 | `controllo-dati-contro-avvisi.md` 3a; `coda.md`, "Controllo dei dati", voce 2 | D |
+| 30 | Controlli del valore all'estrazione e controllo fisso contro gli avvisi (C1v da confermare; C2v non adottato) | E2-E5; C1v 1 su 32, C2v 3 su 10 falsi | `controllo-dati-contro-avvisi.md` 3b; `controllo-istruzioni-codice.md` 3f; `controllo-valore-nella-prova.md` | C |
+| 31 | Importi per azione o settore in una tabella (`importi_bando`) | E3, E4, E5 | `controllo-dati-contro-avvisi.md`, soluzione 2; `controllo-valore-nella-prova.md`, soluzione 2 | D |
+| 32 | Nei DATI: "importi e date dalla pagina, non confrontati con l'avviso" | E1-E5 verdi al verificatore | `controllo-dati-contro-avvisi.md` 3c | D, C |
+| 33 | Forma dell'aiuto (passo 10) e import dal catalogo di `Forma_agevolazione` e `Costi_Ammessi` | P11 | roadmap, passo 10; `ricognizione-voci-bandi.md` 4d; `coda.md`, "Controllo dei dati", voce 3 | D |
+| 34 | Elenchi chiusi come tabelle ("chiuso per forma" o "con esempi") | n 13 | `coda.md`, "Fermata 4", voce 13; `ricognizione-voci-bandi.md` 4d.5 | D, C |
+| 35 | Requisiti che il bando cita ma non contiene (Toscana diffusa, popolazione) confrontati con il profilo | nessuno misurato | `coda.md`, "Fermata 4", voce 14; "Parcheggio", voce 14; `ricognizione-voci-bandi.md` 4d.4 | D |
+
+## Parcheggio
+
+| # | Che cosa | Difetto misurato | Dove | Tipo |
+|---|---|---|---|---|
+| 36 | Falsi rossi del verificatore ("n. 42 del 2004" e "42/2004", "punto 5.7", dato ripetuto dopo un'altra citazione, importo senza citazione) | d2; n 6, n 8 | `coda.md`, "Fermata 4", voci 7 e 11 | C |
+| 37 | Altri falsi allarmi del verificatore ("21/27", "16,00", citazione precedente della stessa voce, codici spezzati, "punto 7") | regressione del 16/11: P01, P21; D2 | `coda.md`, "Difetti 14/11", voci 1, 5, 17, 18; "In coda", voce 24; "Verificatore per categoria" | C |
+| 38 | Forme non riconosciute dal verificatore (atti, punti, articoli, orari, codici) | inventario: per esempio 594 atti con la data prima del numero | `coda.md`, "Inventario delle scritture" | C |
+| 39 | Segnale S2: frase che copia un frammento diverso da quello citato | n 3 (d1) | `coda.md`, "Fermata 4", voce 6 | C |
+| 40 | `dalla_domanda` allargato a importi e date con "del", "dal" | "30 mila" rosso (lettura del 25/11, difetto 3) | `coda.md`, "Risposte vere sulla demo"; "Ricerca per nome", voce 16 | C |
+| 41 | Verifica per unità della risposta | 9 su 12 "presente invece in" | `coda.md`, "Verificatore per categoria" | C |
+| 42 | Domanda al verificatore in `prova_insieme.py`, profilo nei fogli dei lettori | giro 4.8 | `coda.md`, "Fermata 4", voci 3, 4, 7 | M |
+| 43 | Verifica se il servizio accetta la temperatura con il ragionamento acceso | nessuno misurato | `piano-risposta-a-schema.md` §8; `coda.md`, "Passo 19e, rimedio 1" | C |
+| 44 | Livelli di confidenza dichiarati, accanto alla risposta | 3 sbagliate date con sicurezza | `coda.md`, "Idee", voce 1 | I, U |
+| 45 | Togliere da `ISTRUZIONI` le cinque affermazioni che l'app non può sapere | giro 4.10 | `coda.md`, "Fermata 4", voce 10; `controllo-istruzioni-codice.md` 3e | I |
+| 46 | Controlli di forma delle regole B (candidate 1-4) e regole A scritte dal codice nei DATI | G3/A04, C1/D3, C5/L02, G5 | `controllo-istruzioni-codice.md` 3c, 3d, soluzioni 1-4; `coda.md`, "Idee", voce 5 | C, I |
+| 47 | Tappa 6b: ricerca per parole con lo stemmer, raggruppata per bando (strada C) | parole comuni; "caldaia" trovata da "calda" | `piano-19e.md`, tappa 6b; `coda.md`, "Ricerca per nome", voci 23, 31 | C |
+| 48 | Rimedi 2-5 del 19e (scarsa fiducia, secondo tentativo, scelta guidata, domande al caricamento) | V0: 10 su 10 dichiarano di non trovare; rimedio 3 cura 3 casi | roadmap, passo 19; `coda.md`, "Passo 19d", punto 7 | C |
+| 49 | Taglio a livelli (passo 24) | risposte spezzate tra frammenti; d3 | roadmap, passo 24; `coda.md`, "Taglio dei documenti" | C |
+| 50 | Strade A e B per le parole comuni; espansione della domanda; glossario | "chi fa il miele", arnie, pulmino | `coda.md`, "Ricerca per nome", voci 10, 11, 32; "Parcheggio", voce 2 | D, C |
+| 51 | Riordinatore: solo BANDO e SERVE A, contesto dopo il testo, modello più grande, 60 candidati, documento intero | 702 coppie su 2909 oltre 512 token; 76 e 78 contro 83 | `coda.md`, "Parcheggio", voci 3, 6, 10, 11, 12, 16 | C |
+| 52 | Elenco dei bandi con avvisi al router; controllo di coerenza dopo il filtro; "punto" e "punti"; elenco dei gemelli salvato al caricamento | 41 su 147; 16,3% contro 80%; 3 domande; Pmi sulla soglia | `coda.md`, "Fermata 2", 2.2 voce 1, 2.3 voci 3-4, chiusura voci 2 e 7 | C |
+| 53 | Documenti di sempre ricaricati con la pulizia (numeri fusi, spazi, indirizzi spezzati, "DECRETA:") | 28 frammenti su 316; 14 frasi su 81 | `coda.md`, "Passo 19d", piano del 20/11 | D, C |
+| 54 | Vicini più economici; fonte per ogni membro dei blocchi; doppione motore e misura | +0,0097 $ a domanda; P3 non scattava | `coda.md`, "Abbassare i costi"; "Fonte per ogni membro"; "Fermata 1", voci 3, 14 | C |
+| 55 | Router: strategia (passi 3 e 7), elenco dei documenti, domande fuori ambito con frase fissa | P22, C02, P24, C12, P09; F2 (C18) | `coda.md`, "Difetti 14/11", voce 16; "In coda", voci 2, 5 | C, I |
+| 56 | Chi chiede (passo 18) e comune nominato nella domanda | P08 del lotto 2 | `coda.md`, "Difetti 14/11", voce 9 | C |
+| 57 | Risposta in funzioni in sequenza (passo 9); soglie di popolazione nel codice (passo 8) | G3/G5: 8 rifiuti; F01 | roadmap, passi 8 e 9; `coda.md`, "Architettura della risposta" | C, I |
+| 58 | Nomi in prompt e app ("estratti dei documenti", "DATI DELL'ARCHIVIO"); frase di "BANDO CERCATO PER NOME" | A05, L05, P08; pulmino | `coda.md`, "Difetti 14/11", voce 11; "Ricerca per nome", voce 19 | I, U |
+| 59 | Date in formato italiano e urgenza delle scadenze vicine; data dell'archivio quando il frammento ha una data superata | difetti minori 4 e 5 del 25/11; Cultura e Sport 30/09 contro 05/12 | `coda.md`, "Risposte vere sulla demo"; "Sospensioni"; "Passo 19d" | C, I |
+| 60 | Interfaccia: solo frammenti citati, "Fonti citate" scritte dal codice, barra laterale senza "VUOTA", prossima finestra dei bandi a più finestre | prova del 14/11; colonna Fonti vuota; caso "dopo la laurea" | `coda.md`, "Difetti 14/11", voce 2; "Citazioni ripetute"; "Prima della demo"; "Bandi a più finestre" | U |
+| 61 | Comando per bando "non c'entra con la mia domanda"; limite di 3 domande e tetto giornaliero (passo 21) | nessuno misurato | roadmap, passi 20 e 21 | U, C |
+| 62 | Scheda per bando (passo 22) e disegno dell'app in tre passi | nessuno misurato | roadmap, passo 22; `coda.md`, "Disegno dell'app" | U, C |
+| 63 | Pulizia 2b e correzioni sparse (`altra_impresa`, Punti Digitale, apistici, fondo strade, rievocazioni, temi dei 49 bandi) | `altra_impresa` 25 tra gli aperti; `bandi_per_tema` non trova 49 bandi | `coda.md`, "Pulizia dei dati"; "Primo compito di dati" | D |
+| 64 | Scansione settimanale (passo 11) con i suoi requisiti (correzioni a mano protette, impronta delle pagine, `Lettore` ovunque) | Pro Loco aperto e chiuso tra due scansioni | `coda.md`, "Prossimi passi", voce 3 | C |
+| 65 | Fonti nuove e copertura (passi 12-16, 23) | 10 bandi nazionali mancanti su 10 (13/11) | roadmap, sezione C; `coda.md`, "Copertura", "In coda", voce 9 | D |
+| 66 | Campi nuovi: età dell'impresa, tipo di voce in archivio, importi per fascia, profilo dei comuni, profilo territoriale | nessuno misurato | `coda.md`, sezioni del 24/11; "Prossimi passi", voce 5; "In coda", voce 17 | D |
+| 67 | Area privata, pratiche, percorso guidato, riepilogo dei bandi nuovi (sezione D) | nessuno misurato | roadmap, sezione D; `coda.md`, "Prossimi passi", voci 2, 4, 10 | U, C |
+
+**Conti.** 67 righe: punto 1, 7; punto 2, 5; punto 3, 3; punto 4, 1;
+punto 5, 19; parcheggio, 32. Le righe 36-67 ne raggruppano più d'una: le
+voci aperte trovate nella coda sono circa 160.
+
+## Voci doppie o in contraddizione nella coda (non risolte)
+
+Doppie:
+- Soluzione strutturale: "Fermata 4", voce 5, e "Idee", voce 3 (la
+  seconda lo dichiara).
+- Falsi rossi del verificatore: "Fermata 4", voci 7 e 11.
+- Domanda al verificatore in `prova_insieme.py`: "Fermata 4", voci 3, 4 e 7.
+- Elenco dei bandi con avvisi al router: "Fermata 2", 2.3 voce 3, e
+  chiusura voce 2.
+- Correzioni a mano protette dalla riestrazione: "Prossimi passi", voce 3;
+  "In coda", voce 10; "Pulizia dei dati".
+- `riferimento_atto` di Punti Digitale: "Prossimi passi", voce 6;
+  "Pulizia dei dati" (due volte); K8 in `controllo-dati-contro-avvisi.md`.
+- Apistici, più scadenze e più azioni: "Pulizia dei dati" (due volte);
+  "Bandi a più finestre"; "Passo 19d", punto 7.
+- Fondo di garanzia per le energie rinnovabili e Tax credit cinema 2024:
+  ciascuno in "In coda" e in "Pulizia dei dati".
+- Date in formato tecnico (tre voci) e urgenza delle scadenze (due voci).
+- Soglie di popolazione nel codice: tre voci, tutte passo 8.
+- Registro delle fonti (quattro voci) e copertura dell'archivio (quattro
+  voci).
+- Scheda per bando: "Disegno dell'app", "Prossimi passi", voce 1, e le
+  strade del 19d.
+- Misura della memoria dell'app vera: "Prova di memoria", voce 7, e
+  "Fermata 1", voce 16.
+- Requisiti citati ma non contenuti ("Fermata 4", voce 14) e documenti
+  richiamati dal bando ("Parcheggio", voce 14).
+
+In contraddizione o non aggiornate:
+- **Salvataggio delle domande**: la voce del 19/11 ("solo quando
+  l'utente preme il tasto") contro l'idea del 03/12. **Chiusa oggi** dalla
+  decisione delle 14:44 (si salvano tutte), scritta nella stessa voce.
+- **Avvisi online**: in `docs/roadmap.md`, "Decisioni prese", la voce del
+  20/11 ("su Postgres entrano solo dopo" il 19d) resta come era, e il
+  divieto di CLAUDE.md ("Mai") cita ancora il "non lo trovo"; la
+  decisione del 03/12 li supera (testo proposto per CLAUDE.md nel
+  rapporto del giro 5.0).
+- **Versione 1 delle istruzioni**: in "Fermata 4", voce 12, è ancora "se
+  passa la regressione"; l'esito (non passa) è in `piano-19e.md`, non
+  nella coda.
+- **Riordinatore**: nel 19d "da ridurre e misurare su Streamlit prima di
+  adottarlo", mentre c-LR, che lo comprende, è la configurazione adottata.
+- **k=15** detto "candidato" nel 19d, mentre la regola usa k=10, senza
+  una decisione scritta.
+- **Stato del 19d**: "in chiusura" in una voce, "chiuso il 23/11" in
+  un'altra.
+- **Rimedio 3** (chiamata a un modello piccolo alla domanda) contro il
+  vincolo "chiamate al modello solo al caricamento" delle strade del 19d.
+- **Prossima finestra**: "`interrogazioni_bandi.py` calcola già la
+  prossima finestra" ("Riscontro del consulente pilota") contro "l'app
+  mostra l'ultima scadenza" ("Bandi a più finestre").
+- **Citazioni**: solo l'etichetta con le fonti in fondo ("Citazioni
+  ripetute") contro la frase esatta accanto a ogni dato ("Passo 19e,
+  rimedio 1").
+- **`dalla_domanda`**: esclude date e importi per scelta ("Verificatore
+  per categoria") ed è "troppo stretto" alla prima risposta vera
+  ("Risposte vere sulla demo").
+- **Toscana Art Bonus**: "da estrarre quando esce l'avviso" ("Prima della
+  demo"), ma il 24/11 l'avviso è stato scartato come "non è un bando".
+- **Toscana diffusa**: tre bandi in "Parcheggio", voce 14; due, e altri,
+  in "Fermata 4", voce 14.
+- **Correzioni del 24/11**: date come aperte in due punti di "Prossimi
+  passi" e come applicate più sotto, senza "superato".
+- Stato non chiaro: "Forme vicine anche dopo 'altro:'" ("Parcheggio",
+  voce 9, approvata il 21/11); "Perché Chroma ordina meglio di Postgres"
+  ("In coda"), forse superata dal motore in memoria; "regola della parola
+  sola" ("Fermata 2", chiusura, voce 4).
