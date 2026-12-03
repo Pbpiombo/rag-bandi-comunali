@@ -5653,6 +5653,24 @@ omonima.
   repertori esterni (Repertori regionali della LR 64/2004 e Anagrafe
   nazionale della L. 194/2015) e non contiene l'elenco delle varietà e
   delle razze: è un requisito che il bando cita ma non contiene.
+- (03/12/2026) **Misura mancante: quanto cambiano due risposte con le
+  stesse istruzioni.** Nella regressione della versione 1 ogni versione ha
+  una sola estrazione per domanda (claude-sonnet-5, temperatura non
+  impostata, quindi il valore predefinito del servizio). Nei dati del
+  progetto non c'è una misura di quanto cambiano due risposte alla stessa
+  domanda, con le stesse istruzioni e lo stesso ingresso. Ci sono solo
+  misure del router e del rumore di Chroma. Senza questa misura un errore
+  nuovo o una perdita isolati non si distinguono dal caso: l'errore nuovo
+  di P18 (anno della scadenza) compare anche in una risposta vecchia, P08.
+  Analisi in `docs/piano-19e.md`, fermata 4, voce del 03/12/2026, punto 6.
+  Forma della misura e costo: da decidere.
+- (03/12/2026) **Correzione della previsione del 02/12/2026.** Dai segnali
+  del codice si prevedevano fino a sette perdite; i lettori ne hanno
+  trovata 1 (P13), in una coppia senza segnali del codice. Per confronto,
+  le coppie con la formula o con "Non trovo" in una sola delle due sono 7
+  (C01, C03, P01, P03, P11, P22, P25), e nessuna è una perdita. La
+  previsione non è scritta nei documenti: la riporta chi mantiene il
+  progetto.
 
 ## Domanda vaga e bandi selezionati, tappa 7 (30/11/2026)
 

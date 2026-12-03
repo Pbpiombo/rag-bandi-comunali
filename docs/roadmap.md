@@ -41,13 +41,15 @@ originale, in `docs/coda.md`.
   20: non passa, per n 1** (decisione delle 16:46, giro 4.11): porta da 2
   a 0 le conclusioni senza il passo che decide; non tocca lo scambio di
   due momenti vicini (n 1), assegnato a tappa 7, recupero e soluzione
-  strutturale. Niente rilancio, niente versione 2. La versione 1 va alla
-  regressione sul suo merito: confronto appaiato sulle 43 domande dei
+  strutturale. Niente rilancio, niente versione 2. La versione 1 è andata
+  alla regressione sul suo merito: confronto appaiato sulle 43 domande dei
   lotti 1-3 (il lotto 4 resta chiuso), Chroma locale in copia con la
-  strada della fermata 4; strumenti pronti e provati, lancio di chi
-  mantiene il progetto (decisioni delle 16:53). Se passa, la versione 1
-  entra dietro un interruttore in `src/config.py`, spento fino alla
-  fermata 5. Le 24 si lanciano una volta
+  strada della fermata 4. **Regressione: non passa** (lettura chiusa il
+  03/12/2026). Un errore nuovo (P18, soglia 0), una perdita (P13, al
+  massimo 2), attese e vietate invariate. La versione 1 non entra in
+  `src/` e non si fa una versione 1b. Come proseguire lo decide chi
+  mantiene il progetto dopo l'analisi senza modello (`docs/piano-19e.md`,
+  fermata 4, voce del 03/12/2026). Le 24 si lanciano una volta
   sola, dopo un rimedio del secondo difetto nell'app. La fermata 5 (avvisi
   online) aspetta la decisione di chi mantiene il progetto dopo la
   regressione.

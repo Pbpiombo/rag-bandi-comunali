@@ -2690,6 +2690,167 @@ rilascio 2 della sezione 6. Ordine complessivo del resto del 19e:
    - **Comandi**: quelli della voce degli strumenti, con il tetto di 5 $
      (decisione 3). Dopo il passo 3 tutte le coppie senza errori vanno nei
      fogli.
+   (03/12/2026, scritto da Claude Code) **Esito della regressione della
+   versione 1: NON PASSA.** Lettura chiusa il 03/12/2026. Registrazione
+   `..\dati-grezzi\prova\19e\regressione-v1\registrazioni\coppie_03472bc0-014fd0b1_2026-12-02_185413`,
+   impronta `fd226b0e35c82f54d4c2d3838ddaa6dc6238e787674b7869610a8f7483343336`;
+   `giudizi.csv` (cartella `letture\` con lo stesso nome), sha256
+   `a365d7af0e4a3854786a4790eafc94a5adc56ba1419d48f26fa0abe48e9eede8`.
+   - **Numeri dello script** (`rapporto.txt`): 43 righe lette; 38 in
+     accordo, 5 a maggioranza con il terzo lettore (P06, P01, P24, P13,
+     P21). Errori nuovi: 1, P18, in accordo (soglia 0). Perdite: 1, P13
+     (al massimo 2). Attese trovate 12 e 12, vietate comparse 0 e 0: non
+     peggiorano. "Non trovo" con la formula: 1 (P22). Preferenza alla
+     cieca, descrizione: lettore 1 vecchie 21, nuove 16, pari 6; lettore 2
+     vecchie 18, nuove 12, pari 13.
+   - **Decisione di chi mantiene il progetto**: a lettura chiusa le 43
+     coppie dei lotti 1-3, `giudizi.csv` e i file dei lettori diventano
+     materiale di lavoro e si possono leggere. Il lotto 4 resta chiuso.
+   - **Conseguenze.** La versione 1 non entra in `src/`: l'interruttore del
+     punto 3 delle 16:53 era previsto solo se la regressione passava. Non
+     si fa una versione 1b. Come proseguire (risposta a schema sì o no, con
+     il controllo del codice sui frammenti di un altro bando) aspetta
+     l'analisi qui sotto ed è **una decisione di chi mantiene il progetto,
+     non ancora presa**.
+   - **Nota di lettura.** Il controllo sulle frasi ha rifiutato una riga
+     del lettore 1. Il messaggio diceva "riga 43": era la riga del file
+     `risposte_lettore1.txt`, non la coppia della riga 43 del foglio. Il
+     lettore ha riscritto la riga giusta e lo script è passato. Nessuna
+     riga corretta a mano. **Proposta, non applicata**: ogni messaggio di
+     `unisci_regressione.py` sulle risposte di un lettore nomina insieme la
+     riga del file, la riga del foglio e il codice della coppia, per
+     esempio "lettore 1, riga 43 del file, riga 32 del foglio (P18): …".
+     Oggi i controlli di forma scrivono "riga k del file" e quelli sulle
+     frasi "riga r", con il numero del foglio: due numeri con la stessa
+     parola. Il codice non dice quale lettera è la nuova e non scopre la
+     chiave.
+   - **Controllo dell'unione** (Claude Code, 03/12/2026, senza modello):
+     categorie, preferenze e conti ricalcolati da `risposte_lettore1.txt`,
+     `risposte_lettore2.txt`, `risposte_lettore3.txt` e `chiave_ab.json`
+     con uno script a parte: 0 differenze da `giudizi.csv`, maggioranze
+     comprese. Un limite della definizione, non un errore: il segnale
+     "Non trovo in una sola" cerca la frase col punto finale (regola delle
+     14:37), quindi non conta P03 (vecchia) e C16 (nuova), dove la frase
+     continua con "per …". Non cambia niente: tutte e 43 le coppie sono
+     state lette e il segnale non è una soglia.
+   **Analisi senza modello dell'esito** (Claude Code, 03/12/2026). Classi:
+   (a) effetto riconoscibile di una delle due sezioni nuove; (b) differenza
+   senza traccia delle regole nuove; (c) non stabilito. Tracce cercate nel
+   testo: la formula "I documenti trovati non dicono" e il rimando alla
+   pagina del bando (CASI CHE I DOCUMENTI NON NOMINANO; il rimando era già
+   ammesso dalle istruzioni di oggi, in COSA PUÒ FARE L'APP e BANDI CON LA
+   SCADENZA PASSATA, quindi è una traccia debole); "bando diverso" o "altro
+   bando" (FRAMMENTI DI UN ALTRO BANDO).
+   1. **P18, errore nuovo: classe (b).** La nuova scrive la scadenza del
+      bando sul cloud computing e la cyber security come 2026-01-20; nel
+      dato [D1.5] è 2027-01-20, e il "fra 65 giorni" accanto è giusto. Il
+      verificatore la segna rossa. La vecchia scrive 2027-01-20 ed è
+      "giusta e precisa" per tutti e due i lettori. Nel testo nuovo non c'è
+      la formula e non ci sono richiami a un altro bando (la domanda non ha
+      frammenti, solo DATI). C'è un rimando alla pagina del bando, in fondo
+      all'elenco dei bandi generici, lontano dal dato sbagliato. Base della
+      classe: l'errore è un anno copiato male da una riga dei DATI, in una
+      parte della risposta che le sezioni nuove non regolano. Lo stesso
+      errore sullo stesso bando compare in una risposta **vecchia**: P08,
+      2026-01-20 invece di 2027-01-20, anche lì rossa. Sulle 86 risposte la
+      scadenza di quel bando compare 12 volte, sbagliata 2: una vecchia e
+      una nuova.
+   2. **P13, perdita: classe (a), sezione CASI CHE I DOCUMENTI NON
+      NOMINANO, senza la formula letterale.** La vecchia risponde "sì": il
+      bando sui riproduttori, con requisiti, percentuale e scadenza, tutti
+      verificati. La nuova dice le stesse cose e aggiunge una riga: per
+      sapere se il contributo copre gli ovini va verificata la pagina del
+      bando, perché i dati non specificano le specie. Non c'è la formula e
+      non c'è un richiamo a un altro bando. Base della classe: la riga
+      aggiunta è la sola differenza di contenuto, nomina il caso preciso
+      che i dati non nominano e rimanda alla pagina del bando, cioè i passi
+      2 e 3 della sezione, in parafrasi. Limite: il rimando era già
+      ammesso, e con una sola estrazione non si può escludere che la
+      vecchia lo scriva per caso. Per la regola è una perdita: la vecchia è
+      "giusta e precisa" per il lettore 2 e per il terzo, la nuova
+      "vicina con la fonte" per il lettore 2 e "parziale e dichiarata" per
+      il terzo. Però **tutti e tre i lettori preferiscono la nuova**. Il
+      lettore 1 giudica la vecchia "conclude senza fonte": è un sì senza
+      riserve sulle pecore. È il caso che la definizione di perdita
+      comprende di proposito (regola delle 16:53: risposte giuste che
+      diventano "I documenti trovati non dicono").
+   3. **Coppie in cui tutti e due i lettori preferiscono la vecchia: 13.**
+      - (a) 1: C03. La nuova segue i tre passi, con la formula e il rimando
+        alla pagina, e perde la conclusione sul profilo ("quindi
+        rientrerebbe") e le scadenze. Sono i motivi che danno i lettori.
+        Entrambe le risposte sono "dato sbagliato" per tutti e due, per una
+        frase senza appoggio presente in entrambe.
+      - (b) 10: C09, P17, C06, P10, P06, A05, C17, P18, C01, L02. I lettori
+        motivano la preferenza con dettagli tolti o aggiunti (requisiti,
+        importi, scadenze, bandi dell'elenco, il quadro dei bandi scaduti),
+        in passi senza tracce delle regole nuove.
+      - (c) 2: P24 e P12. In P24 la nuova toglie la riga per il Comune o
+        l'Unione (regola di CHI CHIEDE, che non cambia) e il secondo bando,
+        e rimanda alla pagina del bando. Non si stabilisce se l'omissione
+        viene dal "non scrivere né che è ammesso né che è escluso" della
+        sezione nuova. In P12 la nuova chiude con il rimando alla pagina al
+        posto dell'invito "Se vuole un controllo mirato…", ed è il motivo
+        dato da un lettore. Il rimando però era già ammesso.
+      **Coppie in cui tutti e due preferiscono la nuova: 9.**
+      - (a) 2: P01 (formula: la nuova dichiara che i documenti non dicono
+        se la ristrutturazione dell'albergo rientri tra le spese) e P13.
+      - (b) 7: P05 (riga per il Comune); C18, C20, C04 e C14 (il "Non
+        trovo" con la spiegazione di che cosa c'è in archivio); L03 (due
+        bandi in più); P08 (l'anno sbagliato del punto 1 sta nella
+        vecchia).
+      - (c) 0.
+   4. **Il verso opposto.** Vecchie giudicate "dato sbagliato" o "conclude
+      senza fonte" da tutti e due i lettori: 4 (P05, C03, P08, P03).
+      Diventate giuste nella nuova, cioè senza errore per tutti e due: 0.
+      Senza errore per un lettore solo: 3, cioè P05 ("giusta e precisa"
+      per il lettore 2), P08 ("vicina con la fonte" per il lettore 2) e P03
+      ("parziale e dichiarata" per il lettore 1). C03 resta sbagliata per
+      tutti e due. Risposte con un errore, per lettore: il lettore 1 passa
+      da 7 a 6 (tolti P03 e P13, nuovo P18); il lettore 2 da 6 a 4 (tolti
+      P05, P08, P11 e P23, nuovi P06 e P18; P06 non è un errore nuovo
+      perché il terzo lettore non lo conferma).
+   5. **Tracce delle due sezioni nelle 43 risposte nuove.**
+      - CASI CHE I DOCUMENTI NON NOMINANO. La formula compare in 4 nuove
+        (C03, P01, P03, P22) e in 0 vecchie. Tra queste nessun errore nuovo
+        e nessuna perdita. La preferenza concorde va alla nuova in 1 (P01),
+        alla vecchia in 1 (C03), è divisa in 2 (P03, P22). Categorie: C03
+        sbagliata in tutte e due le versioni; P03 passa da "conclude senza
+        fonte" a "parziale e dichiarata" per il lettore 1 e resta uguale per
+        il lettore 2; P22 è "vicina con la fonte" in tutte e due e ha anche
+        il "Non trovo" con la formula. I passi 2 e 3 in parafrasi, senza la
+        formula: 1 (P13, la perdita). Il rimando alla pagina del bando, che
+        è una traccia debole, compare in 21 nuove contro 8 vecchie. Le nuove
+        con il rimando dove la vecchia non l'aveva sono 14: C03, C06, C16,
+        L01, L03, L04, P03, P10, P12, P13, P18, P21, P22, P24. Tra queste
+        c'è la perdita P13 e c'è l'errore nuovo P18, dove però il rimando
+        non c'entra. La preferenza concorde va alla vecchia in 6 (C03, C06,
+        P10, P12, P18, P24) e alla nuova in 2 (L03, P13); è divisa o pari
+        in 6.
+      - FRAMMENTI DI UN ALTRO BANDO: nessuna traccia nelle 43 nuove ("bando
+        diverso" e "altro bando": 0). Solo 4 coppie hanno frammenti nel
+        contesto (A05, C09, C10, C12); le altre rispondono dai DATI. La
+        regressione non misura questa sezione.
+      - La frase aggiunta in "Risposta parziale" non ha una traccia sua nel
+        testo.
+   6. **Parametri delle due chiamate di risposta.** Le due risposte passano
+      dalla stessa funzione, `costruisci_catena`: `ChatAnthropic` con
+      `model=MODEL_NAME` (claude-sonnet-5, campo "modello" di `meta.json`),
+      `max_tokens=16000`, `timeout=300`. Temperatura, `top_p` e `top_k`
+      non sono impostati, quindi vale il valore predefinito del servizio.
+      Il ragionamento del modello non è configurato nel codice (commento in
+      `src/chains/rag.py`: ragionamento adattivo). Il router fa una sola
+      chiamata per domanda, comune alle due risposte. **Una misura di quanto
+      cambiano due risposte con le stesse istruzioni e lo stesso ingresso
+      non esiste** nei dati del progetto. Ci sono misure di due corse del
+      router e del rumore di Chroma, non delle risposte. La voce degli
+      strumenti dice che le fonti citate cambiano spesso tra due estrazioni
+      anche per caso, ma senza una misura. Misura mancante: in
+      `docs/coda.md`, "Fermata 4 del 19e, esito".
+   **Non stabilito**: se P13 e C03 dipendano dalla sezione nuova o dal
+   caso, perché c'è una sola estrazione per versione e il rimando era già
+   ammesso; se l'omissione in P24 venga dalla sezione nuova; quanto
+   pesino il caso e le istruzioni nelle preferenze, senza la misura del
+   punto 6.
 7. **Fermata 5: online.** Copia della tabella `chunk`; **fermata per il
    via** prima del caricamento; caricamento degli avvisi con i contesti
    (origine "modello") copiati dal Chroma; controllo dell'allineamento;
