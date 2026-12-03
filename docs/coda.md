@@ -5733,6 +5733,9 @@ nuovo, passo 25 (28/11/2026)").
   modello al codice toglie un punto in cui il modello può sbagliare.
   `ISTRUZIONI` e `ISTRUZIONI_ROUTER` restano sotto la regola della
   regressione contro la baseline.
+  (03/12/2026) Inventario fatto: `docs/controllo-istruzioni-codice.md`
+  (7 prompt, 191 regole: 47 A, 46 B, 50 C, 48 D; cinque candidate, tutte
+  controlli dopo la risposta). Nessuna modifica ai prompt decisa.
 
 ## Controllo dei dati contro gli avvisi (03/12/2026)
 
