@@ -87,6 +87,14 @@ bandi e scansioni siano esportati nei CSV (`aggiorna_csv` in `schema.py`).
   leggono alcune righe vere, non solo il riepilogo o il conteggio.
 - Nei file del repository i percorsi verso dati-grezzi si scrivono relativi
   (`..\dati-grezzi\...`), mai assoluti.
+- I lettori si usano solo prima di una consegna, mai per una singola
+  modifica.
+- Una prova si lancia solo se è scritto prima quale decisione segue da ogni
+  esito.
+- Un'idea nuova va in `docs/coda.md` e in `docs/modifiche-in-attesa.md`,
+  non nel giro in corso, finché il passo in corso non è chiuso.
+- Ogni passo ha un tetto di giri, deciso all'inizio e scritto nel suo piano;
+  arrivati al tetto ci si ferma e decide chi mantiene il progetto.
 
 ## Documenti
 
@@ -140,11 +148,11 @@ bandi e scansioni siano esportati nei CSV (`aggiorna_csv` in `schema.py`).
 - Committare `.env` o qualunque credenziale.
 - Fare commit o push se non richiesto esplicitamente.
 - Usare `--unsafe-fixes` di ruff.
-- Caricare gli avvisi dei bandi su Postgres (l'app online) fuori dal passo
-  19e. Il 19d è chiuso sotto soglia (23/11/2026): gli avvisi vanno online
-  solo insieme al filtro per bando e al "non lo trovo", dopo la rimisura
-  su Postgres prevista nel 19e e con il via esplicito di chi mantiene il
-  progetto. Fino ad allora stanno solo nel Chroma locale. Con il motore in
+- Caricare gli avvisi dei bandi nella tabella `chunk` di Postgres, quella
+  della demo. Dal 03/12/2026 gli avvisi vanno online solo nella tabella
+  `chunk_motore`, letta dall'app di prova del ramo `prova-fermata-5`
+  (`docs/piano-fermata-5.md`); nella demo entrano solo dopo che la fermata
+  5 è passata e con il via esplicito di chi mantiene il progetto. Con il motore in
   memoria (un solo motore, due archivi: `docs/piano-19e.md`, "Decisioni del
   25/11/2026") la rimisura è l'identità degli ordini: l'app online deve dare,
   sulle serie del 19d, gli stessi primi 10 frammenti nello stesso ordine

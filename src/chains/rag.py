@@ -2,6 +2,7 @@
 
 import hashlib
 import logging
+import time
 
 from langchain_anthropic import ChatAnthropic
 from langchain_core.documents import Document
@@ -19,6 +20,7 @@ from src.chains.router import (
 )
 from src.config import (
     CANDIDATI_RIORDINO,
+    DIAGNOSI_ONLINE,
     FILTRO_PER_BANDO,
     FILTRO_SUI_GEMELLI,
     MODEL_NAME,
@@ -550,6 +552,7 @@ def costruisci_catena(
         dati = formatta_dati(esiti) or "(nessun dato numerico richiesto)"
 
         filtro = frozenset()
+        inizio_recupero = time.perf_counter()
         if decisione.get("documenti", True):
             if motore is not None:
                 filtro = bandi_da_filtrare(esiti, motore)
@@ -571,14 +574,23 @@ def costruisci_catena(
                 recupero.frammento,
                 SPOSTAMENTI_VICINI,
             )
+            # tempo del recupero: dalla ricerca alla fine di vicini e
+            # riordino, senza router e senza risposta (misura 3 della
+            # fermata 5)
+            tempo_recupero = time.perf_counter() - inizio_recupero
             documenti = con_stato_del_giorno([doc for doc, _, _ in risultati])
             origini = [orig for _, _, orig in risultati]
         else:
+            tempo_recupero = None
             documenti = []
             origini = []
 
         contesto = formatta(documenti) or "(nessun frammento documentale)"
 
+        diagnosi = {}
+        if DIAGNOSI_ONLINE:
+            # solo a interruttore acceso: spento, l'esito resta quello di prima
+            diagnosi["tempo_recupero"] = tempo_recupero
         return {
             "domanda": domanda,
             "documenti": documenti,
@@ -591,6 +603,7 @@ def costruisci_catena(
             "contesto": contesto,
             "dati": dati,
             "profilo": descrivi_profilo(profilo),
+            **diagnosi,
         }
 
     return (

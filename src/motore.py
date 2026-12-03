@@ -36,6 +36,7 @@ carica_embeddings e carica_riordinatore.
 import hashlib
 import json
 import logging
+import os
 import platform
 import time
 from dataclasses import dataclass, field
@@ -53,6 +54,7 @@ from src.config import (
     MODELLO_RIORDINO,
     REVISIONE_EMBEDDING,
     REVISIONE_RIORDINO,
+    TABELLA_MOTORE,
 )
 from src.recupero_documenti import bandi_con_avvisi, e_frammento_di_avviso
 from src.retrieval import COSTANTE_RRF, RecuperoIbrido, chiave_di, tokenizza
@@ -418,6 +420,187 @@ class ArchivioChroma:
         )
 
 
+# --- archivio su Postgres (fermata 5 del 19e, docs/piano-fermata-5.md) ---
+
+# Le colonne della tabella del motore, nell'ordine della lettura e della
+# scrittura (scripts/ingestione/archivio_postgres.py). Il contesto sta in una
+# colonna a parte, mai nei metadati; impronta_testo è l'impronta del testo
+# su cui il contesto vale (sha256_testo del file dei contesti).
+COLONNE_MOTORE = (
+    "id_chroma",
+    "testo",
+    "metadati",
+    "vettore",
+    "contesto",
+    "impronta_testo",
+)
+# La tabella della demo: il motore non la legge e lo script non la scrive
+TABELLA_DEMO = "chunk"
+
+
+def tabella_sicura(nome: str) -> str:
+    """Il nome della tabella del motore; errore se è la tabella della demo.
+
+    Accetta solo nomi semplici (lettere minuscole, cifre, trattino basso),
+    così il confronto con "chunk" non si aggira con maiuscole o virgolette.
+    """
+    if not nome or not all(c.islower() or c.isdigit() or c == "_" for c in nome):
+        raise ValueError(f"nome di tabella non ammesso: {nome!r}")
+    if nome == TABELLA_DEMO:
+        raise ValueError(
+            "la tabella chunk è quella della demo: il motore non la legge e lo "
+            "script non la scrive"
+        )
+    return nome
+
+
+def connetti_postgres(sola_lettura: bool = True):
+    """Una connessione a Postgres: l'unico punto che legge DATABASE_URL.
+
+    L'indirizzo non si stampa e non entra in nessun messaggio: un errore di
+    connessione diventa un psycopg.OperationalError con il solo tipo
+    dell'errore (l'app lo mostra con la riga breve di ERRORI_SERVIZIO).
+    `sola_lettura`: la connessione rifiuta ogni scrittura.
+    """
+    import psycopg
+
+    indirizzo = os.getenv("DATABASE_URL")
+    if not indirizzo:
+        raise psycopg.OperationalError("DATABASE_URL mancante")
+    try:
+        conn = psycopg.connect(indirizzo)
+    except psycopg.Error as errore:
+        raise psycopg.OperationalError(
+            f"connessione a Postgres non riuscita: {type(errore).__name__}"
+        ) from None
+    conn.read_only = sola_lettura
+    return conn
+
+
+def sql_lettura(tabella: str):
+    """La lettura di tutta la tabella del motore, senza ORDER BY.
+
+    L'ordine per id lo fa Frammenti.da_righe in Python: un ORDER BY seguirebbe
+    la collazione del database (piano della fermata 5, sezione 6, punto 5).
+    Il vettore arriva come real[] (numeri a 4 byte, in forma binaria con il
+    cursore binario): bit per bit quello scritto, senza passare dal testo.
+    """
+    from psycopg import sql
+
+    return sql.SQL(
+        "SELECT id_chroma, testo, metadati, vettore::real[], contesto, "
+        "impronta_testo FROM {}"
+    ).format(sql.Identifier(tabella_sicura(tabella)))
+
+
+def righe_della_tabella(frammenti: Frammenti) -> list[tuple]:
+    """Le righe da scrivere nella tabella del motore, una per frammento.
+
+    Nell'ordine di COLONNE_MOTORE: id del Chroma, testo pulito, metadati come
+    testo JSON (tipi e ordine delle chiavi esatti alla rilettura), vettore
+    float32, contesto del frammento o None, impronta del testo.
+    """
+    righe = []
+    for i, (id_, testo, meta) in enumerate(
+        zip(frammenti.ids, frammenti.testi, frammenti.metadati, strict=True)
+    ):
+        chiave = (meta.get("fonte") or "", meta.get("chunk_num"))
+        righe.append(
+            (
+                id_,
+                testo,
+                json.dumps(meta, ensure_ascii=False),
+                np.asarray(frammenti.matrice[i], dtype=np.float32),
+                frammenti.contesti.get(chiave),
+                impronta_testo(testo),
+            )
+        )
+    return righe
+
+
+def frammenti_dalle_righe(righe) -> tuple[Frammenti, list[dict]]:
+    """I frammenti senza contesti e le righe dei contesti, dalle righe lette.
+
+    Le righe dei contesti hanno i campi che contesti_validi legge (fonte,
+    chunk_num, sha256_testo, contesto): passano dallo stesso controllo del
+    file dei contesti.
+    """
+    righe = list(righe)
+    ids = [r[0] for r in righe]
+    testi = [r[1] for r in righe]
+    metadati = [json.loads(r[2]) for r in righe]
+    vettori = [r[3] for r in righe]
+    contesti = [
+        {
+            "fonte": meta.get("fonte") or "",
+            "chunk_num": meta.get("chunk_num"),
+            "sha256_testo": r[5],
+            "contesto": r[4],
+        }
+        for r, meta in zip(righe, metadati, strict=True)
+        if r[4] is not None
+    ]
+    return Frammenti.da_righe(ids, testi, metadati, vettori), contesti
+
+
+class ArchivioPostgres:
+    """L'archivio online: la tabella del motore letta una volta, in sola lettura.
+
+    Come ArchivioChroma: frammenti in ordine di id, contesti controllati con
+    l'impronta del testo (contesti_validi), scarti in `scarti`. Se la
+    tabella non ha nessun contesto si ferma con ErroreContesti, come
+    ArchivioChroma senza file: il motore non parte con i contesti vuoti.
+    Non legge mai la tabella chunk (tabella_sicura) e non scrive.
+    `connetti`: la funzione che apre la connessione (connetti_postgres; nei
+    test una connessione finta).
+    """
+
+    def __init__(self, tabella: str = TABELLA_MOTORE, connetti=None) -> None:
+        self.tabella = tabella_sicura(tabella)
+        self.connetti = connetti or connetti_postgres
+        self.scarti: ScartiContesti | None = None
+
+    def _leggi(self) -> list:
+        conn = self.connetti(sola_lettura=True)
+        try:
+            with conn.cursor(binary=True) as cursore:
+                cursore.execute(sql_lettura(self.tabella))
+                righe = cursore.fetchall()
+            conn.rollback()
+        finally:
+            conn.close()
+        return righe
+
+    def frammenti(self) -> Frammenti:
+        senza, righe_contesti = frammenti_dalle_righe(self._leggi())
+        if not senza.ids:
+            raise ErroreContesti(f"la tabella {self.tabella} è vuota")
+        if not righe_contesti:
+            raise ErroreContesti(
+                f"nessun contesto nella tabella {self.tabella}: il motore non "
+                "parte con i contesti vuoti"
+            )
+        contesti, self.scarti = contesti_validi(
+            righe_contesti, senza.testi, senza.metadati
+        )
+        registro.info(
+            "contesti dalla tabella %s: %d righe, %d valgono; %s",
+            self.tabella,
+            len(righe_contesti),
+            len(contesti),
+            self.scarti.rapporto(),
+        )
+        if self.scarti.totale():
+            registro.warning("contesti non usati: %s", self.scarti.rapporto())
+        return Frammenti(
+            ids=senza.ids,
+            testi=senza.testi,
+            metadati=senza.metadati,
+            matrice=senza.matrice,
+            contesti=contesti,
+        )
+
+
 # --- ricerca ---
 
 
@@ -695,6 +878,7 @@ def carica_motore(
     cartella: Path | None = None,
     file_contesti: Path | None = None,
     solo_locale: bool = False,
+    archivio=None,
 ) -> tuple[Motore, Riordino]:
     """Motore su Chroma e riordino, per la catena a interruttore acceso (1.4).
 
@@ -703,9 +887,12 @@ def carica_motore(
     l'app lo tiene in cache (carica_recupero), così i due modelli si
     caricano una volta sola. Nel registro: righe del file scartate, versioni
     e revisioni, tempi.
+    `archivio`: un altro archivio con frammenti() (ArchivioPostgres, fermata
+    5); senza, ArchivioChroma come prima.
     """
     inizio = time.perf_counter()
-    archivio = ArchivioChroma(cartella or CHROMA_DIR, file_contesti=file_contesti)
+    if archivio is None:
+        archivio = ArchivioChroma(cartella or CHROMA_DIR, file_contesti=file_contesti)
     frammenti = archivio.frammenti()
     motore = Motore(frammenti, carica_embeddings(solo_locale))
     riordino = Riordino(carica_riordinatore(solo_locale))

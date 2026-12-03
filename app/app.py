@@ -19,7 +19,16 @@ import streamlit as st
 
 from src.chains.rag import costruisci_catena, impronta_istruzioni
 from src.citazioni import accorcia_citazioni
-from src.config import ACCORCIA_CITAZIONI, ENTE_PREDEFINITO, MODEL_NAME, ORDINE_C_LR
+from src.config import (
+    ACCORCIA_CITAZIONI,
+    AVVISO_PROTOTIPO,
+    DIAGNOSI_ONLINE,
+    ENTE_PREDEFINITO,
+    MODEL_NAME,
+    MOTORE_SU_POSTGRES,
+    ORDINE_C_LR,
+    PROVA_ORDINI,
+)
 from src.database.enti import elenco_enti
 from src.database.interrogazioni_bandi import (
     data_di_oggi,
@@ -123,6 +132,13 @@ DIDASCALIA_DA_APPROFONDIRE = (
 # Bottoni degli esempi per riga: con 7 domande una riga sola e' troppo stretta
 ESEMPI_PER_RIGA = 4
 
+# Riga fissa dell'app di prova, sotto il titolo (AVVISO_PROTOTIPO; piano
+# della fermata 5, sezione 3). La scrive l'app: non arriva al modello
+AVVISO_PROTOTIPO_TESTO = (
+    "Prototipo in prova: le risposte possono contenere errori. Prima di "
+    "usare un dato, verificalo sulla pagina ufficiale del bando."
+)
+
 
 USA_POSTGRES = os.getenv("USA_POSTGRES", "1") == "1"
 
@@ -134,6 +150,9 @@ def recupero_e_riordino() -> tuple:
       del 19e l'interruttore ORDINE_C_LR qui non ha effetto (l'archivio
       Postgres del motore non c'è ancora): sulla demo, che usa Postgres,
       l'app resta quella di prima anche a interruttore acceso.
+    - Postgres acceso, ORDINE_C_LR e MOTORE_SU_POSTGRES accesi (solo l'app di
+      prova della fermata 5): motore in memoria sulla tabella TABELLA_MOTORE
+      (ArchivioPostgres) e riordino. Senza MOTORE_SU_POSTGRES, come sopra.
     - Postgres spento, interruttore acceso: motore in memoria su Chroma, con
       il file dei contesti, e riordino (carica_motore).
     - Postgres spento, interruttore spento: (None, None), e la catena si
@@ -141,6 +160,10 @@ def recupero_e_riordino() -> tuple:
       carica.
     """
     if USA_POSTGRES:
+        if ORDINE_C_LR and MOTORE_SU_POSTGRES:
+            from src.motore import ArchivioPostgres, carica_motore
+
+            return carica_motore(archivio=ArchivioPostgres())
         return RecuperoPostgres(), None
     if ORDINE_C_LR:
         from src.motore import carica_motore
@@ -162,6 +185,8 @@ def avviso_ordine() -> str:
     """La riga che l'app registra all'avvio sull'ordine dei frammenti."""
     if not ORDINE_C_LR:
         return "ordine c-LR spento: recupero di prima"
+    if USA_POSTGRES and MOTORE_SU_POSTGRES:
+        return "ordine c-LR acceso: motore in memoria su Postgres e riordino"
     if USA_POSTGRES:
         return (
             "ordine c-LR acceso ma senza effetto: con Postgres resta il recupero "
@@ -173,7 +198,7 @@ def avviso_ordine() -> str:
 @st.cache_resource(show_spinner=False)
 def registra_avvio() -> None:
     """Una volta per processo: l'avviso sull'ordine dei frammenti nel registro."""
-    if ORDINE_C_LR and USA_POSTGRES:
+    if ORDINE_C_LR and USA_POSTGRES and not MOTORE_SU_POSTGRES:
         LOG.warning(avviso_ordine())
     else:
         LOG.info(avviso_ordine())
@@ -605,6 +630,83 @@ def mostra_fonti(esito: dict) -> None:
                 st.write(testo_letterale(" ".join(doc.page_content.split())))
 
 
+@st.cache_resource(show_spinner=False)
+def stato_del_processo() -> dict:
+    """Ora di avvio del processo e domande dall'avvio (DIAGNOSI_ONLINE).
+
+    In cache_resource: un riavvio dell'app li azzera, ed è così che la riga
+    di diagnosi mostra un riavvio (misura 4 della fermata 5).
+    """
+    return {"avvio": datetime.now(UTC), "domande": 0}
+
+
+def memoria_massima() -> str:
+    """La memoria massima del processo (VmHWM di Linux); altrove non disponibile."""
+    try:
+        for riga in Path("/proc/self/status").read_text().splitlines():
+            if riga.startswith("VmHWM:"):
+                return riga.split(":", 1)[1].strip()
+    except OSError:
+        pass
+    return "non disponibile"
+
+
+def riga_diagnosi(stato: dict, tempo_recupero: float | None) -> str:
+    """La riga di diagnosi: avvio, domande dall'avvio, tempo del recupero, memoria."""
+    tempo = "-" if tempo_recupero is None else f"{tempo_recupero:.2f} s"
+    return (
+        f"diagnosi · avvio {stato['avvio'].isoformat(timespec='seconds')} · "
+        f"domande dall'avvio {stato['domande']} · recupero {tempo} · "
+        f"memoria massima {memoria_massima()}"
+    )
+
+
+def impronte_del_file(contenuto: bytes):
+    """Le impronte degli ordini per il file caricato (PROVA_ORDINI).
+
+    Il file si legge in memoria e non si salva; FileNonAmmesso se supera i
+    limiti o se l'app non ha il motore con il riordino.
+    """
+    from src.impronte_ordini import FileNonAmmesso, impronte, leggi_domande
+
+    domande = leggi_domande(contenuto)
+    motore, riordino = carica_recupero()
+    if riordino is None:
+        raise FileNonAmmesso("l'app non ha il motore con il riordino")
+    return impronte(motore, riordino, domande)
+
+
+def sezione_impronte() -> None:
+    """La sezione delle impronte degli ordini, per la misura 2 della fermata 5.
+
+    Riceve un file di domande caricato a mano, non lo salva, e mostra solo
+    le impronte dei primi 10 frammenti di ogni domanda e quella
+    complessiva: nessun testo di domande né di frammenti.
+    """
+    from src.impronte_ordini import LIMITE_BYTE, FileNonAmmesso
+
+    with st.expander("Diagnosi: impronte degli ordini", expanded=False):
+        caricato = st.file_uploader(
+            "File delle domande (una riga JSON per domanda)",
+            type=["jsonl"],
+            key="file_impronte",
+            # in megabyte, come server.maxUploadSize di .streamlit/config.toml;
+            # il limite fine resta LIMITE_BYTE di src/impronte_ordini.py
+            max_upload_size=1,
+        )
+        if caricato is None or not st.button("Calcola le impronte"):
+            return
+        if caricato.size > LIMITE_BYTE:
+            st.error(f"File rifiutato: oltre il limite di {LIMITE_BYTE} byte.")
+            return
+        try:
+            esito = impronte_del_file(caricato.getvalue())
+        except FileNonAmmesso as errore:
+            st.error(f"File rifiutato: {errore}.")
+            return
+        st.code("\n".join(esito.testo()), language=None)
+
+
 def riga_versione() -> str:
     """Il modello e l'impronta delle istruzioni con cui gira l'app.
 
@@ -623,6 +725,10 @@ def main() -> None:
         "Risponde solo sulla base dei documenti e dei dati in archivio, "
         "citando la fonte di ogni dato."
     )
+    if AVVISO_PROTOTIPO:
+        st.info(AVVISO_PROTOTIPO_TESTO)
+    if PROVA_ORDINI:
+        sezione_impronte()
 
     with st.sidebar:
         conn = connetti()
@@ -693,6 +799,11 @@ def main() -> None:
         )
         st.error(MESSAGGIO_SERVIZIO)
         return
+
+    if DIAGNOSI_ONLINE:
+        stato = stato_del_processo()
+        stato["domande"] += 1
+        st.caption(riga_diagnosi(stato, esito.get("tempo_recupero")))
 
     decisione = esito["decisione"]
     nomi = [i.get("nome") for i in decisione.get("interrogazioni", [])]

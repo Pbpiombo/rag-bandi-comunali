@@ -69,6 +69,29 @@ SPOSTAMENTI_VICINI: tuple[int, ...] = ()
 # Postgres acceso (la demo) l'interruttore non ha effetto fino alla fermata 5.
 ORDINE_C_LR = False
 CANDIDATI_RIORDINO = 30
+
+# Fermata 5 del 19e, app di prova (docs/piano-fermata-5.md, sezione 0).
+# Tutti spenti su main; li accende solo il commit del ramo prova-fermata-5.
+# La tabella del motore su Postgres: copia di tutte le righe del Chroma,
+# con gli id del Chroma, i contesti in colonna e i vettori. La tabella
+# chunk della demo non cambia e il motore non la legge mai.
+TABELLA_MOTORE = "chunk_motore"
+# Motore in memoria su TABELLA_MOTORE (ArchivioPostgres di src/motore.py):
+# solo con USA_POSTGRES, ORDINE_C_LR e questo accesi tutti e tre. Spento,
+# con Postgres l'app usa RecuperoPostgres come oggi, anche a ORDINE_C_LR
+# acceso (decisione 7 del 03/12/2026).
+MOTORE_SU_POSTGRES = False
+# Riga fissa sotto il titolo dell'app (AVVISO_PROTOTIPO_TESTO di app/app.py):
+# la scrive l'app, non arriva al modello.
+AVVISO_PROTOTIPO = False
+# Riga di diagnosi sotto la risposta: avvio del processo, domande dall'avvio,
+# tempo del recupero (chiave tempo_recupero dell'esito, solo a interruttore
+# acceso) e memoria massima del processo. Misure 3 e 4 della fermata 5.
+DIAGNOSI_ONLINE = False
+# Sezione delle impronte degli ordini (src/impronte_ordini.py): riceve un
+# file di domande caricato a mano, non lo salva e mostra solo impronte.
+# Misura 2 della fermata 5 nell'ambiente online.
+PROVA_ORDINI = False
 # Riordinatore misurato nel 19d (osiria L12) e revisioni fissate dei due
 # modelli (decisione 5 del 28/11/2026): quelle in locale il 28/11/2026, le
 # stesse con cui sono state fatte le misure. Una revisione nuova

@@ -1,0 +1,8 @@
+# Limite dei file caricati, in megabyte (il valore predefinito di Streamlit
+# è 200). Il server rifiuta i caricamenti più grandi prima che arrivino al
+# codice. Unico caricamento dell'app: la sezione delle impronte degli ordini
+# (app/app.py, interruttore PROVA_ORDINI), il cui limite fine è LIMITE_BYTE
+# di src/impronte_ordini.py. Giro 5.1 della fermata 5
+# (docs/piano-fermata-5.md). Nessun'altra impostazione in questo file.
+[server]
+maxUploadSize = 1

@@ -36,7 +36,8 @@ originale, in `docs/coda.md`.
   dell'ordine. **La fermata 5 si fa ora**, su un'app di prova, con una
   chiusura solo meccanica (`docs/piano-19e.md`, correzione a, punto 7,
   voce del 03/12/2026; piano in `docs/piano-fermata-5.md`); tetto 4 giri,
-  fatto il 5.0 (documenti e piano).
+  fatto il 5.0 (documenti e piano); il 5.1 (codice spento su `main`,
+  03/12/2026) è alla fermata F1, in attesa del commit.
   Obiettivo: un'app che il consulente pilota possa
   provare tra gennaio e febbraio 2027, con buone fonti e buona qualità di
   risposta. La chiamata della prima settimana di dicembre serve a
@@ -104,9 +105,12 @@ aperta come limite noto. Poi, in quest'ordine:
    soglia; poi la **consegna al consulente pilota**;
 5. **risposta sì o no a schema** (`docs/piano-risposta-a-schema.md`,
    PROPOSTA, non approvata), le 24 domande chiuse della fermata 4, poi i
-   dati (schema dei campi e controlli dei valori).
+   dati (schema dei campi e controlli dei valori); in questo punto anche la
+   **tappa 6b** (spostata qui il 03/12/2026 da "Dopo, nell'ordine relativo
+   di prima", dove era la prima voce; decisione 4 del 03/12/2026,
+   `docs/piano-fermata-5.md`, sezione 0).
 
-Dopo, nell'ordine relativo di prima: tappa 6b; 25 (insieme di domande
+Dopo, nell'ordine relativo di prima: 25 (insieme di domande
 nuovo); 24 (taglio a livelli); le altre fonti (C, in sequenza, non in
 parallelo, con la scansione regolare e il passo 23); 22; 21. Il passo 21
 si fa comunque prima di dare il link della demo a chiunque oltre al
@@ -366,6 +370,11 @@ Ordine previsto: PDF, valutazione, fascicolo.
 - **Gli avvisi dei bandi restano nel Chroma locale finché il passo 19d
   non passa**: su Postgres, cioè nell'app online, entrano solo dopo
   (20/11/2026).
+  Nota del 03/12/2026: superata dalla decisione delle 14:44 dello stesso
+  giorno (voce "Fermata 5 ora, su un'app di prova" qui sotto). Gli avvisi
+  vanno su Postgres solo nella tabella `chunk_motore`, letta dall'app di
+  prova; la tabella `chunk` della demo resta senza (CLAUDE.md, "Mai";
+  `docs/piano-fermata-5.md`, sezione 0).
 - **I link del catalogo Incentivi Italia alla banca dati del BURT non
   entrano tra i bandi**: vanno in `scansioni` come da verificare, anche
   per incentivi-5013 e incentivi-3373. Dettaglio in `coda.md`, "Pulizia

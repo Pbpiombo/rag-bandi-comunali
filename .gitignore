@@ -9,3 +9,4 @@ data/processed/*.bak
 supabase_conn.py
 prove.py
 *.log
+.streamlit/secrets.toml

@@ -23,6 +23,210 @@ Tetto (regola d): **4 giri** per la fermata 5, compreso questo (5.0). I
 giri 5.1, 5.2 e 5.3 sono gli ultimi tre. Non c'è un giro di correzione:
 se una misura non passa, ci si ferma e decide chi mantiene il progetto.
 
+## 0. Decisioni del 03/12/2026 (prima del codice del giro 5.1)
+
+Scritte da Claude Code il 03/12/2026, giro 5.1, prima di ogni file di
+codice, dalle decisioni di chi mantiene il progetto (due messaggi del
+03/12/2026: decisioni 1-6, poi scelte 1-4 e aggiunte 5-7 sulla proposta
+del giro 5.1). Valgono sopra il testo delle sezioni seguenti, che resta
+com'era; dove una sezione dice altro, vale questa.
+
+1. **Strada A.** Tabella separata `chunk_motore`, nome in `src/config.py`
+   (`TABELLA_MOTORE`), riempita con **tutte** le righe del Chroma. La
+   tabella `chunk` e il codice che la legge (`src/pgstore.py`,
+   `src/recupero_documenti.py`) non cambiano.
+2. **`chunk_motore` come unico archivio in futuro**: direzione accettata;
+   si decide quando la fermata 5 passa. Ora non si costruisce niente per
+   questo. Per non chiudere la strada il vettore è `vector(384)`, non
+   `bytea` (scelta 4).
+3. **L'identità degli ordini si misura in due posti, con due decisioni
+   diverse:**
+   - dal PC contro Postgres (5.2, passo 6): se non passa, la copia è
+     sbagliata; si toglie (`--togli`) e si rifà;
+   - nell'ambiente di Streamlit (5.3, passo 1): se passa dal PC e non
+     passa lì, è l'ambiente; ci si ferma e si scrive una regola nuova prima
+     di proseguire.
+   Per la seconda, una sezione di diagnosi nell'app, dietro l'interruttore
+   `PROVA_ORDINI`: riceve il file delle domande caricato a mano, non lo
+   salva, non mostra testi di domande né di frammenti, e stampa per ogni
+   domanda solo un'impronta dei primi 10 frammenti in ordine, più
+   un'impronta complessiva. Lo script locale
+   `scripts/diagnostica/impronte_ordini.py` stampa le stesse impronte per
+   il confronto. Le domande del controllo non entrano nel repository e
+   Claude Code non le apre. Con questo il riquadro "Da approvare" della
+   misura 2 (sezione 5) è deciso: la misura 2 si fa in tutti e due i posti.
+   La sezione sta in `app/app.py`, su `main` e spenta, non in una pagina
+   `app/prova_ordini.py` solo sul ramo come diceva la sezione 2: una
+   cartella di pagine comparirebbe anche nella demo, e così il codice che
+   la produce è lo stesso dello script (`src/impronte_ordini.py`).
+4. **Tappa 6b** al punto 5 dell'ordine nuovo (`docs/roadmap.md`).
+5. **CLAUDE.md**: le quattro regole di lavoro sotto "Regole per le
+   modifiche" e la voce nuova di "Mai" sugli avvisi, nei testi proposti
+   nel giro 5.1 (strada b), con la correzione della quarta regola ("arrivati
+   al tetto ci si ferma e decide chi mantiene il progetto").
+6. **Documenti**: in `docs/coda.md` le tre voci che stavano solo nei piani
+   (scadenze e importi scritti dal codice, P18 e P08; riga fissa di avviso;
+   verifica della temperatura); in "Decisioni prese" della roadmap una nota
+   datata alla voce del 20/11 sugli avvisi nel Chroma, senza cancellarla.
+
+Scelte e aggiunte sulla proposta del giro 5.1:
+
+7. **Interruttore `MOTORE_SU_POSTGRES`** (spento su `main`). Il motore su
+   `chunk_motore` parte solo con `USA_POSTGRES`, `ORDINE_C_LR` e
+   `MOTORE_SU_POSTGRES` accesi tutti e tre. Senza il terzo l'app è quella
+   di oggi anche con `ORDINE_C_LR` acceso, e il test
+   `test_app_con_postgres_l_interruttore_non_ha_effetto`
+   (`tests/test_catena_c_lr.py`) resta vero e invariato. Sostituisce, nella
+   sezione 2, la riga di `app/app.py` "con Postgres **e** `ORDINE_C_LR` il
+   motore".
+8. **Interruttori nuovi, tutti spenti su `main`**: `MOTORE_SU_POSTGRES`,
+   `AVVISO_PROTOTIPO`, `DIAGNOSI_ONLINE` (riga di diagnosi: avvio del
+   processo, domande dall'avvio, `tempo_recupero`, memoria massima),
+   `PROVA_ORDINI` (sezione delle impronte). Riga di diagnosi e sezione
+   delle impronte hanno due interruttori: dopo la misura 2 si può chiudere
+   il caricamento dei file e tenere la riga per le misure 3 e 4.
+   `tempo_recupero` entra nell'esito della catena solo con `DIAGNOSI_ONLINE`
+   acceso: a interruttore spento l'esito è quello di oggi.
+9. **`--prepara`** dello script delle impronte: scrive il file delle
+   domande dai fogli della misura, solo sotto `..\dati-grezzi\`, rifiuta un
+   percorso dentro il repository e non stampa testi. Per la metà di
+   controllo si usa solo con il via esplicito di chi mantiene il progetto,
+   e lo lancia lui.
+10. **Limiti della sezione `PROVA_ORDINI`**: file di al più 256 kB e 300
+    righe non vuote (le 98 e 49 domande del controllo, con margine); oltre
+    il limite si rifiuta con una riga, senza elaborare.
+11. **Protezione per righe (row level security) su Supabase.** `--stato`
+    dice, in sola lettura, se è accesa su `chunk` e, se esiste, su
+    `chunk_motore`; dice anche, senza nomi, se la connessione è
+    proprietaria delle tabelle o la scavalca (superutente o `BYPASSRLS`).
+    `chunk` non si tocca. **Non è stabilito senza rete** se la protezione
+    accesa senza regole di accesso impedisca la lettura dall'app: dipende
+    dal ruolo con cui l'app di prova si collega (il proprietario della
+    tabella e i ruoli con `BYPASSRLS` non sono fermati; gli altri sì), e
+    il ruolo si vede solo collegandosi. Per questo `--scrivi` **non** la
+    accende. Passo da decidere al 5.2, dopo `--stato`:
+
+    ```sql
+    ALTER TABLE chunk_motore ENABLE ROW LEVEL SECURITY;
+    ```
+
+    Se il ruolo dell'app di prova non è il proprietario e non ha
+    `BYPASSRLS`, serve anche una regola di sola lettura per quel ruolo
+    (`CREATE POLICY ... FOR SELECT TO <ruolo> USING (true)`), da scrivere
+    al 5.2 con il nome del ruolo, che non entra nel repository.
+12. **Il test degli interruttori spenti fallisce apposta sul ramo**
+    `prova-fermata-5`: `test_interruttori_del_ramo_spenti_su_main`
+    (`tests/test_fermata_5.py`) controlla che su `main` gli interruttori
+    accesi dal commit del ramo siano spenti. Sul ramo è rosso per
+    costruzione, e il suo messaggio lo dice: è la guardia contro un merge
+    dal ramo verso `main`. ~~Sul ramo tutti gli altri test devono
+    passare.~~ Corretto il 03/12/2026 su decisione di chi mantiene il
+    progetto: sul ramo la suite non si usa, il codice si prova su `main`
+    (sezione 0.2).
+
+## 0.1. Incidente del 03/12/2026: il Chroma vero aperto da un test
+
+Scritto da Claude Code il 03/12/2026, giro 5.1, su decisione di chi
+mantiene il progetto (decisione 3 del secondo messaggio del pomeriggio).
+
+- **Fatto.** Dopo test e R2 del giro 5.1, Claude Code ha fatto una prova in
+  più, non chiesta: ha acceso nella copia di lavoro di `src/config.py` gli
+  interruttori del commit del ramo e ha lanciato tutta la suite. Un test ha
+  aperto con Chroma il Chroma vero (`data/db/chroma`), che è cambiato. La
+  prova è stata fermata, `src/config.py` rimesso con tutti gli interruttori
+  spenti; la prova non ha un esito.
+- **Ora.** Prova iniziata alle 15:36:28; `chroma.sqlite3` modificato alle
+  15:37:18. La R2 del codice nuovo, finita alle 15:36:13, aveva ancora
+  trovato il Chroma vero uguale al riferimento all'inizio e alla fine.
+- **Impronte.** Prima: `chroma.sqlite3` =
+  `4eb40ef84998f7cea5ea8ccaa5793cf5a5d63ae0f571846171af69a114f8e991`
+  (riferimento del 28/11). Dopo:
+  `ab5f0203fe9e0675358dbc18729e29ad0e03dee12c5fe85f8827bb8c37a0165a`. Gli
+  altri 5 file uguali. Lo stato nuovo è quello che ogni apertura con Chroma
+  produce: le tre copie della R2 del 03/12, verificate uguali a `4eb40e…`
+  al momento della copia, dopo l'apertura hanno `ab5f…`, come le copie
+  aperte della fermata 4, della regressione della versione 1 e
+  dell'inventario. Decisione: `ab5f…` è il riferimento nuovo
+  (`..\dati-grezzi\prova\19e\fermata-1\impronte_chroma_2026-12-03.txt`); il
+  Chroma non si rifà, nessun ripristino; il riferimento del 28/11 resta.
+- **Causa.** Con `ORDINE_C_LR` acceso e `USA_POSTGRES` spento,
+  `carica_catena` di `app/app.py` chiama `carica_recupero`, cioè
+  `recupero_e_riordino`, che chiama `carica_motore()` senza argomenti:
+  `ArchivioChroma(CHROMA_DIR)` apre il Chroma vero e carica i due modelli.
+  I test della pagina sostituiscono `costruisci_catena` ma non
+  `carica_recupero`; a interruttori spenti `recupero_e_riordino` dà
+  `(None, None)` e non apre niente, per questo su `main` non era mai
+  successo. Test che passano di lì (letti nel codice, non eseguiti), 13
+  casi:
+  - `tests/test_pagina_app.py`, tutti attraverso `app_con_catena`:
+    `test_un_errore_del_servizio_mostra_una_riga_breve` (8 casi),
+    `test_un_errore_di_altro_tipo_non_viene_catturato` (3 casi),
+    `test_una_risposta_normale_non_mostra_il_messaggio` (1);
+  - `tests/test_citazioni.py`:
+    `test_verificatore_e_bandi_citati_ricevono_il_testo_intero` (1).
+  Gli altri test che costruiscono la catena le danno un recupero finto, o
+  spengono l'interruttore e sostituiscono `carica_motore` e `RecuperoIbrido`
+  (`tests/test_catena_c_lr.py`, i due test di "niente del motore si
+  carica"); i test della pagina di `tests/test_fermata_5.py` spengono gli
+  interruttori da sé. I 13 non si modificano: basta la fixture.
+- **Rimedio.** Fixture `chroma_isolato`, automatica, in `tests/conftest.py`:
+  per ogni test `CHROMA_DIR` e `FILE_CONTESTI` puntano a una cartella vuota,
+  in `src.config` e in ogni modulo del progetto che ne tiene una copia. Test
+  di guardia in `tests/test_chroma_isolato.py`. `identita.py` e la R2 della
+  fermata 5 confrontano con il riferimento nuovo.
+- **Regola che ne segue.** pytest sul ramo di prova, o con qualunque
+  interruttore acceso, si lancia solo con la protezione attiva (fixture
+  presente e guardia verde), e mai nella copia di lavoro vera: in una copia
+  esportata fuori dal repository, senza `data/db`. La copia di lavoro di
+  `src/config.py` resta con tutti gli interruttori spenti; una prova che la
+  cambi si propone e si aspetta il via.
+
+## 0.2. La suite sul ramo: prova sulla copia esportata e decisione
+
+Scritto da Claude Code il 03/12/2026, giro 5.1, su decisione di chi
+mantiene il progetto (decisione 1 del messaggio della sera).
+
+- **Prova.** Copia esportata di `main` (copia di lavoro del giro 5.1) fuori
+  dal repository, senza `data/db`, con la patch degli interruttori del ramo
+  (`..\dati-grezzi\prova\19e\fermata-5\interruttori_ramo.patch`) applicata
+  solo lì, fixture `chroma_isolato` presente. Esito: 23 falliti, 2227
+  passati, 1 saltato, 3 deselezionati, 2 xfail.
+- **Le quattro cause dei 23 falliti.**
+  1. **1, la guardia, rosso apposta**:
+     `tests/test_fermata_5.py::test_interruttori_del_ramo_spenti_su_main`
+     (punto 12).
+  2. **1, dall'esportazione senza `data/db`**:
+     `tests/test_misure_congelate.py::test_una_sola_opzione_avvisa_prima_e_nel_rapporto[manca --archivio]`.
+     Dalla stessa causa il salto di
+     `tests/test_registra_avvisi.py::test_nomi_delle_azioni_dai_quattro_allegati_veri`
+     (allegati non su disco accanto alla copia).
+  3. **10, test della pagina fermati dalla fixture**: con gli interruttori
+     accesi passano da `carica_motore()` (sezione 0.1, "Causa"), che ora
+     trova la cartella finta e si ferma su `ErroreContesti` prima di aprire
+     un Chroma. Sono `tests/test_pagina_app.py`:
+     `test_un_errore_del_servizio_mostra_una_riga_breve` (8 casi) e
+     `test_una_risposta_normale_non_mostra_il_messaggio` (1), e
+     `tests/test_citazioni.py::test_verificatore_e_bandi_citati_ricevono_il_testo_intero`
+     (1). Gli altri 3 dei 13 casi della sezione 0.1
+     (`test_un_errore_di_altro_tipo_non_viene_catturato`) passano, ma per
+     la ragione sbagliata: si aspettano un'eccezione non catturata e
+     trovano `ErroreContesti`.
+  4. **11, test di oggi scritti per gli interruttori di `main`**, che sul
+     ramo li trovano accesi: `tests/test_catena_c_lr.py` (5, tra cui
+     `test_app_con_postgres_l_interruttore_non_ha_effetto`),
+     `tests/test_filtro_bando.py` (4), `tests/test_vicini.py` (2).
+- **Decisione.** Sul ramo `prova-fermata-5` la suite non si usa: niente
+  fixture che rimette gli interruttori ai valori di `main`. Il codice si
+  prova su `main`, dove tutti gli interruttori sono spenti e la suite è
+  verde (salvo gli xfail). Il ramo ha un solo commit, quello degli
+  interruttori; un merge verso `main` lo ferma la guardia del punto 12.
+- **Il Chroma vero sul ramo.** Nessun test apre più il Chroma vero, sul
+  ramo come su `main`: la fixture `chroma_isolato` è in `tests/conftest.py`
+  su `main`, e il ramo la eredita. Nella prova i test che con gli
+  interruttori accesi arrivano a `carica_motore()` si sono fermati sulla
+  cartella finta (causa 3). La regola della sezione 0.1 resta: pytest con
+  interruttori accesi solo in una copia esportata senza `data/db`.
+
 ## 1. Il nodo: demo e app di prova leggono lo stesso database
 
 **Risposta: sì, la demo cambierebbe anche a interruttori spenti**, se gli

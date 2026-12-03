@@ -25,7 +25,7 @@ che prepara una decisione.
 |---|---|---|---|---|
 | 1 | Tabella separata `chunk_motore` copiata dal Chroma e motore in memoria letto da Postgres (`ArchivioPostgres`) | nessuno misurato; rischio tecnico (prova di memoria: `TypeError` sui vettori) | `piano-fermata-5.md` §1-2; `piano-19e.md`, tappa 5 | C |
 | 2 | Ordine c-LR, filtro per bando e vicini accesi sull'app di prova | 77 su 98 (19d); 115 contro 109 fatti (fermata 2); vicini V1 8 su 10 | `piano-19e.md`, correzione a, punti 3-5 | C |
-| 3 | Riga fissa di avviso: "prototipo: verifica sulla pagina del bando" | nessuno misurato | `piano-fermata-5.md` §3 | U |
+| 3 | Riga fissa di avviso: "prototipo: verifica sulla pagina del bando" | nessuno misurato | `piano-fermata-5.md` §3; `coda.md`, "Voci che stavano solo nei piani", voce 2 (dal 03/12/2026); fatta nel giro 5.1 dietro `AVVISO_PROTOTIPO` | U |
 | 4 | Riga di diagnosi (avvio, domande dall'avvio, tempo del recupero, memoria massima) | nessuno misurato; serve alle misure 3 e 4 | `piano-fermata-5.md` §2 e §5 | U, C |
 | 5 | Memoria dell'app vera, non della pagina di prova | +150 MB stimati, mai misurati | `coda.md`, "Prova di memoria", voce 7; "Fermata 1", voce 16 | M |
 | 6 | Riordino in lotti più piccoli, solo se la misura 4 non passa | primo riordino +370-390 MB | `prova-memoria.md` §12, promemoria 3 | C |
@@ -45,7 +45,7 @@ che prepara una decisione.
 
 | # | Che cosa | Difetto misurato | Dove | Tipo |
 |---|---|---|---|---|
-| 13 | Salvataggio di tutte le domande, con identificativo, su Supabase | nessuno misurato | `coda.md`, "Tasto di segnalazione", voci del 03/12 | C |
+| 13 | Salvataggio di tutte le domande, con identificativo, su Supabase. La tabella delle domande degli utenti va creata con la protezione per righe (row level security) accesa (decisione del 03/12/2026, `piano-fermata-5.md`, sezione 0, punto 11) | nessuno misurato | `coda.md`, "Tasto di segnalazione", voci del 03/12 | C |
 | 14 | Due tasti: "segnala un errore", "ha risposto alla tua domanda?" | nessuno misurato | stessa voce, 28/11 e 30/11; roadmap, passo 20 | U |
 | 15 | Riga sempre visibile su che cosa si salva e di non scrivere dati personali | nessuno misurato | stessa voce, 19/11; `coda.md`, "In coda", voce 4 | U |
 
@@ -65,7 +65,7 @@ che prepara una decisione.
 | 20 | Parola chiave della domanda nel passo copiato | n 13 sì; n 1 probabilmente no | `piano-risposta-a-schema.md` §2; `coda.md`, "Fermata 4", voce 5 | C |
 | 21 | Parola chiave usata anche per cercare: frammenti del bando con le parole della domanda aggiunti al contesto | n 1: la frase del punto 2.2 non era nel contesto (d3) | `piano-risposta-a-schema.md`, "Una soluzione forse migliore", 1 | C |
 | 22 | Seconda lettura nel perimetro: domanda e passo, senza la risposta | n 1, 3, 13 | `coda.md`, "Idee", voce 2; `piano-risposta-a-schema.md`, soluzione 2 | C, I |
-| 23 | Scadenze e importi degli elenchi scritti dal codice dai DATI | anno sbagliato in 2 risposte su 12 (P18, P08) | `piano-risposta-a-schema.md` §7; `piano-19e.md`, fermata 4, analisi del 03/12, punto 1. **Non in `coda.md`** | C |
+| 23 | Scadenze e importi degli elenchi scritti dal codice dai DATI | anno sbagliato in 2 risposte su 12 (P18, P08) | `piano-risposta-a-schema.md` §7; `piano-19e.md`, fermata 4, analisi del 03/12, punto 1; `coda.md`, "Voci che stavano solo nei piani", voce 1 (dal 03/12/2026) | C |
 | 24 | Le 24 domande chiuse della fermata 4, una volta sola | controllo del rimedio | `piano-19e.md`, fermata 4; `piano-risposta-a-schema.md` §9 | M |
 | 25 | Misura di quanto cambiano due risposte con le stesse istruzioni | P18 e P08: stesso anno sbagliato in una vecchia e una nuova | `piano-risposta-a-schema.md` §8; `coda.md`, "Fermata 4", voce 15. Regola b: manca la decisione che ne segue | M |
 | 26 | PDF di bandi scaduti come corpo di prova, separato dall'archivio | nessuno misurato | `coda.md`, "Idee", voce del 03/12 | D |
@@ -77,6 +77,7 @@ che prepara una decisione.
 | 32 | Nei DATI: "importi e date dalla pagina, non confrontati con l'avviso" | E1-E5 verdi al verificatore | `controllo-dati-contro-avvisi.md` 3c | D, C |
 | 33 | Forma dell'aiuto (passo 10) e import dal catalogo di `Forma_agevolazione` e `Costi_Ammessi` | P11 | roadmap, passo 10; `ricognizione-voci-bandi.md` 4d; `coda.md`, "Controllo dei dati", voce 3 | D |
 | 34 | Elenchi chiusi come tabelle ("chiuso per forma" o "con esempi") | n 13 | `coda.md`, "Fermata 4", voce 13; `ricognizione-voci-bandi.md` 4d.5 | D, C |
+| 47 | Tappa 6b: ricerca per parole con lo stemmer, raggruppata per bando (strada C) | parole comuni; "caldaia" trovata da "calda" | `piano-19e.md`, tappa 6b; `coda.md`, "Ricerca per nome", voci 23, 31 (spostata dal parcheggio il 03/12/2026, decisione 4 del 03/12/2026) | C |
 | 35 | Requisiti che il bando cita ma non contiene (Toscana diffusa, popolazione) confrontati con il profilo | nessuno misurato | `coda.md`, "Fermata 4", voce 14; "Parcheggio", voce 14; `ricognizione-voci-bandi.md` 4d.4 | D |
 
 ## Parcheggio
@@ -90,11 +91,10 @@ che prepara una decisione.
 | 40 | `dalla_domanda` allargato a importi e date con "del", "dal" | "30 mila" rosso (lettura del 25/11, difetto 3) | `coda.md`, "Risposte vere sulla demo"; "Ricerca per nome", voce 16 | C |
 | 41 | Verifica per unità della risposta | 9 su 12 "presente invece in" | `coda.md`, "Verificatore per categoria" | C |
 | 42 | Domanda al verificatore in `prova_insieme.py`, profilo nei fogli dei lettori | giro 4.8 | `coda.md`, "Fermata 4", voci 3, 4, 7 | M |
-| 43 | Verifica se il servizio accetta la temperatura con il ragionamento acceso | nessuno misurato | `piano-risposta-a-schema.md` §8; `coda.md`, "Passo 19e, rimedio 1" | C |
+| 43 | Verifica se il servizio accetta la temperatura con il ragionamento acceso | nessuno misurato | `piano-risposta-a-schema.md` §8; `coda.md`, "Passo 19e, rimedio 1"; `coda.md`, "Voci che stavano solo nei piani", voce 3 (dal 03/12/2026) | C |
 | 44 | Livelli di confidenza dichiarati, accanto alla risposta | 3 sbagliate date con sicurezza | `coda.md`, "Idee", voce 1 | I, U |
 | 45 | Togliere da `ISTRUZIONI` le cinque affermazioni che l'app non può sapere | giro 4.10 | `coda.md`, "Fermata 4", voce 10; `controllo-istruzioni-codice.md` 3e | I |
 | 46 | Controlli di forma delle regole B (candidate 1-4) e regole A scritte dal codice nei DATI | G3/A04, C1/D3, C5/L02, G5 | `controllo-istruzioni-codice.md` 3c, 3d, soluzioni 1-4; `coda.md`, "Idee", voce 5 | C, I |
-| 47 | Tappa 6b: ricerca per parole con lo stemmer, raggruppata per bando (strada C) | parole comuni; "caldaia" trovata da "calda" | `piano-19e.md`, tappa 6b; `coda.md`, "Ricerca per nome", voci 23, 31 | C |
 | 48 | Rimedi 2-5 del 19e (scarsa fiducia, secondo tentativo, scelta guidata, domande al caricamento) | V0: 10 su 10 dichiarano di non trovare; rimedio 3 cura 3 casi | roadmap, passo 19; `coda.md`, "Passo 19d", punto 7 | C |
 | 49 | Taglio a livelli (passo 24) | risposte spezzate tra frammenti; d3 | roadmap, passo 24; `coda.md`, "Taglio dei documenti" | C |
 | 50 | Strade A e B per le parole comuni; espansione della domanda; glossario | "chi fa il miele", arnie, pulmino | `coda.md`, "Ricerca per nome", voci 10, 11, 32; "Parcheggio", voce 2 | D, C |
@@ -117,7 +117,8 @@ che prepara una decisione.
 | 67 | Area privata, pratiche, percorso guidato, riepilogo dei bandi nuovi (sezione D) | nessuno misurato | roadmap, sezione D; `coda.md`, "Prossimi passi", voci 2, 4, 10 | U, C |
 
 **Conti.** 67 righe: punto 1, 7; punto 2, 5; punto 3, 3; punto 4, 1;
-punto 5, 19; parcheggio, 32. Le righe 36-67 ne raggruppano più d'una: le
+punto 5, 20; parcheggio, 31 (dal 03/12/2026, con la riga 47 al punto 5;
+prima punto 5, 19; parcheggio, 32). Le righe 36-67 ne raggruppano più d'una: le
 voci aperte trovate nella coda sono circa 160.
 
 ## Voci doppie o in contraddizione nella coda (non risolte)
@@ -156,7 +157,9 @@ In contraddizione o non aggiornate:
   20/11 ("su Postgres entrano solo dopo" il 19d) resta come era, e il
   divieto di CLAUDE.md ("Mai") cita ancora il "non lo trovo"; la
   decisione del 03/12 li supera (testo proposto per CLAUDE.md nel
-  rapporto del giro 5.0).
+  rapporto del giro 5.0). **Chiusa il 03/12/2026, giro 5.1**: voce di
+  "Mai" riscritta in CLAUDE.md e nota datata sotto la voce del 20/11 della
+  roadmap.
 - **Versione 1 delle istruzioni**: in "Fermata 4", voce 12, è ancora "se
   passa la regressione"; l'esito (non passa) è in `piano-19e.md`, non
   nella coda.

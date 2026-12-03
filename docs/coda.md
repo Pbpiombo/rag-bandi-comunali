@@ -5849,6 +5849,39 @@ nuovo, passo 25 (28/11/2026)").
   confermata su bandi nuovi; le righe vicine (C2v) segnalano 66 importi
   su 90.
 
+## Voci che stavano solo nei piani (03/12/2026)
+
+Aggiunte da Claude Code il 03/12/2026, giro 5.1, per decisione di chi
+mantiene il progetto (decisione 6 del 03/12/2026, `docs/piano-fermata-5.md`,
+sezione 0). Prima stavano solo nei piani citati; indice:
+`docs/modifiche-in-attesa.md`, righe 3, 23 e 43.
+
+- (03/12/2026) **Scadenze e importi degli elenchi di bandi scritti dal
+  codice dai DATI**, legata alla parte 4 della ricognizione
+  (`docs/ricognizione-voci-bandi.md`, parte 4b, riga "Un valore": risponde
+  il codice dalla tabella). Caso misurato (`docs/piano-risposta-a-schema.md`,
+  sezione 7, testo copiato): "la scadenza dello stesso bando scritta con
+  l'anno sbagliato in 2 risposte su 12 che la riportano, una vecchia (P08)
+  e una nuova (P18), tutte e due rosse al verificatore
+  (`docs/piano-19e.md`, voce del 03/12, punto 1)". Rimandata fuori dalla
+  risposta a schema: P08 e P18 rispondono dagli elenchi dei DATI, fuori
+  dal perimetro di quel piano. Punto 5 dell'ordine nuovo.
+- (03/12/2026) **Riga fissa di avviso** nell'app: "Prototipo in prova: le
+  risposte possono contenere errori. Prima di usare un dato, verificalo
+  sulla pagina ufficiale del bando." (`docs/piano-fermata-5.md`, sezione 3).
+  La scrive l'app, non arriva al modello; `ISTRUZIONI` non cambia. Fatta
+  nel giro 5.1 dietro l'interruttore `AVVISO_PROTOTIPO`, spento su `main`
+  e acceso solo sull'app di prova. **Resta aperto**: se e quando
+  accenderla anche nella demo. Punto 1 dell'ordine nuovo.
+- (03/12/2026) **Verificare se il servizio accetta la temperatura con il
+  ragionamento adattivo acceso** (`docs/piano-risposta-a-schema.md`,
+  sezione 8, testo copiato): "Nel progetto la catena non la imposta [...]
+  per claude-sonnet-5 la libreria la passa al servizio. Se il servizio la
+  accetti con il ragionamento adattivo acceso non è scritto nella
+  documentazione del progetto: da verificare con la rete. In ogni caso
+  impostarla cambierebbe la richiesta di tutte le domande: è una
+  decisione a sé, con la sua regressione". Parcheggio.
+
 ## Parcheggio
 
 Idee che non interrompono il lavoro in corso (nuova, 21/11/2026). Regola:
