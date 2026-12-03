@@ -5723,6 +5723,45 @@ nuovo, passo 25 (28/11/2026)").
 - (03/12/2026) **Schema unico con la provenienza di ogni valore**, pochi
   campi fissi, per pagine e avvisi insieme; se ci sono entrambi vale
   l'avviso. Proposta e conteggi in `docs/ricognizione-voci-bandi.md`.
+- (03/12/2026) **Regole delle istruzioni che potrebbe applicare il
+  codice.** Cercare nelle istruzioni passate ai modelli (`ISTRUZIONI`,
+  `ISTRUZIONI_ROUTER`, le istruzioni dell'estrattore e dei contesti) le
+  regole che oggi chiedono al modello una cosa che il codice può fare o
+  controllare da solo (date calcolate da una regola, importi per azione,
+  soglie, chi può partecipare). Da valutare insieme allo schema
+  (`docs/ricognizione-voci-bandi.md`, parte 4): spostare una regola dal
+  modello al codice toglie un punto in cui il modello può sbagliare.
+  `ISTRUZIONI` e `ISTRUZIONI_ROUTER` restano sotto la regola della
+  regressione contro la baseline.
+
+## Controllo dei dati contro gli avvisi (03/12/2026)
+
+- (03/12/2026) **Regola: le domande frequenti di Cultura e Sport non si
+  leggono.** Le pagine salvate di Cultura Missione Comune e di Sport
+  Missione Comune contengono in fondo la sezione delle domande frequenti,
+  che è la fonte delle 24 domande chiuse della fermata 4. Prima di aprire
+  quelle due pagine la sezione si taglia con il codice, dal titolo della
+  sezione in poi, senza stamparla; poi si controlla che il testo tenuto
+  non contenga la sezione. Il 03/12/2026, nella ricognizione delle voci
+  (`docs/ricognizione-voci-bandi.md`, "Limiti"), della pagina di Cultura
+  sono state viste le prime righe della sezione, senza usarle in nessun
+  conteggio né in nessuna scelta; nel controllo dello stesso giorno la
+  regola è stata applicata e la sezione non è stata letta. Le stesse
+  domande stanno anche in
+  `..\dati-grezzi\manuali\2026-11-24\faq_cultura-missione-comune-2026.txt`
+  e `faq_sport-missione-comune-2026.txt`: la regola vale anche per loro.
+- (03/12/2026) **Controllo dei valori in tabella contro gli avvisi**, per
+  i 12 bandi con l'avviso: `docs/controllo-dati-contro-avvisi.md`. 228
+  valori, 6 diversi dall'avviso, 5 che cambiano una risposta (strade,
+  progettualità sui dati, risorse genetiche, due negli apistici);
+  correzioni K1-K8 e integrazioni I1-I6 proposte, nessuna applicata; un
+  controllo fisso da valutare. Gli apistici chiudono il 04/12/2026.
+- (03/12/2026) **Importare `Forma_agevolazione` e `Costi_Ammessi` dal
+  catalogo Incentivi Italia** per i 49 bandi che ne vengono, con
+  provenienza "catalogo": lavoro a basso costo, senza modello
+  (`docs/ricognizione-voci-bandi.md`, parte 4d, punto 2). Lo
+  `Stanziamento_incentivo` solo dopo aver controllato che sia la
+  dotazione del bando e non dell'intera misura.
 
 ## Parcheggio
 
