@@ -58,7 +58,7 @@ SOGLIA_CHUNK = 150
 # (-1, 1) insieme all'ordine c-LR e al filtro per bando nel passo 19e.
 # Lavorano solo se il recupero sa restituire un frammento da (fonte,
 # chunk_num): oggi Chroma si', Postgres no (query rimandata al passo 19e).
-SPOSTAMENTI_VICINI: tuple[int, ...] = ()
+SPOSTAMENTI_VICINI: tuple[int, ...] = (-1, 1)
 
 # Ordine c-LR (fermata 1 del 19e, docs/piano-fermata-1.md): motore in memoria
 # (src/motore.py: ricerca esatta, BM25 con il contesto davanti, fusione) più
@@ -67,7 +67,7 @@ SPOSTAMENTI_VICINI: tuple[int, ...] = ()
 # niente del motore si carica. Acceso (sotto-fermata 1.4): costruisci_catena
 # e carica_recupero di app/app.py usano motore e riordino su Chroma. Con
 # Postgres acceso (la demo) l'interruttore non ha effetto fino alla fermata 5.
-ORDINE_C_LR = False
+ORDINE_C_LR = True
 CANDIDATI_RIORDINO = 30
 
 # Fermata 5 del 19e, app di prova (docs/piano-fermata-5.md, sezione 0).
@@ -80,18 +80,18 @@ TABELLA_MOTORE = "chunk_motore"
 # solo con USA_POSTGRES, ORDINE_C_LR e questo accesi tutti e tre. Spento,
 # con Postgres l'app usa RecuperoPostgres come oggi, anche a ORDINE_C_LR
 # acceso (decisione 7 del 03/12/2026).
-MOTORE_SU_POSTGRES = False
+MOTORE_SU_POSTGRES = True
 # Riga fissa sotto il titolo dell'app (AVVISO_PROTOTIPO_TESTO di app/app.py):
 # la scrive l'app, non arriva al modello.
-AVVISO_PROTOTIPO = False
+AVVISO_PROTOTIPO = True
 # Riga di diagnosi sotto la risposta: avvio del processo, domande dall'avvio,
 # tempo del recupero (chiave tempo_recupero dell'esito, solo a interruttore
 # acceso) e memoria massima del processo. Misure 3 e 4 della fermata 5.
-DIAGNOSI_ONLINE = False
+DIAGNOSI_ONLINE = True
 # Sezione delle impronte degli ordini (src/impronte_ordini.py): riceve un
 # file di domande caricato a mano, non lo salva e mostra solo impronte.
 # Misura 2 della fermata 5 nell'ambiente online.
-PROVA_ORDINI = False
+PROVA_ORDINI = True
 # Riordinatore misurato nel 19d (osiria L12) e revisioni fissate dei due
 # modelli (decisione 5 del 28/11/2026): quelle in locale il 28/11/2026, le
 # stesse con cui sono state fatte le misure. Una revisione nuova
@@ -105,7 +105,7 @@ REVISIONE_EMBEDDING = "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
 # frammenti si restringe a quel bando, o al bando con i suoi gemelli per
 # titolo. Spento. Collegato a prepara di src/chains/rag.py dalla 2.2, e
 # solo con ORDINE_C_LR acceso e un motore (decisione 4).
-FILTRO_PER_BANDO = False
+FILTRO_PER_BANDO = True
 # Filtro sulla coppia quando il bando trovato ha un gemello per titolo.
 # Spento per decisione di chi mantiene il progetto del 30/11/2026
 # (docs/piano-fermata-2.md, sezione 13.8): la coppia ha passato la regola
