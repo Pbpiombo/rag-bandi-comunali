@@ -789,7 +789,11 @@ il 23/11/2026):
      beneficiari o codici ATECO; i PDF scansionati restano "da OCR";
      lettore attuale, nessuna dipendenza nuova;
    - solo file consentiti dai robots.txt; per i siti non regionali il
-     robots.txt si legge prima, uno per uno;
+     robots.txt si legge prima, uno per uno; (05/12/2026) superato dalla
+     decisione del 19/11/2026, confermata e precisata il 05/12/2026 da
+     chi mantiene il progetto: i documenti pubblici dei bandi si
+     scaricano anche dove il robots.txt li esclude, con misura
+     (`docs/roadmap.md`, "Decisioni prese", "Lettura dei siti");
    - fuori dal passo: estrazione di punteggio minimo, criteri,
      premialità e cumulo dagli avvisi;
    - nota: oggi l'app consulta i documenti solo quando il router lo
@@ -5928,6 +5932,24 @@ corso (fermata 5). Indice: `docs/modifiche-in-attesa.md`, righe 68-75.
    lavora sui bandi**: solo con i dati personali tolti all'origine, prima
    che arrivino al progetto, e fuori dal repository (in `..\dati-grezzi\`
    o altrove, mai nei file versionati). Parcheggio.
+
+## Lettura dei siti (05/12/2026)
+
+Voci nate dalla decisione di chi mantiene il progetto del 05/12/2026
+sulla lettura dei siti (`docs/roadmap.md`, "Decisioni prese"). Regola c:
+nessuna entra nel passo in corso (fermata 5). Indice:
+`docs/modifiche-in-attesa.md`, righe 76-77.
+
+1. (05/12/2026) **Chi autorizza un'eccezione, e quando, nel registro dei
+   documenti.** Oggi `documenti_bandi.csv` ha `eccezione_robots` (sì o
+   no), ma `deciso_da`, `motivo` e `deciso_il` descrivono l'uso del file,
+   non l'eccezione: chi l'ha autorizzata non risulta da nessuna colonna.
+   Colonne nuove per chi autorizza e quando. Tocca i CSV: si fa con lo
+   schema dei dati (punto 5 dell'ordine).
+2. (05/12/2026) **Canali alternativi leciti per le fonti con blocchi
+   tecnici**: newsletter a cui chi mantiene il progetto si iscrive, dati
+   aperti, richiesta all'ente, scarico a mano dalla pagina ufficiale. Si
+   valutano allo step delle fonti nuove (roadmap, sezione C).
 
 ## Parcheggio
 

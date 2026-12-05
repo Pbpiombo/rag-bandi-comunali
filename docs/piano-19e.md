@@ -2378,6 +2378,16 @@ rilascio 2 della sezione 6. Ordine complessivo del resto del 19e:
       lotto 4 e le 24 sono le sole riserve di domande mai viste. Dei lotti
       1-3 si possono leggere domande, attese, vietate e registrazioni; del
       lotto 4 niente.
+      (05/12/2026) Nota: C02 del lotto 4 non è più una domanda mai vista:
+      il suo testo era nel repository pubblico dal 16/11/2026 (README e
+      `docs/piano-correzioni-lotto1.md`), tolto il 05/12/2026, resta nella
+      storia di git. Per le altre domande del lotto 4 vale l'esito della
+      ricerca del 05/12/2026, fatta per codice senza aprire il lotto: il
+      testo tra virgolette è anche in `docs/piano-correzioni-lotto1.md`
+      per C19 (riga 1466), P04 (riga 1649) e A04 (riga 1691), più parole
+      sparse alla riga 1726 e in `docs/revisione-prompt-2026-11-18.md`,
+      riga 148; nessun testo trovato per P16. Decisione di chi mantiene il
+      progetto in attesa.
    2. **Recupero: il Chroma locale in copia**, con la strada della fermata
       4 (`ORDINE_C_LR` e `FILTRO_PER_BANDO` accesi, `FILTRO_SUI_GEMELLI`
       spento, vicini (-1, 1)), uguale nelle due corse, data fissata. Il

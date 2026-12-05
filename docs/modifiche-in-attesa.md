@@ -85,6 +85,7 @@ che prepara una decisione.
 | 35 | Requisiti che il bando cita ma non contiene (Toscana diffusa, popolazione) confrontati con il profilo | nessuno misurato | `coda.md`, "Fermata 4", voce 14; "Parcheggio", voce 14; `ricognizione-voci-bandi.md` 4d.4 | D |
 | 68 | Decidere dopo la consegna se le fonti nuove passano davanti alla rifinitura delle risposte; prima domanda al consulente pilota: l'elenco delle fonti che controlla (legata alla riga 65) | nessuno misurato; dall'incontro: il problema principale è trovare i bandi, tantissime fonti | `coda.md`, "Incontro del 04/12/2026", voce 1 | M, D |
 | 69 | Bandi annunciati ma non pubblicati: stato a parte, con la fonte dell'annuncio e la scadenza vuota | nessuno misurato; caso: bando attivo in GAL di altre regioni, non ancora uscito in Toscana | `coda.md`, "Incontro del 04/12/2026", voce 3 | D, C |
+| 76 | Colonne nel registro dei documenti per chi autorizza un'eccezione al robots.txt e quando; tocca i CSV, con lo schema dei dati | 7 file del Credito Sportivo con l'eccezione, chi l'ha autorizzata non risulta dal CSV | `coda.md`, "Lettura dei siti (05/12/2026)", voce 1 | D |
 
 ## Parcheggio
 
@@ -127,13 +128,16 @@ che prepara una decisione.
 | 73 | Dopo il bando: percorso con date, categorie di professionisti da coinvolgere (non nomi), follow up | nessuno misurato | `coda.md`, "Incontro del 04/12/2026", voce 6 | U, C |
 | 74 | Guida alla compilazione e precompilazione dei moduli semplici | nessuno misurato | `coda.md`, "Incontro del 04/12/2026", voce 7 | U, C |
 | 75 | Accesso a fonti, domande e storico di chi lavora sui bandi, solo con i dati personali tolti all'origine e fuori dal repository | nessuno misurato | `coda.md`, "Incontro del 04/12/2026", voce 8 | D |
+| 77 | Canali alternativi leciti per le fonti con blocchi tecnici (newsletter, dati aperti, richiesta all'ente, scarico a mano), allo step delle fonti nuove (legata alla riga 65) | nessuno misurato | `coda.md`, "Lettura dei siti (05/12/2026)", voce 2 | D |
 
 **Conti.** 67 righe: punto 1, 7; punto 2, 5; punto 3, 3; punto 4, 1;
 punto 5, 20; parcheggio, 31 (dal 03/12/2026, con la riga 47 al punto 5;
 prima punto 5, 19; parcheggio, 32). Le righe 36-67 ne raggruppano più d'una: le
 voci aperte trovate nella coda sono circa 160. (05/12/2026) Con le note
 dell'incontro del 04/12/2026, righe 68-75: 75 righe; punto 5, 22 (righe
-68 e 69); parcheggio, 37 (righe 70-75).
+68 e 69); parcheggio, 37 (righe 70-75). (05/12/2026) Con la decisione
+sulla lettura dei siti, righe 76-77: 77 righe; punto 5, 23 (riga 76);
+parcheggio, 38 (riga 77).
 
 ## Voci doppie o in contraddizione nella coda (non risolte)
 

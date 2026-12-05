@@ -340,7 +340,10 @@ Spostato da `docs/roadmap.md`, "Stato", il 18/11/2026.
   (Crawl-delay o 5 s), tentativi per errori temporanei e 429, rifiuti che
   fermano l'host, cache su disco, registro `richieste.csv`. Eccezione al
   robots.txt per i PDF degli avvisi (decisione del 19/11/2026, CLAUDE.md
-  "Lettura dei siti"): 7 file del Credito Sportivo. Link agli atti della
+  "Lettura dei siti"): 7 file del Credito Sportivo. (05/12/2026)
+  Eccezione autorizzata da chi mantiene il progetto, confermata il
+  05/12/2026 (`docs/roadmap.md`, "Decisioni prese", "Lettura dei siti");
+  i file restano. Link agli atti della
   Regione su www301 (`bancadati/atti/Contenuto.xml`, nome da `nomeFile`)
   e `/documents/d/…-pdf`; www301 non ha un robots.txt (pagina HTML
   d'errore, registrata come assente). Classi: avviso, consolidato,
@@ -1308,3 +1311,17 @@ righe 370-374)**
   bando e il "non lo trovo" (decisione 2, sotto soglia). Numero da
   citare: 77 su 98 (78,6%), B, k=10, metà di controllo (`coda.md`,
   "Passo 19d", punto 13, voce 20).
+
+## Spostato dalla roadmap il 5 dicembre 2026
+
+Testo tolto da `docs/roadmap.md` il 05/12/2026, parola per parola, quando
+la decisione di chi mantiene il progetto sulla lettura dei siti ha
+confermato e precisato quella del 19/11/2026 (i documenti pubblici dei
+bandi si scaricano anche dove il robots.txt li esclude, con misura; i
+blocchi tecnici non si aggirano mai). Fonte: `git show HEAD:docs/roadmap.md`,
+commit `2aa51b0`.
+
+**(era la decisione in "Decisioni prese" della roadmap, righe 350-351)**
+
+- **Nessuna lettura automatica dei social**, e nessun aggiramento di
+  `robots.txt` o di blocchi anti-bot.

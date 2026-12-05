@@ -347,8 +347,11 @@ Ordine previsto: PDF, valutazione, fascicolo.
   sito.
 - **I bandi scaduti non si cancellano**: servono a riconoscere le proroghe, i
   bandi ricorrenti e a evitare di riestrarli.
-- **Nessuna lettura automatica dei social**, e nessun aggiramento di
-  `robots.txt` o di blocchi anti-bot.
+- **Nessuna lettura automatica dei social**; i blocchi tecnici non si
+  aggirano mai; i documenti pubblici dei bandi si scaricano anche dove il
+  `robots.txt` li esclude, con misura (decisione del 05/12/2026, qui
+  sotto). Testo di prima in `docs/fatto.md`, "Spostato dalla roadmap il 5
+  dicembre 2026".
 - **Apify rimandato**: le fonti attuali sono HTML leggibile. Si rivaluta solo
   se una fonte necessaria non lo è.
 - **Smistamento con un secondo modello rimandato**: il risparmio è piccolo
@@ -426,3 +429,21 @@ Ordine previsto: PDF, valutazione, fascicolo.
      compreso il giro 5.0.
   Regola di chiusura della fermata 5: `docs/piano-19e.md`, correzione a,
   punto 7, voce del 03/12/2026.
+- **Lettura dei siti** (05/12/2026, da chi mantiene il progetto; conferma
+  e precisa la decisione del 19/11/2026, che non aveva una firma):
+  - i documenti pubblici dei bandi (avvisi, allegati, proroghe) si
+    scaricano anche dove il robots.txt li esclude, quando la pagina del
+    bando è consentita. Con misura: ogni file una volta sola, pause tra
+    le richieste, intestazione che dichiara il progetto, ogni caso
+    annotato nel registro. Mai un uso che pesi sul sito. Motivo: sono
+    informazioni pubbliche, e senza l'app perde la sua utilità;
+  - i blocchi tecnici non si aggirano mai: captcha, accessi con
+    credenziali o iscrizione, limiti di frequenza, pagine che respingono
+    i programmi. Se un sito blocca, ci si ferma;
+  - dove c'è un blocco si valutano canali alternativi leciti: newsletter
+    a cui chi mantiene il progetto si iscrive, dati aperti, richiesta
+    all'ente, scarico a mano dalla pagina ufficiale;
+  - nessuna lettura automatica dei social;
+  - l'eccezione del 19/11/2026 per i 7 file del Credito Sportivo è
+    autorizzata da chi mantiene il progetto; i file restano.
+  Stessa regola in CLAUDE.md, "Lettura dei siti".

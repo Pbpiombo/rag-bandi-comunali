@@ -11,6 +11,11 @@ conteggi dell'archivio (sezione 2) sono ricalcolati dai CSV di oggi; gli
 altri numeri sono presi dai documenti, controllati sulla riga citata.
 Gli elenchi lunghi stanno nelle appendici in fondo.
 
+Aggiornata il 05/12/2026 con due decisioni di chi mantiene il progetto
+dello stesso giorno: lettura dei siti (sezione 5.1, sezione 9 punto 3) e
+testo di una domanda del lotto 4 tolto dal repository (sezione 6,
+sezione 9 punto 27).
+
 Test e controlli al momento della scrittura: `python -m pytest` 2252
 passed, 3 deselected, 2 xfailed; `ruff check` 11 segnalazioni (quelle
 già note).
@@ -64,7 +69,7 @@ già note).
 I **contesti per frammento** restano nel motore: servono solo alla
 ricerca per parole e al riordino, non entrano nel messaggio al modello
 né nel verificatore (`src/motore.py:674`, `:693-696`;
-`src/chains/rag.py:516-519`; `CLAUDE.md:142-145`).
+`src/chains/rag.py:516-519`; `CLAUDE.md:154-157`).
 
 ### 1.3 Dove la demo e l'app di prova differiscono
 
@@ -125,10 +130,11 @@ beneficiari: 413, tutte su 113 bandi; tipo `comune` in 21 righe,
 registrati, 24 scaricati il 19/11 e 1 il 20/11. Uso "frammenti" 17
 (12 avvisi, 3 consolidati, 2 proroghe), "solo_registro" 8 (6 allegati,
 1 elenco di codici, 1 presentazione). 7 scaricati con l'eccezione al
-robots.txt. Bandi con frammenti: **12**, di cui **6** non scaduti oggi
+robots.txt, autorizzata da chi mantiene il progetto (05/12/2026,
+`docs/roadmap.md:432-449`). Bandi con frammenti: **12**, di cui **6** non scaduti oggi
 (due scadono oggi). Nel Chroma: 871 frammenti di avvisi più 316
 documenti di sempre, 1187 in tutto (`docs/piano-19e.md:47-51`;
-`docs/fatto.md:459-461`).
+`docs/fatto.md:462-464`).
 
 **Altre tabelle**: `scansioni.csv` 386 pagine (273 scartate, 89 salvate,
 24 fallite); `fonti.csv` 7 (elenchi attivi: 3 su 7); `enti.csv` 4 (tre
@@ -174,10 +180,10 @@ Stati: **in vigore**, **storico**, **superato** (da che cosa),
 | `piano-19e.md` | piano del passo 19e: tappe, decisioni del 25/11, correzione a (fermate), diario fino al 03/12 | in vigore, a strati (`:573-574`, `:677-678`) |
 | `piano-fermata-5.md` | fermata 5: decisioni del 03/12, incidente del Chroma, esiti del giro 5.2 | in vigore, eseguito in parte; in testa dice ancora "PIANO, da approvare" (`:9`) |
 | `piano-tappa-7.md` | tappa 7, selezione dei bandi (05/12) | proposta |
-| `piano-risposta-a-schema.md` | risposta sì o no a schema, rimedio di n 1 (03/12) | proposta; sezione 8 superata dal 03/12 (`docs/piano-19e.md:2899-2903`) |
+| `piano-risposta-a-schema.md` | risposta sì o no a schema, rimedio di n 1 (03/12) | proposta; sezione 8 superata dal 03/12 (`docs/piano-19e.md:2909-2913`) |
 | `piano-insieme-prova.md` | metodo dei lotti, regola delle misure, etichette, fatti, taratura e controllo | in vigore per metodo e regole |
 | `prova-memoria.md` | prova di memoria su Streamlit (25/11) | storico; la decisione del 25/11 è in vigore (`:785-808`) |
-| `istruzioni-prova-v1.md` | versione 1 di `ISTRUZIONI` (impronta `014fd0b1`) | storico, respinta (`docs/piano-19e.md:2709-2714`) |
+| `istruzioni-prova-v1.md` | versione 1 di `ISTRUZIONI` (impronta `014fd0b1`) | storico, respinta (`docs/piano-19e.md:2719-2724`) |
 | `controllo-valore-nella-prova.md` | misura di due controlli dei valori dei bandi (03/12) | in vigore come misura; nulla adottato |
 | `controllo-istruzioni-codice.md` | inventario delle regole dei prompt che il codice può applicare (03/12) | in vigore come inventario |
 | `controllo-dati-contro-avvisi.md` | 228 valori dei CSV contro gli avvisi (03/12) | misura; correzioni K1-K8 e I1-I6 proposte (`:11-12`) |
@@ -276,10 +282,10 @@ Fatti trovati tra i primi k; A = percorso dell'app senza bando dato, B
 | taratura, a mano (92) | 69 | 74 | 78 | 80 |
 
 - **Numero da citare**: 77 su 98 (78,6%), B, k=10, metà di controllo,
-  sotto la soglia dell'85% (`docs/roadmap.md:22-25`; `docs/fatto.md:619-627`, 23/11).
-- Senza contesto (c-0) sul controllo: 65 su 98 (`docs/coda.md:2206-2209`).
+  sotto la soglia dell'85% (`docs/roadmap.md:22-25`; `docs/fatto.md:622-630`, 23/11).
+- Senza contesto (c-0) sul controllo: 65 su 98 (`docs/coda.md:2210-2213`).
 - Fermata 2, controllo k=10, 147 domande: A 109, **app con filtro 115**,
-  B 119 (`docs/fatto.md:1183-1199`, 30/11).
+  B 119 (`docs/fatto.md:1186-1202`, 30/11).
 - Fermata 3, vicini: fatti nel contesto 145 → 160 (taratura) e 109 →
   128 (controllo) (`docs/piano-19e.md:942-945`).
 - Identità del motore: 336 ordini su 336; catena 49 su 49; R2 22 su 22
@@ -289,10 +295,10 @@ Fatti trovati tra i primi k; A = percorso dell'app senza bando dato, B
 
 | Fermata | Esito | Fonte |
 |---|---|---|
-| 1, motore (28/11) | fatta | `docs/fatto.md:1102-1143` |
-| 2, filtro per bando (30/11) | fatta; filtro sui gemelli spento fino alla tappa 7 | `docs/fatto.md:1194-1204` |
+| 1, motore (28/11) | fatta | `docs/fatto.md:1105-1146` |
+| 2, filtro per bando (30/11) | fatta; filtro sui gemelli spento fino alla tappa 7 | `docs/fatto.md:1197-1207` |
 | 3, vicini (30/11) | fatta | `docs/piano-19e.md:891-946` |
-| 4, "non lo trovo" (02-03/12) | **aperta, limite noto**: "con" 9 su 10 giuste, "senza" 3 sbagliate date con sicurezza (n 1, 3, 13); versione 1 di `ISTRUZIONI`: 1 sbagliata (n 1), non passa; regressione sui lotti 1-3: un errore nuovo (P18) e una perdita (P13), non passa | `docs/piano-19e.md:1808-1834`, `:2162-2196`, `:2693-2714` |
+| 4, "non lo trovo" (02-03/12) | **aperta, limite noto**: "con" 9 su 10 giuste, "senza" 3 sbagliate date con sicurezza (n 1, 3, 13); versione 1 di `ISTRUZIONI`: 1 sbagliata (n 1), non passa; regressione sui lotti 1-3: un errore nuovo (P18) e una perdita (P13), non passa | `docs/piano-19e.md:1808-1834`, `:2162-2196`, `:2703-2724` |
 | 5, online (03/12-) | aperta: vedi sotto | `docs/piano-fermata-5.md:299-308` |
 
 Fermata 5, al 05/12: tetto 4 giri, fatti 5.0, 5.1 (commit `78f8737`) e
@@ -312,11 +318,11 @@ Fermata 5, al 05/12: tetto 4 giri, fatti 5.0, 5.1 (commit `78f8737`) e
 | Caso | Costo | Fonte |
 |---|---|---|
 | Lotti a freddo | 0,042-0,061 $ | `docs/piano-insieme-prova.md:65` |
-| Regressione del 16/11, 55 domande | 3,44 $ in tutto | `docs/piano-correzioni-lotto1.md:2081-2101` |
+| Regressione del 16/11, 55 domande | 3,44 $ in tutto | `docs/piano-correzioni-lotto1.md:2084-2104` |
 | Venti domande sulle spese, "prima" | 0,976 $ su 20, circa 0,049 $ | `docs/piano-19e.md:705`, `:1077` |
 | Fermata 4, istruzioni dell'app / versione 1 | 1,077 $ / 1,121 $ su 20 | `docs/piano-19e.md:1610`, `:2175` |
 | Vicini, in più | circa 0,0097 $ (massimo 0,018 $) | `docs/piano-19e.md:936-938` |
-| Router, corsa della 2.3 | 1,043 $ su 167 domande | `docs/fatto.md:1183-1186` |
+| Router, corsa della 2.3 | 1,043 $ su 167 domande | `docs/fatto.md:1186-1189` |
 | Estrazione di un bando | 0,061 $ (`COSTO_BANDO`) | `docs/piano-post-scansione.md:228-229` |
 | Fermata 5, misure 3 e 4 (stima) | circa 1,05 $ per 21 domande | `docs/piano-fermata-5.md:580-582` |
 | Nuova baseline (stima) | circa 10,5 $ | `docs/roadmap.md:155-158` |
@@ -343,12 +349,12 @@ Il costo dei vicini ha tre valori nella coda (sezione 9, punto 14).
 ### 4.5 Verificatore e dati
 
 - Verificatore su 226 risposte: allarmi rossi da 31 (23 falsi) a 8
-  (7 veri) (`docs/coda.md:4090-4101`, 25/11).
+  (7 veri) (`docs/coda.md:4094-4105`, 25/11).
 - Dati contro avvisi: su 228 valori, 6 diversi dall'avviso, 5 cambiano
   una risposta (E1-E5) (`docs/controllo-dati-contro-avvisi.md:392-399`,
   `:464-470`, 03/12).
 - Risposte vere sulla demo, 20: 13 buone, 5 generiche, 1 strada
-  sbagliata, 1 sbagliata (`docs/coda.md:4331-4335`, 25/11).
+  sbagliata, 1 sbagliata (`docs/coda.md:4335-4339`, 25/11).
 
 Dove due documenti danno numeri diversi per la stessa cosa: sezione 9.
 
@@ -358,23 +364,25 @@ Dove due documenti danno numeri diversi per la stessa cosa: sezione 9.
 
 | Data | Decisione | Rimando |
 |---|---|---|
-| prima del 18/11 | Si acquisiscono tutti i bandi; lo stato si calcola dalla scadenza; gli scaduti non si cancellano; niente social; repository pubblico senza dati di persone; ANCI segnala, non è fonte | `docs/roadmap.md:344-362` |
-| 18/11 | Router: la strategia dopo la simulazione senza modello; BURT solo Parte III; misure su archivio congelato e data fissa 2026-11-16; baseline in tre registrazioni; passo 4 prima del 3 | `docs/roadmap.md:363-370` |
-| 19/11 | Nuova baseline dopo il passo 19 e prima dei passi che cambiano le risposte; link del BURT da Incentivi Italia in `scansioni` | `docs/roadmap.md:371-386` |
-| 22-23/11 | Disegno dell'app (non si costruisce ora); progetto in due macro parti | `docs/roadmap.md:387-400` |
-| 23/11 | **c-LR tutte** è la configurazione degli avvisi; numero da citare 77 su 98 | `docs/roadmap.md:390-393` |
-| 25/11 | 19e intero senza scadenza; **un solo motore, due archivi**; contesti su Postgres solo per cercare; filtro solo con un bando trovato per nome; niente avvisi o contesti nuovi prima del taglio a livelli | `docs/roadmap.md:401-409`; `docs/piano-19e.md:584-616` |
+| prima del 18/11 | Si acquisiscono tutti i bandi; lo stato si calcola dalla scadenza; gli scaduti non si cancellano; niente social; repository pubblico senza dati di persone; ANCI segnala, non è fonte | `docs/roadmap.md:344-365` |
+| 18/11 | Router: la strategia dopo la simulazione senza modello; BURT solo Parte III; misure su archivio congelato e data fissa 2026-11-16; baseline in tre registrazioni; passo 4 prima del 3 | `docs/roadmap.md:366-373` |
+| 19/11 | Nuova baseline dopo il passo 19 e prima dei passi che cambiano le risposte; link del BURT da Incentivi Italia in `scansioni` | `docs/roadmap.md:374-389` |
+| 22-23/11 | Disegno dell'app (non si costruisce ora); progetto in due macro parti | `docs/roadmap.md:390-403` |
+| 23/11 | **c-LR tutte** è la configurazione degli avvisi; numero da citare 77 su 98 | `docs/roadmap.md:393-396` |
+| 25/11 | 19e intero senza scadenza; **un solo motore, due archivi**; contesti su Postgres solo per cercare; filtro solo con un bando trovato per nome; niente avvisi o contesti nuovi prima del taglio a livelli | `docs/roadmap.md:404-412`; `docs/piano-19e.md:584-616` |
 | 25/11 | Motore in memoria e torch per processore; Streamlit Community Cloud come ambiente di prova | `docs/prova-memoria.md:785-808` |
 | 28/11 | Contesti in `data/db/contesti_avvisi.jsonl`; un interruttore per cosa; revisioni dei modelli fissate | `docs/piano-fermata-1.md:846-861` |
 | 28-30/11 | Filtro per bando con regola stretta; soglia dei gemelli 0,7; **filtro sui gemelli spento** fino alla tappa 7 | `docs/piano-fermata-2.md:830-869`, `:984-1008`, `:1214-1236` |
 | 02/12 | Rimedio della fermata 4 con `ISTRUZIONI`; versione 1 non passa, niente versione 2; lotto 4 chiuso, regressione sui lotti 1-3 | `docs/piano-19e.md:2301-2380` |
-| 03/12 | Versione 1 non entra in `src/`, niente 1b | `docs/piano-19e.md:2709-2714` |
-| 03/12, 14:44 | **Fermata 5 ora, su un'app di prova**; fermata 4 aperta come limite noto; ordine nuovo; regole a-d (lettori, decisione scritta prima, coda, tetto di giri) | `docs/roadmap.md:410-428` |
+| 03/12 | Versione 1 non entra in `src/`, niente 1b | `docs/piano-19e.md:2719-2724` |
+| 03/12, 14:44 | **Fermata 5 ora, su un'app di prova**; fermata 4 aperta come limite noto; ordine nuovo; regole a-d (lettori, decisione scritta prima, coda, tetto di giri) | `docs/roadmap.md:413-431` |
 | 03/12 | Strada A (`chunk_motore`, `vector(384)`); interruttori nuovi spenti su `main`; misura 2 in due posti; tappa 6b al punto 5; sul ramo la suite non si usa | `docs/piano-fermata-5.md:39-137`, `:230-234` |
 | 03/12 | Riferimento nuovo del Chroma vero dopo l'incidente; pytest con interruttori accesi solo in una copia esportata | `docs/piano-fermata-5.md:157-163`, `:189-194` |
 | 03/12 | Passo 20 minimo: si salvano tutte le domande, due tasti | `docs/roadmap.md:307-312` |
 | 04/12 | Protezione per righe accesa a mano su `chunk_motore` | `docs/piano-fermata-5.md:123-128` |
 | 05/12 | Misure 3 e 4 prima del file da 98 | `docs/piano-fermata-5.md:294-297` |
+| 05/12 | **Lettura dei siti**: i documenti pubblici dei bandi si scaricano anche dove il robots.txt li esclude, con misura; i blocchi tecnici non si aggirano mai; canali alternativi leciti dove c'è un blocco; niente social; l'eccezione del 19/11 per i 7 file del Credito Sportivo è autorizzata. Motivo: informazioni pubbliche, senza le quali l'app perde la sua utilità | `docs/roadmap.md:432-449`; `CLAUDE.md:134-153` |
+| 05/12 | Testo di C02 (lotto 4) tolto da README e piano delle correzioni; resta nella storia di git | `docs/piano-19e.md:2381-2390` |
 
 Altre decisioni di dettaglio, per data: `docs/coda.md` (sezione D del
 suo indice, appendice D qui).
@@ -383,17 +391,18 @@ suo indice, appendice D qui).
 
 | Decisione | Superata da |
 |---|---|
-| Avvisi nel Chroma locale finché il 19d non passa (20/11) | 03/12, 14:44: avvisi online solo in `chunk_motore` (`docs/roadmap.md:375-382`) |
-| Avvisi in produzione solo con il filtro per bando e il "non lo trovo" (23/11, decisione 2) | 03/12, 14:44 (`docs/roadmap.md:393-396`) |
+| Avvisi nel Chroma locale finché il 19d non passa (20/11) | 03/12, 14:44: avvisi online solo in `chunk_motore` (`docs/roadmap.md:378-385`) |
+| Avvisi in produzione solo con il filtro per bando e il "non lo trovo" (23/11, decisione 2) | 03/12, 14:44 (`docs/roadmap.md:396-399`) |
 | Passo 20: salvare la domanda solo con il tasto | 03/12 (`docs/roadmap.md:310-312`) |
 | Passo 20 prima della videochiamata | 25/11, dopo il 19e (`docs/roadmap.md:305-306`) |
 | Tappa 6b come prima voce dopo l'ordine | 03/12, al punto 5 (`docs/roadmap.md:113-116`) |
-| Router a maggioranza tra tre chiamate (16/11) | 18/11 (`docs/roadmap.md:363-364`) |
+| "Nessun aggiramento di `robots.txt`" (roadmap, dall'11/11) e "`robots.txt` si rispetta sempre" (README) | 05/12: regola unica sulla lettura dei siti (`docs/roadmap.md:350-354`; `README.md:158-163`); testo di prima in `docs/fatto.md`, "Spostato dalla roadmap il 5 dicembre 2026" |
+| Router a maggioranza tra tre chiamate (16/11) | 18/11 (`docs/roadmap.md:366-367`) |
 | Coppia dei gemelli adottata (30/11, 09:46) | spenta lo stesso giorno (`docs/piano-fermata-2.md:1214-1227`) |
 | Regola A/B/C di Incentivi Italia | ente concedente, 13/11 (`docs/piano-fonti.md:1049-1051`) |
 | Soglie di memoria 540/690 MB | criterio dei 2048 MB (`docs/prova-memoria.md:661-685`) |
 | Pagina `app/prova_ordini.py` solo sul ramo | sezione `PROVA_ORDINI` in `app/app.py` (`docs/piano-fermata-5.md:63-66`) |
-| Ordini di lavoro del 24 e del 25/11 | 25/11 e 03/12 (`docs/coda.md:3787-3793`; `docs/roadmap.md:96-98`) |
+| Ordini di lavoro del 24 e del 25/11 | 25/11 e 03/12 (`docs/coda.md:3791-3797`; `docs/roadmap.md:96-98`) |
 
 ## 6. Limiti e difetti noti ancora aperti
 
@@ -402,13 +411,13 @@ suo indice, appendice D qui).
 | "Non lo trovo" non affidabile | 3 sbagliate date con sicurezza su 10 "senza" (n 1, 3, 13) | `docs/piano-19e.md:1808-1834` |
 | Recupero sotto soglia | 77 su 98 contro l'85% | `docs/roadmap.md:22-25` |
 | Filtro per bando che non scatta | 41 domande su 147 descrivono il bando con parole fuori dal titolo; apistici 19 su 19, Pmi 50 mila 15 su 15 | `docs/piano-fermata-2.md:1385-1390` |
-| Router instabile | 14 domande su 149 cambiano parametro tra due corse | `docs/fatto.md:1194-1197` |
+| Router instabile | 14 domande su 149 cambiano parametro tra due corse | `docs/fatto.md:1197-1200` |
 | Nessuna seconda protezione sul filtro | il controllo di coerenza ferma il 16,3% dei filtri sbagliati simulati | `docs/piano-fermata-2.md:1795` |
 | Gemelli sul limite | i due Pmi stanno a 0,70, sulla soglia | `docs/piano-fermata-2.md:842-845` |
-| Anno della scadenza copiato male | P18 e P08 | `docs/piano-19e.md:2744-2776`; `docs/coda.md:5865-5874` |
-| Variabilità delle risposte mai misurata; temperatura non impostata | P18, P08 | `docs/coda.md:5688-5698`, `:5882` |
+| Anno della scadenza copiato male | P18 e P08 | `docs/piano-19e.md:2754-2786`; `docs/coda.md:5869-5878` |
+| Variabilità delle risposte mai misurata; temperatura non impostata | P18, P08 | `docs/coda.md:5692-5702`, `:5886` |
 | Dati diversi dall'avviso | 6 su 228; correzioni K1-K8 non applicate | `docs/controllo-dati-contro-avvisi.md:392-399` |
-| Verificatore: codici in due parti, numeri di punto, intervalli | "56.10", "5.7"; intervalli non letti come coppia 41 su 110 | `docs/coda.md:2631-2636`, `:5528-5534`, `:4285-4291` |
+| Verificatore: codici in due parti, numeri di punto, intervalli | "56.10", "5.7"; intervalli non letti come coppia 41 su 110 | `docs/coda.md:2635-2640`, `:5532-5538`, `:4289-4295` |
 | Verificatore: un valore sbagliato nei DATI esce verde | — | `docs/controllo-dati-contro-avvisi.md:486-493` |
 | Copertura delle fonti | 8 bandi su 31 di un elenco esterno | `docs/ricognizione-fonti.md:419-446` |
 | Correzioni a mano non protette da una riestrazione | — | `docs/coda.md:701-704` |
@@ -417,6 +426,7 @@ suo indice, appendice D qui).
 | Chroma non ripetibile | — | `docs/piano-fermata-1.md:279-286` |
 | `comune.sqlite` sotto git, la demo legge il database del repository | — | `docs/revisione-2026-11-12.md:283-284` |
 | Pochi bandi per i Comuni oggi | 4 non scaduti, 2 scadono oggi (sezione 2) | `data/processed/` |
+| Lotto 4 non più del tutto "mai visto" | C02: testo nel repository pubblico dal 16/11 al 05/12/2026, resta nella storia di git; testi tra virgolette anche per C19, P04 e A04 nel piano delle correzioni (decisione in attesa) | `docs/piano-19e.md:2381-2390` |
 
 Elenco completo della coda, con le righe: `docs/modifiche-in-attesa.md`.
 
@@ -426,8 +436,8 @@ Elenco completo della coda, con le righe: `docs/modifiche-in-attesa.md`.
 |---|---|---|---|
 | 1 | Fermata 5 su app di prova | **piano approvato ed eseguito in parte**; resta il giro 5.3 (misure 3, 4 e la 2 sulle 98) | `docs/piano-fermata-5.md` |
 | 2 | Tappa 7, selezione dei bandi | **proposta** (05/12): interruttore `SELEZIONE_BANDI`, tetto 3 giri, decisioni D1-D12 da prendere | `docs/piano-tappa-7.md:1-60`, `:431-446` |
-| 3 | Passo 20 minimo (salvare le domande, due tasti) | **idea** con requisiti, niente piano | `docs/roadmap.md:307-312`; `docs/coda.md:2480-2489` |
-| 4 | Una sola lettura dell'insieme, poi consegna | **idea** con una regola di massima | `docs/piano-19e.md:2895-2903` |
+| 3 | Passo 20 minimo (salvare le domande, due tasti) | **idea** con requisiti, niente piano | `docs/roadmap.md:307-312`; `docs/coda.md:2484-2493` |
+| 4 | Una sola lettura dell'insieme, poi consegna | **idea** con una regola di massima | `docs/piano-19e.md:2905-2913` |
 | 5 | Risposta sì o no a schema | **proposta** | `docs/piano-risposta-a-schema.md` |
 | 5 | Le 24 domande chiuse | regola scritta; un controllo da riscrivere prima del lancio | `docs/piano-19e.md:1969-1980`, `:2323-2331` |
 | 5 | Dati (schema dei campi, controlli dei valori) | **misure e proposte** | `docs/ricognizione-voci-bandi.md`; `docs/controllo-dati-contro-avvisi.md`; `docs/controllo-valore-nella-prova.md` |
@@ -453,12 +463,12 @@ secrets (`docs/roadmap.md:329-332`).
 | Regressione | corsa sulle domande già viste per vedere che una modifica non rompa niente |
 | Attese, vietate | bandi o dati che una risposta deve o non deve contenere |
 | Etichette | giudizi di pertinenza per domanda e bando; anche le etichette `[n]`, `[Dn]`, `[Dn.k]` delle citazioni |
-| Fatti | frasi attese degli avvisi, 195, nei due fogli (`docs/fatto.md:514`) |
+| Fatti | frasi attese degli avvisi, 195, nei due fogli (`docs/fatto.md:517`) |
 | Metà di taratura e di controllo | i fatti divisi a metà con seme fisso: la taratura serve a scegliere, il controllo a confermare una volta sola; il controllo non si legge senza un via (`docs/piano-insieme-prova.md:481-517`) |
 | Serie, fogli, a mano | serie = insieme di domande; "fogli" scritte da un modello (97 e 98), "a mano" da chi mantiene il progetto (92 e 49) (`docs/piano-19e.md:162-163`) |
-| Condizione A, B | A: percorso dell'app senza bando dato; B: ricerca nel solo bando del fatto (`docs/fatto.md:523-528`) |
+| Condizione A, B | A: percorso dell'app senza bando dato; B: ricerca nel solo bando del fatto (`docs/fatto.md:526-531`) |
 | k | numero di frammenti passati al modello (10) |
-| Contesti | righe scritte da un modello per ogni frammento di avviso; solo per cercare, mai citate (`CLAUDE.md:142-145`) |
+| Contesti | righe scritte da un modello per ogni frammento di avviso; solo per cercare, mai citate (`CLAUDE.md:154-157`) |
 | c-0, c-L, c-R, c-LR | dove va il contesto: davanti al testo nella ricerca per parole (L), nel riordinatore (R), in tutti e due (LR); c-0 senza (`docs/piano-19e.md:28-29`). "c-LR tutte": con tutte le righe del contesto |
 | Ordine c-LR | ricerca densa esatta più BM25 con il contesto, fusione RRF, 30 candidati al riordinatore, primi 10 (`docs/piano-fermata-1.md:104-109`) |
 | Riordinatore | modello cross-encoder osiria che rimette in ordine i 30 candidati (`src/config.py:99`) |
@@ -466,13 +476,13 @@ secrets (`docs/roadmap.md:329-332`).
 | `chunk`, `chunk_motore` | tabelle di Postgres: la prima della demo (316 righe), la seconda dell'app di prova (1187) |
 | Documenti di sempre | i 316 frammenti che non sono avvisi (`docs/prova-memoria.md:621-642`) |
 | Avvisi | PDF ufficiali dei bandi, registrati in `documenti_bandi.csv` |
-| Vicini | frammenti prima e dopo uno trovato, dati al modello (`SPOSTAMENTI_VICINI`); V1 = prima e dopo (`docs/coda.md:3840-3845`) |
+| Vicini | frammenti prima e dopo uno trovato, dati al modello (`SPOSTAMENTI_VICINI`); V1 = prima e dopo (`docs/coda.md:3844-3849`) |
 | Gemelli | bandi con titoli quasi uguali, quota di parole ≥ 0,7 (17 coppie) (`docs/piano-fermata-2.md:842-845`, `:1053-1054`) |
 | Dato del gemello | un dato preso dal bando gemello senza dirlo (`docs/piano-19e.md:1162-1164`) |
 | Filtro per bando | ricerca ristretta al bando nominato nella domanda (`FILTRO_PER_BANDO`) |
 | Interruttore | costante di `src/config.py` che accende un pezzo nuovo; spenta, l'app resta com'era (`docs/piano-19e.md:105-107`); elenco nell'appendice C |
 | Impronta | sha256 di un file o di un testo; impronta delle istruzioni (`03472bc0`); impronta degli ordini = dei primi 10 frammenti per domanda (`docs/piano-fermata-5.md:54-62`) |
-| Identità degli ordini | stessi primi 10 frammenti nello stesso ordine in due ambienti: vale come rimisura (`CLAUDE.md:155-159`) |
+| Identità degli ordini | stessi primi 10 frammenti nello stesso ordine in due ambienti: vale come rimisura (`CLAUDE.md:167-171`) |
 | R1, R2, R3 | regole di identità: ordini uguali; tutto identico a interruttori spenti; testo pulito senza contesto (`docs/piano-fermata-1.md:314-333`) |
 | Verificatore | controllo meccanico che ogni dato citato compaia nella fonte dichiarata; rosso, arancione, verde |
 | "Non lo trovo" | la risposta "Non trovo la risposta nei documenti disponibili." quando il dato manca (`docs/piano-19e.md:42-46`) |
@@ -488,8 +498,8 @@ secrets (`docs/roadmap.md:329-332`).
 | Doppioni | lo stesso bando da due fonti (`doppioni.csv`) |
 | Origine manuale | riga scritta a mano che una riestrazione non sostituisce |
 | Non bando | pagina salvata che non è un bando (`natura = 'non_bando'`) |
-| Regole a-d | regole di lavoro del 03/12 (`docs/roadmap.md:419-426`) |
-| Riempitivi, parcheggio | lavori senza modello da fare nei tempi morti (`docs/roadmap.md:324`); idee senza posto (`docs/coda.md:5932`) |
+| Regole a-d | regole di lavoro del 03/12 (`docs/roadmap.md:422-429`) |
+| Riempitivi, parcheggio | lavori senza modello da fare nei tempi morti (`docs/roadmap.md:324`); idee senza posto (`docs/coda.md:5954`) |
 | n 1, P18, C03, F01, V19 | codici di domande: fermata 4 (n), lotti (A, C, L, P), caso fisso (F), domande vere (V) |
 
 ## 9. Contraddizioni e punti non chiari
@@ -503,25 +513,30 @@ Trovati leggendo, non risolti. Per ciascuno i due passi.
    del passo 19 ripete "avvisi in produzione solo con il filtro e il
    'non lo trovo'" (`docs/roadmap.md:181-185`) con la nota dopo
    (`:186-187`); la coda non annota il ribaltamento
-   (`docs/coda.md:877`, `:2201-2203`).
-3. **robots.txt.** Lo scarico dei PDF anche se il robots.txt li vieta
-   (`CLAUDE.md:134-140`) contro "nessun aggiramento di `robots.txt`"
-   (`docs/roadmap.md:350-351`) e "si rispetta sempre" (`README.md:158-159`).
+   (`docs/coda.md:881`, `:2205-2207`).
+3. **robots.txt. Risolta il 05/12/2026.** Lo scarico dei PDF anche se
+   il robots.txt li vieta (CLAUDE.md, decisione del 19/11) era contro
+   "nessun aggiramento di `robots.txt`" (roadmap) e "si rispetta sempre"
+   (README). Ora la stessa regola, decisa da chi mantiene il progetto, è
+   in `CLAUDE.md:134-153`, `docs/roadmap.md:350-354` e `:432-449`,
+   `README.md:158-163`; la nota storica in `docs/coda.md:791-796`.
+   Resta da fare la colonna per chi autorizza un'eccezione
+   (`docs/modifiche-in-attesa.md`, riga 76).
 4. **Fonti nel README.** "116 bandi da 7 fonti" (`README.md:21`) contro
    una tabella di 6 righe (`README.md:131-138`) e "Sei fonti"
-   (`README.md:673`); `fonti.csv` ne ha 7.
+   (`README.md:677`); `fonti.csv` ne ha 7.
 5. **Documenti nel README.** "5 avvisi e studi in PDF" e ingestione su
-   entrambi gli archivi (`README.md:21`, `:329`) contro 17 PDF e 871
+   entrambi gli archivi (`README.md:21`, `:333`) contro 17 PDF e 871
    frammenti (`docs/roadmap.md:179-180`) e avvisi solo in `chunk_motore`
-   (`CLAUDE.md:151-155`).
+   (`CLAUDE.md:163-167`).
 6. **Router nel README.** "Il router decide a maggioranza"
-   (`README.md:791-792`) contro la decisione del 18/11
-   (`docs/roadmap.md:363-364`).
+   (`README.md:795-796`) contro la decisione del 18/11
+   (`docs/roadmap.md:366-367`).
 7. **Misure nel README.** La regressione del 16/11 come misura corrente
-   (`README.md:773-780`) contro "non corrisponde più all'archivio"
+   (`README.md:777-784`) contro "non corrisponde più all'archivio"
    (`docs/roadmap.md:51-54`).
 8. **Baseline.** "Resta l'unico riferimento" (`docs/roadmap.md:51-54`)
-   contro "non è confrontabile" (`docs/piano-19e.md:2384-2388`).
+   contro "non è confrontabile" (`docs/piano-19e.md:2394-2398`).
 9. **Lotto 4.** "Resta chiuso fino alla verifica finale … mai viste"
    (`docs/piano-insieme-prova.md:21-22`) contro "è la verifica finale a
    freddo prima della demo", già fatta il 15-16/11
@@ -538,12 +553,12 @@ Trovati leggendo, non risolti. Per ciascuno i due passi.
     (`docs/prova-memoria.md:780-782`) contro "del motore"
     (`docs/piano-tappa-7.md:416-417`).
 13. **Le 226 risposte.** 40 del 19e, 182 dei lotti, 4 della sospensione
-    (`docs/fatto.md:873-875`) contro lotti, regressione del 16/11 e
+    (`docs/fatto.md:876-878`) contro lotti, regressione del 16/11 e
     misura del 25/11 (`docs/controllo-istruzioni-codice.md:117-120`).
-14. **Costo dei vicini.** "Circa un centesimo" (`docs/coda.md:1338-1339`),
-    "0,6 centesimi" (`:3932`), "0,0097 $" (`:5455`).
-15. **Limite di memoria di Streamlit.** 690 MB (`docs/coda.md:1184`)
-    contro 3072 MB letti dal contenitore (`docs/coda.md:4679`;
+14. **Costo dei vicini.** "Circa un centesimo" (`docs/coda.md:1342-1343`),
+    "0,6 centesimi" (`:3936`), "0,0097 $" (`:5459`).
+15. **Limite di memoria di Streamlit.** 690 MB (`docs/coda.md:1188`)
+    contro 3072 MB letti dal contenitore (`docs/coda.md:4683`;
     `docs/prova-memoria.md:710-743`); la riga 1184 non è corretta.
 16. **Concedenti.** "Proposta, non ancora nel codice"
     (`docs/concedenti-incentivi.md:3`) contro "la tabella dei concedenti
@@ -566,11 +581,11 @@ Trovati leggendo, non risolti. Per ciascuno i due passi.
 21. **Giri della tappa 7.** 2 (`docs/piano-19e.md:452`) contro 3
     (`docs/piano-tappa-7.md:45`).
 22. **Difetti del 14/11 chiusi ma non segnati.** Voce 17
-    (`docs/coda.md:158`) corretta il 25/11 (`docs/coda.md:4120-4121`);
-    voce 18 (`:163`) corretta a `:4124-4125`.
+    (`docs/coda.md:158`) corretta il 25/11 (`docs/coda.md:4124-4125`);
+    voce 18 (`:163`) corretta a `:4128-4129`.
 23. **Apistici.** Scadenza della B4 al 21/05/2027 "non in archivio"
-    (`docs/coda.md:3002-3007`) contro "gli apistici chiudono il
-    04/12/2026" (`docs/coda.md:5839`).
+    (`docs/coda.md:3006-3011`) contro "gli apistici chiudono il
+    04/12/2026" (`docs/coda.md:5843`).
 24. **Revisione esterna non marcata in testa.** `CLAUDE.md:117-120`
     vuole la dicitura in testa; `docs/revisione-prompt-2026-11-18.md`
     la ha alla riga 6, senza "verificato a mano il".
@@ -581,12 +596,17 @@ Trovati leggendo, non risolti. Per ciascuno i due passi.
 26. **Data dell'indice.** "Indice, 03/12/2026"
     (`docs/modifiche-in-attesa.md:1`) contro aggiunte del 05/12
     (`docs/modifiche-in-attesa.md:44-46`).
-27. **Una domanda dell'insieme di prova nel README.** `README.md:690-695`
-    descrive una domanda di un lotto quasi per esteso, in un repository
-    pubblico; non è chiaro se sia voluto.
+27. **Una domanda del lotto 4 nel README. Risolta in parte il
+    05/12/2026.** Il testo di C02 era nel README (dal commit `83bad92`) e
+    in `docs/piano-correzioni-lotto1.md` (dal `715b411`); ora è "[testo
+    omesso: domanda del lotto 4]" (`README.md:696-697`;
+    `docs/piano-correzioni-lotto1.md:2062-2069`) e resta nella storia di
+    git. Restano tra virgolette, in attesa di decisione, i testi di C19,
+    P04 e A04 (`docs/piano-correzioni-lotto1.md:1466`, `:1649`, `:1691`)
+    e parole sparse (`:1726`; `docs/revisione-prompt-2026-11-18.md:148`).
 
 Altre contraddizioni, interne alla coda e già elencate:
-`docs/modifiche-in-attesa.md:138-206`.
+`docs/modifiche-in-attesa.md:142-210`.
 
 ## 10. Che cosa non ho letto o non ho potuto stabilire
 
@@ -627,30 +647,30 @@ aperto. "Usata da" = script o modulo che legge o scrive.
 |---|---|---|---|
 | `archivi/2026-11-24_e26e2e30/` | copia congelata dei CSV e `origine.txt` | nessuno (copia a mano) | `docs/piano-insieme-prova.md:155` |
 | `avvisi/2026-11-19/`, `2026-11-20/` | `elenco.csv`, `richieste.csv`, PDF per bando, pagine, robots | scrive `scripts/ingestione/elenco_pdf_bandi.py`; leggono `registra_avvisi.py`, `carica_avvisi.py`, `controlla_valore_prova.py` | `docs/controllo-dati-contro-avvisi.md:106` |
-| `backup/` (file sciolti) | copie di `comune.sqlite` del 13-24/11 prima delle correzioni | `src/estrazione/doppioni.py:139` | `docs/fatto.md:380` |
+| `backup/` (file sciolti) | copie di `comune.sqlite` del 13-24/11 prima delle correzioni | `src/estrazione/doppioni.py:139` | `docs/fatto.md:383` |
 | `backup/2026-12-04/` | copia della tabella `chunk` | `scripts/ingestione/archivio_postgres.py` (`--copia-chunk`) | `docs/piano-fermata-5.md:257-258` |
-| `backup/chroma-2026-11-20-*` | due copie di Chroma, prima degli avvisi e prima del decreto | nessuno | `docs/fatto.md:462-463` |
+| `backup/chroma-2026-11-20-*` | due copie di Chroma, prima degli avvisi e prima del decreto | nessuno | `docs/fatto.md:465-466` |
 | `contatti/` | prova dei contatti del 13/11 | nessuno | `docs/fatto.md:81` |
 | `diagnosi/` | `diagnosi.csv` e `rapporto.md` del 18/11; CSV del 03/12 | `scripts/diagnostica/diagnosi_attese.py:88`; `controlla_valore_prova.py` | `docs/controllo-valore-nella-prova.md:192` |
-| `elenchi/2026-11-24/` | elenchi dei bandi aperti della Regione | `scopri_bandi.py`, `estrai_nuovi.py` | `docs/fatto.md:369` |
+| `elenchi/2026-11-24/` | elenchi dei bandi aperti della Regione | `scopri_bandi.py`, `estrai_nuovi.py` | `docs/fatto.md:372` |
 | `estrazioni/` | JSON grezzi dell'estrattore | scrive `src/estrazione/grezzi.py`; legge `controlla_valore_prova.py` | `docs/controllo-valore-nella-prova.md:32` |
 | `etichette/2026-11-18_*` | cinque generazioni delle schede; valida `_152225` | `scripts/diagnostica/schede_etichette.py:82` | `docs/roadmap.md:141` |
 | `incentivi-italia/2026-11-12/` | file open data e scheda dei metadati | `importa_incentivi.py` e `crea_testo_ricerca.py` con `--file` | `docs/piano-fonti.md:718` |
-| `incontro-2026-12-04/` | un file di ricognizione | nessuno | non citata; l'incontro in `docs/coda.md:5891` |
-| `manuali/2026-11-19/`, `2026-11-24/` | testi di bandi salvati a mano, FAQ | `scripts/manutenzione/correggi_da_testo.py` | `docs/coda.md:3884-3886` |
-| `ricerche/2026-11-24/`, `2026-11-25/` | rapporti di ricerca esterni | nessuno | `docs/coda.md:3727` |
+| `incontro-2026-12-04/` | un file di ricognizione | nessuno | non citata; l'incontro in `docs/coda.md:5895` |
+| `manuali/2026-11-19/`, `2026-11-24/` | testi di bandi salvati a mano, FAQ | `scripts/manutenzione/correggi_da_testo.py` | `docs/coda.md:3888-3890` |
+| `ricerche/2026-11-24/`, `2026-11-25/` | rapporti di ricerca esterni | nessuno | `docs/coda.md:3731` |
 | `scansioni/2026-11-23/`, `2026-11-24/` | pagine, elenchi, robots, registri, ricognizioni | `src/estrazione/elenco.py`, `scripts/ingestione/ricognizione.py`, `estrai_nuovi.py` | `docs/coda.md:488` |
-| `prova/19d/` | misure del recupero per variante, contesti per frammento | `scripts/diagnostica/misura_recupero_avvisi.py`, `genera_contesti.py`, `scripts/ingestione/esporta_contesti.py` | `docs/coda.md:888` |
+| `prova/19d/` | misure del recupero per variante, contesti per frammento | `scripts/diagnostica/misura_recupero_avvisi.py`, `genera_contesti.py`, `scripts/ingestione/esporta_contesti.py` | `docs/coda.md:892` |
 | `prova/19e/` | fermate 1-5, regressione della versione 1, risposte, domande sulle spese; script di lavoro fuori dal repository | `scripts/diagnostica/impronte_ordini.py` (solo `fermata-5`) | `docs/piano-19e.md`, `docs/piano-fermata-5.md:203` |
 | `prova/lotto_1` … `lotto_4/` | registrazioni dell'insieme di prova | `scripts/diagnostica/prova_insieme.py` | `docs/piano-correzioni-lotto1.md:465` |
-| `prova/citazioni/`, `verificatore/` | misure delle citazioni e del verificatore (25/11) | nessuno | `docs/coda.md:4047`, `:4089` |
-| `prova/inventario/` | inventario delle scritture, copia di Chroma | nessuno | `docs/coda.md:3418` |
+| `prova/citazioni/`, `verificatore/` | misure delle citazioni e del verificatore (25/11) | nessuno | `docs/coda.md:4051`, `:4093` |
+| `prova/inventario/` | inventario delle scritture, copia di Chroma | nessuno | `docs/coda.md:3422` |
 | `prova/memoria/` | registri della prova di memoria | nessuno | `docs/prova-memoria.md:280` |
-| `prova/parole-ricerca/`, `risposte-vere/` | strade per le parole comuni; 20 domande vere del 25/11 | nessuno | `docs/coda.md:4493`, `:5318` |
-| `prova/sospensione/`, `tappa-6a/` | risposte prima e dopo la sospensione; misura della tappa 6a | nessuno | `docs/fatto.md:847`, `:972` |
+| `prova/parole-ricerca/`, `risposte-vere/` | strade per le parole comuni; 20 domande vere del 25/11 | nessuno | `docs/coda.md:4497`, `:5322` |
+| `prova/sospensione/`, `tappa-6a/` | risposte prima e dopo la sospensione; misura della tappa 6a | nessuno | `docs/fatto.md:850`, `:975` |
 | `prova/pagina_app/` | testi della pagina, 25/11 | nessuno | non citata |
 | `prova/` (file sciolti) | domande dell'insieme, `lotti.json`, fogli e divisioni dei fatti con impronte, tre zip | `prova_insieme.py`, `misura_recupero_avvisi.py`, `controlla_fatti.py` | `docs/piano-insieme-prova.md:10`, `:506-510` |
-| radice (file sciolti) | caso F01, due fogli dei fatti del 20/11, un registro di Streamlit del 14/11 | `misura_recupero_avvisi.py` (fogli) | `docs/coda.md:2600`; `docs/piano-insieme-prova.md:413` |
+| radice (file sciolti) | caso F01, due fogli dei fatti del 20/11, un registro di Streamlit del 14/11 | `misura_recupero_avvisi.py` (fogli) | `docs/coda.md:2604`; `docs/piano-insieme-prova.md:413` |
 
 Nessun percorso assoluto nel repository: `git grep` sul nome della
 cartella utente non trova righe.
@@ -739,12 +759,12 @@ Proposti e non nel codice: `SELEZIONE_BANDI` (`docs/piano-tappa-7.md:56`),
 ## Appendice D. Dove stanno le voci citate per numero nella coda
 
 - "Voce N dei Difetti del 14/11" (1-18): `docs/coda.md:18-165`.
-- "Voce N dei Prossimi passi" (1-11): `docs/coda.md:378-2499`.
-- "Passo 19d, punto N" (1-13): `docs/coda.md:892-1544`; le voci 1-21 del
-  punto 13 da `:1552` a `:2259` (la 19, regola di conferma, a `:2042`;
-  la 20, apertura del controllo, a `:2166`; la 21 a `:2259`).
-- Rimedi 1-5 del 19e: `docs/coda.md:1362-1395`.
+- "Voce N dei Prossimi passi" (1-11): `docs/coda.md:378-2503`.
+- "Passo 19d, punto N" (1-13): `docs/coda.md:896-1548`; le voci 1-21 del
+  punto 13 da `:1556` a `:2263` (la 19, regola di conferma, a `:2046`;
+  la 20, apertura del controllo, a `:2170`; la 21 a `:2263`).
+- Rimedi 1-5 del 19e: `docs/coda.md:1366-1399`.
 - Priorità dopo il riscontro del 18/11 e "Ordine dei passi proposto,
-  superato": `docs/coda.md:2826-2935`.
+  superato": `docs/coda.md:2830-2939`.
 - Fermate in coda: fermata 1 `:4944`; fermata 2 `:5120-5435`; fermata 4
   `:5473`; incontro del 04/12 `:5889`; parcheggio `:5930`.

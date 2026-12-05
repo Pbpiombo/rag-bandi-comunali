@@ -2059,11 +2059,14 @@ dell'operatore.
   **Eccezione accettata, decisa dopo aver visto il risultato e quindi
   dichiarata come tale**: lo scopo della regola, nessun rifiuto quando
   i bandi ci sono, è rispettato; resta un'apertura goffa.
-- **C02** ("Il Comune può chiedere fondi per sistemare una strada
-  franata?") risponde "Non trovo". Il router sceglie `bandi_per_tema`
+- **C02** ("[testo omesso: domanda del lotto 4]") risponde "Non
+  trovo". Il router sceglie `bandi_per_tema`
   con tema territorio in 2 chiamate su 3, e il fondo strade non è sotto
   quel tema. Non dipende da G5: a freddo sul lotto 4 aveva scelto
   `bandi_aperti_per_ente` 2 volte su 3. Limite accettato per la demo.
+  (05/12/2026) Testo della domanda tolto per decisione di chi mantiene
+  il progetto: era nel repository pubblico dal 16/11/2026 e resta nella
+  storia di git (qui dal commit `715b411`, nel README dal `83bad92`).
 - **P09**: il router sceglie solo `bandi_per_tema` ambiente, e la
   risposta è coerente con i dati ricevuti.
 - **C14**: "over 65", nella riga su cosa servirebbe, risulta senza
