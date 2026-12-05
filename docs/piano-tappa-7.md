@@ -1,0 +1,485 @@
+# PROPOSTA. Piano della tappa 7 del 19e: scelta e selezione dei bandi
+
+Scritto il 05/12/2026 come proposta da approvare: nessun codice, nessun
+test nuovo, nessuna chiamata al modello, nessuna rete, nessun Postgres.
+Punto 2 dell'ordine di lavoro del 03/12/2026 (`docs/roadmap.md`, "Ordine
+dei passi"); righe 8 e 11 di `docs/modifiche-in-attesa.md`. La fermata 5
+è ancora aperta (giro 5.3 il 06/12): questo documento non la tocca e non
+conta nel suo tetto.
+
+Fonti lette: `docs/piano-19e.md` (tappa 7 con le note del 28/11 e del
+30/11; tappa 6b; sezione 5, punto 2; "Decisioni del 25/11/2026", punto 4);
+`docs/piano-fermata-2.md` (sezioni 1, 2, 13, 13.3, 13.4, 13.8);
+`docs/coda.md` ("Domanda vaga e bandi selezionati, tappa 7 (30/11/2026)";
+"Tasto di segnalazione sulla risposta", voci del 28/11, 30/11 e 03/12);
+`docs/modifiche-in-attesa.md` (punti 2 e 3); `docs/roadmap.md` ("Stato",
+"Principi dell'architettura della risposta", "Ordine dei passi");
+il codice di `app/app.py`, `src/chains/rag.py`, `src/chains/router.py`,
+`src/config.py`, `src/database/interrogazioni_bandi.py`
+(`dettaglio_bando`, `trova_bandi_con_passo`, `gemelli_per_titolo`,
+`RigheBandi.numera`), `src/database/modelli.py`, `tests/test_fermata_5.py`
+e `tests/test_pagina_app.py` (come sono fatti i test con AppTest).
+Una sola lettura dei dati: SQLite in sola lettura, le 17 coppie di gemelli
+per titolo e i campi di due coppie (sezione 4).
+
+## 0. Confini già decisi
+
+Dalla consegna del 05/12/2026, si applicano e non si discutono:
+
+- **C1.** Dentro: la scelta tra bandi candidati e lo stato dei bandi
+  selezionati nella sessione. Fuori: la domanda vaga con le tre voci
+  (passo 25) e il salvataggio delle domande con i tasti di giudizio
+  (passo 20).
+- **C2.** Lo stato dei selezionati si progetta una volta sola e serve
+  anche al passo 20 e alla scelta tra gemelli.
+- **C3.** Un filtro su un bando gemello solo se l'utente ha scelto quel
+  bando; mai su un candidato non scelto; senza scelta
+  `FILTRO_SUI_GEMELLI` resta spento.
+- **C4.** `ISTRUZIONI` e `ISTRUZIONI_ROUTER` non cambiano (impronta
+  `03472bc0`). Senza bandi selezionati la richiesta al modello è identica
+  byte per byte a quella di oggi, provato senza modello.
+- **C5.** Tutto dietro un interruttore in `src/config.py`, spento su
+  `main`, acceso solo sul ramo di prova. Spento, l'app è identica a oggi.
+- **C6.** Chiusura solo meccanica: test dell'interfaccia e confronto delle
+  richieste. Nessun lettore (regola a).
+- **C7.** Tetto: 3 giri di codice.
+
+Delle righe del punto 2 di `docs/modifiche-in-attesa.md` la tappa copre
+la 8 (selezione, filtro sul bando scelto, scelta tra gemelli) e la 11
+(filtro sui gemelli con la scelta dell'utente). Non copre la 9 (domanda
+vaga, fuori per C1), la 10 ("questo bando no", decisione D9) e la 12
+(apistici: è una scelta **dentro** un bando, tra le sue azioni, non tra
+bandi).
+
+## 1. Le due fette
+
+Un solo interruttore nuovo, `SELEZIONE_BANDI = False` in `src/config.py`.
+`FILTRO_SUI_GEMELLI` **non** si accende mai, nemmeno sul ramo: il filtro
+sul bando scelto è un percorso a parte (sezione 3), che restringe al solo
+bando scelto e non alla coppia. Così il test esistente
+`test_interruttori_del_ramo_spenti_su_main`, che vuole
+`FILTRO_SUI_GEMELLI` spento ovunque, resta com'è.
+
+### Fetta A. Scelta tra candidati (consegnabile da sola)
+
+**Che cosa vede l'utente, passo per passo.**
+
+1. Scrive una domanda e preme "Chiedi", come oggi. Per esempio: "Il bando
+   Pmi copre le commissioni di garanzia?".
+2. Riceve la risposta come oggi: senza filtro, cercando in tutto
+   l'archivio (sui gemelli è il comportamento deciso il 30/11, 13.8).
+3. Se la ricerca per nome ha dato due o tre bandi, sopra la risposta
+   compare un riquadro: "La domanda può riferirsi a più bandi. Vuoi la
+   risposta su uno solo?". Per ogni bando: il titolo intero, le parole che
+   lo distinguono dall'altro in grassetto, le differenze dei dati (per
+   esempio scadenza o dotazione), il collegamento alla pagina. In fondo un
+   tasto per bando e il tasto "Nessuno di questi".
+4. Se preme un bando, l'app rifà la stessa domanda solo su quel bando. La
+   risposta nuova prende il posto della prima, con in testa "Risposta sul
+   bando: <titolo>".
+5. Se preme "Nessuno di questi", il riquadro si chiude e resta la prima
+   risposta.
+6. La scelta vale per quella domanda. La domanda successiva riparte come
+   oggi (con la fetta B, la scelta entra anche tra i selezionati: D2).
+
+**Quando compare il riquadro** (funzione pura `candidati_della_domanda`,
+sezione 3):
+- `dettaglio_bando` ha trovato due o tre bandi con uno dei tre passi del
+  titolo (identificativo, testo intero, parole simili), di natura "bando":
+  oggi il testo "Più bandi corrispondono a … nessuno è stato scelto";
+- oppure ha trovato un bando per nome (`bando_per_nome`) che ha gemelli
+  per titolo: il riquadro propone il bando trovato e i suoi gemelli
+  diretti (quelli di `gemelli_per_titolo`, gli stessi del filtro della
+  fermata 2);
+- mai con un bando solo senza gemelli, mai con più di tre bandi (l'elenco
+  breve), mai con i candidati del ripiego o del testo dei beneficiari
+  (decisione D1).
+
+**File.**
+- `src/config.py`: `SELEZIONE_BANDI = False`, con il commento.
+- `src/database/modelli.py`: `Risultato` ha un campo in più,
+  `bandi_per_titolo: tuple[str, ...] = ()`, come `bando_per_nome`: non fa
+  parte del testo e il modello non lo vede.
+- `src/database/interrogazioni_bandi.py`: `dettaglio_bando` riempie
+  `bandi_per_titolo` con gli id quando un passo del titolo trova due o tre
+  bandi. Testo, `trovato`, fonti e voci restano identici.
+- `src/selezione_bandi.py` (nuovo): le funzioni pure della tappa:
+  `candidati_della_domanda(esiti, gemelli_di)`, `differenze(conn, ids)`,
+  e lo stato (`Selezione`, sezione 2). Nessuna dipendenza da Streamlit,
+  così si prova senza pagina.
+- `src/chains/rag.py`: `prepara` accetta, oltre alla stringa di oggi, un
+  dizionario `{"domanda": …, "bandi_scelti": (…)}`; con la stringa, o con
+  `bandi_scelti` vuoto, fa esattamente quello che fa oggi. Con dei bandi
+  scelti: dati e filtro come nella sezione 3. L'esito ha due chiavi in
+  più, `bandi_scelti` e `candidati`, **solo** a interruttore acceso.
+- `app/app.py`: a interruttore acceso, l'ultimo esito sta nello stato di
+  sessione e la pagina lo ridisegna a ogni riesecuzione (sezione 8); il
+  riquadro della scelta; la riga "Risposta sul bando". A interruttore
+  spento, nessuna riga del percorso di oggi cambia.
+- Test: sezione 5.
+
+**Giri: 2.** Giro 1: `src/` (campo, candidati, differenze, ramo di
+`prepara`) con i test senza pagina e il confronto delle richieste (M1).
+Giro 2: `app/app.py` con i test AppTest (M2) e il conteggio sulle
+decisioni salvate (M3).
+
+### Fetta B. Selezione da un elenco
+
+**Che cosa vede l'utente, passo per passo.**
+
+1. Chiede, per esempio, "Quali bandi può usare il nostro comune per la
+   palestra?". La risposta elenca alcuni bandi; sotto, come oggi, "Bandi
+   citati".
+2. Accanto a ogni bando citato c'è una casella "Seleziona".
+3. Ne spunta due. In cima alla pagina, sotto la casella della domanda,
+   compare il riquadro "Bandi selezionati (2 di 3)": i due titoli, un
+   tasto "Togli" per ciascuno e un tasto "Togli tutti", e la riga "Le
+   prossime domande valgono per questi bandi".
+4. Chiede "Chi può presentare la domanda?". La risposta vale per i due
+   bandi selezionati, con in testa "Risposta sui bandi selezionati: …".
+5. I bandi restano selezionati per le domande successive finché l'utente
+   non li toglie, non cambia ente nel menu (D4) o non ricarica la pagina.
+6. Con tre bandi selezionati le altre caselle sono spente, con la riga
+   "Al massimo tre bandi: togline uno per aggiungerne un altro" (D3).
+7. Se una domanda nomina per nome un altro bando, quella domanda vale per
+   il bando nominato, con la riga "Questa domanda nomina un altro bando:
+   la risposta è su quello. I selezionati restano" (D5).
+
+**File.**
+- `src/database/modelli.py`: `VoceBando` ha il campo `id_bando: str = ""`
+  (oggi ha titolo e url, non l'id). Non entra nel testo per il modello.
+- `src/database/interrogazioni_bandi.py`: `RigheBandi.numera` riempie
+  `id_bando` dalla riga, che lo ha già.
+- `src/selezione_bandi.py`: aggiungere e togliere dalla selezione, con il
+  tetto.
+- `app/app.py`: caselle accanto ai bandi citati, riquadro dei selezionati,
+  svuotamento al cambio di ente, riga "Risposta sui bandi selezionati".
+- `src/chains/rag.py`: niente di nuovo rispetto alla fetta A (stesso
+  ramo di `prepara`, con più bandi), salvo la regola D5.
+
+**Giri: 1.** Riusa stato, ramo della catena e test della fetta A.
+
+**Totale: 3 giri, uguale al tetto C7.** Nessun margine: se la fetta A ne
+prende 3, la fetta B non si fa in questa tappa e chi mantiene il progetto
+decide (regola d).
+
+## 2. Lo stato
+
+**Che cosa contiene.** Un oggetto `Selezione` in
+`st.session_state["selezione_bandi"]`, scritto in `src/selezione_bandi.py`:
+
+| campo | che cosa | a che cosa serve |
+|---|---|---|
+| `ente` | il codice dell'ente del menu quando la selezione è nata | svuotare al cambio di ente |
+| `bandi` | tupla di id, in ordine di selezione, al massimo 3 | la catena, il riquadro, il passo 20 |
+| `origine` | per ogni id: "scelta tra candidati" o "elenco" | il passo 20 (da dove nasce il segnale) |
+| `proposta` | l'ultima scelta proposta: domanda, id proposti, esito ("scelto", "nessuno", "aperta") | rifare la domanda; il passo 20 salva anche il rifiuto ("nessuno di questi" è un segnale, voce del 30/11 sulla selezione) |
+
+Solo id: titoli, scadenze e stato si rileggono da SQLite a ogni disegno,
+così lo stato non porta dati vecchi e non porta testo libero dell'utente
+oltre alla domanda della proposta aperta.
+
+Accanto, sempre in sessione, `ultimo_esito` (sezione 8): non è stato dei
+selezionati, ma senza di esso la risposta sparisce al primo clic.
+
+**Dove vive.** Solo nella sessione del browser (`st.session_state`), mai
+nella catena: la catena è in `st.cache_resource` ed è condivisa da tutti
+gli utenti dello stesso ente, quindi i bandi scelti le arrivano come
+argomento di ogni chiamata (`invoke({"domanda", "bandi_scelti"})`) e lei
+resta senza memoria. Niente database e niente file: il salvataggio è il
+passo 20.
+
+**Quando si svuota.** Tasto "Togli" o "Togli tutti"; cambio di ente nel
+menu (D4); nuova sessione (ricarica della pagina, sessione scaduta). Nella
+fetta A da sola, la scelta si consuma con la domanda rifatta.
+
+**Come l'utente lo vede e lo toglie.** Il riquadro "Bandi selezionati"
+sta sotto la casella della domanda, sempre visibile quando non è vuoto,
+così chi scrive la domanda sa a quali bandi varrà. Ogni bando ha "Togli";
+in fondo "Togli tutti".
+
+**Cambio di ente.** I bandi non dipendono dall'ente, ma le interrogazioni
+per ente, il profilo e l'ammissibilità sì; e il passo 20 deve salvare
+coppie ente-selezione coerenti. Proposta: si svuota, con la riga "Hai
+cambiato ente: la selezione dei bandi è stata tolta" (D4).
+
+**Che cosa ne prende il passo 20 (C2).** Ogni esito, a interruttore
+acceso, porta `bandi_scelti` (gli id usati per quella risposta, vuoto se
+nessuno) e `candidati` (gli id proposti nel riquadro, se c'era). Il passo
+20 salva queste due chiavi con la domanda; l'identificativo di sessione
+casuale è del passo 20, non di questa tappa.
+
+## 3. Dal bando scelto al recupero e ai dati
+
+**Che cosa si riusa della fermata 2.**
+- `recupera_nel_bando(motore, riordino, domanda, id_bandi, titoli, k)` di
+  `src/chains/rag.py`, così com'è: accetta già un insieme di bandi
+  (`cerca_nei_bandi` del motore, nato per la coppia nella 2.2), ripulisce
+  la domanda dalle parole dei titoli e riordina. È il percorso B misurato
+  (77 su 98 con un bando solo).
+- `titoli_dei_bandi` e i bandi con avvisi del motore (`bandi_con_avvisi`).
+- La condizione della decisione 4 del 28/11: il filtro agisce solo con
+  `ORDINE_C_LR`, `FILTRO_PER_BANDO` e un motore. Altrimenti la scelta
+  porta solo i dati (sotto), e lo si scrive nel registro alla costruzione
+  della catena, come oggi per `FILTRO_PER_BANDO`. Quindi sulla demo
+  (Postgres senza motore) la tappa non filtra: ha senso sull'app di prova.
+
+**Che cosa è nuovo, in `prepara`, solo con `bandi_scelti` non vuoto.**
+1. Il router si chiama come oggi, con la domanda com'è: nessuna parola
+   aggiunta, `ISTRUZIONI_ROUTER` invariata.
+2. **Regola D5**: se una chiamata `dettaglio_bando` del router dà un
+   `bando_per_nome` fuori dalla selezione, la selezione non vale per questa
+   domanda: si segue il percorso di oggi e l'esito lo segna.
+3. Altrimenti le chiamate `dettaglio_bando` del router si tolgono dagli
+   esiti e al loro posto il programma esegue `dettaglio_bando` con l'id
+   di ciascun bando scelto (passo dell'identificativo esatto: un bando,
+   nessuna ambiguità). Il blocco ha lo stesso nome e la stessa forma di
+   oggi (`[Dn] interrogazione: dettaglio_bando | …`), quindi `ISTRUZIONI`
+   non ha bisogno di sapere niente di nuovo. Le altre interrogazioni del
+   router restano. Motivo: il bando lo indica il programma, non il
+   modello, come il codice dell'ente; e i dati del gemello non scelto non
+   arrivano al modello (n 3 era proprio il dato del gemello) (D6).
+4. Il filtro dei frammenti è sui bandi scelti, con una funzione nuova e
+   pura `filtro_dei_scelti(scelti, con_avvisi)`: tutti i bandi scelti
+   hanno avvisi → filtro su tutti; altrimenti nessun filtro, ricerca in
+   tutto come oggi (D7). `bando_del_filtro` e `FILTRO_SUI_GEMELLI` non si
+   toccano: senza scelta il percorso dei gemelli resta quello del 30/11.
+5. `decisione["documenti"]`: se il router dice di non cercare nei
+   documenti, con dei bandi scelti si cerca lo stesso (le domande di
+   dettaglio del secondo giro, "chi può presentare?", sono proprio quelle
+   a cui servono i frammenti del bando) (D8).
+
+**Più bandi selezionati insieme.** Stesso `recupera_nel_bando` sull'insieme:
+i primi 10 frammenti tra tutti i bandi scelti, ordinati dal riordinatore.
+Limite: un bando può prendere tutti e 10 i posti e un altro nessuno; i
+dati strutturati di ciascuno arrivano comunque (punto 3). Su due gemelli
+la coppia ha trovato meno della ricerca generale (39 contro 44 sul
+controllo, 13.8); su due o tre bandi diversi nessuno l'ha misurato. Una
+ripartizione per bando (k diviso per i bandi) sarebbe un percorso nuovo,
+non misurato: in coda, non qui.
+
+**Numero massimo: 3.** È il `MAX_DETTAGLI` di `dettaglio_bando` (oltre
+tre bandi i dati diventano l'elenco breve), quindi i DATI non crescono
+oltre ciò che il modello riceve già oggi; con k=10, tre bandi lasciano in
+media tre frammenti a testa; la misura della coppia c'è solo per due (D3).
+
+## 4. Come distinguere i gemelli nella domanda di scelta
+
+**Quanto costa.** Poco, letto oggi sui dati (SQLite in sola lettura):
+
+- I due Pmi: stessa scadenza (vuota, a sportello), stessi tipi di
+  beneficiari; uno solo dei due ha una riga in `interventi_bando`. Li
+  distinguono **le parole del titolo**: "commissioni di garanzia su
+  finanziamenti fino 50 mila euro" contro "costi di garanzia su
+  finanziamenti bancari EU-Blending". È proprio l'esempio dell'idea del
+  28/11.
+- Cultura e Sport Missione Comune: stessa scadenza, stessi beneficiari;
+  li distinguono il titolo ("Cultura", "Sport"), la dotazione (5 milioni
+  contro 42) e gli interventi (beni culturali contro impianti sportivi).
+- Le 17 coppie dell'archivio sono in buona parte edizioni dello stesso
+  bando in anni diversi (Tax credit 2024 e 2025, coproduzioni 2025 e
+  2026): l'anno è nel titolo, e la scadenza le distingue.
+
+**Proposta per la fetta A**, scritta dal codice, con le fonti:
+1. il titolo intero, con in grassetto le parole che l'altro titolo non ha
+   (le stesse parole normalizzate di `quota_titoli`);
+2. i campi di `bandi` che differiscono tra i candidati, tra scadenza (con
+   lo stato calcolato dalla scadenza), a sportello, dotazione, contributo
+   massimo e percentuale; i campi uguali non si mostrano;
+3. il collegamento alla pagina del bando (`url`), che è la fonte di quei
+   campi.
+
+Nessuna frase scritta dal modello, nessuna indicazione su quale convenga
+(requisito del 30/11). Gli **interventi** che differiscono (utili per
+Cultura e Sport) si rimandano: le descrizioni sono lunghe, vanno tagliate
+e citate riga per riga, e per i Pmi non ci sono. Entrano dopo, con la
+tabella "in cosa differiscono" dell'idea del 28/11 (D10).
+
+## 5. I test
+
+Tutti con il database in memoria di `tests/conftest.py`, catena e router
+finti, nessun modello. Ogni test si vede fallire con la mutazione indicata
+prima di dichiararlo (script delle mutazioni fuori dal repository, in
+`..\dati-grezzi\prova\19e\tappa-7\`, come nella fermata 2). Nessun test
+esistente si modifica; se uno dovesse cambiare, ci si ferma prima.
+
+| # | test | che cosa protegge | mutazione che lo fa fallire |
+|---|---|---|---|
+| T1 | `SELEZIONE_BANDI` spento su `main` (test nuovo, non dentro `SPENTI_SU_MAIN`, per non modificare il test esistente) | C5 | interruttore a `True` |
+| T2 | **confine C4**: router finto e modello finto che registrano le richieste; la stessa domanda passata come stringa, come `{"domanda": d}` e come `{"domanda": d, "bandi_scelti": ()}`, con l'interruttore spento e acceso: sei richieste al modello e sei al router identiche byte per byte, e uguali all'impronta registrata dal codice di oggi | C4, dentro il codice | `prepara` che aggiunge una riga ai DATI anche senza scelta; `bandi_scelti=()` trattato come una scelta |
+| T3 | i test esistenti con impronta del percorso spento (`tests/test_fermata_5.py`, `RIFERIMENTO_SPENTO`) restano verdi senza modifiche | C5 | — (esistente) |
+| T4 | `candidati_della_domanda`: due e tre bandi per titolo → candidati; bando per nome con gemelli → bando più gemelli diretti; un bando senza gemelli, più di tre bandi, ripiego, testo dei beneficiari → nessuno | quando compare il riquadro (sezione 1) | soglia `<= 3` cambiata; ripiego accettato |
+| T5 | `dettaglio_bando`: `bandi_per_titolo` riempito con due o tre bandi del titolo, vuoto negli altri casi; testo, fonti, voci, `trovato` identici a prima | il modello non vede niente di nuovo | campo riempito con un passo del testo |
+| T6 | **C3**: coppia dei Pmi, scelta di uno: filtro sul solo bando scelto, mai sull'altro; nessuna scelta: nessun filtro, anche a interruttore acceso; `FILTRO_SUI_GEMELLI` resta `False` | C3 | filtro sulla coppia invece che sullo scelto |
+| T7 | con bandi scelti: le chiamate `dettaglio_bando` del router tolte e sostituite da quelle per id; le altre interrogazioni restano; i DATI contengono il bando scelto e non il gemello | D6 | chiamata del router lasciata |
+| T8 | regola D5: con un bando per nome fuori dalla selezione, la selezione non si applica e l'esito lo segna | D5 | regola tolta |
+| T9 | `filtro_dei_scelti`: tutti con avvisi → filtro; uno senza → nessun filtro | D7 | filtro sui soli bandi con avvisi |
+| T10 | `differenze`: per i Pmi le parole del titolo; per Cultura e Sport la dotazione; i campi uguali non compaiono; ogni riga ha la fonte | sezione 4 | campi uguali mostrati; fonte mancante |
+| T11 | AppTest, interruttore spento: la pagina ha gli stessi elementi di oggi, nessun riquadro, nessuna chiave nuova nello stato | C5 nell'interfaccia | riquadro disegnato senza controllo dell'interruttore |
+| T12 | AppTest, fetta A: catena finta con due candidati → riquadro con due tasti e "Nessuno di questi"; clic su un bando → catena chiamata una seconda volta con `bandi_scelti` uguale a quel bando, riga "Risposta sul bando" | il flusso della scelta | id del gemello passato al posto dello scelto |
+| T13 | AppTest: "Nessuno di questi" → nessuna seconda chiamata, riquadro chiuso, prima risposta ancora visibile | costo e C3 | chiamata rifatta senza scelta |
+| T14 | AppTest: un clic su un tasto qualsiasi non richiama la catena e la risposta resta (riesecuzione della pagina) | costo, sezione 8 | esito non conservato in sessione |
+| T15 | AppTest, fetta B: caselle sui bandi citati; selezione, riquadro, "Togli", "Togli tutti"; la domanda dopo riceve `bandi_scelti`; quarta casella spenta | fetta B | tetto tolto |
+| T16 | AppTest: cambio di ente → selezione svuotata con la riga | D4 | svuotamento tolto |
+| T17 | AppTest con due pagine distinte: la selezione di una non compare nell'altra | stato per sessione, catena senza memoria | selezione salvata nella catena |
+| T18 | `id_bando` di `VoceBando` riempito e assente dai DATI (`formatta_dati` invariato) | il modello non vede l'id | id messo nel testo della voce |
+
+**Il test del confine C4 (T2) e la misura M1** sono due cose: T2 vive nel
+repository e ferma le regressioni future; M1 si fa una volta contro il
+codice di oggi su molte richieste vere (sezione 6).
+
+## 6. Misure di chiusura e decisioni che ne seguono (regola b)
+
+Tutte senza modello, scritte prima di lanciarle.
+
+**M1. Confronto delle richieste (confine C4).** Script fuori dal
+repository (`..\dati-grezzi\prova\19e\tappa-7\confronto_richieste.py`):
+per ogni decisione del router salvata (le 226 dei lotti 1-3, delle prove
+del 19e e della sospensione, già usate nella misura c della fermata 2,
+più le 20 vere del 25/11: `docs/piano-19e.md`, tappa 2), router finto che restituisce quella decisione e modello finto che
+registra la richiesta; impronta sha256 della richiesta al router e al
+modello. Tre esecuzioni: codice di `b2f4c48` (copia estratta con `git
+show`/`git archive` in una cartella temporanea, nessun cambio di ramo),
+codice nuovo a interruttore spento, codice nuovo a interruttore acceso
+senza bandi scelti.
+- **Passa** (tutte le impronte uguali, nelle tre esecuzioni): la fetta si
+  può accendere sul ramo di prova.
+- **Non passa**: non si accende. Si cerca la differenza; se è un errore,
+  si corregge dentro il tetto; se la differenza è voluta, ci si ferma e la
+  si porta a chi mantiene il progetto, perché C4 non si ritocca.
+
+**M2. Test dell'interfaccia (T11-T17) e intera suite.**
+- **Passa**: la fetta è chiusa e si può mettere sul ramo di prova.
+- **Non passa**: si corregge nel tetto; al tetto, la fetta non entra e si
+  decide se tenere il codice spento su `main` o toglierlo.
+
+**M3. Conteggio sulle decisioni salvate.** Stesse decisioni della M1,
+interruttore acceso, nessuna scelta: quante domande mostrerebbero il
+riquadro, e con quali candidati. Regola: il riquadro compare in **ogni**
+caso con due o tre bandi del titolo o con un bando per nome che ha gemelli,
+e in **nessun** caso con un solo bando senza gemelli (zero eccezioni,
+controllate dal codice, non lette a mano una per una).
+- **Passa**: si accende sul ramo di prova.
+- **Non passa**: si corregge `candidati_della_domanda`, non la regola.
+- **In più, scritto prima**: se il riquadro compare in più di una domanda
+  su quattro, prima di accenderlo si porta il numero a chi mantiene il
+  progetto, che decide se il riquadro resta sopra la risposta o va in
+  fondo (è un'interruzione per l'utente, e l'annotazione del 30/11 dice di
+  non chiedere quando la domanda basta). Sotto una su quattro, si accende
+  com'è. Il numero da attendersi non è noto: dalla 2.3 si sa solo che
+  sulle 147 domande del controllo Cultura o Sport sono stati trovati per
+  nome in 25 e i Pmi in 15.
+
+## 7. Che cosa dipende dalla tappa 6b
+
+La 6b (ricerca per parole raggruppata per bando, punto 5 dell'ordine) dà
+**candidati migliori** per le domande che descrivono il bando con parole
+comuni (arnie, miele, caldaia) e un **ordine** dei candidati per punteggio
+del bando (decisione 10 del 28/11).
+
+Facendo la tappa 7 prima si perde:
+- la scelta proprio per le domande della strada C: oggi quei casi finiscono
+  nel ripiego (testo unito, titoli più simili), che la fetta A **esclude**
+  (D1), perché i candidati del ripiego sono deboli e senza un ordine
+  affidabile: proporli come scelta inviterebbe a filtrare su un bando
+  sbagliato;
+- l'ordine dei candidati nel riquadro: senza 6b si usa l'ordine di
+  `dettaglio_bando` (alfabetico per titolo).
+
+Non si perde niente di costruito: la 6b produce candidati nel formato già
+esistente, e aggiungerli al riquadro è una riga di
+`candidati_della_domanda` con il suo test. La fetta B non dipende dalla 6b
+(l'elenco è quello dei bandi citati nella risposta).
+
+## 8. Che cosa può andare storto
+
+- **Riesecuzioni della pagina.** Streamlit riesegue tutto lo script a ogni
+  clic. Oggi la risposta si disegna solo nel giro in cui "Chiedi" è vero:
+  qualunque tasto nuovo (scelta, casella, "Togli") la farebbe sparire. A
+  interruttore acceso l'ultimo esito va in `st.session_state` e si
+  ridisegna senza richiamare la catena; la catena si chiama solo con
+  "Chiedi" o con la scelta di un bando (T14). Un errore qui costa una
+  risposta pagata a ogni clic.
+- **Doppio clic.** Due clic veloci su un bando possono far partire due
+  chiamate. Si segna in sessione la proposta come "scelto" prima di
+  chiamare la catena; il secondo clic trova la proposta chiusa.
+- **Più utenti.** `st.session_state` è per sessione del browser; la catena
+  in `st.cache_resource` è condivisa: se la selezione finisse nella catena
+  un utente filtrerebbe le risposte di un altro. Per questo la selezione
+  passa come argomento (T17). Le sessioni girano in fili diversi: `prepara`
+  apre già una connessione SQLite per chiamata.
+- **Chiavi dei componenti.** Caselle e tasti hanno chiavi con l'id del
+  bando; con lo stesso bando in due elenchi della stessa pagina servono
+  chiavi distinte, o Streamlit dà errore.
+- **Memoria.** Stato piccolo: fino a 3 id e l'ultimo esito (10 frammenti,
+  dati e risposta, dell'ordine di decine di kB). Con poche decine di
+  sessioni contemporanee resta sotto il megabyte, contro i +150 MB stimati
+  del motore (riga 5 di `docs/modifiche-in-attesa.md`). Non si conservano
+  gli esiti vecchi.
+- **Sessione persa.** Una ricarica della pagina, o l'app online che si
+  addormenta, svuotano la selezione senza avviso. Accettato: il riquadro
+  vuoto lo rende visibile.
+- **Il filtro che non c'è.** Sulla demo (Postgres senza motore) la scelta
+  porta i dati ma non filtra i frammenti: l'utente vede "Risposta sul
+  bando" e il modello può ancora ricevere frammenti del gemello. Per
+  questo l'interruttore si accende solo dove c'è il motore (D11).
+- **Fermata 5 aperta.** `prepara` è il codice di cui la misura 2 della
+  fermata 5 confronta gli ordini tra locale e online. Cambiarla mentre la
+  fermata è aperta obbliga a rifare le impronte. Il codice della tappa
+  comincia dopo la chiusura della fermata 5 (D11).
+
+## 9. Decisioni che servono da chi mantiene il progetto
+
+| # | decisione | raccomandazione |
+|---|---|---|
+| D1 | Candidati del ripiego e del testo dei beneficiari nel riquadro della fetta A | No: solo i passi del titolo e i gemelli. Il ripiego entra con la 6b |
+| D2 | Una scelta della fetta A entra anche tra i selezionati della fetta B | Sì, quando c'è la fetta B: chi ha scelto un bando probabilmente continua a chiedere su quello, e lo vede nel riquadro con "Togli" |
+| D3 | Numero massimo di bandi selezionati | 3 |
+| D4 | Cambio di ente | Si svuota la selezione, con una riga che lo dice |
+| D5 | Domanda che nomina per nome un bando fuori dalla selezione | Vale il bando nominato, per quella domanda; la selezione resta |
+| D6 | Con bandi scelti, i `dettaglio_bando` del router si sostituiscono con quelli per id | Sì |
+| D7 | Bando scelto senza avvisi | Nessun filtro, ricerca in tutto come oggi (stessa logica della decisione 13 del 28/11) |
+| D8 | Con bandi scelti si cerca nei documenti anche se il router dice di no | Sì |
+| D9 | "Questo bando no" (riga 10, V19) nella tappa | No: resta in coda; il tetto è già pieno |
+| D10 | Differenze tra gemelli | Titoli con le parole diverse e campi diversi di `bandi`; interventi rimandati |
+| D11 | Quando e dove | Codice dopo la chiusura della fermata 5, spento su `main`; acceso sull'app di prova, dove c'è il motore |
+| D12 | Le "tre voci di ogni bando proposto" (requisito del 30/11) nella fetta B | No: riguardano come la risposta presenta i bandi (passo 22, scheda per bando), non la selezione |
+
+## 10. Una soluzione forse migliore
+
+**Chiedere prima di rispondere, solo quando la domanda è davvero
+ambigua.** La fetta A, come proposta, risponde sempre e poi offre la
+scelta: costa una risposta in più quando l'utente sceglie, e mostra per
+prima una risposta che può mescolare i gemelli (il caso di n 3). Si
+possono distinguere due casi:
+
+- **due o tre bandi per titolo e nessuno scelto** ("Più bandi
+  corrispondono…"): la domanda non dice quale bando. Qui l'app si ferma
+  dopo router e SQLite, prima della chiamata al modello di risposta, e
+  chiede. Si risparmia una risposta (circa 0,04 $, misura del 24/11) e
+  non si mostra una risposta su un bando a caso;
+- **un bando trovato per nome che ha un gemello** (Cultura o Sport
+  nominati: 25 su 25 giusti nella 2.3): la domanda dice già quale bando.
+  Qui l'app risponde subito, come nella proposta, e offre "Risposta solo
+  su questo bando" sotto.
+
+Costo: la catena va spezzata in due passi richiamabili dall'app
+(preparazione e risposta), con un percorso in più da provare; un giro in
+più rispetto alla proposta, quindi la fetta B uscirebbe dal tetto. Per
+questo non è la proposta principale; la indicherei come la prima modifica
+dopo la tappa, se M3 dice che il riquadro compare spesso.
+
+**Selezione nell'indirizzo della pagina** (`st.query_params`) invece che
+nella sessione: sopravvive a una ricarica e si può mandare a un collega.
+Contro: l'indirizzo porta gli id dei bandi (dati pubblici, nessun dato
+personale). Non serve ora.
+
+## 11. Che cosa non sono riuscito a stabilire
+
+- Quante domande vere mostrerebbero il riquadro: lo dice M3.
+- Se `cerca_nei_bandi` su due o tre bandi **diversi** dà un contesto
+  equilibrato: misurato solo sulla coppia di gemelli.
+- Se `AppTest` simula bene due clic veloci (sezione 8, doppio clic): da
+  verificare scrivendo il test.
+- Quanto pesa davvero un esito in sessione sull'app online: stimato, non
+  misurato; la riga di diagnosi della fermata 5 lo può dire.

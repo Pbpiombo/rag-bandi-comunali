@@ -41,6 +41,10 @@ che prepara una decisione.
 | 11 | Filtro sui gemelli riacceso, con la scelta dell'utente | 39 contro 44 | `coda.md`, "Fermata 2, gemelli", voci 1-4 | C |
 | 12 | Apistici: l'app chiede quale azione | 4 mancati su 11 | `coda.md`, "Passo 19d", punto 7 | U |
 
+(05/12/2026) Piano della tappa 7, PROPOSTA da approvare:
+`docs/piano-tappa-7.md`. Copre le righe 8 e 11; la 9 resta fuori (passo
+25), la 10 e la 12 restano in attesa (decisione D9 e sezione 0 del piano).
+
 ## Punto 3. Passo 20 minimo
 
 | # | Che cosa | Difetto misurato | Dove | Tipo |

@@ -5751,6 +5751,10 @@ nuovo, passo 25 (28/11/2026)").
   domanda non è più vaga, e le voci date al primo giro restano valide per
   le domande successive. Una risposta assente al secondo gradino non è
   vaghezza: è il "non lo trovo" della fermata 4 (`docs/piano-19e.md`).
+- (05/12/2026) **Piano della tappa 7**, PROPOSTA da approvare:
+  `docs/piano-tappa-7.md`. Due fette (scelta tra candidati; selezione da
+  un elenco) e uno stato dei selezionati progettato anche per il passo 20.
+  La domanda vaga con le tre voci resta fuori (passo 25).
 
 ## Idee di chi mantiene il progetto, da decidere (03/12/2026)
 
