@@ -1,5 +1,7 @@
 # Coda
 
+Per orientarsi (stato di oggi, dove sta ogni cosa, glossario): `docs/mappa-del-progetto.md`.
+
 Indice di una pagina delle modifiche in attesa per risposte e app, con il
 punto dell'ordine di lavoro: `docs/modifiche-in-attesa.md` (03/12/2026).
 
