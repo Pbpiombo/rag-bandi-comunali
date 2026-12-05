@@ -11,6 +11,11 @@ connessione a Postgres, nessuna scrittura su Chroma, nessuna modifica a
 cambia, si dice solo come si misura. Le precisazioni proposte sono in
 riquadri **"Da approvare"**.
 
+**Al 05/12/2026**: giro 5.1 fatto (commit `78f8737`), giro 5.2 fatto;
+misura 1 passata, misura 2 passata dal PC e sulle 49 domande
+nell'ambiente di Streamlit, aperta sulle 98 lì; misure 3 e 4 da fare.
+Esiti nella sezione 0.3.
+
 Fonti lette: `src/pgstore.py`, `src/recupero_documenti.py`, `app/app.py`,
 `src/config.py`, `src/motore.py` (archivio, `Motore`, `carica_motore`),
 `src/chains/rag.py` (`costruisci_catena`), `src/retrieval.py`
@@ -114,6 +119,13 @@ Scelte e aggiunte sulla proposta del giro 5.1:
     `BYPASSRLS`, serve anche una regola di sola lettura per quel ruolo
     (`CREATE POLICY ... FOR SELECT TO <ruolo> USING (true)`), da scrivere
     al 5.2 con il nome del ruolo, che non entra nel repository.
+
+    **Deciso e fatto il 04/12/2026** (sezione 0.3): `--stato` ha detto che
+    la connessione è proprietaria e scavalca la protezione; chi mantiene
+    il progetto ha acceso la protezione su `chunk_motore` a mano
+    dall'editor SQL di Supabase, con l'istruzione qui sopra, e `--stato`
+    l'ha confermata. Nessuna regola di accesso: con la connessione
+    proprietaria non serve.
 12. **Il test degli interruttori spenti fallisce apposta sul ramo**
     `prova-fermata-5`: `test_interruttori_del_ramo_spenti_su_main`
     (`tests/test_fermata_5.py`) controlla che su `main` gli interruttori
@@ -226,6 +238,74 @@ mantiene il progetto (decisione 1 del messaggio della sera).
   interruttori accesi arrivano a `carica_motore()` si sono fermati sulla
   cartella finta (causa 3). La regola della sezione 0.1 resta: pytest con
   interruttori accesi solo in una copia esportata senza `data/db`.
+
+## 0.3. Esiti del giro 5.2 (04 e 05/12/2026)
+
+Scritto da Claude Code il 05/12/2026 dalle uscite riportate da chi
+mantiene il progetto. Tutti i comandi li ha lanciati lui; Claude Code
+non ha lanciato niente, né collegandosi a Postgres né a Streamlit.
+
+**04/12/2026**
+
+- **Push di `main`** con il giro 5.1 (commit `78f8737`). Demo controllata
+  dopo il riavvio: impronta `03472bc0`, risposta regolare, nessuna riga
+  di avviso. La demo non è cambiata.
+- **`--stato`** (passo 1): Chroma 1187 righe, 871 con `sha256`, 835
+  contesti validi; `chunk` 316 righe; `chunk_motore` assente; protezione
+  per righe accesa su `chunk`; la connessione è proprietaria e scavalca
+  la protezione. Tutti i numeri attesi.
+- **`--copia-chunk`** (passo 2): 316 righe in
+  `..\dati-grezzi\backup\2026-12-04\`.
+- **`--scrivi`** (passo 4): al primo tentativo la conferma era sbagliata
+  (incollato un comando al posto del nome) e lo script non ha scritto
+  niente; al secondo, 1187 righe (835 con contesto) in `chunk_motore`.
+  La conferma ha fatto il suo lavoro.
+- **`--controlla`** (passo 5): allineamento sì. **Misura 1: PASSA.**
+  Chiusa.
+- **Protezione per righe** su `chunk_motore`: accesa a mano dall'editor
+  SQL di Supabase (`ALTER TABLE chunk_motore ENABLE ROW LEVEL SECURITY`),
+  confermata da `--stato`. Nessuna regola di accesso: non serve, la
+  connessione è proprietaria (sezione 0, punto 11, deciso e fatto).
+- **Misura 2 dal PC** (passo 6), con `--prepara` e `--domande` dello
+  script delle impronte (`scripts/diagnostica/impronte_ordini.py`) sui due
+  archivi, al posto di `identita.py` con l'opzione per l'archivio che il
+  passo 6 prevedeva: file delle domande da 98 e da 49 (una riga vuota
+  saltata nel foglio a mano); uscite identiche tra Chroma e Postgres.
+  Impronte complessive: 98 domande `2eaa3c0460c60204`; 49 domande
+  `0f6997a65dfb5c80`. **Misura 2 dal PC: PASSA.** Chiusa.
+- **Tempi**: i quattro calcoli (due file per due archivi) hanno preso in
+  tutto **oltre due ore** sul PC. La stima di "qualche minuto" data per
+  le impronte sul PC era sbagliata.
+
+**05/12/2026**
+
+- **Ramo `prova-fermata-5`** creato con la patch degli interruttori (7
+  righe di `src/config.py`; `FILTRO_SUI_GEMELLI` non toccato) e mandato
+  su GitHub (passo 7).
+- **App di prova** creata su Streamlit dal ramo, con gli stessi tre
+  secrets della demo (passo 8). L'indirizzo non entra nel repository.
+- **Misura 2 nell'ambiente di Streamlit** (nel piano è il passo 1 del
+  5.3), file da 49: impronta complessiva `0f6997a65dfb5c80`, **identica
+  al PC**. Chiusa per le 49. Il file da 98 non è ancora stato lanciato:
+  **aperta per le 98**.
+- **Fatto nuovo: riduzione del processore.** Dopo quel calcolo Streamlit
+  ha ridotto il processore dell'app per circa tre ore ("Your app has been
+  throttled"). Rischio nuovo in sezione 6, punto 14.
+- **Ordine deciso per il resto** da chi mantiene il progetto: prima le
+  venti domande di fila (misure 3 e 4) a processore pieno, per ultimo il
+  file da 98. Così una riduzione del processore causata dal file da 98
+  non tocca il tempo della misura 3.
+
+**Stato delle misure al 05/12/2026**
+
+| Misura | Esito |
+|---|---|
+| 1. Allineamento | passa, chiusa |
+| 2. Ordini, dal PC (98 e 49) | passa, chiusa |
+| 2. Ordini, su Streamlit (49) | passa, chiusa |
+| 2. Ordini, su Streamlit (98) | aperta, da lanciare per ultima |
+| 3. Tempo del recupero | da fare |
+| 4. Venti domande di fila | da fare |
 
 ## 1. Il nodo: demo e app di prova leggono lo stesso database
 
@@ -434,6 +514,8 @@ incollate, confronta e scrive l'esito. Nessuna scrittura su Postgres.
      copia. Con il tetto di giri, la correzione è una decisione di chi
      mantiene il progetto.
    - Decisioni diverse: **la misura resta**.
+   - **Esito (04/12/2026): passa** (`--controlla`, allineamento sì;
+     sezione 0.3). Chiusa.
    > **Da approvare**: aggiungere all'allineamento i **byte dei vettori**
    > (`Frammenti.differenze` li confronta già). Un vettore riscritto
    > passando per il testo può cambiare l'ultima cifra e un pari merito;
@@ -447,6 +529,10 @@ incollate, confronta e scrive l'esito. Nessuna scrittura su Postgres.
      causa non è nota; se la causa è l'ambiente e non l'archivio, serve
      una regola nuova scritta prima (CLAUDE.md).
    - Decisioni diverse: **la misura resta**.
+   - **Esito (04 e 05/12/2026)**: dal PC passa sulle 98 e sulle 49;
+     nell'ambiente di Streamlit passa sulle 49 (stessa impronta
+     complessiva del PC); **aperta sulle 98** su Streamlit, da lanciare
+     dopo le misure 3 e 4 (sezione 0.3).
    > **Da approvare, prima del 5.1: dove si misura "online".** Dal PC
    > con il motore sulla tabella di Postgres (5.2, passo 6) si prova
    > l'archivio, non l'ambiente (Linux, Python 3.14, torch 2.15 per
@@ -544,6 +630,16 @@ Da `docs/prova-memoria.md` e dal codice:
     colonna della tabella. Se la colonna fosse vuota, il motore deve
     fermarsi come fa `ArchivioChroma` senza file, non partire con i
     contesti vuoti.
+14. **Riduzione del processore** (fatto nuovo del 05/12/2026, sezione
+    0.3). Dopo il calcolo delle impronte sulle 49 domande Streamlit ha
+    ridotto il processore dell'app di prova per circa tre ore ("Your app
+    has been throttled"). Una misura dei tempi fatta in quelle ore non
+    varrebbe: per questo le misure 3 e 4 vengono prima del file da 98.
+    **Domanda aperta**: l'uso normale (una persona, domande una alla
+    volta) la fa scattare? Lo dirà la misura 3: se durante le venti
+    domande compare l'avviso, o i tempi crescono a metà serie, è un
+    limite da dichiarare alla consegna e da pesare nella scelta tra
+    Community Cloud e uno spazio a pagamento.
 
 ## Che cosa non è stabilito
 

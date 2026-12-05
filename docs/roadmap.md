@@ -2,7 +2,7 @@
 
 I documenti scritti prima del 18/11/2026 citano sezioni di questa roadmap che oggi stanno in docs/coda.md con il loro numero originale (Difetti del 14/11, Dopo la demo, Prossimi passi, In coda, priorità del consulente pilota, indicazioni del revisore tecnico) e in docs/fatto.md.
 
-Stato al 3 dicembre 2026. Da aggiornare alla fine di ogni passo.
+Stato al 5 dicembre 2026. Da aggiornare alla fine di ogni passo.
 
 Qui stanno solo stato, principi, ordine dei passi e decisioni prese. Il
 lavoro chiuso è in `docs/fatto.md`; le voci in attesa, con il loro numero
@@ -36,8 +36,11 @@ originale, in `docs/coda.md`.
   dell'ordine. **La fermata 5 si fa ora**, su un'app di prova, con una
   chiusura solo meccanica (`docs/piano-19e.md`, correzione a, punto 7,
   voce del 03/12/2026; piano in `docs/piano-fermata-5.md`); tetto 4 giri,
-  fatto il 5.0 (documenti e piano); il 5.1 (codice spento su `main`,
-  03/12/2026) è alla fermata F1, in attesa del commit.
+  fatti il 5.0 (documenti e piano), il 5.1 (codice spento su `main`,
+  commit `78f8737`) e il 5.2 (04-05/12/2026: `chunk_motore` scritta,
+  ramo e app di prova online). Misura 1 passata; misura 2 passata dal PC
+  e sulle 49 domande su Streamlit, aperta sulle 98 lì; misure 3 e 4 da
+  fare, prima del file da 98 (`docs/piano-fermata-5.md`, sezione 0.3).
   Obiettivo: un'app che il consulente pilota possa
   provare tra gennaio e febbraio 2027, con buone fonti e buona qualità di
   risposta. La chiamata della prima settimana di dicembre serve a

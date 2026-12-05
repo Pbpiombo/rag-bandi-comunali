@@ -5882,6 +5882,47 @@ sezione 0). Prima stavano solo nei piani citati; indice:
   impostarla cambierebbe la richiesta di tutte le domande: è una
   decisione a sé, con la sua regressione". Parcheggio.
 
+## Incontro del 04/12/2026
+
+Note dell'incontro del 04/12/2026 riportate da chi mantiene il progetto,
+scritte da Claude Code il 05/12/2026. Regola c: nessuna entra nel passo in
+corso (fermata 5). Indice: `docs/modifiche-in-attesa.md`, righe 68-75.
+
+1. (04/12/2026) **Trovare i bandi è il problema principale** di chi
+   lavora sui bandi: le fonti sono tantissime. Dopo la consegna va
+   deciso se le fonti nuove passano davanti alla rifinitura delle
+   risposte. Prima cosa da chiedere al consulente pilota: l'elenco delle
+   fonti che controlla. Legata alla sezione C della roadmap (fonti) e a
+   "Copertura dell'archivio (22/11/2026)". Punto 5 dell'ordine, come
+   decisione da prendere dopo la consegna.
+2. (04/12/2026) **L'app deve servire comuni, imprese ed enti del terzo
+   settore.** Legata al passo 18 (chi chiede). Parcheggio.
+3. (04/12/2026) **Bandi annunciati ma non pubblicati**: uno stato a
+   parte, con la fonte dell'annuncio e la scadenza vuota (un dato non
+   verificato resta vuoto). Caso: un bando attivo in GAL di altre regioni
+   e non ancora uscito in Toscana. Lo stato resta calcolato dal codice,
+   non memorizzato come valore libero. Punto 5 dell'ordine (schema dei
+   campi).
+4. (04/12/2026) **Richieste fuori bando alle fondazioni tramite enti del
+   terzo settore**: una categoria nuova, da verificare sulle fonti
+   ufficiali prima di scriverne qualunque cosa nei documenti o nei dati.
+   Parcheggio.
+5. (04/12/2026) **"Creatività" sui bandi aperti a interpretazione.**
+   L'estrazione resta rigida e uguale per tutti. I bandi aperti a
+   interpretazione si affrontano in un secondo tempo, con un agente
+   dedicato all'approfondimento; per ora al più un'appendice generica,
+   dichiarata come ipotesi. Mai un dato senza fonte, mai una lettura
+   forzata presentata come ammessa. Parcheggio.
+6. (04/12/2026) **Dopo il bando**: percorso con le date, le categorie di
+   professionisti da coinvolgere (non nomi), il follow up. Parcheggio;
+   vicina alla sezione D della roadmap (pratiche, percorso guidato).
+7. (04/12/2026) **Guida alla compilazione e precompilazione dei moduli
+   semplici.** Parcheggio.
+8. (04/12/2026) **Possibile accesso a fonti, domande e storico di chi
+   lavora sui bandi**: solo con i dati personali tolti all'origine, prima
+   che arrivino al progetto, e fuori dal repository (in `..\dati-grezzi\`
+   o altrove, mai nei file versionati). Parcheggio.
+
 ## Parcheggio
 
 Idee che non interrompono il lavoro in corso (nuova, 21/11/2026). Regola:
