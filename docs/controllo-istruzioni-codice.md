@@ -412,7 +412,9 @@ del 18/11.
 dal programma che genera i contesti (`controlla_contesto`,
 `scripts/diagnostica/genera_contesti.py:1303`): doppia difesa. Violazioni
 registrate: 258 contesti su 871 (29,6%) con violazioni su numeri o
-gemello nella prima generazione (`docs/coda.md:1550`).
+gemello nella prima generazione (`docs/coda.md`, "Passo 19d: misura del
+recupero sugli avvisi", voce 13, "Terza mossa: contesto per frammento",
+punto 1, "Prima generazione").
 
 | Regola (riga) | Cl. | Già |
 |---|---|---|

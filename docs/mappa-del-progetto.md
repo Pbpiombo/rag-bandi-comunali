@@ -1,4 +1,4 @@
-# Mappa del progetto (05/12/2026)
+# Mappa del progetto (05/12/2026, aggiornata il 06/12/2026)
 
 Scritta da Claude Code il 05/12/2026 su richiesta di chi mantiene il
 progetto, in sola lettura: nessuna chiamata al modello, nessuna rete,
@@ -16,6 +16,14 @@ dello stesso giorno: lettura dei siti (sezione 5.1, sezione 9 punto 3) e
 testo di una domanda del lotto 4 tolto dal repository (sezione 6,
 sezione 9 punto 27).
 
+Aggiornata il 06/12/2026, giro 5.3 della fermata 5: esiti delle misure 3
+e 4 (sezione 4.2), lotto 4 (sezione 6, sezione 9 punto 27), stato del
+piano della fermata 5 (sezione 9 punto 1). I rimandi `file:riga` scritti
+il 05/12 verso `docs/piano-fermata-5.md`, `docs/roadmap.md`,
+`docs/piano-19e.md` e `docs/piano-correzioni-lotto1.md` possono essere
+spostati di qualche riga dalle aggiunte del 06/12; le righe nuove
+rimandano alle sezioni.
+
 Test e controlli al momento della scrittura: `python -m pytest` 2252
 passed, 3 deselected, 2 xfailed; `ruff check` 11 segnalazioni (quelle
 già note).
@@ -29,8 +37,10 @@ già note).
   interruttori spenti, senza avvisi) e l'**app di prova** (ramo
   `prova-fermata-5`, un solo commit che accende 7 interruttori in
   `src/config.py`, con gli avvisi dei bandi) (`docs/piano-fermata-5.md:368-374`).
-- Il lavoro in corso è la **fermata 5** del passo 19e: misure 1 e 2
-  passate in parte, 3 e 4 da fare (`docs/piano-fermata-5.md:299-308`).
+- Il lavoro in corso è la **fermata 5** del passo 19e: misure 1, 3 e 4
+  passate, misura 2 passata dal PC e sulle 49 su Streamlit, **in corso
+  sulle 98 su Streamlit**; la fermata non è chiusa
+  (`docs/piano-fermata-5.md`, sezione 0.4).
 - L'ordine di lavoro è quello del **03/12/2026** (`docs/roadmap.md:96-116`).
 - Obiettivo: un'app che il consulente pilota possa provare tra gennaio e
   febbraio 2027 (`docs/roadmap.md:46-50`).
@@ -178,7 +188,7 @@ Stati: **in vigore**, **storico**, **superato** (da che cosa),
 | `modifiche-in-attesa.md` | indice di una riga per ogni modifica, con il punto dell'ordine del 03/12; 75 righe, più voci doppie e contraddizioni della coda (`:131-206`) | in vigore |
 | `fatto.md` | lavoro chiuso fino alla fermata 3 (30/11) e testi spostati dalla roadmap | storico; senza fermata 4 e giri 5.x |
 | `piano-19e.md` | piano del passo 19e: tappe, decisioni del 25/11, correzione a (fermate), diario fino al 03/12 | in vigore, a strati (`:573-574`, `:677-678`) |
-| `piano-fermata-5.md` | fermata 5: decisioni del 03/12, incidente del Chroma, esiti del giro 5.2 | in vigore, eseguito in parte; in testa dice ancora "PIANO, da approvare" (`:9`) |
+| `piano-fermata-5.md` | fermata 5: decisioni del 03/12, incidente del Chroma, esiti del giro 5.2 | in vigore; misure 1, 3 e 4 passate, 2 in corso sulle 98 su Streamlit; stato in testa aggiornato il 06/12 |
 | `piano-tappa-7.md` | tappa 7, selezione dei bandi (05/12) | proposta |
 | `piano-risposta-a-schema.md` | risposta sì o no a schema, rimedio di n 1 (03/12) | proposta; sezione 8 superata dal 03/12 (`docs/piano-19e.md:2909-2913`) |
 | `piano-insieme-prova.md` | metodo dei lotti, regola delle misure, etichette, fatti, taratura e controllo | in vigore per metodo e regole |
@@ -299,19 +309,20 @@ Fatti trovati tra i primi k; A = percorso dell'app senza bando dato, B
 | 2, filtro per bando (30/11) | fatta; filtro sui gemelli spento fino alla tappa 7 | `docs/fatto.md:1197-1207` |
 | 3, vicini (30/11) | fatta | `docs/piano-19e.md:891-946` |
 | 4, "non lo trovo" (02-03/12) | **aperta, limite noto**: "con" 9 su 10 giuste, "senza" 3 sbagliate date con sicurezza (n 1, 3, 13); versione 1 di `ISTRUZIONI`: 1 sbagliata (n 1), non passa; regressione sui lotti 1-3: un errore nuovo (P18) e una perdita (P13), non passa | `docs/piano-19e.md:1808-1834`, `:2162-2196`, `:2703-2724` |
-| 5, online (03/12-) | aperta: vedi sotto | `docs/piano-fermata-5.md:299-308` |
+| 5, online (03/12-) | aperta: vedi sotto | `docs/piano-fermata-5.md`, sezioni 0.3 e 0.4 |
 
-Fermata 5, al 05/12: tetto 4 giri, fatti 5.0, 5.1 (commit `78f8737`) e
-5.2; resta il 5.3 (`docs/piano-fermata-5.md:14-17`, `:27-29`).
+Fermata 5, al 06/12: tetto 4 giri, fatti 5.0, 5.1 (commit `78f8737`),
+5.2 e 5.3 (quarto giro, pari al tetto) (`docs/piano-fermata-5.md`, testa
+e sezione 0.4).
 
 | Misura | Esito |
 |---|---|
 | 1. Allineamento Chroma–`chunk_motore` (1187 righe, 835 con contesto) | passa (04/12) |
 | 2. Ordini identici, dal PC, 98 e 49 domande | passa (04/12) |
 | 2. Ordini identici, su Streamlit, 49 domande | passa (05/12) |
-| 2. Ordini identici, su Streamlit, 98 domande | aperta, da lanciare per ultima |
-| 3. Tempo del recupero sotto 10 s di mediana | da fare |
-| 4. Nessun riavvio su 20 domande di fila | da fare |
+| 2. Ordini identici, su Streamlit, 98 domande | in corso (06/12), impronta attesa `2eaa3c0460c60204` |
+| 3. Tempo del recupero sotto 10 s di mediana | passa (06/12): mediana 3,76 s, massimo 4,61 s |
+| 4. Nessun riavvio su 20 domande di fila | passa (06/12): nessun riavvio; memoria massima 1.853.756 kB, senza crescita |
 
 ### 4.3 Costi per domanda
 
@@ -422,11 +433,11 @@ suo indice, appendice D qui).
 | Copertura delle fonti | 8 bandi su 31 di un elenco esterno | `docs/ricognizione-fonti.md:419-446` |
 | Correzioni a mano non protette da una riestrazione | — | `docs/coda.md:701-704` |
 | Memoria dell'app vera online mai misurata; due riordini insieme | +150 MB stimati; +370-390 MB a riordino | `docs/piano-fermata-5.md:588-598` |
-| Riduzione del processore su Streamlit | tre ore dopo 49 domande | `docs/piano-fermata-5.md:633-642` |
+| Riduzione del processore su Streamlit | tre ore dopo 49 domande; ricomparsa durante il calcolo sulle 98; non scattata con l'uso normale (21 domande di fila, 06/12) | `docs/piano-fermata-5.md`, sezione 6, punto 14 |
 | Chroma non ripetibile | — | `docs/piano-fermata-1.md:279-286` |
 | `comune.sqlite` sotto git, la demo legge il database del repository | — | `docs/revisione-2026-11-12.md:283-284` |
 | Pochi bandi per i Comuni oggi | 4 non scaduti, 2 scadono oggi (sezione 2) | `data/processed/` |
-| Lotto 4 non più del tutto "mai visto" | C02: testo nel repository pubblico dal 16/11 al 05/12/2026, resta nella storia di git; testi tra virgolette anche per C19, P04 e A04 nel piano delle correzioni (decisione in attesa) | `docs/piano-19e.md:2381-2390` |
+| Lotto 4 non vale come prova su domande mai viste | quattro domande su dodici (C02, C19, P04, A04) hanno avuto il testo nel repository pubblico dal 16/11/2026; tolto il 05/12 (C02) e il 06/12 (le altre tre), resta nella storia di git. Il lotto 4 resta chiuso come materiale di lavoro. Le domande mai viste sono le 24 della fermata 4 e quelle aperte che scriverà chi mantiene il progetto (decisione del 06/12) | `docs/piano-19e.md`, correzione a, voce del 02/12 ore 16:53, punto 1, note del 05 e 06/12 |
 
 Elenco completo della coda, con le righe: `docs/modifiche-in-attesa.md`.
 
@@ -434,7 +445,7 @@ Elenco completo della coda, con le righe: `docs/modifiche-in-attesa.md`.
 
 | Punto | Passo | Che cosa c'è | Rimando |
 |---|---|---|---|
-| 1 | Fermata 5 su app di prova | **piano approvato ed eseguito in parte**; resta il giro 5.3 (misure 3, 4 e la 2 sulle 98) | `docs/piano-fermata-5.md` |
+| 1 | Fermata 5 su app di prova | **piano approvato ed eseguito**; giro 5.3 fatto (06/12): misure 1, 3 e 4 passate, 2 in corso sulle 98 su Streamlit; non chiusa | `docs/piano-fermata-5.md` |
 | 2 | Tappa 7, selezione dei bandi | **proposta** (05/12): interruttore `SELEZIONE_BANDI`, tetto 3 giri, decisioni D1-D12 da prendere | `docs/piano-tappa-7.md:1-60`, `:431-446` |
 | 3 | Passo 20 minimo (salvare le domande, due tasti) | **idea** con requisiti, niente piano | `docs/roadmap.md:307-312`; `docs/coda.md:2484-2493` |
 | 4 | Una sola lettura dell'insieme, poi consegna | **idea** con una regola di massima | `docs/piano-19e.md:2905-2913` |
@@ -506,9 +517,10 @@ secrets (`docs/roadmap.md:329-332`).
 
 Trovati leggendo, non risolti. Per ciascuno i due passi.
 
-1. **Stato del piano della fermata 5.** "Stato: PIANO, da approvare"
-   (`docs/piano-fermata-5.md:9`) contro decisioni ed esiti
-   (`docs/piano-fermata-5.md:14-17`, `:31-37`).
+1. **Stato del piano della fermata 5. Risolta il 06/12/2026.** "Stato:
+   PIANO, da approvare" (`docs/piano-fermata-5.md:9`) contro decisioni ed
+   esiti (`docs/piano-fermata-5.md:14-17`, `:31-37`). Ora la testa del
+   piano dice lo stato vero; il testo di prima è conservato lì.
 2. **Condizione degli avvisi ribaltata e ancora scritta.** Il testo
    del passo 19 ripete "avvisi in produzione solo con il filtro e il
    'non lo trovo'" (`docs/roadmap.md:181-185`) con la nota dopo
@@ -597,7 +609,10 @@ Trovati leggendo, non risolti. Per ciascuno i due passi.
     (`docs/modifiche-in-attesa.md:1`) contro aggiunte del 05/12
     (`docs/modifiche-in-attesa.md:44-46`).
 27. **Una domanda del lotto 4 nel README. Risolta in parte il
-    05/12/2026.** Il testo di C02 era nel README (dal commit `83bad92`) e
+    05/12/2026; per C19, P04 e A04 il 06/12/2026** (testi sostituiti da
+    "[testo omesso: domanda del lotto 4]"; le parole sparse citate qui
+    sotto non sono state toccate; il lotto 4 non vale più come prova su
+    domande mai viste, sezione 6). Il testo di C02 era nel README (dal commit `83bad92`) e
     in `docs/piano-correzioni-lotto1.md` (dal `715b411`); ora è "[testo
     omesso: domanda del lotto 4]" (`README.md:696-697`;
     `docs/piano-correzioni-lotto1.md:2062-2069`) e resta nella storia di
@@ -622,9 +637,12 @@ Altre contraddizioni, interne alla coda e già elencate:
   documenti lunghi li hanno letti per intero agenti di lettura; i numeri
   riportati qui li ho controllati sulla riga citata.
 - **Non stabilito**:
-  - se i riquadri "Da approvare" delle misure 1, 3 e 4 della fermata 5
+  - ~~se i riquadri "Da approvare" delle misure 1, 3 e 4 della fermata 5
     siano approvati, e se l'elenco delle 20 domande della misura 4 sia
-    scritto (`docs/piano-fermata-5.md:519-573`);
+    scritto (`docs/piano-fermata-5.md:519-573`);~~ stabilito il
+    06/12/2026: approvati da chi mantiene il progetto il 05/12/2026,
+    prima delle misure; l'elenco è stato scritto prima e usato il 06/12
+    (`docs/piano-fermata-5.md`, sezioni 0.4 e 5);
   - la data del via per misurare la metà di controllo nella misura 2;
   - quali siano i tre secrets dell'app di prova;
   - lo stato vero dei bandi con le finestre e i sospesi: il conteggio

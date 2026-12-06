@@ -4,7 +4,7 @@ Per orientarsi (stato di oggi, dove sta ogni cosa, glossario): `docs/mappa-del-p
 
 I documenti scritti prima del 18/11/2026 citano sezioni di questa roadmap che oggi stanno in docs/coda.md con il loro numero originale (Difetti del 14/11, Dopo la demo, Prossimi passi, In coda, priorità del consulente pilota, indicazioni del revisore tecnico) e in docs/fatto.md.
 
-Stato al 5 dicembre 2026. Da aggiornare alla fine di ogni passo.
+Stato al 6 dicembre 2026. Da aggiornare alla fine di ogni passo.
 
 Qui stanno solo stato, principi, ordine dei passi e decisioni prese. Il
 lavoro chiuso è in `docs/fatto.md`; le voci in attesa, con il loro numero
@@ -39,10 +39,12 @@ originale, in `docs/coda.md`.
   chiusura solo meccanica (`docs/piano-19e.md`, correzione a, punto 7,
   voce del 03/12/2026; piano in `docs/piano-fermata-5.md`); tetto 4 giri,
   fatti il 5.0 (documenti e piano), il 5.1 (codice spento su `main`,
-  commit `78f8737`) e il 5.2 (04-05/12/2026: `chunk_motore` scritta,
-  ramo e app di prova online). Misura 1 passata; misura 2 passata dal PC
-  e sulle 49 domande su Streamlit, aperta sulle 98 lì; misure 3 e 4 da
-  fare, prima del file da 98 (`docs/piano-fermata-5.md`, sezione 0.3).
+  commit `78f8737`), il 5.2 (04-05/12/2026: `chunk_motore` scritta,
+  ramo e app di prova online) e il 5.3 (06/12/2026, quarto giro, pari al
+  tetto). Misure 1, 3 (mediana del recupero 3,76 s) e 4 (nessun riavvio
+  su 20 domande) passate; misura 2 passata dal PC e sulle 49 domande su
+  Streamlit, **in corso sulle 98 lì**. La fermata non è chiusa finché
+  manca quell'esito (`docs/piano-fermata-5.md`, sezioni 0.3 e 0.4).
   Obiettivo: un'app che il consulente pilota possa
   provare tra gennaio e febbraio 2027, con buone fonti e buona qualità di
   risposta. La chiamata della prima settimana di dicembre serve a
@@ -339,6 +341,14 @@ Ordine previsto: PDF, valutazione, fascicolo.
   `coda.md`, 'Riscontro del consulente pilota e fonti', più le due del
   19/11 già scritte (vale la pena o cosa c'è per me; lavoro per pratica).
 
+### Decisioni aperte
+
+- **Quando la demo passa al motore con gli avvisi** (06/12/2026). Oggi
+  gli avvisi li ha solo l'app di prova del ramo `prova-fermata-5`, che
+  legge `chunk_motore`; la demo legge `chunk` con `RecuperoPostgres`.
+  Decide chi mantiene il progetto dopo la chiusura della fermata 5
+  (CLAUDE.md, "Mai": nella demo solo con il suo via esplicito).
+
 ## Decisioni prese
 
 - **Si acquisiscono tutti i bandi**, anche quelli per i privati, con i tipi di
@@ -439,7 +449,8 @@ Ordine previsto: PDF, valutazione, fascicolo.
     informazioni pubbliche, e senza l'app perde la sua utilità;
   - i blocchi tecnici non si aggirano mai: captcha, accessi con
     credenziali o iscrizione, limiti di frequenza, pagine che respingono
-    i programmi. Se un sito blocca, ci si ferma;
+    i programmi. Se un sito blocca, ci si ferma e lo si riporta a chi
+    mantiene il progetto;
   - dove c'è un blocco si valutano canali alternativi leciti: newsletter
     a cui chi mantiene il progetto si iscrive, dati aperti, richiesta
     all'ente, scarico a mano dalla pagina ufficiale;

@@ -2388,6 +2388,15 @@ rilascio 2 della sezione 6. Ordine complessivo del resto del 19e:
       sparse alla riga 1726 e in `docs/revisione-prompt-2026-11-18.md`,
       riga 148; nessun testo trovato per P16. Decisione di chi mantiene il
       progetto in attesa.
+      (06/12/2026) Decisione di chi mantiene il progetto: in
+      `docs/piano-correzioni-lotto1.md` i testi di C19, P04 e A04 sono
+      sostituiti da "[testo omesso: domanda del lotto 4]", come C02.
+      Quattro domande su dodici del lotto 4 (C02, C19, P04, A04) hanno
+      avuto il testo nel repository pubblico dal 16/11/2026, e restano
+      nella storia di git. Il lotto 4 resta chiuso come materiale di
+      lavoro, ma **non vale come prova su domande mai viste**. Le domande
+      mai viste sono le 24 della fermata 4 e quelle aperte che scriverà
+      chi mantiene il progetto.
    2. **Recupero: il Chroma locale in copia**, con la strada della fermata
       4 (`ORDINE_C_LR` e `FILTRO_PER_BANDO` accesi, `FILTRO_SUI_GEMELLI`
       spento, vicini (-1, 1)), uguale nelle due corse, data fissata. Il
@@ -2913,6 +2922,20 @@ rilascio 2 della sezione 6. Ordine complessivo del resto del 19e:
    della fermata 5. Tetto: 4 giri, compreso il 5.0 che scrive questa
    voce. Piano, strade per non toccare la demo e decisioni per ogni
    esito: `docs/piano-fermata-5.md`.
+   (06/12/2026, giro 5.3, quarto giro e pari al tetto) **Esiti**, dalle
+   misure di chi mantiene il progetto sull'app di prova
+   (`docs/piano-fermata-5.md`, sezioni 0.3 e 0.4):
+   - **allineamento**: passa (04/12/2026);
+   - **ordini online identici al locale**: dal PC passa sulle 98 e sulle
+     49 (04/12/2026); nell'ambiente di Streamlit passa sulle 49
+     (05/12/2026); sulle 98 **in corso** (impronta attesa
+     `2eaa3c0460c60204`);
+   - **tempo del recupero con il riordino**: passa, mediana 3,76 s su 10
+     domande, massimo 4,61 s (06/12/2026);
+   - **nessun riavvio dell'app per memoria** su 20 domande di fila:
+     passa (06/12/2026); memoria massima 1.853.756 kB, senza crescita
+     dalla terza domanda.
+   La fermata 5 non è chiusa finché manca l'esito sulle 98 su Streamlit.
 8. **Tappa 6b** e **tappa 7**, come nella sezione 3.
 
 ### Correzione b: le domande delle pagine di domande frequenti

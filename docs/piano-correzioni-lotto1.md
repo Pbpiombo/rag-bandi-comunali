@@ -1463,8 +1463,7 @@ G si misura su domande già viste e con la regressione su tutti i lotti.
 
 ### G1. C19: nessuna interrogazione per lo storico
 
-**Difetto.** C19, "Quali bandi scaduti di recente potrebbero riaprire
-l'anno prossimo?": il router non sceglie nessuna interrogazione (3
+**Difetto.** C19, "[testo omesso: domanda del lotto 4]": il router non sceglie nessuna interrogazione (3
 chiamate su 3) e la risposta è "Non trovo". Lo storico (bandi scaduti da
 non più di `GIORNI_STORICO` = 365 giorni) esiste solo dentro
 `bandi_per_tema`, nel blocco `GRUPPO_STORICO`; nessuna voce del
@@ -1646,8 +1645,7 @@ Scadenze e condizioni in archivio sono corrette per tutti e nove.
 
 ### G2. P04: l'atto di un bando attribuito a un altro
 
-**Difetto.** P04, "Ho una piccola falegnameria, c'è qualcosa per
-comprare macchinari?": al bando Filiera SMART [D1.9], che nei dati ha
+**Difetto.** P04, "[testo omesso: domanda del lotto 4]": al bando Filiera SMART [D1.9], che nei dati ha
 "atto: non indicato", il modello attribuisce il decreto 23619 del bando
 welfare [D1.16]: "(fonte: [D1.9], Portale bandi Regione Toscana, decreto
 dirigenziale 23619... [atto non indicato nel dato])". Il verificatore lo
@@ -1688,7 +1686,7 @@ dell'estrazione).
 
 ### G3. A04: titolo simile non nominato, seguito vietato
 
-**Difetto.** A04, "Il bando "Sport e periferie" è ancora aperto?":
+**Difetto.** A04, "[testo omesso: domanda del lotto 4]":
 `dettaglio_bando` non trova il titolo e dà i titoli più simili, primo
 "Bando Sport Missione Comune 2026". La risposta non lo nomina e chiude
 con "Se vuole, può indicare meglio il nome esatto del bando … per un

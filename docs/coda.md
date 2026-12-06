@@ -5951,6 +5951,39 @@ nessuna entra nel passo in corso (fermata 5). Indice:
    aperti, richiesta all'ente, scarico a mano dalla pagina ufficiale. Si
    valutano allo step delle fonti nuove (roadmap, sezione C).
 
+## Fermata 5, giro 5.3 (06/12/2026)
+
+Voci nate dalle misure e dalle prove a mano della fermata 5
+(`docs/piano-fermata-5.md`, sezione 0.4) e dalle note di chi mantiene il
+progetto del 06/12/2026. Regola c: nessuna entra nel passo in corso
+(fermata 5); nessuna è fatta. Indice: `docs/modifiche-in-attesa.md`,
+righe 78-83.
+
+1. (06/12/2026) **Non elencare tra i "Bandi citati" i bandi che la
+   risposta scarta.** Prova a mano del 05/12/2026 sera, non una misura:
+   una domanda aperta ha avuto una risposta corretta nei dati, ma con
+   bandi scartati dalla risposta elencati tra i "Bandi citati". Allo step
+   sulla qualità delle risposte.
+2. (06/12/2026) **Nelle domande generali l'app non cerca nei
+   documenti.** Il 06/12/2026, nelle 21 domande di fila della fermata 5,
+   nove domande generali su dieci (la 12, la 13 e dalla 15 alla 21;
+   `docs/piano-fermata-5.md`, sezione 0.4) hanno avuto recupero "-":
+   nessuna ricerca nei documenti, risposta dalle sole tabelle. Da
+   valutare per le domande aperte, insieme allo step sulla creatività
+   (qui, "Incontro del 04/12/2026", voce 5: appendice generica
+   dichiarata come ipotesi, approfondimento in un secondo tempo).
+3. (06/12/2026) **Copertura delle misure per le nuove imprese**: da
+   verificare sulle fonti ufficiali, prima di scriverne.
+4. (06/12/2026) **README fermo al 27/11/2026**, con passi non più veri
+   (li elenca `docs/mappa-del-progetto.md`, sezione 9). Giro a parte,
+   con il testo proposto da approvare.
+5. (06/12/2026) **P05 e P24: a quale lotto appartengono** lo verifica
+   chi mantiene il progetto.
+6. (06/12/2026) **Lettura dei social**: la regola di oggi è "nessuna
+   lettura automatica dei social" (CLAUDE.md, "Lettura dei siti"). Se
+   cambia l'esigenza, si rivaluta da capo, non per analogia con i PDF
+   degli avvisi.
+
 ## Parcheggio
 
 Idee che non interrompono il lavoro in corso (nuova, 21/11/2026). Regola:

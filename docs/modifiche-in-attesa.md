@@ -129,6 +129,12 @@ che prepara una decisione.
 | 74 | Guida alla compilazione e precompilazione dei moduli semplici | nessuno misurato | `coda.md`, "Incontro del 04/12/2026", voce 7 | U, C |
 | 75 | Accesso a fonti, domande e storico di chi lavora sui bandi, solo con i dati personali tolti all'origine e fuori dal repository | nessuno misurato | `coda.md`, "Incontro del 04/12/2026", voce 8 | D |
 | 77 | Canali alternativi leciti per le fonti con blocchi tecnici (newsletter, dati aperti, richiesta all'ente, scarico a mano), allo step delle fonti nuove (legata alla riga 65) | nessuno misurato | `coda.md`, "Lettura dei siti (05/12/2026)", voce 2 | D |
+| 78 | Non elencare tra i "Bandi citati" i bandi che la risposta scarta; step sulla qualità delle risposte (legata alla riga 60) | prova a mano del 05/12, una domanda aperta: risposta corretta nei dati, bandi scartati tra i citati | `coda.md`, "Fermata 5, giro 5.3 (06/12/2026)", voce 1 | C, U |
+| 79 | Nelle domande generali l'app non cerca nei documenti: da valutare per le domande aperte, insieme allo step sulla creatività (legata alla riga 72) | 9 domande generali su 10 senza ricerca nei documenti (06/12) | `coda.md`, "Fermata 5, giro 5.3 (06/12/2026)", voce 2 | M, C |
+| 80 | Copertura delle misure per le nuove imprese, da verificare sulle fonti ufficiali (legata alla riga 65) | nessuno misurato | `coda.md`, "Fermata 5, giro 5.3 (06/12/2026)", voce 3 | D |
+| 81 | README fermo al 27/11 con passi non più veri: giro a parte, con il testo proposto da approvare | passi elencati in `mappa-del-progetto.md`, sezione 9 | `coda.md`, "Fermata 5, giro 5.3 (06/12/2026)", voce 4 | documenti |
+| 82 | P05 e P24: a quale lotto appartengono, da verificare da chi mantiene il progetto | nessuno misurato | `coda.md`, "Fermata 5, giro 5.3 (06/12/2026)", voce 5 | M |
+| 83 | Lettura dei social: regola di oggi (nessuna lettura automatica), da rivalutare da capo se cambia l'esigenza, non per analogia con i PDF | nessuno misurato | `coda.md`, "Fermata 5, giro 5.3 (06/12/2026)", voce 6 | D |
 
 **Conti.** 67 righe: punto 1, 7; punto 2, 5; punto 3, 3; punto 4, 1;
 punto 5, 20; parcheggio, 31 (dal 03/12/2026, con la riga 47 al punto 5;
@@ -137,7 +143,9 @@ voci aperte trovate nella coda sono circa 160. (05/12/2026) Con le note
 dell'incontro del 04/12/2026, righe 68-75: 75 righe; punto 5, 22 (righe
 68 e 69); parcheggio, 37 (righe 70-75). (05/12/2026) Con la decisione
 sulla lettura dei siti, righe 76-77: 77 righe; punto 5, 23 (riga 76);
-parcheggio, 38 (riga 77).
+parcheggio, 38 (riga 77). (06/12/2026) Con il giro 5.3 della fermata 5,
+righe 78-83: 83 righe; parcheggio, 44 (righe 78-83). La riga 81 riguarda
+i documenti, non risposte o app: tipo "documenti".
 
 ## Voci doppie o in contraddizione nella coda (non risolte)
 

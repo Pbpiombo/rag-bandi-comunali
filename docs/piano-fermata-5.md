@@ -6,15 +6,24 @@ Sola lettura: nessuna chiamata al modello, nessuna rete, nessuna
 connessione a Postgres, nessuna scrittura su Chroma, nessuna modifica a
 `src/`, `app/`, `tests/`, `scripts/` e ai prompt.
 
-**Stato: PIANO, da approvare.** La regola di chiusura è quella scritta il
-03/12/2026 in `docs/piano-19e.md`, correzione a, punto 7: qui non si
-cambia, si dice solo come si misura. Le precisazioni proposte sono in
-riquadri **"Da approvare"**.
+**Stato al 06/12/2026: piano approvato e misurato; fermata non ancora
+chiusa.** Giri 5.0, 5.1 (commit `78f8737`), 5.2 e 5.3 fatti: il 5.3 è il
+quarto giro, pari al tetto. Misure 1, 3 e 4 passate; misura 2 passata
+dal PC sulle 98 e sulle 49 e nell'ambiente di Streamlit sulle 49,
+**in corso** su Streamlit sulle 98. Esiti nelle sezioni 0.3 e 0.4. La
+regola di chiusura è quella scritta il 03/12/2026 in `docs/piano-19e.md`,
+correzione a, punto 7: qui non si cambia, si dice solo come si misura.
+Le precisazioni dei riquadri "Da approvare" sono state approvate da chi
+mantiene il progetto (sezione 5).
 
-**Al 05/12/2026**: giro 5.1 fatto (commit `78f8737`), giro 5.2 fatto;
-misura 1 passata, misura 2 passata dal PC e sulle 49 domande
-nell'ambiente di Streamlit, aperta sulle 98 lì; misure 3 e 4 da fare.
-Esiti nella sezione 0.3.
+(Testo di testa fino al 05/12/2026, conservato: "**Stato: PIANO, da
+approvare.** La regola di chiusura è quella scritta il 03/12/2026 in
+`docs/piano-19e.md`, correzione a, punto 7: qui non si cambia, si dice
+solo come si misura. Le precisazioni proposte sono in riquadri **"Da
+approvare"**." e "**Al 05/12/2026**: giro 5.1 fatto (commit `78f8737`),
+giro 5.2 fatto; misura 1 passata, misura 2 passata dal PC e sulle 49
+domande nell'ambiente di Streamlit, aperta sulle 98 lì; misure 3 e 4 da
+fare. Esiti nella sezione 0.3.")
 
 Fonti lette: `src/pgstore.py`, `src/recupero_documenti.py`, `app/app.py`,
 `src/config.py`, `src/motore.py` (archivio, `Motore`, `carica_motore`),
@@ -307,6 +316,77 @@ non ha lanciato niente, né collegandosi a Postgres né a Streamlit.
 | 3. Tempo del recupero | da fare |
 | 4. Venti domande di fila | da fare |
 
+## 0.4. Esiti del giro 5.3 (06/12/2026)
+
+Scritto da Claude Code il 06/12/2026, giro 5.3, quarto giro e pari al
+tetto, dai numeri riportati da chi mantiene il progetto, che ha fatto
+le misure sull'app di prova; Claude Code non ha lanciato niente, non si
+è collegato né a Postgres né a Streamlit e non ha letto le domande né le
+righe di diagnosi.
+
+Prima delle misure, il 05/12/2026, chi mantiene il progetto ha approvato
+i due riquadri "Da approvare" ancora aperti della sezione 5 (byte dei
+vettori nell'allineamento; metodo delle misure 3 e 4).
+
+**Le venti domande di fila (misure 3 e 4)**, a processore pieno:
+
+- 21 domande di fila, scritte prima e fuori da ogni insieme di prova:
+  una di riscaldamento, 10 che nominano un bando con avviso, 10
+  generali. Risposte non lette: la chiusura è meccanica.
+- **Riavvii.** Ora di avvio del processo uguale in tutte le 21 righe di
+  diagnosi (2026-12-06T20:15:25+00:00); contatore delle domande da 1 a
+  21 senza salti. **Misura 4 (nessun riavvio su 20 domande): PASSA.**
+- **Memoria massima del processo** (`VmHWM`): 1.227.620 kB dopo la
+  prima domanda; 1.853.756 kB dalla terza in poi, senza crescita fino
+  alla 21. Diviso per 1024 sono circa 1810 MB, sotto il limite di 3072
+  MB letto dal contenitore nella prova di memoria (`docs/prova-memoria.md`):
+  margine di circa 1260 MB, per una persona sola (sezione 6, punto 3).
+- **Tempo del recupero** (`tempo_recupero`, dalla riga di diagnosi),
+  domande dalla 2 alla 11, in secondi: 4,61 - 4,33 - 0,62 - 2,40 -
+  4,13 - 3,83 - 2,00 - 2,92 - 3,86 - 3,68. **Mediana 3,76** (soglia 10),
+  massimo 4,61. **Misura 3: PASSA.**
+- **Domande senza ricerca nei documenti.** Domanda 14: 4,28 s. Domande
+  1, 12, 13 e dalla 15 alla 21: recupero "-", cioè nessuna ricerca nei
+  documenti: l'app ha risposto dalle sole tabelle. Le domande generali
+  sono dalla 12 alla 21: nove su dieci senza ricerca nei documenti (la
+  12, la 13 e dalla 15 alla 21). Non tocca la misura 3, che si fa sulle domande dalla
+  2 alla 11, tutte con un tempo; è una voce nuova in `docs/coda.md` e
+  `docs/modifiche-in-attesa.md`.
+- **Riduzione del processore.** Durante le 21 domande non è scattata:
+  l'uso normale non la fa scattare. È ricomparsa durante il calcolo delle
+  impronte sul file da 98, lanciato subito dopo (sezione 6, punto 14).
+
+**Misura 2 su Streamlit con il file da 98**: calcolo in corso, a
+processore ridotto. Impronta complessiva attesa (dal PC):
+`2eaa3c0460c60204`.
+
+- **Esito**: _in corso; da scrivere quando arriva._
+
+**Prove a mano del 05/12/2026 sera** (non misure, nessuna decisione ne
+segue in questa fermata):
+
+- una domanda aperta ha avuto una risposta corretta nei dati ma con
+  bandi scartati elencati tra i "Bandi citati";
+- una domanda su un bando con avviso ha citato il PDF dell'avviso
+  accanto alla scheda.
+
+La prima è una voce nuova in `docs/coda.md` e
+`docs/modifiche-in-attesa.md`.
+
+**Stato delle misure al 06/12/2026**
+
+| Misura | Esito |
+|---|---|
+| 1. Allineamento | passa, chiusa |
+| 2. Ordini, dal PC (98 e 49) | passa, chiusa |
+| 2. Ordini, su Streamlit (49) | passa, chiusa |
+| 2. Ordini, su Streamlit (98) | in corso |
+| 3. Tempo del recupero | passa, chiusa (mediana 3,76 s) |
+| 4. Venti domande di fila | passa, chiusa (nessun riavvio) |
+
+**La fermata 5 non è chiusa** finché non c'è l'esito della misura 2 su
+Streamlit sulle 98.
+
 ## 1. Il nodo: demo e app di prova leggono lo stesso database
 
 **Risposta: sì, la demo cambierebbe anche a interruttori spenti**, se gli
@@ -520,6 +600,8 @@ incollate, confronta e scrive l'esito. Nessuna scrittura su Postgres.
    > (`Frammenti.differenze` li confronta già). Un vettore riscritto
    > passando per il testo può cambiare l'ultima cifra e un pari merito;
    > la misura 2 lo vedrebbe dopo, ma senza dire perché.
+   > **Approvato da chi mantiene il progetto il 05/12/2026, prima delle
+   > misure.**
 2. **Ordini online identici al locale** sulle 98 e 49 domande.
    - Passa: il 77 su 98 del 19d vale online (CLAUDE.md, "Mai": la
      rimisura con il motore in memoria è l'identità degli ordini); gli
@@ -533,6 +615,10 @@ incollate, confronta e scrive l'esito. Nessuna scrittura su Postgres.
      nell'ambiente di Streamlit passa sulle 49 (stessa impronta
      complessiva del PC); **aperta sulle 98** su Streamlit, da lanciare
      dopo le misure 3 e 4 (sezione 0.3).
+   - **Al 06/12/2026**: sulle 98 su Streamlit **in corso**, lanciata dopo
+     le misure 3 e 4, a processore ridotto; impronta attesa
+     `2eaa3c0460c60204` (sezione 0.4). Esito: _da scrivere quando
+     arriva._
    > **Da approvare, prima del 5.1: dove si misura "online".** Dal PC
    > con il motore sulla tabella di Postgres (5.2, passo 6) si prova
    > l'archivio, non l'ambiente (Linux, Python 3.14, torch 2.15 per
@@ -558,6 +644,10 @@ incollate, confronta e scrive l'esito. Nessuna scrittura su Postgres.
    > l'avvio, non conta (contiene l'avvio pigro di torch); il tempo è
    > `tempo_recupero` (dalla ricerca alla fine di riordino e vicini, senza
    > router e senza risposta), letto dalla riga di diagnosi.
+   > **Approvato da chi mantiene il progetto il 05/12/2026, prima delle
+   > misure.**
+   - **Esito (06/12/2026): passa.** Domande dalla 2 alla 11: mediana
+     3,76 s, massimo 4,61 s, sotto la soglia di 10 (sezione 0.4). Chiusa.
 4. **Nessun riavvio dell'app per memoria su 20 domande di fila.**
    - Passa: nessuna modifica; il margine di memoria si annota.
    - Non passa: prima mossa il riordino in lotti più piccoli
@@ -571,6 +661,12 @@ incollate, confronta e scrive l'esito. Nessuna scrittura su Postgres.
    > elenco scritto prima da chi mantiene il progetto, fuori da ogni
    > insieme di prova (proposta: 10 che nominano un bando con avvisi, 10
    > generali); le risposte non si leggono: la chiusura è meccanica.
+   > **Approvato da chi mantiene il progetto il 05/12/2026, prima delle
+   > misure.**
+   - **Esito (06/12/2026): passa.** Ora di avvio uguale in tutte le 21
+     righe di diagnosi, contatore da 1 a 21 senza salti. Margine di
+     memoria annotato: massimo 1.853.756 kB dalla terza domanda, senza
+     crescita (sezione 0.4). Chiusa.
 
 **Nessuna misura tolta**: in tutte e quattro le decisioni divergono. Esce
 invece il **traffico per avvio**, che era nell'elenco della fermata 5 del
@@ -640,6 +736,13 @@ Da `docs/prova-memoria.md` e dal codice:
     domande compare l'avviso, o i tempi crescono a metà serie, è un
     limite da dichiarare alla consegna e da pesare nella scelta tra
     Community Cloud e uno spazio a pagamento.
+    **Risposta (06/12/2026, sezione 0.4): no.** Durante le 21 domande di
+    fila, una persona e una domanda alla volta, la riduzione non è
+    scattata e i tempi non sono cresciuti a metà serie (mediana 3,76 s,
+    massimo 4,61 s). È ricomparsa durante il calcolo delle impronte sul
+    file da 98, lanciato subito dopo: la fa scattare un calcolo lungo di
+    seguito, non l'uso normale. Resta non misurato il caso di più persone
+    insieme (punto 3).
 
 ## Che cosa non è stabilito
 

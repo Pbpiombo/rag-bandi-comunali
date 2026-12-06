@@ -141,7 +141,8 @@ bandi e scansioni siano esportati nei CSV (`aggiorna_csv` in `schema.py`).
     informazioni pubbliche, e senza l'app perde la sua utilità.
   - I blocchi tecnici non si aggirano mai: captcha, accessi con
     credenziali o iscrizione, limiti di frequenza, pagine che respingono
-    i programmi. Se un sito blocca, ci si ferma.
+    i programmi. Se un sito blocca, ci si ferma e lo si riporta a chi
+    mantiene il progetto.
   - Dove c'è un blocco si valutano canali alternativi leciti: newsletter
     a cui chi mantiene il progetto si iscrive, dati aperti, richiesta
     all'ente, scarico a mano dalla pagina ufficiale.
