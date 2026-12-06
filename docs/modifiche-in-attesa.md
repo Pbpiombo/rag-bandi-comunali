@@ -135,6 +135,7 @@ che prepara una decisione.
 | 81 | README fermo al 27/11 con passi non più veri: giro a parte, con il testo proposto da approvare | passi elencati in `mappa-del-progetto.md`, sezione 9 | `coda.md`, "Fermata 5, giro 5.3 (06/12/2026)", voce 4 | documenti |
 | 82 | P05 e P24: a quale lotto appartengono, da verificare da chi mantiene il progetto | nessuno misurato | `coda.md`, "Fermata 5, giro 5.3 (06/12/2026)", voce 5 | M |
 | 83 | Lettura dei social: regola di oggi (nessuna lettura automatica), da rivalutare da capo se cambia l'esigenza, non per analogia con i PDF | nessuno misurato | `coda.md`, "Fermata 5, giro 5.3 (06/12/2026)", voce 6 | D |
+| 84 | Sezione delle impronte degli ordini (`PROVA_ORDINI`): conservare il risultato tra le riesecuzioni della pagina, se mai servirà di nuovo | misura 2 sulle 98 su Streamlit non completata due volte il 06/12: risultato perso alla riconnessione | `coda.md`, "Fermata 5, giro 5.3 (06/12/2026)", voce 7; `piano-fermata-5.md` §0.4 | U, C |
 
 **Conti.** 67 righe: punto 1, 7; punto 2, 5; punto 3, 3; punto 4, 1;
 punto 5, 20; parcheggio, 31 (dal 03/12/2026, con la riga 47 al punto 5;
@@ -144,7 +145,8 @@ dell'incontro del 04/12/2026, righe 68-75: 75 righe; punto 5, 22 (righe
 68 e 69); parcheggio, 37 (righe 70-75). (05/12/2026) Con la decisione
 sulla lettura dei siti, righe 76-77: 77 righe; punto 5, 23 (riga 76);
 parcheggio, 38 (riga 77). (06/12/2026) Con il giro 5.3 della fermata 5,
-righe 78-83: 83 righe; parcheggio, 44 (righe 78-83). La riga 81 riguarda
+righe 78-83: 83 righe; parcheggio, 44 (righe 78-83). (06/12/2026) Con
+l'esito della misura 2 sulle 98, riga 84: 84 righe; parcheggio, 45. La riga 81 riguarda
 i documenti, non risposte o app: tipo "documenti".
 
 ## Voci doppie o in contraddizione nella coda (non risolte)

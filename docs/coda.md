@@ -5957,7 +5957,7 @@ Voci nate dalle misure e dalle prove a mano della fermata 5
 (`docs/piano-fermata-5.md`, sezione 0.4) e dalle note di chi mantiene il
 progetto del 06/12/2026. Regola c: nessuna entra nel passo in corso
 (fermata 5); nessuna è fatta. Indice: `docs/modifiche-in-attesa.md`,
-righe 78-83.
+righe 78-84.
 
 1. (06/12/2026) **Non elencare tra i "Bandi citati" i bandi che la
    risposta scarta.** Prova a mano del 05/12/2026 sera, non una misura:
@@ -5983,6 +5983,14 @@ righe 78-83.
    lettura automatica dei social" (CLAUDE.md, "Lettura dei siti"). Se
    cambia l'esigenza, si rivaluta da capo, non per analogia con i PDF
    degli avvisi.
+7. (06/12/2026) **La sezione delle impronte degli ordini dovrebbe
+   conservare il risultato tra le riesecuzioni**, se mai servirà di
+   nuovo. Il 06/12/2026 il calcolo sul file da 98, a processore ridotto,
+   è finito due volte senza mostrare il risultato: la sezione
+   `PROVA_ORDINI` lo mostra solo nell'esecuzione in cui si preme il
+   tasto, e la pagina si è ricollegata (`docs/piano-fermata-5.md`,
+   sezione 0.4). Nessuna modifica al codice per la fermata 5 (decisione
+   di chi mantiene il progetto del 06/12/2026). Parcheggio.
 
 ## Parcheggio
 

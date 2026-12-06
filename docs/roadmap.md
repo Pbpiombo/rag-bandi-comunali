@@ -43,8 +43,13 @@ originale, in `docs/coda.md`.
   ramo e app di prova online) e il 5.3 (06/12/2026, quarto giro, pari al
   tetto). Misure 1, 3 (mediana del recupero 3,76 s) e 4 (nessun riavvio
   su 20 domande) passate; misura 2 passata dal PC e sulle 49 domande su
-  Streamlit, **in corso sulle 98 lì**. La fermata non è chiusa finché
-  manca quell'esito (`docs/piano-fermata-5.md`, sezioni 0.3 e 0.4).
+  Streamlit; **sulle 98 lì non completata** (il risultato non è
+  comparso: limite della sezione di diagnosi, non del motore). Decisione
+  del 06/12/2026: nessuna modifica al codice, il file da 98 in due da
+  49, caricati a distanza di almeno tre ore a processore pieno, confronto
+  riga per riga con le impronte del PC. La fermata resta aperta fino a
+  quel confronto; tetto raggiunto, la chiusura sarà una riga nei
+  documenti (`docs/piano-fermata-5.md`, sezioni 0.3 e 0.4).
   Obiettivo: un'app che il consulente pilota possa
   provare tra gennaio e febbraio 2027, con buone fonti e buona qualità di
   risposta. La chiamata della prima settimana di dicembre serve a

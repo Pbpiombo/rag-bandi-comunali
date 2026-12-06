@@ -38,8 +38,9 @@ già note).
   `prova-fermata-5`, un solo commit che accende 7 interruttori in
   `src/config.py`, con gli avvisi dei bandi) (`docs/piano-fermata-5.md:368-374`).
 - Il lavoro in corso è la **fermata 5** del passo 19e: misure 1, 3 e 4
-  passate, misura 2 passata dal PC e sulle 49 su Streamlit, **in corso
-  sulle 98 su Streamlit**; la fermata non è chiusa
+  passate, misura 2 passata dal PC e sulle 49 su Streamlit, **non
+  completata sulle 98 su Streamlit** (risultato perso dalla pagina; si
+  rifà in due file da 49); la fermata resta aperta fino a quel confronto
   (`docs/piano-fermata-5.md`, sezione 0.4).
 - L'ordine di lavoro è quello del **03/12/2026** (`docs/roadmap.md:96-116`).
 - Obiettivo: un'app che il consulente pilota possa provare tra gennaio e
@@ -188,7 +189,7 @@ Stati: **in vigore**, **storico**, **superato** (da che cosa),
 | `modifiche-in-attesa.md` | indice di una riga per ogni modifica, con il punto dell'ordine del 03/12; 75 righe, più voci doppie e contraddizioni della coda (`:131-206`) | in vigore |
 | `fatto.md` | lavoro chiuso fino alla fermata 3 (30/11) e testi spostati dalla roadmap | storico; senza fermata 4 e giri 5.x |
 | `piano-19e.md` | piano del passo 19e: tappe, decisioni del 25/11, correzione a (fermate), diario fino al 03/12 | in vigore, a strati (`:573-574`, `:677-678`) |
-| `piano-fermata-5.md` | fermata 5: decisioni del 03/12, incidente del Chroma, esiti del giro 5.2 | in vigore; misure 1, 3 e 4 passate, 2 in corso sulle 98 su Streamlit; stato in testa aggiornato il 06/12 |
+| `piano-fermata-5.md` | fermata 5: decisioni del 03/12, incidente del Chroma, esiti del giro 5.2 | in vigore; misure 1, 3 e 4 passate, 2 non completata sulle 98 su Streamlit, da rifare in due file da 49; stato in testa aggiornato il 06/12 |
 | `piano-tappa-7.md` | tappa 7, selezione dei bandi (05/12) | proposta |
 | `piano-risposta-a-schema.md` | risposta sì o no a schema, rimedio di n 1 (03/12) | proposta; sezione 8 superata dal 03/12 (`docs/piano-19e.md:2909-2913`) |
 | `piano-insieme-prova.md` | metodo dei lotti, regola delle misure, etichette, fatti, taratura e controllo | in vigore per metodo e regole |
@@ -320,7 +321,7 @@ e sezione 0.4).
 | 1. Allineamento Chroma–`chunk_motore` (1187 righe, 835 con contesto) | passa (04/12) |
 | 2. Ordini identici, dal PC, 98 e 49 domande | passa (04/12) |
 | 2. Ordini identici, su Streamlit, 49 domande | passa (05/12) |
-| 2. Ordini identici, su Streamlit, 98 domande | in corso (06/12), impronta attesa `2eaa3c0460c60204` |
+| 2. Ordini identici, su Streamlit, 98 domande | non completata (06/12): il calcolo è finito due volte senza mostrare il risultato, limite della sezione di diagnosi; si rifà in due file da 49, a distanza di almeno tre ore, confronto riga per riga con le impronte del PC |
 | 3. Tempo del recupero sotto 10 s di mediana | passa (06/12): mediana 3,76 s, massimo 4,61 s |
 | 4. Nessun riavvio su 20 domande di fila | passa (06/12): nessun riavvio; memoria massima 1.853.756 kB, senza crescita |
 
@@ -445,7 +446,7 @@ Elenco completo della coda, con le righe: `docs/modifiche-in-attesa.md`.
 
 | Punto | Passo | Che cosa c'è | Rimando |
 |---|---|---|---|
-| 1 | Fermata 5 su app di prova | **piano approvato ed eseguito**; giro 5.3 fatto (06/12): misure 1, 3 e 4 passate, 2 in corso sulle 98 su Streamlit; non chiusa | `docs/piano-fermata-5.md` |
+| 1 | Fermata 5 su app di prova | **piano approvato ed eseguito**; giro 5.3 fatto (06/12): misure 1, 3 e 4 passate, 2 non completata sulle 98 su Streamlit, da rifare in due file da 49; aperta fino a quel confronto, tetto raggiunto | `docs/piano-fermata-5.md` |
 | 2 | Tappa 7, selezione dei bandi | **proposta** (05/12): interruttore `SELEZIONE_BANDI`, tetto 3 giri, decisioni D1-D12 da prendere | `docs/piano-tappa-7.md:1-60`, `:431-446` |
 | 3 | Passo 20 minimo (salvare le domande, due tasti) | **idea** con requisiti, niente piano | `docs/roadmap.md:307-312`; `docs/coda.md:2484-2493` |
 | 4 | Una sola lettura dell'insieme, poi consegna | **idea** con una regola di massima | `docs/piano-19e.md:2905-2913` |

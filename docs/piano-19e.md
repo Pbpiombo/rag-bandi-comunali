@@ -2928,14 +2928,20 @@ rilascio 2 della sezione 6. Ordine complessivo del resto del 19e:
    - **allineamento**: passa (04/12/2026);
    - **ordini online identici al locale**: dal PC passa sulle 98 e sulle
      49 (04/12/2026); nell'ambiente di Streamlit passa sulle 49
-     (05/12/2026); sulle 98 **in corso** (impronta attesa
-     `2eaa3c0460c60204`);
+     (05/12/2026); sulle 98 **non completata** (06/12/2026): il calcolo
+     è finito due volte senza mostrare il risultato, limite della
+     sezione di diagnosi e non del motore. Decisione di chi mantiene il
+     progetto: nessuna modifica al codice; il file da 98 si divide in
+     due da 49, caricati a distanza di almeno tre ore a processore
+     pieno, con il confronto riga per riga contro le impronte del PC;
    - **tempo del recupero con il riordino**: passa, mediana 3,76 s su 10
      domande, massimo 4,61 s (06/12/2026);
    - **nessun riavvio dell'app per memoria** su 20 domande di fila:
      passa (06/12/2026); memoria massima 1.853.756 kB, senza crescita
      dalla terza domanda.
-   La fermata 5 non è chiusa finché manca l'esito sulle 98 su Streamlit.
+   La fermata 5 resta aperta fino al confronto delle due metà da 49. Il
+   tetto di quattro giri è raggiunto: la chiusura sarà una riga nei
+   documenti.
 8. **Tappa 6b** e **tappa 7**, come nella sezione 3.
 
 ### Correzione b: le domande delle pagine di domande frequenti
