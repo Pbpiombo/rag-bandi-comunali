@@ -1,11 +1,33 @@
-# PROPOSTA. Piano della tappa 7 del 19e: scelta e selezione dei bandi
+# Piano della tappa 7 del 19e: scelta e selezione dei bandi
 
 Scritto il 05/12/2026 come proposta da approvare: nessun codice, nessun
 test nuovo, nessuna chiamata al modello, nessuna rete, nessun Postgres.
-Punto 2 dell'ordine di lavoro del 03/12/2026 (`docs/roadmap.md`, "Ordine
-dei passi"); righe 8 e 11 di `docs/modifiche-in-attesa.md`. La fermata 5
-è ancora aperta (giro 5.3 il 06/12): questo documento non la tocca e non
-conta nel suo tetto.
+Approvato da chi mantiene il progetto il 05/12 e il 07/12/2026 (sezione
+"Decisioni" qui sotto). Punto 2 dell'ordine di lavoro del 03/12/2026
+(`docs/roadmap.md`, "Ordine dei passi"); righe 8 e 11 di
+`docs/modifiche-in-attesa.md`. Quando è stato scritto la fermata 5 era
+ancora aperta (giro 5.3 il 06/12); è chiusa dal 07/12/2026.
+
+## Decisioni di chi mantiene il progetto (05/12 e 07/12/2026)
+
+1. Il piano è approvato, con le due fette A e B.
+2. D1-D12 (sezione 9) sono approvate secondo le raccomandazioni.
+3. Massimo di bandi selezionati: 3 per ora, nella costante
+   `MASSIMO_BANDI_SELEZIONATI` di `src/config.py`. Più bandi vogliono dire
+   più testo al modello, quindi più costo e più tempo.
+4. Le differenze tra bandi simili sono un requisito: titoli con le parole
+   diverse in evidenza e campi diversi, scritti dal codice con le fonti;
+   nessuna frase del modello, nessuna indicazione su quale convenga (D10).
+5. Tetto: **4 giri** (i 3 previsti più 1 di margine). Sostituisce C7.
+6. La proposta alternativa della sezione 10 resta la prima modifica dopo
+   la tappa, se M3 dice che il riquadro compare spesso.
+7. La fermata 5 è chiusa dal 07/12/2026: D11 è soddisfatta.
+8. Corretta la svista della sezione 1: con 2 o 3 bandi il testo di oggi è
+   "ecco il dettaglio di tutti"; "nessuno è stato scelto" compare solo
+   oltre 3.
+9. Da guardare al giro 3 (nessuna modifica ora): con più bandi scelti di
+   cui solo alcuni hanno avvisi non si filtra (D7), e nei frammenti
+   possono entrare quelli di altri bandi.
 
 Fonti lette: `docs/piano-19e.md` (tappa 7 con le note del 28/11 e del
 30/11; tappa 6b; sezione 5, punto 2; "Decisioni del 25/11/2026", punto 4);
@@ -42,7 +64,8 @@ Dalla consegna del 05/12/2026, si applicano e non si discutono:
   `main`, acceso solo sul ramo di prova. Spento, l'app è identica a oggi.
 - **C6.** Chiusura solo meccanica: test dell'interfaccia e confronto delle
   richieste. Nessun lettore (regola a).
-- **C7.** Tetto: 3 giri di codice.
+- **C7.** Tetto: 3 giri di codice. Portato a 4 giri dalla decisione 5
+  del 07/12/2026.
 
 Delle righe del punto 2 di `docs/modifiche-in-attesa.md` la tappa copre
 la 8 (selezione, filtro sul bando scelto, scelta tra gemelli) e la 11
@@ -86,7 +109,9 @@ bando scelto e non alla coppia. Così il test esistente
 sezione 3):
 - `dettaglio_bando` ha trovato due o tre bandi con uno dei tre passi del
   titolo (identificativo, testo intero, parole simili), di natura "bando":
-  oggi il testo "Più bandi corrispondono a … nessuno è stato scelto";
+  oggi il testo "Più bandi corrispondono a … ecco il dettaglio di tutti"
+  ("nessuno è stato scelto" compare solo oltre tre bandi, con l'elenco
+  breve; correzione della decisione 8 del 07/12/2026);
 - oppure ha trovato un bando per nome (`bando_per_nome`) che ha gemelli
   per titolo: il riquadro propone il bando trovato e i suoi gemelli
   diretti (quelli di `gemelli_per_titolo`, gli stessi del filtro della
@@ -161,7 +186,8 @@ decisioni salvate (M3).
 
 **Totale: 3 giri, uguale al tetto C7.** Nessun margine: se la fetta A ne
 prende 3, la fetta B non si fa in questa tappa e chi mantiene il progetto
-decide (regola d).
+decide (regola d). Con la decisione 5 del 07/12/2026 il tetto è 4 giri: i
+3 previsti più 1 di margine.
 
 ## 2. Lo stato
 
@@ -333,17 +359,30 @@ codice di oggi su molte richieste vere (sezione 6).
 Tutte senza modello, scritte prima di lanciarle.
 
 **M1. Confronto delle richieste (confine C4).** Script fuori dal
-repository (`..\dati-grezzi\prova\19e\tappa-7\confronto_richieste.py`):
-per ogni decisione del router salvata (le 226 dei lotti 1-3, delle prove
-del 19e e della sospensione, già usate nella misura c della fermata 2,
-più le 20 vere del 25/11: `docs/piano-19e.md`, tappa 2), router finto che restituisce quella decisione e modello finto che
-registra la richiesta; impronta sha256 della richiesta al router e al
-modello. Tre esecuzioni: codice di `b2f4c48` (copia estratta con `git
-show`/`git archive` in una cartella temporanea, nessun cambio di ramo),
-codice nuovo a interruttore spento, codice nuovo a interruttore acceso
-senza bandi scelti.
-- **Passa** (tutte le impronte uguali, nelle tre esecuzioni): la fetta si
-  può accendere sul ramo di prova.
+repository (`..\dati-grezzi\prova\19e\tappa-7\confronto_richieste.py`).
+Fonti, decise il 07/12/2026 al posto delle "226 + 20" della prima
+stesura: le **182 decisioni del router dei lotti 1-3**, più un insieme
+costruito per la misura: per ciascuno dei **116 titoli** e delle **36
+parole comuni** della misura b della fermata 2 (`docs/piano-fermata-2.md`,
+sezione 3), una decisione con una sola chiamata `dettaglio_bando` con quel
+parametro e una domanda fissa costruita dal parametro. Motivo: delle
+"226" solo le 182 dei lotti hanno la decisione salvata (V0 e V1 del 19e
+con il router fisso, la sospensione senza decisione: sezione 4 della
+fermata 2); le prove del 19e e le domande vere del 25/11 stanno in insiemi
+chiusi; le 20 del 25/11 non hanno il parametro salvato. Router finto che
+restituisce quella decisione e modello finto che registra la richiesta;
+impronta sha256 della richiesta al router e al modello, e il testo intero
+salvato nella cartella fuori dal repository. Tre esecuzioni, in processi
+separati: codice di `main` del 07/12/2026 (`a70b733`, copia estratta con
+`git archive` in una cartella temporanea, nessun cambio di ramo), codice
+nuovo a interruttore spento, codice nuovo a interruttore acceso senza
+bandi scelti (l'interruttore si cambia solo dentro il processo). Due
+configurazioni: quella di `main` con un recupero finto; quella del ramo di
+prova (`ORDINE_C_LR`, `FILTRO_PER_BANDO`, vicini `(-1, 1)`) con motore e
+riordinatore finti. Nessun Chroma, nessun modello, nessuna rete; SQLite in
+copia, data fissata.
+- **Passa** (tutte le impronte uguali, nelle tre esecuzioni e nelle due
+  configurazioni): la fetta si può accendere sul ramo di prova.
 - **Non passa**: non si accende. Si cerca la differenza; se è un errore,
   si corregge dentro il tetto; se la differenza è voluta, ci si ferma e la
   si porta a chi mantiene il progetto, perché C4 non si ritocca.
@@ -426,7 +465,11 @@ esistente, e aggiungerli al riquadro è una riga di
 - **Fermata 5 aperta.** `prepara` è il codice di cui la misura 2 della
   fermata 5 confronta gli ordini tra locale e online. Cambiarla mentre la
   fermata è aperta obbliga a rifare le impronte. Il codice della tappa
-  comincia dopo la chiusura della fermata 5 (D11).
+  comincia dopo la chiusura della fermata 5 (D11). La fermata 5 è chiusa
+  dal 07/12/2026 (decisione 7).
+- **Da guardare al giro 3** (decisione 9 del 07/12/2026, nessuna modifica
+  ora): con più bandi scelti di cui solo alcuni hanno avvisi non si
+  filtra (D7), e nei frammenti possono entrare quelli di altri bandi.
 
 ## 9. Decisioni che servono da chi mantiene il progetto
 
@@ -467,7 +510,8 @@ Costo: la catena va spezzata in due passi richiamabili dall'app
 (preparazione e risposta), con un percorso in più da provare; un giro in
 più rispetto alla proposta, quindi la fetta B uscirebbe dal tetto. Per
 questo non è la proposta principale; la indicherei come la prima modifica
-dopo la tappa, se M3 dice che il riquadro compare spesso.
+dopo la tappa, se M3 dice che il riquadro compare spesso. Decisione 6 del
+07/12/2026: resta la prima modifica dopo la tappa, a quella condizione.
 
 **Selezione nell'indirizzo della pagina** (`st.query_params`) invece che
 nella sessione: sopravvive a una ricarica e si può mandare a un collega.

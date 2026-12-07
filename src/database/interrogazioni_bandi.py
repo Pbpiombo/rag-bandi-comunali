@@ -1646,7 +1646,10 @@ def dettaglio_bando(conn: sqlite3.Connection, id_bando: str) -> Risultato:
     bando_per_nome del risultato (regola stretta, docs/piano-fermata-2.md,
     decisione 1 della sezione 13): l'id del bando solo se è uno, trovato da
     uno dei tre passi del titolo, di natura "bando", e senza il blocco dei
-    candidati non scaduti; altrimenti None. Il testo non cambia.
+    candidati non scaduti; altrimenti None. bandi_per_titolo (tappa 7,
+    docs/piano-tappa-7.md): gli id, nell'ordine del testo, con la stessa
+    regola quando i bandi sono due o tre, tutti di natura "bando";
+    altrimenti vuota. Il testo non cambia.
     """
     passo, trovati = trova_bandi_con_passo(conn, id_bando)
     nel_testo = False
@@ -1698,13 +1701,15 @@ def dettaglio_bando(conn: sqlite3.Connection, id_bando: str) -> Risultato:
         )
         # _con_candidati_aperti restituisce lo stesso oggetto quando non
         # aggiunge il blocco dei candidati: solo allora il bando e' per nome
-        if (
+        per_titolo = (
             completo is risultato
             and passo is not None
-            and quanti == 1
-            and trovati[0]["natura"] == "bando"
-        ):
+            and all(r["natura"] == "bando" for r in trovati)
+        )
+        if per_titolo and quanti == 1:
             completo = replace(completo, bando_per_nome=trovati[0]["id"])
+        elif per_titolo:
+            completo = replace(completo, bandi_per_titolo=[r["id"] for r in trovati])
         return completo
 
     mostrati = trovati[:MAX_CORRISPONDENZE]

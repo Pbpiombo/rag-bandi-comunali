@@ -1,0 +1,263 @@
+"""Scelta e selezione dei bandi: le funzioni pure della tappa 7 del 19e.
+
+docs/piano-tappa-7.md. Nessuna dipendenza da Streamlit: lo stato
+(Selezione, Proposta) vive nella sessione dell'app e arriva alla catena
+come argomento di ogni chiamata, mai come memoria della catena.
+
+- candidati_della_domanda: i bandi da proporre nel riquadro della scelta
+  (fetta A), dagli esiti del router;
+- selezione_ignorata e con_i_bandi_scelti: le regole D5 e D6 sui dati;
+- filtro_dei_scelti: su quali bandi restringere i frammenti (D7);
+- differenze: che cosa distingue i bandi proposti, scritto dal codice con
+  le fonti, senza frasi del modello (D10).
+"""
+
+import re
+import sqlite3
+from collections.abc import Callable, Iterable
+from dataclasses import dataclass, field
+
+from src.config import MASSIMO_BANDI_SELEZIONATI
+from src.database import interrogazioni_bandi as ib
+
+# --- lo stato (sezione 2 del piano) ---
+
+ESITI_PROPOSTA = ("aperta", "scelto", "nessuno")
+ORIGINI = ("scelta tra candidati", "elenco")
+
+
+@dataclass(frozen=True)
+class Proposta:
+    """L'ultima scelta proposta: la domanda, i bandi proposti e com'è finita.
+
+    esito: "aperta", "scelto" o "nessuno" (ESITI_PROPOSTA). Anche il rifiuto
+    è un segnale per il passo 20.
+    """
+
+    domanda: str
+    candidati: tuple[str, ...]
+    esito: str = "aperta"
+
+
+@dataclass(frozen=True)
+class Selezione:
+    """I bandi selezionati nella sessione: solo id, mai titoli o dati.
+
+    ente: il codice dell'ente del menu quando la selezione è nata (si
+    svuota al cambio di ente, D4); bandi: gli id in ordine di selezione, al
+    più MASSIMO_BANDI_SELEZIONATI; origine: per ogni id, da dove viene
+    (ORIGINI); proposta: l'ultima scelta proposta, se c'è.
+    """
+
+    ente: str
+    bandi: tuple[str, ...] = ()
+    origine: dict[str, str] = field(default_factory=dict)
+    proposta: Proposta | None = None
+
+
+# --- i candidati della domanda (fetta A, sezione 1) ---
+
+
+def _candidati_della_chiamata(
+    risultato, gemelli_di: Callable[[str], list[str]], massimo: int
+) -> tuple[str, ...]:
+    """I candidati di una chiamata dettaglio_bando; vuota se non ne dà."""
+    if risultato.bandi_per_titolo:
+        if len(risultato.bandi_per_titolo) > massimo:
+            return ()
+        return tuple(risultato.bandi_per_titolo)
+    if risultato.bando_per_nome is None:
+        return ()
+    gemelli = gemelli_di(risultato.bando_per_nome)
+    if not gemelli or 1 + len(gemelli) > massimo:
+        return ()
+    return (risultato.bando_per_nome, *gemelli)
+
+
+def candidati_della_domanda(
+    esiti: list,
+    gemelli_di: Callable[[str], list[str]],
+    massimo: int = MASSIMO_BANDI_SELEZIONATI,
+) -> tuple[str, ...]:
+    """I bandi da proporre nel riquadro della scelta; vuota: nessun riquadro.
+
+    Si guardano solo gli esiti di dettaglio_bando. Ogni chiamata dà i suoi
+    bandi_per_titolo (due o tre bandi trovati con un passo del titolo),
+    oppure il bando_per_nome con i suoi gemelli diretti (gemelli_di(id),
+    gli stessi del filtro della fermata 2), se in tutto non superano il
+    massimo. Un bando per nome senza gemelli non dà candidati. Il riquadro
+    compare solo se tutte le chiamate che danno candidati danno lo stesso
+    insieme; altrimenti nessun candidato. Mai i candidati del ripiego o del
+    testo dei beneficiari (D1): quelli non riempiono né bandi_per_titolo
+    né bando_per_nome. L'ordine è quello della prima chiamata.
+    """
+    insiemi = [
+        candidati
+        for nome, risultato in esiti
+        if nome == "dettaglio_bando"
+        for candidati in [_candidati_della_chiamata(risultato, gemelli_di, massimo)]
+        if candidati
+    ]
+    if not insiemi or len({frozenset(c) for c in insiemi}) != 1:
+        return ()
+    return insiemi[0]
+
+
+# --- i bandi scelti nei dati (D5, D6) ---
+
+
+def selezione_ignorata(esiti: list, scelti: Iterable[str]) -> bool:
+    """Regola D5: una chiamata dettaglio_bando trova per nome un bando non scelto.
+
+    Allora la selezione non vale per questa domanda: vale il bando
+    nominato, con il percorso di oggi. Conta solo bando_per_nome (regola
+    stretta); i bandi_per_titolo non bastano a ignorare la selezione.
+    """
+    scelti = frozenset(scelti)
+    return any(
+        nome == "dettaglio_bando"
+        and risultato.bando_per_nome is not None
+        and risultato.bando_per_nome not in scelti
+        for nome, risultato in esiti
+    )
+
+
+def con_i_bandi_scelti(esiti: list, blocchi_scelti: list) -> list:
+    """Regola D6: gli esiti con i blocchi dei bandi scelti al posto delle chiamate del router.
+
+    Le chiamate dettaglio_bando del router si tolgono; i blocchi_scelti (un
+    dettaglio_bando per id per ogni bando scelto, eseguiti dal programma)
+    vanno al posto della prima. Se il router non ne aveva, vanno in testa.
+    Le altre interrogazioni restano, nel loro ordine. La popolazione la
+    aggiunge dopo con_popolazione, quindi resta in fondo.
+    """
+    primo = next(
+        (n for n, (nome, _) in enumerate(esiti) if nome == "dettaglio_bando"), 0
+    )
+    altri = [e for e in esiti if e[0] != "dettaglio_bando"]
+    # prima della prima chiamata dettaglio_bando ci sono solo altre
+    # interrogazioni: la sua posizione tra gli altri è la stessa
+    return [*altri[:primo], *blocchi_scelti, *altri[primo:]]
+
+
+# --- il filtro dei frammenti (D7) ---
+
+
+def filtro_dei_scelti(
+    scelti: Iterable[str], con_avvisi: Iterable[str]
+) -> frozenset[str]:
+    """I bandi su cui restringere i frammenti, con dei bandi scelti; vuoto: nessun filtro.
+
+    Si filtra solo se tutti i bandi scelti hanno avvisi, ed esattamente su
+    quei bandi: mai sui gemelli non scelti (C3), mai sui soli bandi con
+    avvisi (stessa logica della decisione 13 del 28/11/2026). Se anche uno
+    solo non ne ha, si cerca in tutto l'archivio come oggi (D7).
+    """
+    scelti = frozenset(scelti)
+    if not scelti or not scelti <= frozenset(con_avvisi):
+        return frozenset()
+    return scelti
+
+
+# --- le differenze tra i bandi proposti (sezione 4, D10) ---
+
+# I campi di bandi che si confrontano, con il nome che si mostra
+CAMPI_DIFFERENZE = (
+    ("scadenza", "scadenza"),
+    ("a_sportello", "a sportello"),
+    ("dotazione", "dotazione"),
+    ("contributo_max", "contributo massimo"),
+    ("contributo_perc", "percentuale del contributo"),
+)
+
+
+@dataclass(frozen=True)
+class Differenza:
+    """Che cosa distingue un bando dagli altri proposti, con la sua fonte.
+
+    parole_proprie: le parole del titolo, come vi sono scritte, che nessun
+    altro titolo ha (le stesse regole di quota_titoli: _parole e _simili);
+    campi: (nome, valore) dei soli campi che non sono uguali in tutti i
+    bandi; url e fonte: la pagina del bando e la fonte dei suoi campi.
+    """
+
+    id_bando: str
+    titolo: str
+    parole_proprie: tuple[str, ...]
+    campi: tuple[tuple[str, str], ...]
+    url: str
+    fonte: str
+
+
+def _valore(conn: sqlite3.Connection, riga, campo: str, oggi: str) -> str:
+    """Il valore di un campo come si mostra; la scadenza con lo stato calcolato."""
+    valore = riga[campo]
+    if campo == "scadenza":
+        if not valore:
+            return "non indicata"
+        stato = (
+            "scaduto"
+            if ib.scaduto(riga, ib.scadenze_di(conn, riga["id"]), oggi)
+            else "aperto"
+        )
+        return f"{valore}, {stato}"
+    if campo == "a_sportello":
+        return "sì" if valore else "no"
+    if not valore:
+        return "non indicata"
+    if campo == "contributo_perc":
+        return f"{valore:.0f}%"
+    return f"{ib.euro(valore)} euro"
+
+
+def _parole_proprie(titolo: str, altri: list[str]) -> tuple[str, ...]:
+    """Le parole del titolo, come vi sono scritte, senza una simile negli altri."""
+    parole_altri = [p for a in altri for p in ib._parole(a)]
+    proprie = []
+    for scritta in re.findall(r"[^\W_]+", titolo):
+        pezzi = ib._parole(scritta)
+        if (
+            pezzi
+            and not any(ib._simili(p, a) for p in pezzi for a in parole_altri)
+            and scritta not in proprie
+        ):
+            proprie.append(scritta)
+    return tuple(proprie)
+
+
+def differenze(conn: sqlite3.Connection, ids: Iterable[str]) -> tuple[Differenza, ...]:
+    """Le differenze tra i bandi dati, nell'ordine dato; gli id assenti si saltano.
+
+    Per ogni bando: il titolo con le parole che gli altri non hanno, i
+    campi che non sono uguali in tutti (CAMPI_DIFFERENZE: la scadenza con
+    lo stato calcolato alla data di oggi, a sportello, dotazione, contributo
+    massimo, percentuale), l'indirizzo e la fonte. I campi uguali non
+    compaiono. Nessuna frase scritta dal modello, nessuna indicazione su
+    quale convenga (D10).
+    """
+    oggi = ib.data_di_oggi().isoformat()
+    righe = []
+    for id_bando in ids:
+        riga = conn.execute("SELECT * FROM bandi WHERE id = ?", (id_bando,)).fetchone()
+        if riga is not None:
+            righe.append(riga)
+    valori = [
+        {nome: _valore(conn, r, campo, oggi) for campo, nome in CAMPI_DIFFERENZE}
+        for r in righe
+    ]
+    diversi = [
+        nome for _, nome in CAMPI_DIFFERENZE if len({v[nome] for v in valori}) > 1
+    ]
+    return tuple(
+        Differenza(
+            id_bando=r["id"],
+            titolo=r["titolo"],
+            parole_proprie=_parole_proprie(
+                r["titolo"], [a["titolo"] for a in righe if a["id"] != r["id"]]
+            ),
+            campi=tuple((nome, v[nome]) for nome in diversi),
+            url=r["url"],
+            fonte=ib.fonte_bando(r),
+        )
+        for r, v in zip(righe, valori, strict=True)
+    )

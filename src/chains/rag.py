@@ -25,6 +25,7 @@ from src.config import (
     FILTRO_SUI_GEMELLI,
     MODEL_NAME,
     ORDINE_C_LR,
+    SELEZIONE_BANDI,
     SPOSTAMENTI_VICINI,
 )
 from src.database.enti import profilo_ente
@@ -39,6 +40,12 @@ from src.recupero_documenti import (
     ripulisci_domanda,
 )
 from src.retrieval import RecuperoIbrido, normalizza_domanda
+from src.selezione_bandi import (
+    candidati_della_domanda,
+    con_i_bandi_scelti,
+    filtro_dei_scelti,
+    selezione_ignorata,
+)
 
 registro = logging.getLogger(__name__)
 
@@ -476,6 +483,41 @@ def con_popolazione(esiti: list, codice_ente: str) -> list:
     return [*esiti, (BLOCCO_POPOLAZIONE, risultato)]
 
 
+def leggi_entrata(entrata) -> tuple[str, tuple[str, ...]]:
+    """La domanda e i bandi scelti dall'entrata della catena.
+
+    L'entrata è la domanda, come sempre, oppure un dizionario
+    {"domanda": …, "bandi_scelti": (…)} (tappa 7, docs/piano-tappa-7.md):
+    la selezione vive nella sessione dell'app e arriva a ogni chiamata,
+    perché la catena è condivisa tra gli utenti e resta senza memoria.
+    """
+    if isinstance(entrata, dict):
+        return entrata["domanda"], tuple(entrata.get("bandi_scelti") or ())
+    return entrata, ()
+
+
+def blocchi_dei_bandi_scelti(scelti, codice_ente: str) -> list:
+    """Un dettaglio_bando per id per ogni bando scelto, eseguito dal programma (D6).
+
+    Il bando lo indica il programma, non il modello, come il codice
+    dell'ente: il passo dell'identificativo esatto dà un bando solo. Il
+    blocco ha lo stesso nome e la stessa forma di quelli del router.
+    """
+    return [
+        ("dettaglio_bando", esegui("dettaglio_bando", {"id_bando": i}, codice_ente))
+        for i in scelti
+    ]
+
+
+def candidati_dagli_esiti(esiti: list) -> tuple[str, ...]:
+    """candidati_della_domanda con i gemelli per titolo da SQLite."""
+    conn = connetti()
+    try:
+        return candidati_della_domanda(esiti, lambda i: gemelli_per_titolo(conn, i))
+    finally:
+        conn.close()
+
+
 def costruisci_catena(
     codice_ente: str,
     k: int = K_DEFAULT,
@@ -543,19 +585,41 @@ def costruisci_catena(
         timeout=TIMEOUT_RISPOSTA,
     )
 
-    def prepara(domanda: str) -> dict:
+    def prepara(entrata) -> dict:
+        # entrata: la domanda, o {"domanda", "bandi_scelti"} (leggi_entrata).
+        # Senza bandi scelti, o a SELEZIONE_BANDI spento, il percorso è
+        # quello di prima, riga per riga (confine C4, docs/piano-tappa-7.md)
+        domanda, scelti = leggi_entrata(entrata)
+        selezione = SELEZIONE_BANDI
+        if not selezione:
+            scelti = ()
         decisione = decidi(router, domanda, codice_ente=codice_ente, profilo=profilo)
 
-        esiti = con_popolazione(
-            esegui_interrogazioni(decisione, codice_ente), codice_ente
-        )
+        esiti = esegui_interrogazioni(decisione, codice_ente)
+        # D5: un bando trovato per nome fuori dalla selezione vale per questa
+        # domanda, con il percorso di prima; D6: altrimenti i dati sono
+        # quelli dei bandi scelti, per id
+        ignorata = bool(scelti) and selezione_ignorata(esiti, scelti)
+        applicati = () if ignorata else scelti
+        if applicati:
+            esiti = con_i_bandi_scelti(
+                esiti, blocchi_dei_bandi_scelti(applicati, codice_ente)
+            )
+        esiti = con_popolazione(esiti, codice_ente)
         dati = formatta_dati(esiti) or "(nessun dato numerico richiesto)"
 
         filtro = frozenset()
         inizio_recupero = time.perf_counter()
-        if decisione.get("documenti", True):
+        # D8: con dei bandi scelti si cerca nei documenti anche se il router
+        # dice di no
+        if decisione.get("documenti", True) or applicati:
             if motore is not None:
-                filtro = bandi_da_filtrare(esiti, motore)
+                # D7: con dei bandi scelti, il filtro è su quei bandi o niente
+                filtro = (
+                    filtro_dei_scelti(applicati, motore.bandi_con_avvisi)
+                    if applicati
+                    else bandi_da_filtrare(esiti, motore)
+                )
             if filtro:
                 trovati = recupera_nel_bando(
                     motore, riordino, domanda, filtro, titoli_dei_bandi(filtro), k
@@ -591,6 +655,17 @@ def costruisci_catena(
         if DIAGNOSI_ONLINE:
             # solo a interruttore acceso: spento, l'esito resta quello di prima
             diagnosi["tempo_recupero"] = tempo_recupero
+        scelta = {}
+        if selezione:
+            # solo a interruttore acceso, per l'app e il passo 20: i bandi
+            # usati per questa risposta, i candidati del riquadro (solo
+            # senza una selezione applicata) e se la selezione è stata
+            # ignorata (D5)
+            scelta = {
+                "bandi_scelti": applicati,
+                "candidati": () if applicati else candidati_dagli_esiti(esiti),
+                "selezione_ignorata": ignorata,
+            }
         return {
             "domanda": domanda,
             "documenti": documenti,
@@ -604,6 +679,7 @@ def costruisci_catena(
             "dati": dati,
             "profilo": descrivi_profilo(profilo),
             **diagnosi,
+            **scelta,
         }
 
     return (
