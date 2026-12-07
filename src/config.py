@@ -91,7 +91,7 @@ DIAGNOSI_ONLINE = True
 # Sezione delle impronte degli ordini (src/impronte_ordini.py): riceve un
 # file di domande caricato a mano, non lo salva e mostra solo impronte.
 # Misura 2 della fermata 5 nell'ambiente online.
-PROVA_ORDINI = True
+PROVA_ORDINI = False
 # Riordinatore misurato nel 19d (osiria L12) e revisioni fissate dei due
 # modelli (decisione 5 del 28/11/2026): quelle in locale il 28/11/2026, le
 # stesse con cui sono state fatte le misure. Una revisione nuova
