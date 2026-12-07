@@ -77,7 +77,7 @@ erano scritte.
 | 23 | Scadenze e importi degli elenchi scritti dal codice dai DATI | anno sbagliato in 2 risposte su 12 (P18, P08) | `piano-risposta-a-schema.md` §7; `piano-19e.md`, fermata 4, analisi del 03/12, punto 1; `coda.md`, "Voci che stavano solo nei piani", voce 1 (dal 03/12/2026) | C |
 | 24 | Le 24 domande chiuse della fermata 4, una volta sola | controllo del rimedio | `piano-19e.md`, fermata 4; `piano-risposta-a-schema.md` §9 | M |
 | 25 | Misura di quanto cambiano due risposte con le stesse istruzioni | P18 e P08: stesso anno sbagliato in una vecchia e una nuova | `piano-risposta-a-schema.md` §8; `coda.md`, "Fermata 4", voce 15. Regola b: manca la decisione che ne segue | M |
-| 26 | PDF di bandi scaduti come corpo di prova, separato dall'archivio | nessuno misurato | `coda.md`, "Idee", voce del 03/12 | D |
+| 26 | PDF di bandi scaduti come corpo di prova, separato dall'archivio | nessuno misurato | `coda.md`, "Idee", voce del 03/12; elenco dei candidati del 07/12: `candidati-pdf-scaduti.md` | D |
 | 27 | Schema dei campi con provenienza; prima la scheda a mano dei 12 bandi con avviso | E1-E5: 5 valori su 228 che cambiano una risposta | `ricognizione-voci-bandi.md` 4a-4d; `coda.md`, "Idee", voce 4 | D |
 | 28 | Tabella delle prove per campo, `prove_bando` | 22 valori su 515 con una prova salvata | `coda.md`, "Idee", voce 4; `controllo-valore-nella-prova.md`, soluzione 1 | D, C |
 | 29 | Correzioni K1-K8 e integrazioni I1-I6 | E1-E5 | `controllo-dati-contro-avvisi.md` 3a; `coda.md`, "Controllo dei dati", voce 2 | D |

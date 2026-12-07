@@ -5818,6 +5818,10 @@ nuovo, passo 25 (28/11/2026)").
   chiuse, poi i dati (schema dei campi, controlli sui valori,
   `docs/ricognizione-voci-bandi.md`, parte 4). I PDF stanno in
   `..\dati-grezzi\`, con il registro delle richieste come gli altri.
+  (07/12/2026) Elenco scelto, niente scaricato:
+  `docs/candidati-pdf-scaduti.md` (20 candidati e 10 riserve su 65
+  scaduti senza avviso; graduatoria non ricavabile dai dati; proposta
+  di corpo separato da approvare).
 
 ## Controllo dei dati contro gli avvisi (03/12/2026)
 
