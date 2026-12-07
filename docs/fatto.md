@@ -1325,3 +1325,70 @@ commit `2aa51b0`.
 
 - **Nessuna lettura automatica dei social**, e nessun aggiramento di
   `robots.txt` o di blocchi anti-bot.
+
+## Fatti il 7 dicembre 2026
+
+- (07/12/2026) **Fermata 5 del 19e chiusa, con un limite dichiarato**
+  (decisione di chi mantiene il progetto del 07/12/2026). Avvisi online
+  su un'app di prova separata dalla demo: tabella `chunk_motore` su
+  Postgres, ramo `prova-fermata-5` con gli interruttori accesi, demo
+  invariata. Quattro giri, pari al tetto (5.0-5.3); la chiusura è una
+  riga nei documenti, non un giro nuovo. Misura 1, allineamento: passa
+  (04/12). Misura 2, ordini identici: dal PC, archivio Postgres contro
+  Chroma, identici su tutte le 147 domande del controllo (04/12);
+  nell'ambiente di Streamlit identici sulle 49 a mano (05/12, impronta
+  complessiva `0f6997a65dfb5c80`) e sulle prime 49 del file da 98 (07/12,
+  confronto riga per riga con le impronte del PC), cioè 98 domande su
+  147 con zero differenze. **Limite**: le ultime 49 del file da 98 non
+  sono state misurate nell'ambiente di Streamlit; quattro tentativi
+  falliti (tre il 06/12 a processore ridotto, uno il 07/12 sera) per un
+  limite della sezione di diagnosi, che non conserva il risultato e lo
+  perde quando la pagina si ricollega. La misura 2 passa per quanto
+  misurato ed è chiusa con il limite, non completa. Misura 3, tempo del
+  recupero: passa (06/12, mediana 3,76 s). Misura 4, nessun riavvio:
+  passa (06/12). Fatto utile: circa 49 domande di impronte sono quanto
+  l'app di prova regge a processore pieno prima che Streamlit riduca il
+  processore; l'uso normale non lo fa scattare. Gli avvisi restano accesi
+  sull'app di prova; si passa alla tappa 7. Dettaglio in
+  `piano-fermata-5.md`, sezioni 0.3, 0.4, 5 e 6 (punti 14 e 15), e in
+  `piano-19e.md`, correzione a, punto 7.
+
+## Spostato dalla roadmap il 7 dicembre 2026
+
+Testo tolto da `docs/roadmap.md` il 07/12/2026, parola per parola, alla
+chiusura della fermata 5 (decisione di chi mantiene il progetto del
+07/12/2026); i rimandi interni sono quelli della roadmap. Fonte:
+`git show HEAD:docs/roadmap.md`, commit `dfa0007`.
+
+**(era il terzo punto di "Stato" della roadmap, righe 28-57)**
+
+- **Il 19e è in corso dal 25/11/2026** (`docs/piano-19e.md`). Fatte la
+  tappa 6a, la prova di memoria e le fermate 1 (28/11/2026, motore in
+  memoria e riordino dietro `ORDINE_C_LR`), 2 (30/11/2026, filtro per
+  bando sui bandi senza gemelli dietro `FILTRO_PER_BANDO`) e 3
+  (30/11/2026, vicini, `SPOSTAMENTI_VICINI`); su `main` i tre
+  interruttori sono spenti. La fermata 4, il "non lo trovo", **resta
+  aperta, dichiarata come limite noto**: sulle 20 domande le "senza" non
+  passano (3 sbagliate date con sicurezza); la versione 1 di `ISTRUZIONI`
+  non passa sulle 20 (n 1) né alla regressione sui lotti 1-3 (P18, P13) e
+  non entra in `src/`. Le 24 domande restano chiuse fino al punto 5
+  dell'ordine. **La fermata 5 si fa ora**, su un'app di prova, con una
+  chiusura solo meccanica (`docs/piano-19e.md`, correzione a, punto 7,
+  voce del 03/12/2026; piano in `docs/piano-fermata-5.md`); tetto 4 giri,
+  fatti il 5.0 (documenti e piano), il 5.1 (codice spento su `main`,
+  commit `78f8737`), il 5.2 (04-05/12/2026: `chunk_motore` scritta,
+  ramo e app di prova online) e il 5.3 (06/12/2026, quarto giro, pari al
+  tetto). Misure 1, 3 (mediana del recupero 3,76 s) e 4 (nessun riavvio
+  su 20 domande) passate; misura 2 passata dal PC e sulle 49 domande su
+  Streamlit; **sulle 98 lì non completata** (il risultato non è
+  comparso: limite della sezione di diagnosi, non del motore). Decisione
+  del 06/12/2026: nessuna modifica al codice, il file da 98 in due da
+  49, caricati a distanza di almeno tre ore a processore pieno, confronto
+  riga per riga con le impronte del PC. La fermata resta aperta fino a
+  quel confronto; tetto raggiunto, la chiusura sarà una riga nei
+  documenti (`docs/piano-fermata-5.md`, sezioni 0.3 e 0.4).
+  Obiettivo: un'app che il consulente pilota possa
+  provare tra gennaio e febbraio 2027, con buone fonti e buona qualità di
+  risposta. La chiamata della prima settimana di dicembre serve a
+  raccogliere informazioni (cosa chiede, da quali fonti), non a mostrare
+  una demo finita.

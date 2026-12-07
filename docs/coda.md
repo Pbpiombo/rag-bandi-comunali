@@ -5991,6 +5991,31 @@ righe 78-84.
    tasto, e la pagina si è ricollegata (`docs/piano-fermata-5.md`,
    sezione 0.4). Nessuna modifica al codice per la fermata 5 (decisione
    di chi mantiene il progetto del 06/12/2026). Parcheggio.
+   (07/12/2026) La voce resta nel parcheggio. Alla chiusura della
+   fermata 5 i tentativi falliti per questo limite sono quattro (tre il
+   06/12, uno il 07/12 sera con la seconda metà del file da 98), e le
+   ultime 49 domande del file da 98 non sono state misurate nell'ambiente
+   di Streamlit (`docs/piano-fermata-5.md`, sezione 6, punto 15). Il
+   limite pratico è **circa 49 domande per volta**: tanto l'app di prova
+   regge a processore pieno prima che Streamlit riduca il processore.
+
+## Fermata 5, chiusura (07/12/2026)
+
+Voce nata alla chiusura della fermata 5 con un limite dichiarato
+(decisione di chi mantiene il progetto del 07/12/2026;
+`docs/piano-fermata-5.md`, sezione 0.4). Regola c: non entra nel passo
+in corso; non è fatta. Indice: `docs/modifiche-in-attesa.md`, riga 85.
+
+1. (07/12/2026) **Dove ospitare l'app quando la useranno più persone.**
+   Da decidere prima della consegna. Confronto tra Streamlit Community
+   Cloud e le alternative (spazio a pagamento, altro servizio), con costi
+   e limiti aggiornati presi dalle fonti ufficiali al momento del
+   confronto, non dalla memoria. Fatti già misurati sull'app di prova:
+   riduzione del processore dopo un calcolo lungo (circa 49 domande di
+   impronte), non con l'uso normale di una persona; memoria massima
+   circa 1810 MB su 3072 per una persona sola; più persone insieme mai
+   misurate (`docs/piano-fermata-5.md`, sezione 6, punti 3 e 14). Voci
+   vicine: "Docker per l'app" nel Parcheggio qui sotto.
 
 ## Parcheggio
 

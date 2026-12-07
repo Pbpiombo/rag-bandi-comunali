@@ -1,10 +1,10 @@
-# Mappa del progetto (05/12/2026, aggiornata il 06/12/2026)
+# Mappa del progetto (05/12/2026, aggiornata il 07/12/2026)
 
 Scritta da Claude Code il 05/12/2026 su richiesta di chi mantiene il
 progetto, in sola lettura: nessuna chiamata al modello, nessuna rete,
 nessun Postgres, Chroma vero mai aperto, nessuna modifica al codice.
 È lo **stato di oggi**, con i rimandi, non la storia. La fermata 5 è
-aperta: la sua chiusura si aggiunge qui quando arriva.
+chiusa dal 07/12/2026, con un limite dichiarato (sezione 4.2).
 
 Come si legge: ogni riga ha un rimando nella forma `file:riga`. I
 conteggi dell'archivio (sezione 2) sono ricalcolati dai CSV di oggi; gli
@@ -24,6 +24,11 @@ il 05/12 verso `docs/piano-fermata-5.md`, `docs/roadmap.md`,
 spostati di qualche riga dalle aggiunte del 06/12; le righe nuove
 rimandano alle sezioni.
 
+Aggiornata il 07/12/2026, chiusura della fermata 5 con un limite
+dichiarato (decisione di chi mantiene il progetto dello stesso giorno):
+in breve, sezioni 3.2, 4.2, 5.1, 6 e 7. Le righe nuove rimandano alle
+sezioni dei documenti, non a numeri di riga.
+
 Test e controlli al momento della scrittura: `python -m pytest` 2252
 passed, 3 deselected, 2 xfailed; `ruff check` 11 segnalazioni (quelle
 già note).
@@ -37,11 +42,15 @@ già note).
   interruttori spenti, senza avvisi) e l'**app di prova** (ramo
   `prova-fermata-5`, un solo commit che accende 7 interruttori in
   `src/config.py`, con gli avvisi dei bandi) (`docs/piano-fermata-5.md:368-374`).
-- Il lavoro in corso è la **fermata 5** del passo 19e: misure 1, 3 e 4
-  passate, misura 2 passata dal PC e sulle 49 su Streamlit, **non
-  completata sulle 98 su Streamlit** (risultato perso dalla pagina; si
-  rifà in due file da 49); la fermata resta aperta fino a quel confronto
-  (`docs/piano-fermata-5.md`, sezione 0.4).
+- La **fermata 5** del passo 19e è **chiusa il 07/12/2026, con un
+  limite dichiarato**: misure 1, 3 e 4 passate; misura 2 passata per
+  quanto misurata, non completa (identici dal PC su 147 domande su 147,
+  su Streamlit su 98 su 147; le ultime 49 del file da 98 non misurate lì
+  per un limite della sezione di diagnosi) (`docs/piano-fermata-5.md`,
+  sezione 0.4, "Seguito della misura 2 e chiusura").
+- Il lavoro in corso è la **tappa 7**, selezione dei bandi
+  (`docs/piano-tappa-7.md`, proposta da approvare), in una sessione
+  nuova.
 - L'ordine di lavoro è quello del **03/12/2026** (`docs/roadmap.md:96-116`).
 - Obiettivo: un'app che il consulente pilota possa provare tra gennaio e
   febbraio 2027 (`docs/roadmap.md:46-50`).
@@ -187,9 +196,9 @@ Stati: **in vigore**, **storico**, **superato** (da che cosa),
 | `roadmap.md` | stato, principi, ordine dei passi, decisioni | in vigore (05/12) |
 | `coda.md` | voci in attesa con il numero originale (6052 righe) | in vigore; dentro, molte voci chiuse o superate (sezione 9) |
 | `modifiche-in-attesa.md` | indice di una riga per ogni modifica, con il punto dell'ordine del 03/12; 75 righe, più voci doppie e contraddizioni della coda (`:131-206`) | in vigore |
-| `fatto.md` | lavoro chiuso fino alla fermata 3 (30/11) e testi spostati dalla roadmap | storico; senza fermata 4 e giri 5.x |
+| `fatto.md` | lavoro chiuso fino alla fermata 3 (30/11), chiusura della fermata 5 (07/12) e testi spostati dalla roadmap | storico; senza fermata 4 e senza i giri 5.0-5.3 uno per uno |
 | `piano-19e.md` | piano del passo 19e: tappe, decisioni del 25/11, correzione a (fermate), diario fino al 03/12 | in vigore, a strati (`:573-574`, `:677-678`) |
-| `piano-fermata-5.md` | fermata 5: decisioni del 03/12, incidente del Chroma, esiti del giro 5.2 | in vigore; misure 1, 3 e 4 passate, 2 non completata sulle 98 su Streamlit, da rifare in due file da 49; stato in testa aggiornato il 06/12 |
+| `piano-fermata-5.md` | fermata 5: decisioni del 03/12, incidente del Chroma, esiti dei giri 5.2 e 5.3, chiusura del 07/12 | chiusa il 07/12 con un limite dichiarato: misure 1, 3 e 4 passate, 2 passata per quanto misurata (ultime 49 del file da 98 non misurate su Streamlit) |
 | `piano-tappa-7.md` | tappa 7, selezione dei bandi (05/12) | proposta |
 | `piano-risposta-a-schema.md` | risposta sì o no a schema, rimedio di n 1 (03/12) | proposta; sezione 8 superata dal 03/12 (`docs/piano-19e.md:2909-2913`) |
 | `piano-insieme-prova.md` | metodo dei lotti, regola delle misure, etichette, fatti, taratura e controllo | in vigore per metodo e regole |
@@ -310,18 +319,20 @@ Fatti trovati tra i primi k; A = percorso dell'app senza bando dato, B
 | 2, filtro per bando (30/11) | fatta; filtro sui gemelli spento fino alla tappa 7 | `docs/fatto.md:1197-1207` |
 | 3, vicini (30/11) | fatta | `docs/piano-19e.md:891-946` |
 | 4, "non lo trovo" (02-03/12) | **aperta, limite noto**: "con" 9 su 10 giuste, "senza" 3 sbagliate date con sicurezza (n 1, 3, 13); versione 1 di `ISTRUZIONI`: 1 sbagliata (n 1), non passa; regressione sui lotti 1-3: un errore nuovo (P18) e una perdita (P13), non passa | `docs/piano-19e.md:1808-1834`, `:2162-2196`, `:2703-2724` |
-| 5, online (03/12-) | aperta: vedi sotto | `docs/piano-fermata-5.md`, sezioni 0.3 e 0.4 |
+| 5, online (03-07/12) | **chiusa il 07/12 con un limite dichiarato**: vedi sotto | `docs/piano-fermata-5.md`, sezioni 0.3 e 0.4 |
 
-Fermata 5, al 06/12: tetto 4 giri, fatti 5.0, 5.1 (commit `78f8737`),
-5.2 e 5.3 (quarto giro, pari al tetto) (`docs/piano-fermata-5.md`, testa
-e sezione 0.4).
+Fermata 5, al 07/12: tetto 4 giri, fatti 5.0, 5.1 (commit `78f8737`),
+5.2 e 5.3 (quarto giro, pari al tetto); chiusa il 07/12 con un limite
+dichiarato, con una riga nei documenti e non con un giro nuovo
+(`docs/piano-fermata-5.md`, testa e sezione 0.4).
 
 | Misura | Esito |
 |---|---|
 | 1. Allineamento Chroma–`chunk_motore` (1187 righe, 835 con contesto) | passa (04/12) |
 | 2. Ordini identici, dal PC, 98 e 49 domande | passa (04/12) |
 | 2. Ordini identici, su Streamlit, 49 domande | passa (05/12) |
-| 2. Ordini identici, su Streamlit, 98 domande | non completata (06/12): il calcolo è finito due volte senza mostrare il risultato, limite della sezione di diagnosi; si rifà in due file da 49, a distanza di almeno tre ore, confronto riga per riga con le impronte del PC |
+| 2. Ordini identici, su Streamlit, prime 49 del file da 98 | passa (07/12): nessuna differenza riga per riga con le impronte del PC |
+| 2. Ordini identici, su Streamlit, ultime 49 del file da 98 | **non misurata**, limite dichiarato: quattro tentativi falliti (06/12 e 07/12) perché la sezione di diagnosi perde il risultato quando la pagina si ricollega; nessun altro tentativo (decisione del 07/12) |
 | 3. Tempo del recupero sotto 10 s di mediana | passa (06/12): mediana 3,76 s, massimo 4,61 s |
 | 4. Nessun riavvio su 20 domande di fila | passa (06/12): nessun riavvio; memoria massima 1.853.756 kB, senza crescita |
 
@@ -395,6 +406,7 @@ Dove due documenti danno numeri diversi per la stessa cosa: sezione 9.
 | 05/12 | Misure 3 e 4 prima del file da 98 | `docs/piano-fermata-5.md:294-297` |
 | 05/12 | **Lettura dei siti**: i documenti pubblici dei bandi si scaricano anche dove il robots.txt li esclude, con misura; i blocchi tecnici non si aggirano mai; canali alternativi leciti dove c'è un blocco; niente social; l'eccezione del 19/11 per i 7 file del Credito Sportivo è autorizzata. Motivo: informazioni pubbliche, senza le quali l'app perde la sua utilità | `docs/roadmap.md:432-449`; `CLAUDE.md:134-153` |
 | 05/12 | Testo di C02 (lotto 4) tolto da README e piano delle correzioni; resta nella storia di git | `docs/piano-19e.md:2381-2390` |
+| 07/12 | **Fermata 5 chiusa con un limite dichiarato**; nessun altro tentativo sulle impronte; avvisi accesi sull'app di prova; `PROVA_ORDINI` da spegnere sul ramo con la patch pronta; si passa alla tappa 7 | `docs/piano-fermata-5.md`, sezione 0.4; `docs/piano-19e.md`, correzione a, punto 7 |
 
 Altre decisioni di dettaglio, per data: `docs/coda.md` (sezione D del
 suo indice, appendice D qui).
@@ -434,7 +446,8 @@ suo indice, appendice D qui).
 | Copertura delle fonti | 8 bandi su 31 di un elenco esterno | `docs/ricognizione-fonti.md:419-446` |
 | Correzioni a mano non protette da una riestrazione | — | `docs/coda.md:701-704` |
 | Memoria dell'app vera online mai misurata; due riordini insieme | +150 MB stimati; +370-390 MB a riordino | `docs/piano-fermata-5.md:588-598` |
-| Riduzione del processore su Streamlit | tre ore dopo 49 domande; ricomparsa durante il calcolo sulle 98; non scattata con l'uso normale (21 domande di fila, 06/12) | `docs/piano-fermata-5.md`, sezione 6, punto 14 |
+| Riduzione del processore su Streamlit | tre ore dopo 49 domande; ricomparsa durante il calcolo sulle 98; non scattata con l'uso normale (21 domande di fila, 06/12); circa 49 domande di impronte è quanto l'app di prova regge a processore pieno | `docs/piano-fermata-5.md`, sezione 6, punto 14 |
+| Misura 2 della fermata 5 non completa online | ultime 49 del file da 98 non misurate su Streamlit (98 su 147 misurate lì, zero differenze; 147 su 147 dal PC); la sezione di diagnosi perde il risultato quando la pagina si ricollega | `docs/piano-fermata-5.md`, sezione 5, misura 2, e sezione 6, punto 15 |
 | Chroma non ripetibile | — | `docs/piano-fermata-1.md:279-286` |
 | `comune.sqlite` sotto git, la demo legge il database del repository | — | `docs/revisione-2026-11-12.md:283-284` |
 | Pochi bandi per i Comuni oggi | 4 non scaduti, 2 scadono oggi (sezione 2) | `data/processed/` |
@@ -446,8 +459,8 @@ Elenco completo della coda, con le righe: `docs/modifiche-in-attesa.md`.
 
 | Punto | Passo | Che cosa c'è | Rimando |
 |---|---|---|---|
-| 1 | Fermata 5 su app di prova | **piano approvato ed eseguito**; giro 5.3 fatto (06/12): misure 1, 3 e 4 passate, 2 non completata sulle 98 su Streamlit, da rifare in due file da 49; aperta fino a quel confronto, tetto raggiunto | `docs/piano-fermata-5.md` |
-| 2 | Tappa 7, selezione dei bandi | **proposta** (05/12): interruttore `SELEZIONE_BANDI`, tetto 3 giri, decisioni D1-D12 da prendere | `docs/piano-tappa-7.md:1-60`, `:431-446` |
+| 1 | Fermata 5 su app di prova | **chiusa il 07/12 con un limite dichiarato**: misure 1, 3 e 4 passate, 2 passata per quanto misurata (ultime 49 del file da 98 non misurate su Streamlit) | `docs/piano-fermata-5.md` |
+| 2 | Tappa 7, selezione dei bandi | **passo in corso dal 07/12**; piano **proposto** (05/12): interruttore `SELEZIONE_BANDI`, tetto 3 giri, decisioni D1-D12 da prendere | `docs/piano-tappa-7.md:1-60`, `:431-446` |
 | 3 | Passo 20 minimo (salvare le domande, due tasti) | **idea** con requisiti, niente piano | `docs/roadmap.md:307-312`; `docs/coda.md:2484-2493` |
 | 4 | Una sola lettura dell'insieme, poi consegna | **idea** con una regola di massima | `docs/piano-19e.md:2905-2913` |
 | 5 | Risposta sì o no a schema | **proposta** | `docs/piano-risposta-a-schema.md` |

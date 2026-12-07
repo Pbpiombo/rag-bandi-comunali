@@ -2942,6 +2942,25 @@ rilascio 2 della sezione 6. Ordine complessivo del resto del 19e:
    La fermata 5 resta aperta fino al confronto delle due metà da 49. Il
    tetto di quattro giri è raggiunto: la chiusura sarà una riga nei
    documenti.
+   (07/12/2026, decisione di chi mantiene il progetto) **La fermata 5 è
+   chiusa, con un limite dichiarato.** Non è un giro nuovo: il tetto era
+   raggiunto. Misure 1, 3 e 4 passate. Misura 2 **chiusa con un limite,
+   non completa**: ordini identici dal PC su tutte le 147 domande del
+   controllo (04/12/2026) e nell'ambiente di Streamlit su 98 delle 147,
+   zero differenze (le 49 a mano il 05/12/2026; le prime 49 del file da
+   98 il 07/12/2026, confronto riga per riga con le impronte del PC). Le
+   ultime 49 del file da 98 non sono state misurate nell'ambiente di
+   Streamlit: quattro tentativi falliti per un limite della sezione di
+   diagnosi, che non conserva il risultato e lo perde quando la pagina si
+   ricollega. Nessun altro tentativo. Motivo: nessuna differenza su due
+   terzi delle domande online e su tutte dal PC; il costo di completarla
+   non è proporzionato. Conseguenze: gli avvisi restano accesi sull'app
+   di prova; `PROVA_ORDINI` si spegne sul ramo con la patch già pronta
+   (lo fa chi mantiene il progetto); si passa alla tappa 7
+   (`docs/piano-tappa-7.md`); resta aperta in roadmap la decisione su
+   quando la demo passa al motore con gli avvisi. Dettaglio:
+   `docs/piano-fermata-5.md`, sezione 0.4, "Seguito della misura 2 e
+   chiusura", e sezione 6, punto 15.
 8. **Tappa 6b** e **tappa 7**, come nella sezione 3.
 
 ### Correzione b: le domande delle pagine di domande frequenti

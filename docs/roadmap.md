@@ -4,7 +4,7 @@ Per orientarsi (stato di oggi, dove sta ogni cosa, glossario): `docs/mappa-del-p
 
 I documenti scritti prima del 18/11/2026 citano sezioni di questa roadmap che oggi stanno in docs/coda.md con il loro numero originale (Difetti del 14/11, Dopo la demo, Prossimi passi, In coda, priorità del consulente pilota, indicazioni del revisore tecnico) e in docs/fatto.md.
 
-Stato al 6 dicembre 2026. Da aggiornare alla fine di ogni passo.
+Stato al 7 dicembre 2026. Da aggiornare alla fine di ogni passo.
 
 Qui stanno solo stato, principi, ordine dei passi e decisioni prese. Il
 lavoro chiuso è in `docs/fatto.md`; le voci in attesa, con il loro numero
@@ -35,21 +35,20 @@ originale, in `docs/coda.md`.
   passano (3 sbagliate date con sicurezza); la versione 1 di `ISTRUZIONI`
   non passa sulle 20 (n 1) né alla regressione sui lotti 1-3 (P18, P13) e
   non entra in `src/`. Le 24 domande restano chiuse fino al punto 5
-  dell'ordine. **La fermata 5 si fa ora**, su un'app di prova, con una
-  chiusura solo meccanica (`docs/piano-19e.md`, correzione a, punto 7,
-  voce del 03/12/2026; piano in `docs/piano-fermata-5.md`); tetto 4 giri,
-  fatti il 5.0 (documenti e piano), il 5.1 (codice spento su `main`,
-  commit `78f8737`), il 5.2 (04-05/12/2026: `chunk_motore` scritta,
-  ramo e app di prova online) e il 5.3 (06/12/2026, quarto giro, pari al
-  tetto). Misure 1, 3 (mediana del recupero 3,76 s) e 4 (nessun riavvio
-  su 20 domande) passate; misura 2 passata dal PC e sulle 49 domande su
-  Streamlit; **sulle 98 lì non completata** (il risultato non è
-  comparso: limite della sezione di diagnosi, non del motore). Decisione
-  del 06/12/2026: nessuna modifica al codice, il file da 98 in due da
-  49, caricati a distanza di almeno tre ore a processore pieno, confronto
-  riga per riga con le impronte del PC. La fermata resta aperta fino a
-  quel confronto; tetto raggiunto, la chiusura sarà una riga nei
-  documenti (`docs/piano-fermata-5.md`, sezioni 0.3 e 0.4).
+  dell'ordine. **La fermata 5 è chiusa il 07/12/2026, con un limite
+  dichiarato** (decisione di chi mantiene il progetto;
+  `docs/piano-fermata-5.md`, sezione 0.4, "Seguito della misura 2 e
+  chiusura"): misure 1, 3 (mediana del recupero 3,76 s) e 4 (nessun
+  riavvio su 20 domande) passate; misura 2 passata per quanto misurata,
+  **non completa**: ordini identici dal PC su tutte le 147 domande del
+  controllo e nell'ambiente di Streamlit su 98 delle 147, zero
+  differenze; le ultime 49 del file da 98 non sono state misurate lì, per
+  un limite della sezione di diagnosi. Gli avvisi restano accesi
+  sull'app di prova del ramo `prova-fermata-5`; la demo non cambia. Testo
+  di prima in `docs/fatto.md`, "Spostato dalla roadmap il 7 dicembre
+  2026". **Passo in corso: la tappa 7**, selezione dei bandi
+  (`docs/piano-tappa-7.md`, proposta da approvare), in una sessione
+  nuova.
   Obiettivo: un'app che il consulente pilota possa
   provare tra gennaio e febbraio 2027, con buone fonti e buona qualità di
   risposta. La chiamata della prima settimana di dicembre serve a
@@ -107,8 +106,11 @@ la tappa 6a, la prova di memoria e le fermate 1-3, e la fermata 4 resta
 aperta come limite noto. Poi, in quest'ordine:
 
 1. **fermata 5 su un'app di prova** separata dalla demo, chiusura solo
-   meccanica, tetto 4 giri (`docs/piano-fermata-5.md`);
-2. **tappa 7** del 19e, selezione dei bandi;
+   meccanica, tetto 4 giri (`docs/piano-fermata-5.md`); **chiusa il
+   07/12/2026 con un limite dichiarato** (misura 2 non misurata
+   nell'ambiente di Streamlit sulle ultime 49 del file da 98);
+2. **tappa 7** del 19e, selezione dei bandi; **passo in corso dal
+   07/12/2026** (`docs/piano-tappa-7.md`, proposta da approvare);
 3. **passo 20 minimo**: salvataggio di tutte le domande e due tasti
    (`coda.md`, "Tasto di segnalazione sulla risposta", voce del
    03/12/2026);
@@ -353,6 +355,8 @@ Ordine previsto: PDF, valutazione, fascicolo.
   legge `chunk_motore`; la demo legge `chunk` con `RecuperoPostgres`.
   Decide chi mantiene il progetto dopo la chiusura della fermata 5
   (CLAUDE.md, "Mai": nella demo solo con il suo via esplicito).
+  (07/12/2026) La fermata 5 è chiusa, con un limite dichiarato: la
+  decisione resta aperta.
 
 ## Decisioni prese
 
