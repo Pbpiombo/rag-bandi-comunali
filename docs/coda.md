@@ -6093,6 +6093,28 @@ righe 88-92.
    frammento. Percorso nuovo, non misurato: cambia `prepara` e va
    misurato prima di accenderlo.
 
+## Piano Docker, giro 1 (09/12/2026)
+
+Voci annotate durante il giro 1 del piano Docker (`docs/piano-docker.md`).
+La voce 1 è un'indicazione ricevuta lo stesso giorno, non nata dal piano
+Docker. Regola c: non entrano nel giro; non sono fatte. Indice:
+`docs/modifiche-in-attesa.md`, righe 93-94.
+
+1. (09/12/2026) **Ordine delle fonti nuove.** Indicazione ricevuta il
+   09/12/2026: tra le fonti nuove, prima i ministeri (soprattutto i bandi
+   per i comuni, che non stanno su incentivi.gov); il privato (fondazioni,
+   banche, associazioni) dopo, perché ogni soggetto ha sito, accessi e
+   formati propri. Vedi `docs/piano-fonti-burt-ministeri.md`. È
+   un'indicazione sull'ordine, non una condizione.
+2. (09/12/2026) **Interruttori letti da variabili d'ambiente.** Oggi
+   l'app di prova li accende con un commit sul ramo `prova-fermata-5`, e
+   l'immagine Docker si costruisce dal ramo (decisione 3 del piano
+   Docker). Da riaprire quando anche la demo va sul server: un'immagine
+   sola per demo e app di prova, diverse solo per il file delle variabili.
+   Costo e effetti su `src/config.py`, sui test (protezione contro un
+   `.env` che li accende) e sulla M1: `docs/piano-docker.md`, sezione 3,
+   strada B.
+
 ## Parcheggio
 
 Idee che non interrompono il lavoro in corso (nuova, 21/11/2026). Regola:

@@ -799,7 +799,7 @@ direttamente: `migra_beneficiari`, `migra_fonti`.
 | `MOTORE_SU_POSTGRES` | False | True | `:83` |
 | `AVVISO_PROTOTIPO` | False | True | `:86` |
 | `DIAGNOSI_ONLINE` | False | True | `:90` |
-| `PROVA_ORDINI` | False | True | `:94` |
+| `PROVA_ORDINI` | False | False: acceso da `570b6fb`, spento da `6ec86f6` dopo la misura 2 (corretto il 09/12/2026, `docs/piano-docker.md`) | `:94` |
 | `FILTRO_PER_BANDO` | False | True | `:108` |
 | `FILTRO_SUI_GEMELLI` | False | False | `:116` |
 | `SOGLIA_GEMELLI` | 7/10 | uguale | `:123` |

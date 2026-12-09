@@ -1,0 +1,34 @@
+# Avvio dell'app di prova nel contenitore (docs/piano-docker.md).
+#
+# Dalla radice del repository:
+#   $env:IMMAGINE = "abetone-prova:<commit>"
+#   docker compose -f docker/compose.yaml up -d
+#
+# FILE_AMBIENTE: il file delle variabili, fuori dal repository. Un percorso
+# relativo si legge a partire da questa cartella (docker/): il valore
+# predefinito è ..\dati-grezzi\docker\prova.env visto dalla radice del
+# repository. Modello dei nomi: docker/prova.env.esempio.
+name: abetone-prova
+
+services:
+  app:
+    image: ${IMMAGINE:?manca IMMAGINE, per esempio abetone-prova:<commit>}
+    container_name: abetone-prova
+    env_file:
+      - ${FILE_AMBIENTE:-../../dati-grezzi/docker/prova.env}
+    # Solo sull'interfaccia locale: Docker scavalca il firewall del sistema
+    # per le porte pubblicate su tutte le interfacce. Dall'esterno si entra
+    # dal proxy (giro 3).
+    ports:
+      - "127.0.0.1:8501:8501"
+    # Riparte se il processo muore (anche per memoria) e al riavvio del
+    # server. Il controllo di salute è nel Dockerfile.
+    restart: unless-stopped
+    # Limite di memoria (decisione 7): 4 GB, senza memoria di scambio in più.
+    mem_limit: 4g
+    memswap_limit: 4g
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

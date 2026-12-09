@@ -1,0 +1,17 @@
+# Esclusioni per docker/Dockerfile (il nome <Dockerfile>.dockerignore lo
+# riconosce BuildKit per un Dockerfile fuori dalla radice). Elenco di
+# permessi: tutto escluso, poi riammesso solo ciò che serve all'app.
+# Restano fuori, tra l'altro: .env, .streamlit/secrets.toml, prove.py,
+# supabase_conn.py, data/db/chroma, data/db/contesti_avvisi.jsonl, data/raw,
+# .git, .venv, tests, docs, docker.
+*
+!app/
+!src/
+!scripts/
+!data/processed/*.csv
+!data/db/comune.sqlite
+!.streamlit/config.toml
+
+# Dentro le cartelle riammesse
+**/__pycache__
+**/*.pyc

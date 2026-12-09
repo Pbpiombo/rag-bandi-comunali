@@ -1,0 +1,55 @@
+# syntax=docker/dockerfile:1
+#
+# Strato pesante dell'immagine dell'app di prova (docs/piano-docker.md,
+# sezione 13): Python 3.14, pacchetti a versioni fissate, i due modelli.
+# Cambia solo con una decisione sulle versioni; dopo ogni ricostruzione si
+# rifà la misura degli ordini (C1 del piano).
+#
+# Si costruisce dalla radice della copia di lavoro di main (giro 2):
+#
+#   docker build -f docker/Dockerfile.ambiente
+#       --build-context modelli=..\dati-grezzi\docker\modelli
+#       -t abetone-ambiente:1 .
+#
+# Dal contesto (la radice) entra solo il file delle versioni fissate
+# (docker/Dockerfile.ambiente.dockerignore). I modelli arrivano dal
+# contesto con nome "modelli", una cartella fuori dal repository preparata
+# dalla cache di Hugging Face del PC (piano, sezione 15, passo 2): i modelli
+# non entrano mai nel repository.
+
+# Immagine di base. Al giro 2, dopo il primo pull, l'etichetta si sostituisce
+# con l'impronta (python:3.14.N-slim@sha256:...), così la base non cambia
+# sotto i piedi (piano, sezione 15, passo 3).
+ARG BASE=python:3.14-slim
+FROM ${BASE}
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    PIP_NO_CACHE_DIR=1 \
+    VIRTUAL_ENV=/opt/venv \
+    PATH=/opt/venv/bin:$PATH
+
+RUN python -m venv /opt/venv
+
+# Versioni fissate per Linux x86_64 e Python 3.14, con le impronte dei file.
+# Il file nasce al giro 2 con uv (piano, sezione 14) e si chiama
+# docker/requisiti-linux-py314.txt. --no-deps: entra solo ciò che è scritto
+# nel file; --require-hashes: un file diverso da quello fissato ferma la
+# costruzione; pip check: il file è completo e coerente.
+COPY docker/requisiti-linux-py314.txt /tmp/requisiti.txt
+RUN pip install --no-deps --require-hashes -r /tmp/requisiti.txt \
+    && pip check \
+    && rm /tmp/requisiti.txt
+
+# I due modelli alle revisioni fissate in src/config.py, nella struttura
+# della cache di Hugging Face (refs, snapshots con i file veri, .no_exist).
+# A runtime nessuno scarico: HF_HUB_OFFLINE e TRANSFORMERS_OFFLINE.
+ENV HF_HOME=/opt/hf \
+    HF_HUB_OFFLINE=1 \
+    TRANSFORMERS_OFFLINE=1
+COPY --from=modelli . /opt/hf/hub/
+
+# Utente senza privilegi per l'app: codice, pacchetti e modelli restano
+# dell'amministratore, in sola lettura per l'app.
+RUN useradd --create-home --uid 10001 --shell /usr/sbin/nologin app

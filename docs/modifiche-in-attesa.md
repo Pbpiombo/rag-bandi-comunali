@@ -151,6 +151,8 @@ codice, spenta su `main`; il giro 3 è la fetta B (piano, sezione 12).
 | 87 | Tappa 7: nella chiamata dal riquadro della scelta riusare la decisione del router della prima chiamata invece di richiamarlo | nessuno misurato; oggi il router si richiama e può decidere diversamente dalla prima volta | `coda.md`, "Tappa 7, giro 2 (09/12/2026)", voce 1; `piano-tappa-7.md`, decisione 12 | C |
 | 91 | Tappa 7: dire quale bando scelto non ha avvisi, nella riga sui documenti non ristretti | nessuno misurato; oggi la riga è generica | `coda.md`, "Tappa 7, giro 3 (09/12/2026)", voce 4 | U, C |
 | 92 | Tappa 7: filtro sui soli bandi scelti con avvisi più la ricerca generale per gli altri (percorso nuovo, da misurare) | nessuno misurato; con un bando senza avvisi si cerca in tutto l'archivio | `coda.md`, "Tappa 7, giro 3 (09/12/2026)", voce 5; `piano-tappa-7.md`, decisione 9 | C |
+| 93 | Indicazione ricevuta il 09/12/2026: tra le fonti nuove, prima i ministeri (soprattutto i bandi per i comuni, che non stanno su incentivi.gov); il privato (fondazioni, banche, associazioni) dopo, perché ogni soggetto ha sito, accessi e formati propri. Vedi `piano-fonti-burt-ministeri.md`. È un'indicazione sull'ordine, non una condizione (legata alle righe 65 e 68) | nessuno misurato | `coda.md`, "Piano Docker, giro 1 (09/12/2026)", voce 1 | D |
+| 94 | Interruttori letti da variabili d'ambiente invece che dal commit del ramo di prova: da riaprire quando la demo va sul server | nessuno misurato | `coda.md`, "Piano Docker, giro 1 (09/12/2026)", voce 2; `piano-docker.md` §3, strada B | C |
 
 **Conti.** 67 righe: punto 1, 7; punto 2, 5; punto 3, 3; punto 4, 1;
 punto 5, 20; parcheggio, 31 (dal 03/12/2026, con la riga 47 al punto 5;
@@ -171,6 +173,8 @@ osservazioni del 07/12 sono casi aggiunti a righe esistenti, la 37 e la
 (09/12/2026) Con il giro 3 della tappa 7, righe 88-92: 92 righe; punto
 2, 8 (righe 88-90, da fare alla chiusura della tappa); parcheggio, 49
 (righe 91-92).
+(09/12/2026) Con il giro 1 del piano Docker, righe 93-94: 94 righe;
+parcheggio, 51 (righe 93-94).
 
 ## Voci doppie o in contraddizione nella coda (non risolte)
 
