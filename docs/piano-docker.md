@@ -1,0 +1,1049 @@
+# Piano Docker: l'app di prova in un contenitore su un server in affitto (09/12/2026)
+
+**Approvato il 09/12/2026** da chi mantiene il progetto, con le
+decisioni della sezione 12 e una modifica: i file Docker stanno nella
+cartella `docker/`, non nella radice. **Giro 1 di 4 fatto il
+09/12/2026** (sezione 13): file scritti, nulla costruito. Prossimo: giro
+2, con il via (sezione 15).
+
+Sezioni 0-11: la proposta come scritta nel giro di sola proposta del
+09/12/2026, con le correzioni rese necessarie dalle decisioni (indicate
+come "Corretto dopo l'approvazione"). Sezioni 12-15: decisioni, giro 1,
+proposta su uv, comandi del giro 2.
+
+**Proposta da approvare** (testo del giro di sola proposta). Scritta da
+Claude Code il 09/12/2026, giro di sola proposta: nessun codice, nessun
+Dockerfile, nessun test, nessuna chiamata al modello, nessuna rete,
+nessun Postgres, nessun comando docker oltre a `docker --version`.
+
+**Decisione di partenza** (chi mantiene il progetto, 09/12/2026): l'app
+in un contenitore Docker; l'app di prova (ramo `prova-fermata-5`) si
+sposta su un server in affitto (x86, circa 8 GB, tetto di spesa 15
+dollari al mese); la demo (`main`) resta su Streamlit finché lo spazio
+nuovo non è provato. Il fornitore non è scelto: niente in questo piano
+dipende da un fornitore.
+
+**Stato alla scrittura.** `main` a `d7c3f71`, pulito. pytest: 2326
+passed, 3 deselected, 2 xfailed. ruff: 11. Impronta istruzioni
+`03472bc0`. Tappa 7 finita nel codice, spenta su `main`; l'accensione si
+farà sullo spazio nuovo.
+
+**Controlli lanciati in questo giro** (gli unici ammessi):
+
+- `docker --version`: `Docker version 29.6.1, build 8900f1d`. Docker c'è.
+  Non si sa da qui se è Docker Desktop o Docker Engine dentro WSL
+  (sezione 10).
+- `wsl --status`: distribuzione predefinita Ubuntu, versione predefinita 2.
+
+Letti: `docs/mappa-del-progetto.md` (1.1, 1.3, 4.2, appendice C),
+`docs/piano-fermata-5.md` (sezioni 0.3, 0.4, 2, 5, 6 e "Che cosa non è
+stabilito"), `docs/prova-memoria.md` (sezioni 3, 6, 7, 8, 12),
+`requirements.txt`, `.streamlit/config.toml`, `app/app.py` (avvio,
+`recupero_e_riordino`, `carica_catena`, diagnosi, `main`), `src/config.py`,
+`src/motore.py` (archivi, modelli, `carica_motore`), `src/pgstore.py`,
+`scripts/diagnostica/impronte_ordini.py` (solo il codice, non i file di
+domande), `tests/test_fermata_5.py` (il test degli interruttori),
+`.gitignore`, `.devcontainer/devcontainer.json`,
+`.github/workflows/tieni_sveglio.yml`, la voce "Docker per l'app" di
+`docs/coda.md`. Differenze tra `main` e il ramo con `git diff` e `git
+show` in sola lettura, senza cambiare ramo. Dimensione e licenza dei due
+modelli lette dalla cache locale di Hugging Face del PC (file su disco,
+nessuna rete).
+
+---
+
+## 1. Che cosa entra nell'immagine e che cosa no
+
+### 1.1 Codice e dati
+
+| Entra | Perché |
+|---|---|
+| `app/`, `src/` | l'app |
+| `scripts/` | serve `scripts/diagnostica/impronte_ordini.py` per la misura degli ordini da riga di comando dentro il contenitore (sezione 8); `scripts/tutorial/step4_crea_db.py` se SQLite si ricrea nella costruzione. Pochi file di testo |
+| `data/processed/*.csv` (16 file, circa 0,7 MB) | fonte di verità dei dati strutturati |
+| `data/db/comune.sqlite` (circa 0,7 MB) | vedi sotto: oggi è **tracciato nel repository** e Streamlit usa quello |
+| `.streamlit/config.toml` | limite dei caricamenti (`maxUploadSize = 1`) |
+| `requirements.txt` | solo per l'installazione, nello stadio di costruzione |
+
+| Non entra, mai | Perché |
+|---|---|
+| `.env`, `.streamlit/secrets.toml`, qualunque chiave | segreti: solo a runtime (sezione 2) |
+| `supabase_conn.py`, `prove.py` | ignorati da git, presenti nella cartella di lavoro: possono contenere credenziali |
+| `..\dati-grezzi\` | fuori dal repository per regola |
+| `data/db/chroma/`, `data/db/contesti_avvisi.jsonl` | il Chroma non va online; i contesti online stanno nella colonna di `chunk_motore` |
+| `data/raw/` (circa 34 MB) | PDF di lavoro, non servono all'app |
+| `tests/`, `docs/`, `.git/`, `.venv/`, `__pycache__/`, `requirements-dev.txt` | non servono a runtime |
+
+**Come si garantisce.** Due barriere, non una:
+
+1. **Contesto di costruzione da `git archive`** del commit da costruire
+   (proposta): nel contesto entrano solo i file tracciati di quel
+   commit, quindi `.env`, `prove.py`, `supabase_conn.py`, Chroma e
+   `data/raw/` non ci sono proprio. La cartella di lavoro non si usa come
+   contesto.
+2. **`.dockerignore` a elenco di permessi** (tutto escluso, poi
+   riammessi `app/`, `src/`, `scripts/`, `data/processed/`,
+   `data/db/comune.sqlite`, `.streamlit/config.toml`, `requirements.txt`),
+   per il caso in cui qualcuno costruisca dalla cartella di lavoro.
+
+Controllo dopo ogni costruzione: l'elenco dei file dell'immagine sotto
+la cartella dell'app, confrontato con l'elenco atteso (sezione 8, C0).
+
+**Corretto dopo l'approvazione (09/12/2026).** Il contesto di
+costruzione è la **radice** di una copia del repository (`docker build -f
+docker/Dockerfile .`), non un `git archive`. Per l'immagine dell'app la
+copia è una worktree del ramo `prova-fermata-5` accanto al progetto,
+che contiene solo i file tracciati (sezione 15, passo 6). La barriera 2
+resta: `docker/Dockerfile.dockerignore` è un elenco di permessi.
+
+**SQLite: copiato o ricreato?** CLAUDE.md dice che SQLite si rigenera
+dai CSV, ma `data/db/comune.sqlite` è tracciato (`git ls-files data/db`)
+ed è quello che usano oggi demo e app di prova su Streamlit. Due strade:
+
+- **copiarlo** (raccomandata): stesso file dell'app di prova di oggi,
+  nessun passo in più nella costruzione;
+- **ricrearlo nella costruzione** con `step4_crea_db`: più fedele alla
+  regola, ma `src/config.py` si ferma senza `ANTHROPIC_API_KEY` già
+  all'importazione, quindi la costruzione dovrebbe passare un valore
+  finto in quel solo passo; e non è stabilito che il file ricreato sia
+  identico byte per byte a quello tracciato (sezione 10).
+
+Raccomando di copiarlo e di aggiungere, nel giro 2, un controllo senza
+rete: `step4_crea_db` in una copia dentro il contenitore e confronto
+delle righe per tabella con il file copiato. Se differiscono, lo si
+riporta: è un fatto sui dati, non sul Docker.
+
+### 1.2 I modelli di embedding e di riordino
+
+Due modelli, a revisione fissata in `src/config.py`:
+
+| Modello | Revisione | Dimensione (cache del PC) | Licenza (README nella cache del PC) |
+|---|---|---|---|
+| `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` | `e8f8c211…` | 458 MB | Apache-2.0 |
+| `osiria/minilm-l12-h384-italian-cross-encoder` | `93b6993d…` | 129 MB | MIT |
+
+Totale circa **590 MB**. Le licenze sono quelle dichiarate nel README
+scaricato con il modello; entrambe consentono la redistribuzione dentro
+un'immagine, con l'obbligo di conservare l'avviso di licenza. Non ho
+letto le pagine ufficiali (nessuna rete): da confermare a mano, ed è
+rilevante solo se l'immagine si pubblica (sezione 6).
+
+Tre strade:
+
+| | A. Nell'immagine, copiati dalla cache del PC | B. Nell'immagine, scaricati nella costruzione | C. Al primo avvio, su un volume |
+|---|---|---|---|
+| Rete | nessuna per i modelli | Hugging Face a ogni costruzione | Hugging Face al primo avvio e se il volume si perde |
+| Byte | **gli stessi delle misure del PC** (i nomi dei blob sono le loro impronte sha256) | gli stessi se la revisione è fissata, ma scaricati di nuovo | come B |
+| Avvio | nessuna attesa di scarico | nessuna attesa | primo avvio più lungo; un rifiuto di Hugging Face ferma l'app (`docs/piano-fermata-5.md`, sezione 6, punto 7) |
+| Immagine | +590 MB | +590 MB | più leggera di 590 MB |
+| A runtime | `HF_HUB_OFFLINE=1`: l'app non può scaricare niente | come A | non si può mettere offline |
+| Costruzione | serve una cartella dei modelli fuori dal repository come secondo contesto (`--build-context`) | semplice | semplice |
+
+**Raccomando A.** È l'unica in cui il contenitore usa provabilmente gli
+stessi file del PC, toglie Hugging Face dall'avvio e permette di tenere
+l'app senza accesso in uscita verso Hugging Face. La cartella dei modelli
+si prepara copiando dalla cache del PC le sole due cartelle, con le sole
+revisioni fissate, sotto `..\dati-grezzi\docker\modelli\` (fuori dal
+repository). Il peso in più dell'immagine conta solo nel trasferimento
+al server (sezione 9).
+
+---
+
+## 2. Segreti e configurazione
+
+Tutto a runtime, mai nell'immagine, mai nel repository:
+
+| Variabile | Obbligatoria | Nota |
+|---|---|---|
+| `ANTHROPIC_API_KEY` | sì | `src/config.py` si ferma senza, già all'importazione. Per le prove senza modello basta un valore finto (sezione 8) |
+| `DATABASE_URL` | sì, con Postgres | consiglio un utente in sola lettura su `chunk_motore` (già raccomandato in `docs/piano-fermata-5.md`, sezione 2); aggiungere `connect_timeout=10` nell'indirizzo (sezione 5) |
+| `USA_POSTGRES` | no | predefinito "1" |
+| `MODEL_NAME` | no | predefinito `claude-sonnet-5` |
+| `HF_TOKEN` | no | con la strada A dei modelli non serve |
+
+Variabili non segrete, fissate nell'immagine o nel file di avvio:
+`HF_HUB_OFFLINE=1`, `TRANSFORMERS_OFFLINE=1`, `ANONYMIZED_TELEMETRY=False`
+(Chroma), `STREAMLIT_BROWSER_GATHER_USAGE_STATS=false` (Streamlit manda
+statistiche d'uso per impostazione predefinita), `STREAMLIT_SERVER_HEADLESS=true`,
+`TZ` (decisione 8, sezione 11).
+
+Sul server i segreti stanno in un file di ambiente leggibile solo
+dall'utente che avvia il contenitore, fuori dalla copia del repository.
+In locale lo stesso file sta sotto `..\dati-grezzi\docker\` (fuori dal
+repository); non si copia `.env`. `docker inspect` mostra le variabili
+d'ambiente di un contenitore: chi ha accesso a Docker sul server vede le
+chiavi. È accettabile con un solo utente amministratore; i segreti di
+Docker (file montati) sono la strada più chiusa, ma chiedono che il
+codice legga un file invece di una variabile, cioè una modifica.
+
+---
+
+## 3. Gli interruttori
+
+Oggi l'app di prova li accende con un commit sul ramo
+(`570b6fb`, poi `6ec86f6` che spegne `PROVA_ORDINI`). Il ramo è indietro
+di 12 commit su `main` e **non ha la tappa 7**: nel suo `src/config.py`
+`SELEZIONE_BANDI` non esiste (`git diff main prova-fermata-5 --
+src/config.py`).
+
+### Strada A: immagine costruita dal ramo
+
+- Il Dockerfile e il `.dockerignore` stanno su `main` (spenti per
+  costruzione: Streamlit non li usa, da verificare, sezione 10) e
+  arrivano sul ramo con il solito `git merge main`. **Corretto dopo
+  l'approvazione**: stanno in `docker/`, non nella radice, così
+  Streamlit non li può leggere per errore.
+- Per accendere la tappa 7 sullo spazio nuovo: `git merge main` nel ramo
+  e una riga `SELEZIONE_BANDI = True` nel commit degli interruttori del
+  ramo. Nessun codice nuovo.
+- L'etichetta dell'immagine porta il commit del ramo: si sa sempre che
+  cosa gira.
+- **Costo**: zero codice; una costruzione per ogni cambio di
+  interruttore (pochi minuti con la cache degli strati, perché cambia
+  solo lo strato del codice).
+- **Test**: niente cambia. `test_interruttori_del_ramo_spenti_su_main`
+  resta verde su `main` e rosso apposta sul ramo, come oggi.
+- **M1**: niente da rifare.
+- Coerente con la decisione del 03/12/2026 (`docs/piano-fermata-5.md`,
+  sezione 2, "Perché non dalle variabili d'ambiente").
+
+### Strada B: interruttori letti da variabili d'ambiente in `src/config.py`
+
+Che cosa cambia in `config.py`:
+
+- una funzione che legge un interruttore dall'ambiente con un valore
+  predefinito spento e una lettura stretta (solo "0" o "1", altro valore
+  = errore all'avvio, mai un'accensione per sbaglio);
+- applicata a `ORDINE_C_LR`, `MOTORE_SU_POSTGRES`, `FILTRO_PER_BANDO`,
+  `SPOSTAMENTI_VICINI` (spento `()`, acceso `(-1, 1)`), `AVVISO_PROTOTIPO`,
+  `DIAGNOSI_ONLINE`, `PROVA_ORDINI`, `SELEZIONE_BANDI`;
+- **non** a `FILTRO_SUI_GEMELLI` (spento ovunque per decisione del
+  30/11/2026) né ai parametri (`CANDIDATI_RIORDINO`, revisioni, soglie);
+- nomi con un prefisso del progetto, per non scontrarsi con altro.
+
+Effetti:
+
+- **`load_dotenv` legge `.env` prima**: un interruttore scritto nel
+  `.env` del PC accenderebbe l'app locale **e cambierebbe i test**. Serve
+  una protezione nei test (una fixture che toglie quelle variabili, o un
+  controllo che fallisce se ci sono): è una modifica a `tests/conftest.py`,
+  da approvare prima (CLAUDE.md).
+- `test_interruttori_del_ramo_spenti_su_main` resta verde su `main` a
+  ambiente pulito, ma perde il suo senso: il ramo non serve più, e il
+  test controlla i valori predefiniti. Servono test nuovi: lettura
+  stretta, valori predefiniti spenti con l'ambiente pulito, un valore
+  sbagliato che ferma l'avvio; ognuno da far fallire senza la modifica.
+- **M1**: la M1 cambia l'interruttore dentro il processo, quindi il
+  meccanismo di lettura non la tocca; ma `config.py` cambia, e per la
+  regola della tappa 7 la M1 va rifatta (script già pronto, nessun
+  modello, nessuna rete: un'esecuzione).
+- **La demo**: se Streamlit espone i secrets come variabili d'ambiente
+  (non verificato), un secret con quel nome accenderebbe la demo da un
+  pannello. È il rischio per cui la strada fu scartata il 03/12/2026.
+- **Costo**: circa un giro (config, conftest, 3-4 test nuovi con le
+  mutazioni, M1 rifatta).
+- **Vantaggio vero**: un'immagine sola per demo e app di prova, che
+  differiscono solo per il file di ambiente. Conta quando **anche la
+  demo** passa al server; finché la demo resta su Streamlit, non serve.
+
+### Raccomandazione
+
+**Strada A** per questo passo: costo zero, nessun test toccato, nessun
+rischio sulla demo. Riaprire la B quando si deciderà di spostare anche
+la demo (voce da mettere in `docs/coda.md` alla chiusura del passo, non
+ora).
+
+---
+
+## 4. Immagine di base e vincoli
+
+- `requirements.txt` fissa torch con l'indirizzo diretto della ruota
+  `torch-2.15.0+cpu-cp314-cp314-manylinux_2_28_x86_64`, con il marcatore
+  `sys_platform == "linux" and python_version == "3.14" and
+  platform_machine == "x86_64"`. Fuori da quella combinazione la riga
+  viene saltata e torch arriva da PyPI con le librerie CUDA (circa 2,5 GB
+  in più, `docs/prova-memoria.md`, sezione 3): **base Python 3.14,
+  Linux, amd64, obbligatori**.
+- **Base proposta**: l'immagine ufficiale Python 3.14 "slim" su Debian,
+  fissata per impronta (digest), non solo per etichetta; patch uguale a
+  quella di Streamlit (3.14.10, `docs/prova-memoria.md`, sezione 12) se
+  esiste. glibc di Debian è sopra la 2.28 che la ruota chiede. Non ho
+  potuto controllare quali etichette esistano (sezione 10).
+- **Due stadi**: uno che installa i pacchetti in un ambiente virtuale,
+  uno finale che copia l'ambiente, i modelli e il codice; utente non
+  amministratore nel contenitore. L'installazione su Streamlit (stesso
+  Linux x86_64, stesso Python, stessi requisiti) è già riuscita: nessun
+  pacchetto dovrebbe aver bisogno di un compilatore.
+- **Dipendenze transitive non fissate.** `requirements.txt` fissa i
+  pacchetti diretti, non `transformers`, `tokenizers`, `scipy`,
+  `huggingface-hub` e gli altri. Due costruzioni in giorni diversi
+  possono dare versioni diverse, e una versione nuova di `transformers` o
+  `tokenizers` può cambiare gli ordini. Proposta: si costruisce **una
+  volta**, si registra l'elenco completo (`pip freeze` nell'immagine e
+  il registro `versioni()` di `carica_motore`) sotto
+  `..\dati-grezzi\docker\`, e **la stessa immagine** va al server
+  (decisione 6). Un file di vincoli nel repository è la soluzione
+  stabile, ma è una modifica ai requisiti: voce per la coda.
+- **Dimensione stimata** (non misurata, si misura al giro 2):
+
+  | Parte | Stima |
+  |---|---|
+  | Base Python slim | 120-150 MB |
+  | torch per processore | 0,7-0,9 GB installato (ruota 200 MiB, `docs/prova-memoria.md`, sezione 12) |
+  | chromadb e dipendenze, streamlit con pyarrow e pandas, transformers, scipy e il resto | 0,7-1,0 GB |
+  | modelli (strada A) | 0,59 GB |
+  | codice e dati | sotto 5 MB |
+  | **Totale** | **circa 2,2-2,7 GB** non compressa; circa 1-1,3 GB compressa per il trasferimento |
+
+- **Memoria attesa.** Misurata su Streamlit: 1.853.756 kB di massimo
+  (circa 1,8 GB), stabile dalla terza domanda, una persona. Il primo
+  riordino aggiunge 370-390 MB; due persone insieme potrebbero sommarli
+  (mai misurato). Proposta: limite del contenitore **4 GB**, che lascia
+  circa 2,2 GB di margine per una persona e protegge il sistema del
+  server (proxy, Docker, sistema: circa 0,5-1 GB) da un'esplosione.
+  Su 8 GB restano circa 3 GB liberi.
+- **Processore atteso.** Su Streamlit: 16 processori visti, 8 thread di
+  torch, riordino di 30 coppie in 2,5 s, recupero 3,76 s di mediana. Un
+  server da 15 dollari avrà verosimilmente 2-4 processori virtuali
+  condivisi: il riordino può essere più lento, e torch apre tanti thread
+  quanti processori vede. Il numero di thread può cambiare l'ordine
+  delle somme e quindi le ultime cifre dei voti (`docs/prova-memoria.md`,
+  sezione 3): **la misura degli ordini va rifatta sul server**, non
+  dedotta da quella locale. Fissare i thread (variabile d'ambiente, senza
+  codice) è una leva solo se la misura del tempo non passa.
+
+---
+
+## 5. Avvio
+
+- **Tempo di caricamento del motore.** L'app non carica il motore
+  all'avvio: lo carica `carica_recupero` (in `st.cache_resource`) alla
+  **prima domanda**, dentro `carica_catena`. Il primo utente aspetta:
+  importazione di torch e sentence-transformers (17 s su Streamlit,
+  `docs/prova-memoria.md`, sezione 12), lettura di `chunk_motore` (1187
+  righe; 4,2 s per 316 righe su Streamlit, per 1187 mai misurato) e
+  caricamento dei due modelli dal disco. Stima: 30-90 s sul server. Il
+  registro scrive "motore c-LR: … caricato in N s": è il numero da
+  misurare (sezione 8).
+- **Controllo di salute.** Streamlit risponde su `/_stcore/health` appena
+  il server è su, **prima** che il motore sia caricato: dice che il
+  processo vive, non che il motore è pronto. Basta per il riavvio
+  automatico. Un controllo "motore pronto" chiederebbe codice (voce per
+  la coda, se serve). L'immagine slim non ha `curl`: il controllo si fa
+  con una riga di Python.
+- **Riavvio automatico.** Politica di riavvio "unless-stopped": il
+  contenitore ripart se il processo muore (anche per memoria oltre il
+  limite) e al riavvio del server. Docker da solo **non** riavvia un
+  contenitore "unhealthy": per quello servirebbe un piccolo
+  sorvegliante; per una prova con una persona non lo propongo.
+  Ogni riavvio azzera la riga di diagnosi (ora di avvio e contatore),
+  come su Streamlit: il riavvio resta visibile.
+- **Se Postgres non risponde.**
+  - All'avvio del contenitore non succede niente: Postgres si legge
+    solo alla prima domanda.
+  - Alla prima domanda `ArchivioPostgres` alza `psycopg.OperationalError`,
+    che è tra gli `ERRORI_SERVIZIO`: l'utente vede "Il servizio non è
+    disponibile…", e `st.cache_resource` non conserva le eccezioni,
+    quindi la domanda dopo riprova da capo. L'app non cade.
+  - **Ma** `psycopg.connect` è chiamato senza tempo massimo: se il server
+    di Postgres non risponde (invece di rifiutare), l'attesa può durare
+    minuti. Senza toccare il codice: `connect_timeout=10` dentro
+    `DATABASE_URL` (parametro standard di libpq). Da provare al giro 2
+    (sezione 8, C5).
+  - Dopo la prima domanda il motore è in memoria: le domande successive
+    non leggono più Postgres, e un Postgres che cade dopo non le ferma.
+  - **Pausa di Supabase**: il tieni-sveglio di GitHub resta com'è; il
+    server non lo sostituisce.
+  - **IPv6**: l'indirizzo diretto di Supabase può essere solo IPv6 (il
+    tieni-sveglio usa il pooler per questo,
+    `.github/workflows/tieni_sveglio.yml`). Se il server non ha IPv6 serve
+    l'indirizzo del pooler; in modalità a transazione le istruzioni
+    preparate di psycopg possono fallire su query ripetute
+    (`docs/piano-fermata-5.md`, sezione 6, punto 10). La lettura del
+    motore è una sola: rischio basso, da vedere alla prima domanda.
+
+---
+
+## 6. Rete e sicurezza sul server (solo le scelte)
+
+- **Porta.** Il contenitore pubblica 8501 solo su `127.0.0.1`. Motivo:
+  Docker scrive le sue regole del firewall e una porta pubblicata su tutte
+  le interfacce scavalca il firewall del sistema. Dall'esterno si entra
+  solo dal proxy.
+- **HTTPS con un proxy inverso** sullo stesso server (Caddy, che prende i
+  certificati da solo, o nginx con certbot). Il proxy deve inoltrare i
+  WebSocket: Streamlit li usa per tutta la pagina. **Serve un nome di
+  dominio** (scelta: dominio proprio a pochi dollari l'anno, fuori dal
+  tetto di 15 al mese, o un sottodominio gratuito di un servizio DNS
+  dinamico). Certificati su indirizzo IP nudo: non verificato.
+- **Accesso all'app.** Oggi l'app di prova è pubblica. Sul server
+  raccomando **almeno una password**: ogni domanda costa una chiamata al
+  modello pagata dal progetto, e un indirizzo pubblico su un server
+  generico viene scandito dai robot in pochi giorni. Due strade:
+  - **autenticazione di base al proxy** (una password condivisa): zero
+    codice, il browser la chiede una volta; raccomandata;
+  - accesso con un fornitore d'identità (`st.login` di Streamlit):
+    codice nuovo e un account esterno; sproporzionato per la prova.
+  Il consulente pilota riceve la password per un canale a parte.
+- **Accesso al server.** Solo chiavi SSH, niente password, niente accesso
+  diretto come amministratore; firewall aperto solo su SSH, 80 (per il
+  certificato e il rinvio a HTTPS) e 443.
+- **Aggiornamenti.** Aggiornamenti di sicurezza automatici del sistema;
+  l'immagine si ricostruisce solo con una decisione (le versioni sono
+  parte della misura); la base dell'immagine si aggiorna insieme a una
+  ricostruzione voluta, poi si rifà la misura degli ordini.
+- **Registri.** Rotazione dei registri di Docker con un tetto di
+  dimensione. L'app già non scrive domande né testi degli errori nel
+  registro (`app/app.py`, `ERRORI_SERVIZIO`); il proxy scrive gli
+  indirizzi IP dei visitatori: tenerli pochi giorni.
+- **Uscita.** Con la strada A dei modelli e `HF_HUB_OFFLINE=1`, il
+  contenitore ha bisogno in uscita solo di Anthropic e Postgres.
+- **Pubblicazione dell'immagine.** Non serve un registro pubblico:
+  l'immagine contiene solo file già pubblici (repository pubblico,
+  modelli pubblici), ma pubblicarla aggiunge un servizio e gli obblighi
+  delle licenze; si trasferisce come file (decisione 6).
+
+---
+
+## 7. Prova in locale su Windows: i passi, in ordine
+
+Li fai tu; i comandi esatti li scrive il giro 1 nel piano. Nessun passo
+apre il lotto 4, le domande chiuse o la metà di controllo per Claude
+Code: i file di domande della misura degli ordini li monti tu e li
+confronti tu.
+
+1. **Docker pronto.** Avvia Docker; controlla che l'architettura del
+   motore Docker sia x86_64 (`docker info`) e che WSL abbia almeno 6 GB
+   di memoria a disposizione (la memoria di WSL si regola nel suo file di
+   configurazione dell'utente Windows; l'impostazione predefinita è
+   metà della memoria del PC).
+2. **Cartella dei modelli.** Copia dalla cache di Hugging Face del PC le
+   due cartelle dei modelli, con le sole revisioni fissate, in
+   `..\dati-grezzi\docker\modelli\`. Nessuna rete.
+3. **Contesto pulito.** `git archive` del commit da costruire, salvato in
+   `..\dati-grezzi\docker\`.
+4. **Costruzione** (rete: immagine di base e pacchetti, circa 1 GB da
+   scaricare la prima volta), con il contesto dell'archivio e la
+   cartella dei modelli come secondo contesto. Etichetta con il commit.
+5. **Registro della costruzione**: dimensione dell'immagine, impronta
+   (digest), elenco dei file sotto la cartella dell'app, `pip freeze`,
+   tutto in `..\dati-grezzi\docker\`. Controllo C0 (sezione 8).
+6. **Ordini senza rete** (C1a): contenitore con la rete spenta, copia del
+   Chroma e file dei contesti montati in sola lettura, file delle domande
+   montato in sola lettura, lo script delle impronte con l'archivio
+   Chroma (che copia a sua volta il Chroma in una cartella temporanea
+   prima di aprirlo). Confronto con le impronte del PC.
+7. **SQLite ricreato** (controllo del punto 1.1), senza rete.
+8. **L'app**: file di ambiente da `..\dati-grezzi\docker\`, porta solo su
+   `127.0.0.1`, apri `http://localhost:8501`. Controlla salute, riga di
+   avviso, barra laterale (archivio, modello, impronta `03472bc0`).
+9. **Ordini con Postgres** (C1b): stesso script con l'archivio Postgres
+   (rete; legge `chunk_motore` in sola lettura).
+10. **Guasti** (C5): Postgres irraggiungibile e contenitore ucciso.
+11. Nessuna misura di tempi e memoria in locale: WSL non è il server
+    (sezione 8).
+
+---
+
+## 8. Misure di chiusura, con la decisione scritta prima
+
+"Senza modello" vuol dire senza chiamare l'API di Anthropic (basta un
+valore finto in `ANTHROPIC_API_KEY`). Le impronte non chiamano il
+modello (`docs/piano-fermata-5.md`, sezione 5, "La misura 2 non chiama il
+modello").
+
+Riferimenti per gli ordini (dal PC, 04/12/2026): file da 49 domande,
+impronta complessiva `0f6997a65dfb5c80`; file da 98, `2eaa3c0460c60204`;
+impronte per domanda in `..\dati-grezzi\prova\19e\fermata-5\`. Sono
+domande della metà di controllo: lancio e confronto li fa chi mantiene
+il progetto.
+
+**Novità di metodo**: nel contenitore la misura degli ordini si fa con lo
+script da riga di comando (`scripts/diagnostica/impronte_ordini.py`), in
+un contenitore a parte e con l'uscita su file, non dalla sezione
+`PROVA_ORDINI` della pagina. Così il limite che ha fermato le ultime 49
+su Streamlit (risultato perso quando la pagina si ricollega,
+`docs/piano-fermata-5.md`, sezione 6, punto 15) non c'è, e `PROVA_ORDINI`
+resta spento. Lo script con l'archivio Postgres usa `solo_locale=True`:
+con i modelli nell'immagine funziona senza Hugging Face.
+
+| # | Misura | Modello | Rete / Postgres | Passa | Non passa |
+|---|---|---|---|---|---|
+| C0 | Contenuto dell'immagine: elenco dei file sotto la cartella dell'app uguale all'atteso; nessun `.env`, `secrets.toml`, `prove.py`, `supabase_conn.py`, Chroma, `data/raw` | no | no | si va avanti | **stop**: si corregge `.dockerignore` o il contesto; l'immagine non esce dal PC |
+| C1a | Ordini identici al PC, **in locale, senza rete**, archivio Chroma in copia: impronte complessive delle 49 e delle 98 | no | no | l'ambiente del contenitore (Linux, Python 3.14, torch 2.15) dà gli ordini del PC; si va a C1b | **stop prima del server**: si cerca la causa (versioni dal `pip freeze`, thread); nessun giro di correzione senza una regola nuova scritta prima (CLAUDE.md, "Mai") |
+| C1b | Come C1a, **in locale, archivio Postgres** | no | sì, legge `chunk_motore` | si va al server | se C1a passa e C1b no, la causa è l'archivio o la connessione, non il Docker: stop, si riporta |
+| C1c | Come C1b, **sul server**: 49 e 98, più confronto riga per riga delle 98 con le impronte per domanda del PC | no | sì | il 77 su 98 del 19d vale sul server (stessa regola della fermata 5, misura 2); l'app di prova si sposta | gli avvisi non si accendono sul server (si spegne `ORDINE_C_LR` nell'immagine); se la causa è il processore o i thread, regola nuova scritta prima; Streamlit resta l'app di prova |
+| C2 | Avvio: (i) secondi dall'avvio del contenitore a salute "ok"; (ii) "caricato in N s" del motore nel registro dello script delle impronte (stesso `carica_motore` dell'app) | no | (ii) sì | sotto 120 s per (ii): nessuna modifica, si annota | sopra 120 s: voce in coda per un riscaldamento all'avvio (codice, giro a parte); l'app parte comunque, con l'avviso che il primo utente aspetta |
+| C3 | Memoria massima: 21 domande di fila come la misura 4 della fermata 5 (una di riscaldamento, 10 con un bando con avviso, 10 generali, scritte da chi mantiene il progetto fuori da ogni insieme di prova), `VmHWM` dalla riga di diagnosi, ora di avvio costante | **sì** | sì | massimo sotto 3 GB con limite a 4 GB e nessun riavvio: limite confermato | riavvio o oltre 3 GB: prima il riordino in lotti (`docs/prova-memoria.md`, promemoria 3), oppure limite più alto; decide chi mantiene il progetto |
+| C4 | Mediana di `tempo_recupero` sulle domande 2-11 delle stesse 21 | **sì** | sì | sotto 10 s (soglia della fermata 5): nessuna modifica | sopra 10 s: thread di torch fissati (variabile d'ambiente, poi **C1c rifatta**), o server con più processori; decide chi mantiene il progetto |
+| C5 | Guasti: (a) `DATABASE_URL` verso un indirizzo che non risponde, con `connect_timeout=10`: riga "servizio non disponibile" entro 15 s e app viva; (b) contenitore ucciso: ripartito da solo | no | (a) no | si annota | (a) senza esito entro 15 s: `connect_timeout` non basta, voce in coda (codice); (b) politica di riavvio corretta e si rifà |
+| C6 | Accesso sul server: senza password, risposta 401; con password, pagina; HTTP rinviato a HTTPS; porta 8501 chiusa dall'esterno | no | sì | si apre al consulente pilota | non si comunica l'indirizzo finché non passa |
+
+Senza modello: C0, C1a, C1b, C1c, C2, C5, C6. Con il modello: C3 e C4,
+una sola serie di 21 domande sul server, circa **1,05 $** (stima della
+fermata 5, sezione 5). In locale non si misurano tempi e memoria: WSL non
+è il server, e un numero su WSL non decide niente.
+
+**La tappa 7 non entra in queste misure.** L'accensione di
+`SELEZIONE_BANDI` sul ramo (merge di `main` e una riga) viene dopo C1c,
+come passo suo; il merge di `main` nel ramo, se fatto prima della
+costruzione, porta il codice della tappa 7 spento, che la M1 ha già
+provato identico.
+
+---
+
+## 9. Giri previsti e tetto
+
+| Giro | Che cosa | Modalità | Rete | Postgres | Modello |
+|---|---|---|---|---|---|
+| 1 | File: `Dockerfile`, `.dockerignore`, un file di avvio (compose) senza segreti, questo piano aggiornato con i comandi esatti. Nessuna costruzione. `ruff` e `pytest` invariati | Auto | no | no | no |
+| 2 | In locale (passi della sezione 7): costruzione, C0, C1a, SQLite ricreato, app su localhost, C1b, C5 | **con il tuo via** | sì: immagine di base e pacchetti (circa 1 GB la prima volta) | sì: C1b legge `chunk_motore` | no |
+| 3 | Sul server: lo prepari tu (fornitore, SSH, firewall, Docker, proxy, password, dominio); trasferimento dell'immagine; C1c, C2, C6, poi C3 e C4 | **con il tuo via** | sì: trasferimento dell'immagine (circa 1-1,3 GB), costruzione eventuale | sì | sì, circa 1,05 $ |
+| riserva | una correzione dentro il tetto (per esempio `.dockerignore`, proxy) | | | | |
+
+**Tetto proposto: 4 giri** (tre più una riserva). Al tetto ci si ferma e
+decidi tu. Il trasferimento della demo e l'accensione della tappa 7 non
+sono in questo tetto.
+
+---
+
+## 10. Che cosa può andare storto e che cosa non ho potuto stabilire
+
+**Può andare storto**
+
+1. **Ordini diversi sul server** per processore o numero di thread
+   diversi (Streamlit: 16 processori visti, 8 thread). Per questo C1c si
+   fa sul server e non si deduce da C1a.
+2. **Dipendenze transitive** che cambiano tra due costruzioni (sezione 4).
+3. **Memoria con più persone**: mai misurata; due riordini insieme
+   possono sommare 370-390 MB ciascuno. Il limite a 4 GB lo contiene, a
+   costo di un riavvio.
+4. **Primo utente lento** (motore caricato alla prima domanda, sezione 5).
+5. **Postgres che non risponde** senza `connect_timeout`: attesa lunga.
+6. **IPv6 e pooler di Supabase** (sezione 5).
+7. **Server economico condiviso**: processore "rubato" da altri clienti,
+   tempi variabili; C4 su una serie sola può essere fortunata o sfortunata.
+8. **Porta pubblicata su tutte le interfacce** per errore: Docker scavalca
+   il firewall (sezione 6).
+9. **Chiavi visibili** con `docker inspect` a chi ha accesso a Docker sul
+   server (sezione 2).
+10. **Fuso orario**: `data_di_oggi` usa `date.today()`, cioè l'ora del
+    contenitore (UTC se non si imposta). Tra mezzanotte italiana e l'1 o
+    le 2 lo stato "aperto/chiuso" di un bando che scade quel giorno è
+    diverso tra fuso italiano e UTC. Su Streamlit oggi è, presumibilmente,
+    UTC.
+11. **`src/estrazione` usa `ZoneInfo("Europe/Rome")`**: se l'immagine slim
+    non avesse i dati dei fusi, le funzioni che la usano fallirebbero. Da
+    controllare al giro 2 con una riga di Python.
+12. **Docker Desktop e licenza**: è gratuito per uso personale, piccole
+    imprese, istruzione e progetti open source non commerciali; per un
+    ente pubblico va letta la condizione. Docker Engine dentro WSL non ha
+    quel vincolo. **Nota, non decisione aperta** (chi mantiene il
+    progetto, 09/12/2026: non è un tema adesso).
+
+**Non ho potuto stabilire** (serve la rete, Postgres o un comando non
+ammesso)
+
+- Se Docker sul PC è Docker Desktop o Docker Engine dentro WSL, e
+  l'architettura del motore Docker (attesa x86_64).
+- La memoria assegnata a WSL e quella del PC.
+- Quali etichette e impronte esistono per l'immagine Python 3.14 slim, e
+  se c'è la 3.14.10.
+- La dimensione vera dell'immagine (stima nella sezione 4).
+- Se le licenze dei modelli sulla pagina ufficiale coincidono con quelle
+  nei README della cache.
+- Se Streamlit Community Cloud ignora un `Dockerfile` nella radice del
+  repository (credo di sì: installa da `requirements.txt` con `uv`, ma non
+  l'ho verificato). Se non lo ignorasse, la demo cambierebbe al push del
+  giro 1: **va verificato prima del push**, o il Dockerfile va in una
+  sottocartella. **Superato il 09/12/2026**: i file stanno in `docker/`.
+- Se l'indirizzo in `DATABASE_URL` dell'app di prova passa dal pooler e
+  se il server scelto ha IPv6.
+- Il tempo di lettura di `chunk_motore` (1187 righe) e quello del motore
+  intero su un server con 2-4 processori.
+- Se `data/db/comune.sqlite` tracciato è identico a quello ricreato dai
+  CSV.
+- Se il merge di `main` nel ramo è pulito (il ramo cambia righe vicine a
+  quelle di `SELEZIONE_BANDI`; a occhio no conflitto, non provato).
+- Se si possono avere certificati HTTPS su un indirizzo IP senza dominio.
+- Costi e caratteristiche dei server: nessun fornitore guardato.
+
+**Contraddizione trovata nei documenti** (non corretta: non è compito di
+questo giro). `docs/mappa-del-progetto.md`, appendice C, dà
+`PROVA_ORDINI` acceso sul ramo; dal commit `6ec86f6` è spento
+(`git show prova-fermata-5:src/config.py`, riga 94). Da correggere alla
+prossima revisione della mappa. **Corretta il 09/12/2026, giro 1.**
+
+---
+
+## 11. Decisioni che servono
+
+| # | Decisione | Raccomandazione |
+|---|---|---|
+| 1 | Modelli: nell'immagine copiati dal PC (A), scaricati nella costruzione (B) o su un volume al primo avvio (C) | **A**: stessi byte delle misure, nessuna dipendenza da Hugging Face all'avvio, app offline verso Hugging Face |
+| 2 | SQLite: copiare il file tracciato o ricrearlo dai CSV nella costruzione | **Copiare**, con il controllo di confronto al giro 2 |
+| 3 | Interruttori: immagine dal ramo (A) o variabili d'ambiente (B) | **A** ora; B da riaprire quando anche la demo va sul server |
+| 4 | Accesso all'app sul server | **Password unica al proxy** (autenticazione di base) |
+| 5 | Dominio: proprio (a pagamento) o sottodominio gratuito | **Dominio proprio**, se la spesa annua è ammessa fuori dal tetto mensile; altrimenti sottodominio gratuito |
+| 6 | L'immagine al server: costruita sul PC e trasferita come file, o ricostruita sul server | **Costruita una volta sul PC e trasferita**: è l'immagine misurata in C1a e C1b; ricostruire cambierebbe le dipendenze transitive |
+| 7 | Limite di memoria del contenitore | **4 GB** |
+| 8 | Fuso del contenitore: UTC (come presumibilmente Streamlit) o `Europe/Rome` | **`Europe/Rome`**: lo stato dei bandi segue il giorno italiano; differenza solo nella prima o nelle prime due ore della notte |
+| 9 | Misura degli ordini da riga di comando nel contenitore invece che dalla pagina | **Sì**: toglie il limite della sezione `PROVA_ORDINI`, che resta spento |
+| 10 | C1a con la copia del Chroma montata in sola lettura (archivio Chroma, senza rete) | **Sì**, se accetti che il Chroma vero sia montato in sola lettura (lo script lo copia prima di aprirlo); altrimenti si salta a C1b e il confronto ambiente/archivio resta unito |
+| 11 | Tetto dei giri | **4** (tre più una riserva) |
+| 12 | Docker sul PC: Docker Desktop o Docker Engine dentro WSL | Leggere la condizione di licenza di Docker Desktop per l'uso nel progetto; se dubbia, **Docker Engine dentro WSL** |
+
+---
+
+## 12. Decisioni del 09/12/2026
+
+Prese da chi mantiene il progetto sulla tabella della sezione 11.
+
+| # | Decisione |
+|---|---|
+| 1 | Modelli **dentro l'immagine, copiati dalla cache del PC**. I modelli non entrano mai nel repository git |
+| 2 | SQLite: si **copia** `comune.sqlite`. Al giro 2, se è diverso da quello ricreato dai CSV, **ci si ferma**: la fonte di verità sono i CSV |
+| 3 | Interruttori: **immagine costruita dal ramo di prova**. Le variabili d'ambiente vanno in coda, da riaprire quando la demo va sul server (`docs/coda.md`, "Piano Docker, giro 1 (09/12/2026)", voce 2) |
+| 4 | Accesso: **password sul proxy** |
+| 5 | Dominio: **nessuno per ora**. Al giro 3 si decide come fare l'HTTPS senza dominio proprio; il piano non ne dipende |
+| 6 | Immagine **costruita sul PC e trasferita come file**. In più, le dipendenze indirette si fissano **con uv** al giro 2 (usa la rete); proposta in sezione 14 |
+| 7 | Limite di memoria del contenitore: **4 GB** |
+| 8 | Fuso orario: **Europe/Rome** |
+| 9 | Misura degli ordini **dalla riga di comando dentro il contenitore** |
+| 10 | Prova senza rete con una **copia** del Chroma montata in sola lettura. Il Chroma vero non si apre e non si monta |
+| 11 | Tetto: **4 giri** |
+| 12 | Licenza di Docker sul PC: non è un tema adesso; resta come nota (sezione 10, punto 12) |
+| — | Approvata l'immagine **a due strati**: pesante (Python, pacchetti, modelli), sottile (codice e dati) |
+| — | Modifica al piano: i file Docker nella cartella `docker/`; contesto di costruzione la radice (`docker build -f docker/Dockerfile .`); file di esclusione accanto al Dockerfile |
+
+---
+
+## 13. Giro 1 (09/12/2026): i file Docker
+
+Giro 1 di 4. Modalità Auto. Nessuna costruzione, nessun comando docker,
+nessuna rete, nessun Postgres, nessun modello. Nessuna modifica a `src/`,
+`app/`, `tests/`, `requirements.txt`, `.streamlit/`.
+
+**File scritti**
+
+| File | Che cosa |
+|---|---|
+| `docker/Dockerfile.ambiente` | strato pesante: base Python 3.14 slim (etichetta, da fissare per impronta al giro 2), ambiente virtuale in `/opt/venv`, pacchetti da `docker/requisiti-linux-py314.txt` con `--no-deps --require-hashes` e `pip check`, i due modelli in `/opt/hf/hub` dal contesto con nome `modelli`, `HF_HUB_OFFLINE=1` e `TRANSFORMERS_OFFLINE=1`, utente `app` senza privilegi |
+| `docker/Dockerfile.ambiente.dockerignore` | dal contesto (la radice) entra solo `docker/requisiti-linux-py314.txt` |
+| `docker/Dockerfile` | strato sottile: `FROM` lo strato pesante (argomento `AMBIENTE`), fuso `Europe/Rome`, variabili di Streamlit (senza statistiche d'uso, senza sorveglianza dei file, indirizzo 0.0.0.0 dentro il contenitore, porta 8501) e telemetria di Chroma spenta, poi `.streamlit/config.toml`, i CSV di `data/processed/`, `data/db/comune.sqlite`, `scripts/`, `src/`, `app/`; utente `app`; controllo di salute su `/_stcore/health` con Python; avvio `streamlit run app/app.py` |
+| `docker/Dockerfile.dockerignore` | elenco di permessi: `app/`, `src/`, `scripts/`, `data/processed/*.csv`, `data/db/comune.sqlite`, `.streamlit/config.toml`; fuori `__pycache__` e `*.pyc`. Tutto il resto escluso, compresi `.env`, `secrets.toml`, `prove.py`, `supabase_conn.py`, Chroma, file dei contesti, `data/raw`, `.git`, `.venv`, `tests`, `docs`, `docker` |
+| `docker/compose.yaml` | avvio: immagine da `IMMAGINE`, file delle variabili da `FILE_AMBIENTE` (predefinito `../../dati-grezzi/docker/prova.env`, relativo alla cartella `docker/`), porta `127.0.0.1:8501:8501`, `restart: unless-stopped`, `mem_limit` e `memswap_limit` 4g, registri con rotazione (10 MB per 3 file), nome del contenitore `abetone-prova` |
+| `docker/prova.env.esempio` | i soli nomi: `ANTHROPIC_API_KEY`, `DATABASE_URL` (con `connect_timeout=10` documentato), `USA_POSTGRES` e `MODEL_NAME` facoltativi e commentati |
+
+**Nomi dei file di esclusione.** Per un Dockerfile fuori dalla radice
+BuildKit legge il file `<percorso del Dockerfile>.dockerignore` accanto
+al Dockerfile, e lo preferisce a un `.dockerignore` nella radice. Docker
+29 costruisce con BuildKit. Nessun file nella radice. Da confermare al
+giro 2 con C0 (se il file non fosse letto, C0 lo mostrerebbe: nel
+contesto entrerebbe tutto).
+
+**Il file che nasce al giro 2.** `docker/requisiti-linux-py314.txt`, nel
+repository (è un file di testo con versioni e impronte, senza segreti),
+prodotto da uv (sezione 14). Finché non c'è, `Dockerfile.ambiente` non si
+costruisce: è voluto.
+
+**Che cosa entra in ciascuno strato**
+
+| Strato | Contenuto | Quando cambia |
+|---|---|---|
+| pesante (`abetone-ambiente`) | base Python 3.14 slim; `/opt/venv` con i pacchetti del file delle versioni fissate (torch per processore compreso); `/opt/hf/hub` con i due modelli alle revisioni fissate; utente `app` | solo con una decisione su versioni o modelli; dopo, la misura degli ordini si rifà |
+| sottile (`abetone-prova:<commit>`) | `/app` con `app/`, `src/`, `scripts/`, CSV, `comune.sqlite`, `.streamlit/config.toml`; variabili di Streamlit e fuso; controllo di salute; comando di avvio | a ogni commit del ramo da provare; pochi MB, si costruisce in secondi e senza rete |
+
+**Dove i file dicono "da fissare al giro 2"**: l'impronta della base
+(`ARG BASE` in `Dockerfile.ambiente`) e il file delle versioni fissate.
+
+**Controlli del giro 1**: sezione 15 non eseguita; `pytest` e `ruff`
+invariati (riportati nel resoconto del giro).
+
+---
+
+## 14. Proposta: dipendenze indirette fissate con uv (decisione 6)
+
+**Stato**: proposta. Nessun comando lanciato. uv è installato sul PC
+(nella cartella dei programmi dell'utente), ma non c'è la sua
+documentazione in locale: **le opzioni vanno verificate al giro 2** con
+`uv --version` e `uv pip compile --help` prima di usarle.
+
+**Obiettivo.** Un file `docker/requisiti-linux-py314.txt` con **tutte**
+le dipendenze, dirette e indirette, a versione esatta e con le impronte
+dei file, risolte per Linux x86_64 e Python 3.14, e vincolate alle
+versioni installate oggi nel `.venv` del PC (quelle delle misure).
+
+**Comandi, dalla radice del repository, in PowerShell**
+
+```powershell
+# a. Le versioni del .venv (nessuna rete, nessun uv)
+.venv\Scripts\python.exe -m pip freeze | Out-File -Encoding ascii ..\dati-grezzi\docker\venv-freeze.txt
+
+# b. I vincoli: solo righe nome==versione, senza torch (vedi sotto)
+Get-Content ..\dati-grezzi\docker\venv-freeze.txt |
+    Where-Object { $_ -match '^[A-Za-z0-9_.\-]+==' -and $_ -notmatch '^torch==' } |
+    Out-File -Encoding ascii ..\dati-grezzi\docker\vincoli-venv.txt
+
+# c. La risoluzione per Linux x86_64 e Python 3.14 (rete: PyPI e l'indirizzo di torch)
+uv pip compile requirements.txt `
+    --constraint ..\dati-grezzi\docker\vincoli-venv.txt `
+    --python-version 3.14 `
+    --python-platform x86_64-manylinux_2_28 `
+    --generate-hashes `
+    --output-file docker\requisiti-linux-py314.txt
+```
+
+**La riga di torch.** `requirements.txt` porta torch con l'indirizzo
+diretto della ruota Linux `2.15.0+cpu` e il marcatore Linux, x86_64, 3.14.
+Con `--python-platform` e `--python-version` il marcatore è vero e uv
+usa quell'indirizzo. Il `.venv` ha `torch 2.14.0+cpu` (Windows, Python
+3.13): se restasse tra i vincoli sarebbe in conflitto con la riga di
+`requirements.txt`, per questo il passo b lo toglie. Online gira già la
+2.15.0+cpu e gli ordini su Streamlit sono risultati identici al PC
+(fermata 5, misura 2). Da verificare: che uv scriva l'impronta della
+ruota di torch (dal frammento `#sha256=` dell'indirizzo, o come
+`--hash`); senza, `pip install --require-hashes` si ferma.
+
+**Che cosa può differire tra Windows e Linux**
+
+1. **torch**: 2.14.0+cpu sul PC, 2.15.0+cpu nel contenitore (voluto,
+   sopra).
+2. **Python 3.13 contro 3.14**: un pacchetto compilato alla versione del
+   `.venv` può non avere la ruota per cp314 su Linux. uv risolve lo
+   stesso, ma `pip install` nel contenitore proverebbe a compilarlo dal
+   sorgente e si fermerebbe (l'immagine slim non ha compilatori): errore
+   visibile, nessun pacchetto diverso di nascosto. Candidati da guardare:
+   `tokenizers`, `safetensors`, `pydantic_core`, `scipy`, `scikit-learn`,
+   `pyarrow`, `onnxruntime`, `regex`, `psycopg-binary` (quest'ultimo già
+   installato su Streamlit con Python 3.14).
+3. **Pacchetti con marcatori di sistema**: quelli solo per Windows (per
+   esempio `colorama`) non compaiono nel file; quelli solo per Linux
+   compaiono **senza vincolo** dal `.venv` (non ci sono sul PC) e prendono
+   la versione più recente compatibile. Vanno elencati e accettati.
+4. **Pacchetti del `.venv` che `requirements.txt` non chiede** (strumenti
+   di sviluppo, `langchain`, `langchain_community`): i vincoli non
+   aggiungono pacchetti, quindi restano fuori. Giusto così.
+5. **Pacchetti solo sorgente** (per esempio `pypika`, dipendenza di
+   chromadb): per leggerne i metadati uv può aver bisogno di un Python
+   3.14 e scaricarne uno. Da vedere.
+6. **Impronte**: le impronte nel file sono quelle dei file Linux, diverse
+   da quelle di Windows per costruzione.
+
+**Come si controlla che le versioni coincidano con il `.venv`**
+
+```powershell
+function Read-Versioni($file) {
+    $h = @{}
+    Get-Content $file | ForEach-Object {
+        if ($_ -match '^\s*([A-Za-z0-9_.\-]+)==([^\s;\\]+)') {
+            $h[($matches[1].ToLower() -replace '[_.]', '-')] = $matches[2]
+        }
+    }
+    $h
+}
+$venv  = Read-Versioni ..\dati-grezzi\docker\venv-freeze.txt
+$linux = Read-Versioni docker\requisiti-linux-py314.txt
+foreach ($n in ($linux.Keys | Sort-Object)) {
+    if (-not $venv.ContainsKey($n)) { "SOLO LINUX  $n==$($linux[$n])" }
+    elseif ($venv[$n] -ne $linux[$n]) { "DIVERSO     $n  venv $($venv[$n])  linux $($linux[$n])" }
+}
+Select-String -Path docker\requisiti-linux-py314.txt -Pattern '^torch'
+```
+
+- **Atteso**: nessuna riga `DIVERSO`; poche righe `SOLO LINUX` (punto 3);
+  la riga di torch con l'indirizzo della 2.15.0+cpu.
+- **Una riga `DIVERSO`**: non dovrebbe esistere, perché i vincoli la
+  vietano (uv fallirebbe prima). Se c'è, ci si ferma e la si riporta.
+- **uv fallisce** per un vincolo impossibile su Linux o 3.14 (punto 2):
+  ci si ferma; per ciascun pacchetto decidi tu se allentarne il vincolo,
+  e lo si scrive accanto.
+- **Righe `SOLO LINUX`**: si elencano nel registro del giro 2; se una
+  tocca il calcolo (torch, numpy, transformers, tokenizers,
+  sentence-transformers, rank-bm25, scipy) ci si ferma.
+
+**Dopo la costruzione**, lo stesso confronto tra il file e il `pip
+freeze` dell'immagine (sezione 15, passo 5): atteso identico, torch
+compreso (`torch==2.15.0+cpu`).
+
+**Come lo usa il Dockerfile.** `docker/Dockerfile.ambiente` copia
+`docker/requisiti-linux-py314.txt` e lancia `pip install --no-deps
+--require-hashes -r` sul file, poi `pip check`. Nessun uv dentro
+l'immagine: uv serve solo a scrivere il file sul PC. Con `--no-deps`
+entra solo ciò che è nel file; con `--require-hashes` un file diverso da
+quello fissato ferma la costruzione; `pip check` dice se il file è
+completo.
+
+**Rete**: il passo c interroga PyPI e scarica almeno i metadati della
+ruota di torch (forse la ruota intera, circa 200 MiB).
+
+---
+
+## 15. Giro 2: i comandi, in ordine, con il risultato atteso
+
+Li lanci tu, in PowerShell, con il via. Le cartelle: la copia di lavoro
+di `main` (qui "radice") e una worktree del ramo `prova-fermata-5`
+accanto al progetto, `..\abetone-rag-immagine`; da entrambe
+`..\dati-grezzi` è la stessa cartella. I file di domande della misura
+degli ordini li scegli e li confronti tu (sono della metà di controllo):
+qui sotto `<FILE49>` e `<FILE98>`.
+
+**Passo 0. Prima del giro 2**: il commit del giro 1 su `main`.
+
+**Passo 1. Docker e uv** (radice; nessuna rete)
+
+```powershell
+docker info --format "{{.Architecture}} {{.OSType}} {{.MemTotal}}"
+uv --version
+uv pip compile --help
+New-Item -ItemType Directory -Force ..\dati-grezzi\docker
+```
+
+Atteso: `x86_64 linux` e una memoria di almeno 6 GB (6442450944 byte);
+se meno, si alza la memoria di WSL prima di andare avanti. Nell'aiuto di
+uv devono esserci `--constraint`, `--python-version`, `--python-platform`
+(con il valore `x86_64-manylinux_2_28`) e `--generate-hashes`; se un nome
+è diverso, ci si ferma e si corregge questa sezione.
+
+**Passo 2. Cartella dei modelli** (radice; nessuna rete). `robocopy`
+segue i collegamenti simbolici della cache e copia i file veri; la
+cartella `blobs` resta fuori.
+
+```powershell
+$cache = "$env:USERPROFILE\.cache\huggingface\hub"
+$m1 = "models--sentence-transformers--paraphrase-multilingual-MiniLM-L12-v2"
+$m2 = "models--osiria--minilm-l12-h384-italian-cross-encoder"
+robocopy "$cache\$m1" "..\dati-grezzi\docker\modelli\$m1" /E /XD blobs
+robocopy "$cache\$m2" "..\dati-grezzi\docker\modelli\$m2" /E /XD blobs
+Get-ChildItem -Recurse ..\dati-grezzi\docker\modelli | Where-Object { $_.LinkType }
+(Get-FileHash "..\dati-grezzi\docker\modelli\$m1\snapshots\e8f8c211226b894fcb81acc59f3b34ba3efd5f42\model.safetensors").Hash
+(Get-FileHash "..\dati-grezzi\docker\modelli\$m2\snapshots\93b6993d59559da31b64bcc7bbb74ac1f7cda4b8\model.safetensors").Hash
+```
+
+Atteso: `robocopy` con codice 1 (file copiati); nessun collegamento
+elencato; le due impronte uguali ai nomi dei blob della cache,
+`EAA086F0FFEE582AEB45B36E34CDD1FE2D6DE2BEF61F8A559A1BBC9BD955917B` e
+`43950684FD61D98667399BA3D3148A2BAA92FB3C1C6978E65637AC15A42D5046`;
+dimensione della cartella circa 590 MB. Una sola cartella in `snapshots`
+per modello (le revisioni fissate), con `refs\main` e, per il primo,
+`.no_exist`.
+
+**Passo 3. Versioni fissate** (radice; rete: PyPI): i comandi a, b, c e
+il confronto della sezione 14. Atteso: `Resolved N packages`, circa
+130-150; nessuna riga `DIVERSO`. Il file `docker/requisiti-linux-py314.txt`
+va poi nel commit del giro 2.
+
+**Passo 4. La base fissata per impronta** (rete: Docker Hub)
+
+```powershell
+docker pull python:3.14-slim
+docker image inspect python:3.14-slim --format "{{index .RepoDigests 0}}"
+docker run --rm python:3.14-slim python --version
+```
+
+Atteso: `python@sha256:…` e `Python 3.14.N`. L'impronta va in `ARG BASE`
+di `docker/Dockerfile.ambiente`, nella forma `python:3.14.N-slim@sha256:…`
+(modifica del giro 2).
+
+**Passo 5. Strato pesante** (radice; rete: pacchetti, circa 1 GB)
+
+```powershell
+docker build -f docker/Dockerfile.ambiente --build-context modelli=..\dati-grezzi\docker\modelli -t abetone-ambiente:1 .
+docker image ls abetone-ambiente:1
+docker run --rm abetone-ambiente:1 python --version
+docker run --rm abetone-ambiente:1 pip freeze | Out-File -Encoding ascii ..\dati-grezzi\docker\ambiente-freeze.txt
+docker run --rm -e TZ=Europe/Rome abetone-ambiente:1 date
+docker run --rm abetone-ambiente:1 python -c "import zoneinfo; print(zoneinfo.ZoneInfo('Europe/Rome'))"
+docker run --rm --network none abetone-ambiente:1 python -c "import torch; print(torch.__version__, torch.get_num_threads())"
+docker run --rm --network none abetone-ambiente:1 python -c "from sentence_transformers import SentenceTransformer, CrossEncoder; SentenceTransformer('sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2', revision='e8f8c211226b894fcb81acc59f3b34ba3efd5f42'); CrossEncoder('osiria/minilm-l12-h384-italian-cross-encoder', revision='93b6993d59559da31b64bcc7bbb74ac1f7cda4b8'); print('modelli ok')"
+```
+
+Atteso: nel registro della costruzione il contesto principale piccolo
+(pochi KB: solo il file delle versioni) e quello dei modelli circa 590
+MB; `No broken requirements found.`; immagine di circa 2,2-2,7 GB;
+`Python 3.14.N`; il confronto della sezione 14 tra il file e
+`ambiente-freeze.txt` identico, con `torch==2.15.0+cpu`; `date` con `CET`
+(se dice `UTC`, mancano i dati dei fusi nell'immagine: ci si ferma, la
+correzione è aggiungere `tzdata` allo strato pesante); `Europe/Rome`;
+`2.15.0+cpu` e un numero di thread pari ai processori visti; `modelli
+ok` senza rete.
+
+**Passo 6. Strato sottile, dal ramo** (worktree; nessuna rete)
+
+```powershell
+git worktree add ..\abetone-rag-immagine prova-fermata-5
+Set-Location ..\abetone-rag-immagine
+git merge main
+$commit = git rev-parse --short HEAD
+docker build -f docker/Dockerfile --build-arg AMBIENTE=abetone-ambiente:1 -t "abetone-prova:$commit" .
+git show HEAD:src/config.py | Select-String "^(ORDINE_C_LR|MOTORE_SU_POSTGRES|FILTRO_PER_BANDO|SPOSTAMENTI_VICINI|AVVISO_PROTOTIPO|DIAGNOSI_ONLINE|PROVA_ORDINI|SELEZIONE_BANDI|FILTRO_SUI_GEMELLI)"
+```
+
+Atteso: merge senza conflitti (porta `docker/` e il codice della tappa 7,
+spento); costruzione in pochi secondi, contesto di pochi MB; gli
+interruttori del ramo: `ORDINE_C_LR`, `MOTORE_SU_POSTGRES`,
+`FILTRO_PER_BANDO`, `AVVISO_PROTOTIPO`, `DIAGNOSI_ONLINE` a `True`,
+vicini `(-1, 1)`, `PROVA_ORDINI`, `SELEZIONE_BANDI` e
+`FILTRO_SUI_GEMELLI` a `False`. Se il merge ha conflitti ci si ferma. Il
+merge resta in locale finché non decidi il push.
+
+**Passo 7. C0, contenuto dell'immagine** (worktree; nessuna rete)
+
+```powershell
+docker run --rm "abetone-prova:$commit" find /app -type f | Sort-Object | Out-File -Encoding ascii ..\dati-grezzi\docker\c0-immagine.txt
+git ls-files app src scripts data/processed data/db/comune.sqlite .streamlit/config.toml | ForEach-Object { "/app/$_" } | Sort-Object | Out-File -Encoding ascii ..\dati-grezzi\docker\c0-attesi.txt
+Compare-Object (Get-Content ..\dati-grezzi\docker\c0-immagine.txt) (Get-Content ..\dati-grezzi\docker\c0-attesi.txt)
+docker run --rm "abetone-prova:$commit" sh -c "find / -xdev \( -name .env -o -name secrets.toml -o -name chroma.sqlite3 -o -name prove.py -o -name supabase_conn.py -o -name .git -o -name contesti_avvisi.jsonl \) 2>/dev/null"
+```
+
+Atteso: `Compare-Object` non stampa niente; la ricerca non stampa niente.
+Altrimenti: stop (C0), si corregge l'esclusione, l'immagine non esce
+dal PC.
+
+**Passo 8. SQLite ricreato dai CSV** (worktree; nessuna rete). In un
+contenitore che si butta alla fine, come amministratore:
+
+```powershell
+docker run --rm -it --user root --network none -e ANTHROPIC_API_KEY=non-usata "abetone-prova:$commit" sh
+```
+
+Dentro il contenitore:
+
+```sh
+cp data/db/comune.sqlite /tmp/originale.sqlite
+rm data/db/comune.sqlite
+python -m scripts.tutorial.step4_crea_db
+python -c "import sqlite3, hashlib; f = lambda p: hashlib.sha256('\n'.join(sqlite3.connect(p).iterdump()).encode()).hexdigest(); print(f('/tmp/originale.sqlite')); print(f('data/db/comune.sqlite'))"
+exit
+```
+
+Atteso: il riepilogo di `step4_crea_db` e **due impronte uguali**.
+Diverse: **stop** (decisione 2); la fonte di verità sono i CSV, e si
+guarda dove differiscono prima di qualunque altra cosa.
+
+**Passo 9. C1a, ordini senza rete su una copia del Chroma** (radice per
+la copia, poi worktree). La copia la fai tu con nessun programma che
+tenga aperto il Chroma; il contenitore vede solo la copia, in sola
+lettura, e lo script la copia ancora in una cartella temporanea prima di
+aprirla.
+
+```powershell
+robocopy data\db\chroma ..\dati-grezzi\docker\chroma-copia /E
+Copy-Item data\db\contesti_avvisi.jsonl ..\dati-grezzi\docker\contesti-copia.jsonl
+```
+
+Poi, dalla worktree:
+
+```powershell
+$dg = (Resolve-Path ..\dati-grezzi).Path
+docker run --rm --network none -e ANTHROPIC_API_KEY=non-usata `
+    --mount "type=bind,source=$dg\docker\chroma-copia,target=/app/data/db/chroma,readonly" `
+    --mount "type=bind,source=$dg\docker\contesti-copia.jsonl,target=/app/data/db/contesti_avvisi.jsonl,readonly" `
+    --mount "type=bind,source=$dg\prova\19e\fermata-5,target=/domande,readonly" `
+    "abetone-prova:$commit" python -m scripts.diagnostica.impronte_ordini --domande /domande/<FILE49> --archivio chroma |
+    Out-File -Encoding utf8 $dg\docker\c1a-49.txt
+```
+
+e lo stesso con `<FILE98>` in `c1a-98.txt`. Atteso: impronta complessiva
+`0f6997a65dfb5c80` per le 49 e `2eaa3c0460c60204` per le 98; per le 98,
+il confronto riga per riga con le impronte per domanda del PC senza
+differenze. Tempo: decine di minuti per file (sul PC oltre due ore per
+quattro calcoli). Diverse: stop (C1a).
+
+**Passo 10. L'app** (radice; rete solo se fai una domanda, e non la fai
+in questo giro). Il file `..\dati-grezzi\docker\prova.env` si scrive da
+`docker/prova.env.esempio`, con `connect_timeout=10` in `DATABASE_URL`.
+
+```powershell
+$env:IMMAGINE = "abetone-prova:$commit"
+docker compose -f docker/compose.yaml up -d
+docker compose -f docker/compose.yaml ps
+docker port abetone-prova
+docker stats --no-stream abetone-prova
+```
+
+Atteso: dopo circa 30 s lo stato `healthy`; porta `8501/tcp ->
+127.0.0.1:8501`; limite di memoria `4GiB`. Su `http://localhost:8501`:
+titolo, riga di avviso del prototipo, barra laterale con "Vector store:
+Postgres", il modello e l'impronta `03472bc0`. Non si preme "Chiedi"
+(costerebbe il modello).
+
+**Passo 11. C1b e C2, con Postgres** (worktree; rete; legge
+`chunk_motore` in sola lettura)
+
+```powershell
+docker run --rm --env-file $dg\docker\prova.env `
+    --mount "type=bind,source=$dg\prova\19e\fermata-5,target=/domande,readonly" `
+    "abetone-prova:$commit" python -m scripts.diagnostica.impronte_ordini --domande /domande/<FILE49> --archivio postgres |
+    Out-File -Encoding utf8 $dg\docker\c1b-49.txt
+docker run --rm --env-file $dg\docker\prova.env "abetone-prova:$commit" python -c "import logging; logging.basicConfig(level=logging.INFO); from src.motore import ArchivioPostgres, carica_motore; carica_motore(archivio=ArchivioPostgres(), solo_locale=True)"
+```
+
+Atteso: le stesse impronte di C1a (e lo stesso con `<FILE98>`); nel
+registro `motore c-LR: 1187 frammenti, 835 contesti, caricato in N s`.
+In locale N è solo descrittivo (WSL non è il server). C1a passa e C1b no:
+stop, la causa è l'archivio o la connessione.
+
+**Passo 12. C5, guasti** (worktree; nessun modello). (a) Postgres che
+non risponde: un contenitore a parte con una chiave finta e un indirizzo
+di documentazione non instradabile (192.0.2.1, riservato agli esempi), su
+un'altra porta:
+
+```powershell
+docker run --rm -d --name c5 -p 127.0.0.1:8502:8501 -e ANTHROPIC_API_KEY=non-usata -e "DATABASE_URL=postgresql://prova@192.0.2.1:5432/prova?connect_timeout=10" "abetone-prova:$commit"
+```
+
+Su `http://localhost:8502` una domanda qualunque e "Chiedi": il motore
+si carica prima del modello e fallisce sulla connessione, quindi il
+modello non viene chiamato. Atteso: entro circa 15 s la riga "Il
+servizio non è disponibile in questo momento…", pagina viva. Poi `docker
+stop c5`.
+
+(b) Processo che muore:
+
+```powershell
+docker exec abetone-prova sh -c "kill 1"
+docker inspect -f "{{.RestartCount}} {{.State.Status}}" abetone-prova
+```
+
+Atteso: dopo qualche secondo `1 running`, poi di nuovo `healthy`.
+
+**Passo 13. Chiusura del giro 2**
+
+```powershell
+docker compose -f docker/compose.yaml down
+docker image inspect abetone-ambiente:1 "abetone-prova:$commit" --format "{{.Id}} {{.Size}}"
+```
+
+Le impronte delle due immagini, `pip freeze`, le uscite di C0, C1a, C1b
+e i tempi vanno in `..\dati-grezzi\docker\`; nel piano solo i numeri. La
+worktree si toglie con `git worktree remove ..\abetone-rag-immagine` dopo
+il giro (il merge resta sul ramo locale).
+
+**Che cosa usa la rete in questo giro**: passi 3, 4, 5 (PyPI, Docker
+Hub, l'indirizzo di torch) e 11 (Postgres). **Che cosa legge Postgres**:
+solo il passo 11, `chunk_motore` in sola lettura. **Modello**: mai.
+
+---
+
+## Soluzione migliore, da valutare a parte
+
+**Approvata il 09/12/2026** e applicata nel giro 1 con due Dockerfile
+(`docker/Dockerfile.ambiente` e `docker/Dockerfile`) invece di due `FROM`
+in un file solo: lo strato pesante ha un nome e un'impronta suoi, e lo
+strato sottile si costruisce sopra senza toccarlo né scaricare niente.
+
+**Separare l'immagine in "ambiente" e "app".** Un'immagine di base del
+progetto con Python, pacchetti e modelli (gli strati pesanti, circa 2,5
+GB, che cambiano solo con una decisione sulle versioni), e sopra uno
+strato sottile con codice e dati (pochi MB). Ogni cambio di codice o di
+interruttore sposta al server solo lo strato sottile, e l'ambiente misurato
+dagli ordini resta lo stesso byte per byte finché non lo si ricostruisce
+apposta. Con la stessa logica la misura degli ordini si rifà **solo**
+quando cambia l'ambiente, non a ogni cambio di codice che non tocca il
+recupero. È lo stesso Docker di questo piano organizzato in due
+`FROM`: si può decidere al giro 1 senza costi in più.
+
+**Più avanti (coda, non ora):** un file di vincoli con tutte le versioni
+transitive, generato dall'immagine misurata; e un controllo "motore
+pronto" che carichi il motore all'avvio invece che alla prima domanda.

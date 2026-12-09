@@ -2378,6 +2378,25 @@ rilascio 2 della sezione 6. Ordine complessivo del resto del 19e:
       lotto 4 e le 24 sono le sole riserve di domande mai viste. Dei lotti
       1-3 si possono leggere domande, attese, vietate e registrazioni; del
       lotto 4 niente.
+      (05/12/2026) Nota: C02 del lotto 4 non è più una domanda mai vista:
+      il suo testo era nel repository pubblico dal 16/11/2026 (README e
+      `docs/piano-correzioni-lotto1.md`), tolto il 05/12/2026, resta nella
+      storia di git. Per le altre domande del lotto 4 vale l'esito della
+      ricerca del 05/12/2026, fatta per codice senza aprire il lotto: il
+      testo tra virgolette è anche in `docs/piano-correzioni-lotto1.md`
+      per C19 (riga 1466), P04 (riga 1649) e A04 (riga 1691), più parole
+      sparse alla riga 1726 e in `docs/revisione-prompt-2026-11-18.md`,
+      riga 148; nessun testo trovato per P16. Decisione di chi mantiene il
+      progetto in attesa.
+      (06/12/2026) Decisione di chi mantiene il progetto: in
+      `docs/piano-correzioni-lotto1.md` i testi di C19, P04 e A04 sono
+      sostituiti da "[testo omesso: domanda del lotto 4]", come C02.
+      Quattro domande su dodici del lotto 4 (C02, C19, P04, A04) hanno
+      avuto il testo nel repository pubblico dal 16/11/2026, e restano
+      nella storia di git. Il lotto 4 resta chiuso come materiale di
+      lavoro, ma **non vale come prova su domande mai viste**. Le domande
+      mai viste sono le 24 della fermata 4 e quelle aperte che scriverà
+      chi mantiene il progetto.
    2. **Recupero: il Chroma locale in copia**, con la strada della fermata
       4 (`ORDINE_C_LR` e `FILTRO_PER_BANDO` accesi, `FILTRO_SUI_GEMELLI`
       spento, vicini (-1, 1)), uguale nelle due corse, data fissata. Il
@@ -2903,6 +2922,45 @@ rilascio 2 della sezione 6. Ordine complessivo del resto del 19e:
    della fermata 5. Tetto: 4 giri, compreso il 5.0 che scrive questa
    voce. Piano, strade per non toccare la demo e decisioni per ogni
    esito: `docs/piano-fermata-5.md`.
+   (06/12/2026, giro 5.3, quarto giro e pari al tetto) **Esiti**, dalle
+   misure di chi mantiene il progetto sull'app di prova
+   (`docs/piano-fermata-5.md`, sezioni 0.3 e 0.4):
+   - **allineamento**: passa (04/12/2026);
+   - **ordini online identici al locale**: dal PC passa sulle 98 e sulle
+     49 (04/12/2026); nell'ambiente di Streamlit passa sulle 49
+     (05/12/2026); sulle 98 **non completata** (06/12/2026): il calcolo
+     è finito due volte senza mostrare il risultato, limite della
+     sezione di diagnosi e non del motore. Decisione di chi mantiene il
+     progetto: nessuna modifica al codice; il file da 98 si divide in
+     due da 49, caricati a distanza di almeno tre ore a processore
+     pieno, con il confronto riga per riga contro le impronte del PC;
+   - **tempo del recupero con il riordino**: passa, mediana 3,76 s su 10
+     domande, massimo 4,61 s (06/12/2026);
+   - **nessun riavvio dell'app per memoria** su 20 domande di fila:
+     passa (06/12/2026); memoria massima 1.853.756 kB, senza crescita
+     dalla terza domanda.
+   La fermata 5 resta aperta fino al confronto delle due metà da 49. Il
+   tetto di quattro giri è raggiunto: la chiusura sarà una riga nei
+   documenti.
+   (07/12/2026, decisione di chi mantiene il progetto) **La fermata 5 è
+   chiusa, con un limite dichiarato.** Non è un giro nuovo: il tetto era
+   raggiunto. Misure 1, 3 e 4 passate. Misura 2 **chiusa con un limite,
+   non completa**: ordini identici dal PC su tutte le 147 domande del
+   controllo (04/12/2026) e nell'ambiente di Streamlit su 98 delle 147,
+   zero differenze (le 49 a mano il 05/12/2026; le prime 49 del file da
+   98 il 07/12/2026, confronto riga per riga con le impronte del PC). Le
+   ultime 49 del file da 98 non sono state misurate nell'ambiente di
+   Streamlit: quattro tentativi falliti per un limite della sezione di
+   diagnosi, che non conserva il risultato e lo perde quando la pagina si
+   ricollega. Nessun altro tentativo. Motivo: nessuna differenza su due
+   terzi delle domande online e su tutte dal PC; il costo di completarla
+   non è proporzionato. Conseguenze: gli avvisi restano accesi sull'app
+   di prova; `PROVA_ORDINI` si spegne sul ramo con la patch già pronta
+   (lo fa chi mantiene il progetto); si passa alla tappa 7
+   (`docs/piano-tappa-7.md`); resta aperta in roadmap la decisione su
+   quando la demo passa al motore con gli avvisi. Dettaglio:
+   `docs/piano-fermata-5.md`, sezione 0.4, "Seguito della misura 2 e
+   chiusura", e sezione 6, punto 15.
 8. **Tappa 6b** e **tappa 7**, come nella sezione 3.
 
 ### Correzione b: le domande delle pagine di domande frequenti

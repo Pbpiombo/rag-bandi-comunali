@@ -21,6 +21,10 @@ che prepara una decisione.
 
 ## Punto 1. Fermata 5
 
+(07/12/2026) Fermata 5 chiusa con un limite dichiarato
+(`piano-fermata-5.md`, sezione 0.4). Le righe qui sotto restano come
+erano scritte.
+
 | # | Che cosa | Difetto misurato | Dove | Tipo |
 |---|---|---|---|---|
 | 1 | Tabella separata `chunk_motore` copiata dal Chroma e motore in memoria letto da Postgres (`ArchivioPostgres`) | nessuno misurato; rischio tecnico (prova di memoria: `TypeError` sui vettori) | `piano-fermata-5.md` §1-2; `piano-19e.md`, tappa 5 | C |
@@ -39,7 +43,17 @@ che prepara una decisione.
 | 9 | Domanda vaga: tre voci (chi, cosa, quale bando), consiglio su come farla, non un rifiuto | 455 frammenti giusti su 1.101 senza il bando, 820 su 983 con il bando | `coda.md`, "Domanda vaga", voci 1, 2, 7, 8 | I, C |
 | 10 | "Questo bando no" quando il filtro è giusto ma l'utente cerca altro | V19 | `coda.md`, "Fermata 2, chiusura", voce 5 | U |
 | 11 | Filtro sui gemelli riacceso, con la scelta dell'utente | 39 contro 44 | `coda.md`, "Fermata 2, gemelli", voci 1-4 | C |
+| 88 | Tappa 7: "EU" non in grassetto nel titolo del Pmi EU-Blending (le parole proprie lo considerano simile a "euro") | visto nel giro 2, nessuna misura | `coda.md`, "Tappa 7, giro 3 (09/12/2026)", voce 1 | U |
+| 89 | Tappa 7: gestione degli errori del servizio scritta due volte in `app/app.py`, da unire a fine tappa | nessuno misurato | `coda.md`, "Tappa 7, giro 3 (09/12/2026)", voce 2 | C |
+| 90 | Tappa 7: rimandi vecchi in `mappa-del-progetto.md` (contraddizione 21 superata, numeri di riga della sezione 1.2), da sistemare alla chiusura della tappa | nessuno misurato | `coda.md`, "Tappa 7, giro 3 (09/12/2026)", voce 3 | documenti |
 | 12 | Apistici: l'app chiede quale azione | 4 mancati su 11 | `coda.md`, "Passo 19d", punto 7 | U |
+
+(05/12/2026) Piano della tappa 7, PROPOSTA da approvare:
+`docs/piano-tappa-7.md`. Copre le righe 8 e 11; la 9 resta fuori (passo
+25), la 10 e la 12 restano in attesa (decisione D9 e sezione 0 del piano).
+(09/12/2026) Piano approvato il 05/12 e il 07/12/2026. Giri 1 e 2 su 4
+fatti: la fetta A (scelta tra candidati, parte della riga 8) è nel
+codice, spenta su `main`; il giro 3 è la fetta B (piano, sezione 12).
 
 ## Punto 3. Passo 20 minimo
 
@@ -54,6 +68,7 @@ che prepara una decisione.
 | # | Che cosa | Difetto misurato | Dove | Tipo |
 |---|---|---|---|---|
 | 16 | "Dopo" delle venti domande sulle spese e delle 20 vere, una lettura, descrizione senza soglia | difetto 1, profondità sulle spese (lettura del 25/11) | `piano-19e.md`, correzione a, punto 7, voce del 03/12; `coda.md`, "Venti domande sulle spese" | M |
+| 85 | Dove ospitare l'app quando la useranno più persone: confronto di costi e limiti aggiornati sulle fonti ufficiali, da decidere prima della consegna | nessuno misurato per più persone; riduzione del processore dopo circa 49 domande di impronte, non con l'uso normale; memoria circa 1810 MB su 3072 per una persona | `coda.md`, "Fermata 5, chiusura (07/12/2026)", voce 1 | M |
 
 ## Punto 5. Risposta a schema, 24 domande, dati
 
@@ -68,7 +83,7 @@ che prepara una decisione.
 | 23 | Scadenze e importi degli elenchi scritti dal codice dai DATI | anno sbagliato in 2 risposte su 12 (P18, P08) | `piano-risposta-a-schema.md` §7; `piano-19e.md`, fermata 4, analisi del 03/12, punto 1; `coda.md`, "Voci che stavano solo nei piani", voce 1 (dal 03/12/2026) | C |
 | 24 | Le 24 domande chiuse della fermata 4, una volta sola | controllo del rimedio | `piano-19e.md`, fermata 4; `piano-risposta-a-schema.md` §9 | M |
 | 25 | Misura di quanto cambiano due risposte con le stesse istruzioni | P18 e P08: stesso anno sbagliato in una vecchia e una nuova | `piano-risposta-a-schema.md` §8; `coda.md`, "Fermata 4", voce 15. Regola b: manca la decisione che ne segue | M |
-| 26 | PDF di bandi scaduti come corpo di prova, separato dall'archivio | nessuno misurato | `coda.md`, "Idee", voce del 03/12 | D |
+| 26 | PDF di bandi scaduti come corpo di prova, separato dall'archivio | nessuno misurato | `coda.md`, "Idee", voce del 03/12; elenco dei candidati del 07/12: `candidati-pdf-scaduti.md` | D |
 | 27 | Schema dei campi con provenienza; prima la scheda a mano dei 12 bandi con avviso | E1-E5: 5 valori su 228 che cambiano una risposta | `ricognizione-voci-bandi.md` 4a-4d; `coda.md`, "Idee", voce 4 | D |
 | 28 | Tabella delle prove per campo, `prove_bando` | 22 valori su 515 con una prova salvata | `coda.md`, "Idee", voce 4; `controllo-valore-nella-prova.md`, soluzione 1 | D, C |
 | 29 | Correzioni K1-K8 e integrazioni I1-I6 | E1-E5 | `controllo-dati-contro-avvisi.md` 3a; `coda.md`, "Controllo dei dati", voce 2 | D |
@@ -79,13 +94,16 @@ che prepara una decisione.
 | 34 | Elenchi chiusi come tabelle ("chiuso per forma" o "con esempi") | n 13 | `coda.md`, "Fermata 4", voce 13; `ricognizione-voci-bandi.md` 4d.5 | D, C |
 | 47 | Tappa 6b: ricerca per parole con lo stemmer, raggruppata per bando (strada C) | parole comuni; "caldaia" trovata da "calda" | `piano-19e.md`, tappa 6b; `coda.md`, "Ricerca per nome", voci 23, 31 (spostata dal parcheggio il 03/12/2026, decisione 4 del 03/12/2026) | C |
 | 35 | Requisiti che il bando cita ma non contiene (Toscana diffusa, popolazione) confrontati con il profilo | nessuno misurato | `coda.md`, "Fermata 4", voce 14; "Parcheggio", voce 14; `ricognizione-voci-bandi.md` 4d.4 | D |
+| 68 | Decidere dopo la consegna se le fonti nuove passano davanti alla rifinitura delle risposte; prima domanda al consulente pilota: l'elenco delle fonti che controlla (legata alla riga 65) | nessuno misurato; dall'incontro: il problema principale è trovare i bandi, tantissime fonti | `coda.md`, "Incontro del 04/12/2026", voce 1 | M, D |
+| 69 | Bandi annunciati ma non pubblicati: stato a parte, con la fonte dell'annuncio e la scadenza vuota | nessuno misurato; caso: bando attivo in GAL di altre regioni, non ancora uscito in Toscana | `coda.md`, "Incontro del 04/12/2026", voce 3 | D, C |
+| 76 | Colonne nel registro dei documenti per chi autorizza un'eccezione al robots.txt e quando; tocca i CSV, con lo schema dei dati | 7 file del Credito Sportivo con l'eccezione, chi l'ha autorizzata non risulta dal CSV | `coda.md`, "Lettura dei siti (05/12/2026)", voce 1 | D |
 
 ## Parcheggio
 
 | # | Che cosa | Difetto misurato | Dove | Tipo |
 |---|---|---|---|---|
 | 36 | Falsi rossi del verificatore ("n. 42 del 2004" e "42/2004", "punto 5.7", dato ripetuto dopo un'altra citazione, importo senza citazione) | d2; n 6, n 8 | `coda.md`, "Fermata 4", voci 7 e 11 | C |
-| 37 | Altri falsi allarmi del verificatore ("21/27", "16,00", citazione precedente della stessa voce, codici spezzati, "punto 7") | regressione del 16/11: P01, P21; D2 | `coda.md`, "Difetti 14/11", voci 1, 5, 17, 18; "In coda", voce 24; "Verificatore per categoria" | C |
+| 37 | Altri falsi allarmi del verificatore ("21/27", "16,00", citazione precedente della stessa voce, codici spezzati, "punto 7"); (09/12/2026) pezzi del titolo di un bando contati come dati ("2023", "0118") | regressione del 16/11: P01, P21; D2; (09/12/2026) osservazione del 07/12, nessuna misura | `coda.md`, "Difetti 14/11", voci 1, 5, 17, 18; "In coda", voce 24; "Verificatore per categoria"; `coda.md`, "Osservazioni sulla qualità, 07/12/2026", voce 3 | C |
 | 38 | Forme non riconosciute dal verificatore (atti, punti, articoli, orari, codici) | inventario: per esempio 594 atti con la data prima del numero | `coda.md`, "Inventario delle scritture" | C |
 | 39 | Segnale S2: frase che copia un frammento diverso da quello citato | n 3 (d1) | `coda.md`, "Fermata 4", voce 6 | C |
 | 40 | `dalla_domanda` allargato a importi e date con "del", "dal" | "30 mila" rosso (lettura del 25/11, difetto 3) | `coda.md`, "Risposte vere sulla demo"; "Ricerca per nome", voce 16 | C |
@@ -106,7 +124,7 @@ che prepara una decisione.
 | 56 | Chi chiede (passo 18) e comune nominato nella domanda | P08 del lotto 2 | `coda.md`, "Difetti 14/11", voce 9 | C |
 | 57 | Risposta in funzioni in sequenza (passo 9); soglie di popolazione nel codice (passo 8) | G3/G5: 8 rifiuti; F01 | roadmap, passi 8 e 9; `coda.md`, "Architettura della risposta" | C, I |
 | 58 | Nomi in prompt e app ("estratti dei documenti", "DATI DELL'ARCHIVIO"); frase di "BANDO CERCATO PER NOME" | A05, L05, P08; pulmino | `coda.md`, "Difetti 14/11", voce 11; "Ricerca per nome", voce 19 | I, U |
-| 59 | Date in formato italiano e urgenza delle scadenze vicine; data dell'archivio quando il frammento ha una data superata | difetti minori 4 e 5 del 25/11; Cultura e Sport 30/09 contro 05/12 | `coda.md`, "Risposte vere sulla demo"; "Sospensioni"; "Passo 19d" | C, I |
+| 59 | Date in formato italiano e urgenza delle scadenze vicine; data dell'archivio quando il frammento ha una data superata; (09/12/2026) forma delle risposte: date scritte come 2026-12-18 e citazioni con "fonte:" ripetuto, da ripulire (per le citazioni vedi anche la riga 60) | difetti minori 4 e 5 del 25/11; Cultura e Sport 30/09 contro 05/12; (09/12/2026) osservazione del 07/12, nessuna misura | `coda.md`, "Risposte vere sulla demo"; "Sospensioni"; "Passo 19d"; `coda.md`, "Osservazioni sulla qualità, 07/12/2026", voce 2 | C, I |
 | 60 | Interfaccia: solo frammenti citati, "Fonti citate" scritte dal codice, barra laterale senza "VUOTA", prossima finestra dei bandi a più finestre | prova del 14/11; colonna Fonti vuota; caso "dopo la laurea" | `coda.md`, "Difetti 14/11", voce 2; "Citazioni ripetute"; "Prima della demo"; "Bandi a più finestre" | U |
 | 61 | Comando per bando "non c'entra con la mia domanda"; limite di 3 domande e tetto giornaliero (passo 21) | nessuno misurato | roadmap, passi 20 e 21 | U, C |
 | 62 | Scheda per bando (passo 22) e disegno dell'app in tre passi | nessuno misurato | roadmap, passo 22; `coda.md`, "Disegno dell'app" | U, C |
@@ -115,11 +133,48 @@ che prepara una decisione.
 | 65 | Fonti nuove e copertura (passi 12-16, 23) | 10 bandi nazionali mancanti su 10 (13/11) | roadmap, sezione C; `coda.md`, "Copertura", "In coda", voce 9 | D |
 | 66 | Campi nuovi: età dell'impresa, tipo di voce in archivio, importi per fascia, profilo dei comuni, profilo territoriale | nessuno misurato | `coda.md`, sezioni del 24/11; "Prossimi passi", voce 5; "In coda", voce 17 | D |
 | 67 | Area privata, pratiche, percorso guidato, riepilogo dei bandi nuovi (sezione D) | nessuno misurato | roadmap, sezione D; `coda.md`, "Prossimi passi", voci 2, 4, 10 | U, C |
+| 70 | L'app serve comuni, imprese ed enti del terzo settore (legata alla riga 56, chi chiede) | nessuno misurato | `coda.md`, "Incontro del 04/12/2026", voce 2 | D, C |
+| 71 | Richieste fuori bando alle fondazioni tramite enti del terzo settore: categoria nuova, da verificare sulle fonti ufficiali prima di scriverne | nessuno misurato | `coda.md`, "Incontro del 04/12/2026", voce 4 | D |
+| 72 | Bandi aperti a interpretazione ("creatività"): agente dedicato all'approfondimento in un secondo tempo; per ora al più un'appendice generica dichiarata come ipotesi; l'estrazione resta rigida e uguale per tutti | nessuno misurato | `coda.md`, "Incontro del 04/12/2026", voce 5 | C, I |
+| 73 | Dopo il bando: percorso con date, categorie di professionisti da coinvolgere (non nomi), follow up | nessuno misurato | `coda.md`, "Incontro del 04/12/2026", voce 6 | U, C |
+| 74 | Guida alla compilazione e precompilazione dei moduli semplici | nessuno misurato | `coda.md`, "Incontro del 04/12/2026", voce 7 | U, C |
+| 75 | Accesso a fonti, domande e storico di chi lavora sui bandi, solo con i dati personali tolti all'origine e fuori dal repository | nessuno misurato | `coda.md`, "Incontro del 04/12/2026", voce 8 | D |
+| 77 | Canali alternativi leciti per le fonti con blocchi tecnici (newsletter, dati aperti, richiesta all'ente, scarico a mano), allo step delle fonti nuove (legata alla riga 65) | nessuno misurato | `coda.md`, "Lettura dei siti (05/12/2026)", voce 2 | D |
+| 78 | Non elencare tra i "Bandi citati" i bandi che la risposta scarta; step sulla qualità delle risposte (legata alla riga 60) | prova a mano del 05/12, una domanda aperta: risposta corretta nei dati, bandi scartati tra i citati | `coda.md`, "Fermata 5, giro 5.3 (06/12/2026)", voce 1 | C, U |
+| 79 | Nelle domande generali l'app non cerca nei documenti: da valutare per le domande aperte, insieme allo step sulla creatività (legata alla riga 72) | 9 domande generali su 10 senza ricerca nei documenti (06/12) | `coda.md`, "Fermata 5, giro 5.3 (06/12/2026)", voce 2 | M, C |
+| 80 | Copertura delle misure per le nuove imprese, da verificare sulle fonti ufficiali (legata alla riga 65) | nessuno misurato | `coda.md`, "Fermata 5, giro 5.3 (06/12/2026)", voce 3 | D |
+| 81 | README fermo al 27/11 con passi non più veri: giro a parte, con il testo proposto da approvare | passi elencati in `mappa-del-progetto.md`, sezione 9 | `coda.md`, "Fermata 5, giro 5.3 (06/12/2026)", voce 4 | documenti |
+| 82 | P05 e P24: a quale lotto appartengono, da verificare da chi mantiene il progetto | nessuno misurato | `coda.md`, "Fermata 5, giro 5.3 (06/12/2026)", voce 5 | M |
+| 83 | Lettura dei social: regola di oggi (nessuna lettura automatica), da rivalutare da capo se cambia l'esigenza, non per analogia con i PDF | nessuno misurato | `coda.md`, "Fermata 5, giro 5.3 (06/12/2026)", voce 6 | D |
+| 84 | Sezione delle impronte degli ordini (`PROVA_ORDINI`): conservare il risultato tra le riesecuzioni della pagina, se mai servirà di nuovo. Limite pratico: circa 49 domande per volta (07/12) | misura 2 sulle 98 su Streamlit non completata due volte il 06/12: risultato perso alla riconnessione; quattro tentativi falliti in tutto, ultime 49 non misurate (07/12) | `coda.md`, "Fermata 5, giro 5.3 (06/12/2026)", voce 7; `piano-fermata-5.md` §0.4, §6 punto 15 | U, C |
+| 86 | Quali bandi generici sono pertinenti per chi chiede: deciderlo nel codice, non nel modello | stesso bando (credito d'imposta per incubatori) giudicato "non per chi chiede" in una risposta e "generico da verificare" in un'altra; osservazione del 07/12, nessuna misura | `coda.md`, "Osservazioni sulla qualità, 07/12/2026", voce 1 | C |
+| 87 | Tappa 7: nella chiamata dal riquadro della scelta riusare la decisione del router della prima chiamata invece di richiamarlo | nessuno misurato; oggi il router si richiama e può decidere diversamente dalla prima volta | `coda.md`, "Tappa 7, giro 2 (09/12/2026)", voce 1; `piano-tappa-7.md`, decisione 12 | C |
+| 91 | Tappa 7: dire quale bando scelto non ha avvisi, nella riga sui documenti non ristretti | nessuno misurato; oggi la riga è generica | `coda.md`, "Tappa 7, giro 3 (09/12/2026)", voce 4 | U, C |
+| 92 | Tappa 7: filtro sui soli bandi scelti con avvisi più la ricerca generale per gli altri (percorso nuovo, da misurare) | nessuno misurato; con un bando senza avvisi si cerca in tutto l'archivio | `coda.md`, "Tappa 7, giro 3 (09/12/2026)", voce 5; `piano-tappa-7.md`, decisione 9 | C |
+| 93 | Indicazione ricevuta il 09/12/2026: tra le fonti nuove, prima i ministeri (soprattutto i bandi per i comuni, che non stanno su incentivi.gov); il privato (fondazioni, banche, associazioni) dopo, perché ogni soggetto ha sito, accessi e formati propri. Vedi `piano-fonti-burt-ministeri.md`. È un'indicazione sull'ordine, non una condizione (legata alle righe 65 e 68) | nessuno misurato | `coda.md`, "Piano Docker, giro 1 (09/12/2026)", voce 1 | D |
+| 94 | Interruttori letti da variabili d'ambiente invece che dal commit del ramo di prova: da riaprire quando la demo va sul server | nessuno misurato | `coda.md`, "Piano Docker, giro 1 (09/12/2026)", voce 2; `piano-docker.md` §3, strada B | C |
 
 **Conti.** 67 righe: punto 1, 7; punto 2, 5; punto 3, 3; punto 4, 1;
 punto 5, 20; parcheggio, 31 (dal 03/12/2026, con la riga 47 al punto 5;
 prima punto 5, 19; parcheggio, 32). Le righe 36-67 ne raggruppano più d'una: le
-voci aperte trovate nella coda sono circa 160.
+voci aperte trovate nella coda sono circa 160. (05/12/2026) Con le note
+dell'incontro del 04/12/2026, righe 68-75: 75 righe; punto 5, 22 (righe
+68 e 69); parcheggio, 37 (righe 70-75). (05/12/2026) Con la decisione
+sulla lettura dei siti, righe 76-77: 77 righe; punto 5, 23 (riga 76);
+parcheggio, 38 (riga 77). (06/12/2026) Con il giro 5.3 della fermata 5,
+righe 78-83: 83 righe; parcheggio, 44 (righe 78-83). (06/12/2026) Con
+l'esito della misura 2 sulle 98, riga 84: 84 righe; parcheggio, 45. (07/12/2026) Con
+la chiusura della fermata 5, riga 85: 85 righe; punto 4, 2 (riga 85). La riga 81 riguarda
+i documenti, non risposte o app: tipo "documenti".
+(09/12/2026) Con le osservazioni sulla qualità del 07/12 e il giro 2 della
+tappa 7, righe 86-87: 87 righe; parcheggio, 47 (righe 86-87). Due
+osservazioni del 07/12 sono casi aggiunti a righe esistenti, la 37 e la
+59, non righe nuove.
+(09/12/2026) Con il giro 3 della tappa 7, righe 88-92: 92 righe; punto
+2, 8 (righe 88-90, da fare alla chiusura della tappa); parcheggio, 49
+(righe 91-92).
+(09/12/2026) Con il giro 1 del piano Docker, righe 93-94: 94 righe;
+parcheggio, 51 (righe 93-94).
 
 ## Voci doppie o in contraddizione nella coda (non risolte)
 

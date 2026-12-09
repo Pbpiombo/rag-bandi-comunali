@@ -131,14 +131,27 @@ bandi e scansioni siano esportati nei CSV (`aggiorna_csv` in `schema.py`).
 - Lo stato di un bando (aperto o chiuso) si calcola dalla scadenza, non si
   memorizza.
 - Percorso fisso, niente agent: il router decide una volta, il codice esegue.
-- Lettura dei siti: per le pagine si rispettano i limiti espliciti,
-  cioè robots.txt, blocchi tecnici e condizioni d'uso scritte. I PDF
-  degli avvisi dei bandi si scaricano una volta sola anche se il
-  robots.txt li vieta, quando la pagina del bando è consentita, con
-  pause tra le richieste e con l'intestazione che dichiara il progetto;
-  ogni caso si annota nel registro delle richieste. Un rifiuto tecnico
-  del sito è un limite: non si aggira, si riporta. Dove non c'è un
-  limite esplicito, le pagine pubbliche si leggono, con poche richieste.
+- Lettura dei siti (decisione di chi mantiene il progetto del 05/12/2026,
+  che conferma e precisa quella del 19/11/2026):
+  - I documenti pubblici dei bandi (avvisi, allegati, proroghe) si
+    scaricano anche dove il robots.txt li esclude, quando la pagina del
+    bando è consentita. Con misura: ogni file una volta sola, pause tra
+    le richieste, intestazione che dichiara il progetto, ogni caso
+    annotato nel registro. Mai un uso che pesi sul sito. Motivo: sono
+    informazioni pubbliche, e senza l'app perde la sua utilità.
+  - I blocchi tecnici non si aggirano mai: captcha, accessi con
+    credenziali o iscrizione, limiti di frequenza, pagine che respingono
+    i programmi. Se un sito blocca, ci si ferma e lo si riporta a chi
+    mantiene il progetto.
+  - Dove c'è un blocco si valutano canali alternativi leciti: newsletter
+    a cui chi mantiene il progetto si iscrive, dati aperti, richiesta
+    all'ente, scarico a mano dalla pagina ufficiale.
+  - Nessuna lettura automatica dei social.
+  - L'eccezione del 19/11/2026 per i 7 file del Credito Sportivo è
+    autorizzata da chi mantiene il progetto; i file restano.
+  - Per le pagine valgono robots.txt e condizioni d'uso scritte; dove non
+    c'è un limite esplicito, le pagine pubbliche si leggono, con poche
+    richieste.
 - I contesti per frammento scritti da un modello servono solo a cercare: non
   si citano, non si mostrano e non arrivano al verificatore, che lavora sul
   testo pulito del frammento.

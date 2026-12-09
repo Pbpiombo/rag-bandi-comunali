@@ -6,10 +6,42 @@ Sola lettura: nessuna chiamata al modello, nessuna rete, nessuna
 connessione a Postgres, nessuna scrittura su Chroma, nessuna modifica a
 `src/`, `app/`, `tests/`, `scripts/` e ai prompt.
 
-**Stato: PIANO, da approvare.** La regola di chiusura è quella scritta il
-03/12/2026 in `docs/piano-19e.md`, correzione a, punto 7: qui non si
-cambia, si dice solo come si misura. Le precisazioni proposte sono in
-riquadri **"Da approvare"**.
+**Stato: chiusa il 07/12/2026 con un limite dichiarato** (decisione di
+chi mantiene il progetto del 07/12/2026). Misure 1, 3 e 4 passate.
+Misura 2 **chiusa con un limite, non completa**: ordini identici dal PC
+su tutte le 147 domande del controllo e nell'ambiente di Streamlit su 98
+delle 147 (le 49 a mano e le prime 49 del file da 98), zero differenze;
+le ultime 49 del file da 98 non sono state misurate nell'ambiente di
+Streamlit, per un limite della sezione di diagnosi (sezione 6, punto
+15). Nessun altro tentativo sulle impronte. Il tetto di quattro giri era
+raggiunto con il 5.3: questa chiusura è una riga nei documenti, non un
+giro nuovo. Esiti nelle sezioni 0.3 e 0.4; esito finale della misura 2
+nella sezione 5. La regola di chiusura è quella scritta il 03/12/2026 in
+`docs/piano-19e.md`, correzione a, punto 7.
+
+(Testo di testa fino al 06/12/2026, conservato: "**Stato al 06/12/2026:
+piano approvato e misurato; fermata non ancora chiusa.** Giri 5.0, 5.1
+(commit `78f8737`), 5.2 e 5.3 fatti: il 5.3 è il quarto giro, pari al
+tetto. Misure 1, 3 e 4 passate; misura 2 passata dal PC sulle 98 e sulle
+49 e nell'ambiente di Streamlit sulle 49; **non completata** su
+Streamlit sulle 98 (il risultato non è comparso, limite della sezione di
+diagnosi, non del motore). Decisione: il file da 98 si divide in due da
+49, con il confronto riga per riga contro il PC; la fermata resta aperta
+fino a quel confronto. Il tetto di quattro giri è raggiunto: la chiusura
+sarà una riga nei documenti. Esiti nelle sezioni 0.3 e 0.4. La regola di
+chiusura è quella scritta il 03/12/2026 in `docs/piano-19e.md`,
+correzione a, punto 7: qui non si cambia, si dice solo come si misura.
+Le precisazioni dei riquadri "Da approvare" sono state approvate da chi
+mantiene il progetto (sezione 5).")
+
+(Testo di testa fino al 05/12/2026, conservato: "**Stato: PIANO, da
+approvare.** La regola di chiusura è quella scritta il 03/12/2026 in
+`docs/piano-19e.md`, correzione a, punto 7: qui non si cambia, si dice
+solo come si misura. Le precisazioni proposte sono in riquadri **"Da
+approvare"**." e "**Al 05/12/2026**: giro 5.1 fatto (commit `78f8737`),
+giro 5.2 fatto; misura 1 passata, misura 2 passata dal PC e sulle 49
+domande nell'ambiente di Streamlit, aperta sulle 98 lì; misure 3 e 4 da
+fare. Esiti nella sezione 0.3.")
 
 Fonti lette: `src/pgstore.py`, `src/recupero_documenti.py`, `app/app.py`,
 `src/config.py`, `src/motore.py` (archivio, `Motore`, `carica_motore`),
@@ -114,6 +146,13 @@ Scelte e aggiunte sulla proposta del giro 5.1:
     `BYPASSRLS`, serve anche una regola di sola lettura per quel ruolo
     (`CREATE POLICY ... FOR SELECT TO <ruolo> USING (true)`), da scrivere
     al 5.2 con il nome del ruolo, che non entra nel repository.
+
+    **Deciso e fatto il 04/12/2026** (sezione 0.3): `--stato` ha detto che
+    la connessione è proprietaria e scavalca la protezione; chi mantiene
+    il progetto ha acceso la protezione su `chunk_motore` a mano
+    dall'editor SQL di Supabase, con l'istruzione qui sopra, e `--stato`
+    l'ha confermata. Nessuna regola di accesso: con la connessione
+    proprietaria non serve.
 12. **Il test degli interruttori spenti fallisce apposta sul ramo**
     `prova-fermata-5`: `test_interruttori_del_ramo_spenti_su_main`
     (`tests/test_fermata_5.py`) controlla che su `main` gli interruttori
@@ -226,6 +265,220 @@ mantiene il progetto (decisione 1 del messaggio della sera).
   interruttori accesi arrivano a `carica_motore()` si sono fermati sulla
   cartella finta (causa 3). La regola della sezione 0.1 resta: pytest con
   interruttori accesi solo in una copia esportata senza `data/db`.
+
+## 0.3. Esiti del giro 5.2 (04 e 05/12/2026)
+
+Scritto da Claude Code il 05/12/2026 dalle uscite riportate da chi
+mantiene il progetto. Tutti i comandi li ha lanciati lui; Claude Code
+non ha lanciato niente, né collegandosi a Postgres né a Streamlit.
+
+**04/12/2026**
+
+- **Push di `main`** con il giro 5.1 (commit `78f8737`). Demo controllata
+  dopo il riavvio: impronta `03472bc0`, risposta regolare, nessuna riga
+  di avviso. La demo non è cambiata.
+- **`--stato`** (passo 1): Chroma 1187 righe, 871 con `sha256`, 835
+  contesti validi; `chunk` 316 righe; `chunk_motore` assente; protezione
+  per righe accesa su `chunk`; la connessione è proprietaria e scavalca
+  la protezione. Tutti i numeri attesi.
+- **`--copia-chunk`** (passo 2): 316 righe in
+  `..\dati-grezzi\backup\2026-12-04\`.
+- **`--scrivi`** (passo 4): al primo tentativo la conferma era sbagliata
+  (incollato un comando al posto del nome) e lo script non ha scritto
+  niente; al secondo, 1187 righe (835 con contesto) in `chunk_motore`.
+  La conferma ha fatto il suo lavoro.
+- **`--controlla`** (passo 5): allineamento sì. **Misura 1: PASSA.**
+  Chiusa.
+- **Protezione per righe** su `chunk_motore`: accesa a mano dall'editor
+  SQL di Supabase (`ALTER TABLE chunk_motore ENABLE ROW LEVEL SECURITY`),
+  confermata da `--stato`. Nessuna regola di accesso: non serve, la
+  connessione è proprietaria (sezione 0, punto 11, deciso e fatto).
+- **Misura 2 dal PC** (passo 6), con `--prepara` e `--domande` dello
+  script delle impronte (`scripts/diagnostica/impronte_ordini.py`) sui due
+  archivi, al posto di `identita.py` con l'opzione per l'archivio che il
+  passo 6 prevedeva: file delle domande da 98 e da 49 (una riga vuota
+  saltata nel foglio a mano); uscite identiche tra Chroma e Postgres.
+  Impronte complessive: 98 domande `2eaa3c0460c60204`; 49 domande
+  `0f6997a65dfb5c80`. **Misura 2 dal PC: PASSA.** Chiusa.
+- **Tempi**: i quattro calcoli (due file per due archivi) hanno preso in
+  tutto **oltre due ore** sul PC. La stima di "qualche minuto" data per
+  le impronte sul PC era sbagliata.
+
+**05/12/2026**
+
+- **Ramo `prova-fermata-5`** creato con la patch degli interruttori (7
+  righe di `src/config.py`; `FILTRO_SUI_GEMELLI` non toccato) e mandato
+  su GitHub (passo 7).
+- **App di prova** creata su Streamlit dal ramo, con gli stessi tre
+  secrets della demo (passo 8). L'indirizzo non entra nel repository.
+- **Misura 2 nell'ambiente di Streamlit** (nel piano è il passo 1 del
+  5.3), file da 49: impronta complessiva `0f6997a65dfb5c80`, **identica
+  al PC**. Chiusa per le 49. Il file da 98 non è ancora stato lanciato:
+  **aperta per le 98**.
+- **Fatto nuovo: riduzione del processore.** Dopo quel calcolo Streamlit
+  ha ridotto il processore dell'app per circa tre ore ("Your app has been
+  throttled"). Rischio nuovo in sezione 6, punto 14.
+- **Ordine deciso per il resto** da chi mantiene il progetto: prima le
+  venti domande di fila (misure 3 e 4) a processore pieno, per ultimo il
+  file da 98. Così una riduzione del processore causata dal file da 98
+  non tocca il tempo della misura 3.
+
+**Stato delle misure al 05/12/2026**
+
+| Misura | Esito |
+|---|---|
+| 1. Allineamento | passa, chiusa |
+| 2. Ordini, dal PC (98 e 49) | passa, chiusa |
+| 2. Ordini, su Streamlit (49) | passa, chiusa |
+| 2. Ordini, su Streamlit (98) | aperta, da lanciare per ultima |
+| 3. Tempo del recupero | da fare |
+| 4. Venti domande di fila | da fare |
+
+## 0.4. Esiti del giro 5.3 (06/12/2026)
+
+Scritto da Claude Code il 06/12/2026, giro 5.3, quarto giro e pari al
+tetto, dai numeri riportati da chi mantiene il progetto, che ha fatto
+le misure sull'app di prova; Claude Code non ha lanciato niente, non si
+è collegato né a Postgres né a Streamlit e non ha letto le domande né le
+righe di diagnosi.
+
+Prima delle misure, il 05/12/2026, chi mantiene il progetto ha approvato
+i due riquadri "Da approvare" ancora aperti della sezione 5 (byte dei
+vettori nell'allineamento; metodo delle misure 3 e 4).
+
+**Le venti domande di fila (misure 3 e 4)**, a processore pieno:
+
+- 21 domande di fila, scritte prima e fuori da ogni insieme di prova:
+  una di riscaldamento, 10 che nominano un bando con avviso, 10
+  generali. Risposte non lette: la chiusura è meccanica.
+- **Riavvii.** Ora di avvio del processo uguale in tutte le 21 righe di
+  diagnosi (2026-12-06T20:15:25+00:00); contatore delle domande da 1 a
+  21 senza salti. **Misura 4 (nessun riavvio su 20 domande): PASSA.**
+- **Memoria massima del processo** (`VmHWM`): 1.227.620 kB dopo la
+  prima domanda; 1.853.756 kB dalla terza in poi, senza crescita fino
+  alla 21. Diviso per 1024 sono circa 1810 MB, sotto il limite di 3072
+  MB letto dal contenitore nella prova di memoria (`docs/prova-memoria.md`):
+  margine di circa 1260 MB, per una persona sola (sezione 6, punto 3).
+- **Tempo del recupero** (`tempo_recupero`, dalla riga di diagnosi),
+  domande dalla 2 alla 11, in secondi: 4,61 - 4,33 - 0,62 - 2,40 -
+  4,13 - 3,83 - 2,00 - 2,92 - 3,86 - 3,68. **Mediana 3,76** (soglia 10),
+  massimo 4,61. **Misura 3: PASSA.**
+- **Domande senza ricerca nei documenti.** Domanda 14: 4,28 s. Domande
+  1, 12, 13 e dalla 15 alla 21: recupero "-", cioè nessuna ricerca nei
+  documenti: l'app ha risposto dalle sole tabelle. Le domande generali
+  sono dalla 12 alla 21: nove su dieci senza ricerca nei documenti (la
+  12, la 13 e dalla 15 alla 21). Non tocca la misura 3, che si fa sulle domande dalla
+  2 alla 11, tutte con un tempo; è una voce nuova in `docs/coda.md` e
+  `docs/modifiche-in-attesa.md`.
+- **Riduzione del processore.** Durante le 21 domande non è scattata:
+  l'uso normale non la fa scattare. È ricomparsa durante il calcolo delle
+  impronte sul file da 98, lanciato subito dopo (sezione 6, punto 14).
+
+**Misura 2 su Streamlit con il file da 98**: lanciata dopo le venti
+domande, a processore ridotto. Impronta complessiva attesa (dal PC):
+`2eaa3c0460c60204`.
+
+- **Esito provvisorio (06/12/2026): NON COMPLETATA.** Il calcolo è
+  finito due volte senza mostrare il risultato, con il file ancora
+  caricato e nessun errore. Causa probabile: la sezione `PROVA_ORDINI`
+  mostra le impronte solo nell'esecuzione in cui si preme il tasto e non
+  le conserva; con un calcolo lungo a processore ridotto la pagina si
+  ricollega e il risultato si perde. È un limite della sezione di
+  diagnosi, non del motore: non dice niente sugli ordini.
+- **Decisione di chi mantiene il progetto (06/12/2026).** Nessuna
+  modifica al codice. Il file da 98 si divide in due file da 49,
+  caricati in due momenti distanti almeno tre ore, a processore pieno;
+  il confronto si fa riga per riga contro le impronte per domanda del
+  PC (`impronte_controllo_chroma.txt` e `impronte_controllo_postgres.txt`
+  in `..\dati-grezzi\prova\19e\fermata-5\`), non sull'impronta
+  complessiva, che per una metà non ha un riferimento. Divisione del file
+  e confronto li fa chi mantiene il progetto: sono domande della metà di
+  controllo, che Claude Code non apre. La fermata 5 resta aperta fino a
+  quel confronto. Il tetto di quattro giri è raggiunto: non c'è un giro
+  5.4, la chiusura sarà una riga nei documenti.
+- **`PROVA_ORDINI` resta acceso sul ramo** fino al confronto: la patch
+  che lo spegne (`..\dati-grezzi\prova\19e\fermata-5\spegni_prova_ordini.patch`)
+  si applica dopo.
+- Voce nel parcheggio di `docs/modifiche-in-attesa.md` (riga 84): la
+  sezione delle impronte dovrebbe conservare il risultato tra le
+  riesecuzioni, se mai servirà di nuovo.
+
+**Prove a mano del 05/12/2026 sera** (non misure, nessuna decisione ne
+segue in questa fermata):
+
+- una domanda aperta ha avuto una risposta corretta nei dati ma con
+  bandi scartati elencati tra i "Bandi citati";
+- una domanda su un bando con avviso ha citato il PDF dell'avviso
+  accanto alla scheda.
+
+La prima è una voce nuova in `docs/coda.md` e
+`docs/modifiche-in-attesa.md`.
+
+**Stato delle misure al 06/12/2026**
+
+| Misura | Esito |
+|---|---|
+| 1. Allineamento | passa, chiusa |
+| 2. Ordini, dal PC (98 e 49) | passa, chiusa |
+| 2. Ordini, su Streamlit (49) | passa, chiusa |
+| 2. Ordini, su Streamlit (98) | non completata (risultato perso dalla pagina); si rifà in due file da 49, confronto riga per riga col PC |
+| 3. Tempo del recupero | passa, chiusa (mediana 3,76 s) |
+| 4. Venti domande di fila | passa, chiusa (nessun riavvio) |
+
+**La fermata 5 non è chiusa** finché non c'è il confronto riga per riga
+delle due metà da 49 del file da 98 con le impronte del PC.
+
+**Seguito della misura 2 e chiusura (06 e 07/12/2026)**
+
+Scritto da Claude Code il 07/12/2026 dai fatti riportati da chi mantiene
+il progetto, che ha diviso il file, caricato le metà e fatto il
+confronto. Claude Code non ha lanciato niente, non si è collegato né a
+Postgres né a Streamlit e non ha aperto le domande né i file delle
+impronte. Non è un giro nuovo: il tetto era raggiunto con il 5.3.
+
+- **Prima metà del file da 98** (07/12/2026, mattina, a processore
+  pieno): confronto riga per riga con le impronte per domanda del PC,
+  **nessuna differenza** sulle 49 domande.
+- **Seconda metà** (07/12/2026, sera): **non misurata**. Il calcolo è
+  finito senza che il risultato restasse sulla pagina.
+- **Tentativi falliti in tutto: quattro**, tutti per lo stesso limite
+  della sezione di diagnosi, che non conserva il risultato e lo perde
+  quando la pagina si ricollega (sezione 6, punto 15): tre il 06/12/2026
+  a processore ridotto (due con il file da 98, uno con la prima metà) e
+  uno il 07/12/2026 sera con la seconda metà.
+- **Misurato nell'ambiente di Streamlit**: 98 domande su 147, zero
+  differenze (le 49 a mano il 05/12/2026, impronta complessiva
+  `0f6997a65dfb5c80`; le prime 49 del file da 98 il 07/12/2026). Dal PC,
+  archivio Postgres contro Chroma: identici su tutte le 147 (04/12/2026).
+- **Fatto utile**: circa 49 domande di impronte sono quanto l'app di
+  prova regge a processore pieno prima che Streamlit riduca il
+  processore. L'uso normale non lo fa scattare (21 domande di fila, qui
+  sopra).
+- **Decisione di chi mantiene il progetto (07/12/2026).** La fermata 5
+  è **chiusa con un limite dichiarato**; nessun altro tentativo sulle
+  impronte. Misura 2: passa per quanto misurato, con il limite sulle
+  ultime 49 del file da 98 nell'ambiente online. Motivo: nessuna
+  differenza su due terzi delle domande online e su tutte dal PC; il
+  costo di completarla non è proporzionato.
+- **Conseguenze.** Gli avvisi restano accesi sull'app di prova (sezione
+  5, misura 2, "Passa"). `PROVA_ORDINI` si spegne sul ramo
+  `prova-fermata-5` con la patch già pronta
+  (`..\dati-grezzi\prova\19e\fermata-5\spegni_prova_ordini.patch`); lo
+  fa chi mantiene il progetto. Si passa alla tappa 7
+  (`docs/piano-tappa-7.md`), in una sessione nuova. Resta aperta in
+  roadmap la decisione su quando la demo passa al motore con gli avvisi.
+
+**Stato delle misure al 07/12/2026: fermata chiusa**
+
+| Misura | Esito |
+|---|---|
+| 1. Allineamento | passa, chiusa |
+| 2. Ordini, dal PC (98 e 49) | passa, chiusa: 147 su 147 identici |
+| 2. Ordini, su Streamlit (49 a mano) | passa, chiusa |
+| 2. Ordini, su Streamlit (prime 49 del file da 98) | passa, chiusa (07/12, nessuna differenza riga per riga) |
+| 2. Ordini, su Streamlit (ultime 49 del file da 98) | **non misurata**: limite dichiarato (sezione 6, punto 15) |
+| 3. Tempo del recupero | passa, chiusa (mediana 3,76 s) |
+| 4. Venti domande di fila | passa, chiusa (nessun riavvio) |
 
 ## 1. Il nodo: demo e app di prova leggono lo stesso database
 
@@ -434,10 +687,14 @@ incollate, confronta e scrive l'esito. Nessuna scrittura su Postgres.
      copia. Con il tetto di giri, la correzione è una decisione di chi
      mantiene il progetto.
    - Decisioni diverse: **la misura resta**.
+   - **Esito (04/12/2026): passa** (`--controlla`, allineamento sì;
+     sezione 0.3). Chiusa.
    > **Da approvare**: aggiungere all'allineamento i **byte dei vettori**
    > (`Frammenti.differenze` li confronta già). Un vettore riscritto
    > passando per il testo può cambiare l'ultima cifra e un pari merito;
    > la misura 2 lo vedrebbe dopo, ma senza dire perché.
+   > **Approvato da chi mantiene il progetto il 05/12/2026, prima delle
+   > misure.**
 2. **Ordini online identici al locale** sulle 98 e 49 domande.
    - Passa: il 77 su 98 del 19d vale online (CLAUDE.md, "Mai": la
      rimisura con il motore in memoria è l'identità degli ordini); gli
@@ -447,6 +704,30 @@ incollate, confronta e scrive l'esito. Nessuna scrittura su Postgres.
      causa non è nota; se la causa è l'ambiente e non l'archivio, serve
      una regola nuova scritta prima (CLAUDE.md).
    - Decisioni diverse: **la misura resta**.
+   - **Esito (04 e 05/12/2026)**: dal PC passa sulle 98 e sulle 49;
+     nell'ambiente di Streamlit passa sulle 49 (stessa impronta
+     complessiva del PC); **aperta sulle 98** su Streamlit, da lanciare
+     dopo le misure 3 e 4 (sezione 0.3).
+   - **Al 06/12/2026**: sulle 98 su Streamlit **non completata**,
+     lanciata dopo le misure 3 e 4, a processore ridotto: il calcolo è
+     finito due volte senza mostrare il risultato (limite della sezione
+     di diagnosi, non del motore). Decisione: due file da 49 caricati a
+     distanza di almeno tre ore, a processore pieno, confronto riga per
+     riga con le impronte del PC; la misura resta aperta fino a quel
+     confronto (sezione 0.4).
+   - **Esito finale (07/12/2026): passa per quanto misurato, chiusa con
+     un limite dichiarato; non completa.** Dal PC, archivio Postgres
+     contro Chroma, ordini identici su tutte le 147 domande del controllo
+     (04/12/2026). Nell'ambiente di Streamlit identici sulle 49 a mano
+     (05/12/2026, impronta complessiva `0f6997a65dfb5c80`) e sulle prime
+     49 del file da 98 (07/12/2026, confronto riga per riga con le
+     impronte del PC): 98 domande su 147, zero differenze. **Limite**: le
+     ultime 49 del file da 98 non sono state misurate nell'ambiente di
+     Streamlit (quattro tentativi falliti per il limite della sezione di
+     diagnosi, sezione 6, punto 15). Decisione di chi mantiene il
+     progetto: nessun altro tentativo; segue il ramo "Passa", gli avvisi
+     restano accesi nell'app di prova e si va alla tappa 7 (sezione 0.4,
+     "Seguito della misura 2 e chiusura").
    > **Da approvare, prima del 5.1: dove si misura "online".** Dal PC
    > con il motore sulla tabella di Postgres (5.2, passo 6) si prova
    > l'archivio, non l'ambiente (Linux, Python 3.14, torch 2.15 per
@@ -472,6 +753,10 @@ incollate, confronta e scrive l'esito. Nessuna scrittura su Postgres.
    > l'avvio, non conta (contiene l'avvio pigro di torch); il tempo è
    > `tempo_recupero` (dalla ricerca alla fine di riordino e vicini, senza
    > router e senza risposta), letto dalla riga di diagnosi.
+   > **Approvato da chi mantiene il progetto il 05/12/2026, prima delle
+   > misure.**
+   - **Esito (06/12/2026): passa.** Domande dalla 2 alla 11: mediana
+     3,76 s, massimo 4,61 s, sotto la soglia di 10 (sezione 0.4). Chiusa.
 4. **Nessun riavvio dell'app per memoria su 20 domande di fila.**
    - Passa: nessuna modifica; il margine di memoria si annota.
    - Non passa: prima mossa il riordino in lotti più piccoli
@@ -485,6 +770,12 @@ incollate, confronta e scrive l'esito. Nessuna scrittura su Postgres.
    > elenco scritto prima da chi mantiene il progetto, fuori da ogni
    > insieme di prova (proposta: 10 che nominano un bando con avvisi, 10
    > generali); le risposte non si leggono: la chiusura è meccanica.
+   > **Approvato da chi mantiene il progetto il 05/12/2026, prima delle
+   > misure.**
+   - **Esito (06/12/2026): passa.** Ora di avvio uguale in tutte le 21
+     righe di diagnosi, contatore da 1 a 21 senza salti. Margine di
+     memoria annotato: massimo 1.853.756 kB dalla terza domanda, senza
+     crescita (sezione 0.4). Chiusa.
 
 **Nessuna misura tolta**: in tutte e quattro le decisioni divergono. Esce
 invece il **traffico per avvio**, che era nell'elenco della fermata 5 del
@@ -544,6 +835,44 @@ Da `docs/prova-memoria.md` e dal codice:
     colonna della tabella. Se la colonna fosse vuota, il motore deve
     fermarsi come fa `ArchivioChroma` senza file, non partire con i
     contesti vuoti.
+14. **Riduzione del processore** (fatto nuovo del 05/12/2026, sezione
+    0.3). Dopo il calcolo delle impronte sulle 49 domande Streamlit ha
+    ridotto il processore dell'app di prova per circa tre ore ("Your app
+    has been throttled"). Una misura dei tempi fatta in quelle ore non
+    varrebbe: per questo le misure 3 e 4 vengono prima del file da 98.
+    **Domanda aperta**: l'uso normale (una persona, domande una alla
+    volta) la fa scattare? Lo dirà la misura 3: se durante le venti
+    domande compare l'avviso, o i tempi crescono a metà serie, è un
+    limite da dichiarare alla consegna e da pesare nella scelta tra
+    Community Cloud e uno spazio a pagamento.
+    **Risposta (06/12/2026, sezione 0.4): no.** Durante le 21 domande di
+    fila, una persona e una domanda alla volta, la riduzione non è
+    scattata e i tempi non sono cresciuti a metà serie (mediana 3,76 s,
+    massimo 4,61 s). È ricomparsa durante il calcolo delle impronte sul
+    file da 98, lanciato subito dopo: la fa scattare un calcolo lungo di
+    seguito, non l'uso normale. Resta non misurato il caso di più persone
+    insieme (punto 3).
+    **Conseguenza (06/12/2026, sezione 0.4).** Con il processore ridotto
+    il calcolo sul file da 98 è finito due volte senza mostrare il
+    risultato: la pagina si ricollega e la sezione delle impronte, che
+    non conserva il risultato tra le riesecuzioni, lo perde. Per questo
+    il file da 98 si divide in due da 49, caricati a processore pieno e
+    a distanza di almeno tre ore.
+    **Fatto utile (07/12/2026, sezione 0.4).** Circa 49 domande di
+    impronte sono quanto l'app di prova regge a processore pieno prima
+    che Streamlit riduca il processore. L'uso normale non lo fa scattare.
+15. **Limite della sezione di diagnosi `PROVA_ORDINI`** (07/12/2026,
+    sezione 0.4). La sezione mostra le impronte solo nell'esecuzione in
+    cui si preme il tasto e non conserva il risultato: quando la pagina
+    si ricollega durante un calcolo lungo, il risultato si perde. È un
+    limite della sezione, non del motore, e non dice niente sugli
+    ordini. Ha fatto fallire quattro tentativi (tre il 06/12/2026 a
+    processore ridotto, due con il file da 98 e uno con la prima metà;
+    uno il 07/12/2026 sera con la seconda metà): per questo le ultime 49
+    del file da 98 non sono state misurate nell'ambiente di Streamlit, e
+    la misura 2 è chiusa con un limite dichiarato (sezione 5). La voce
+    per conservare il risultato, se mai servirà di nuovo, è nel
+    parcheggio (`docs/modifiche-in-attesa.md`, riga 84).
 
 ## Che cosa non è stabilito
 

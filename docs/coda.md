@@ -1,5 +1,7 @@
 # Coda
 
+Per orientarsi (stato di oggi, dove sta ogni cosa, glossario): `docs/mappa-del-progetto.md`.
+
 Indice di una pagina delle modifiche in attesa per risposte e app, con il
 punto dell'ordine di lavoro: `docs/modifiche-in-attesa.md` (03/12/2026).
 
@@ -787,7 +789,11 @@ il 23/11/2026):
      beneficiari o codici ATECO; i PDF scansionati restano "da OCR";
      lettore attuale, nessuna dipendenza nuova;
    - solo file consentiti dai robots.txt; per i siti non regionali il
-     robots.txt si legge prima, uno per uno;
+     robots.txt si legge prima, uno per uno; (05/12/2026) superato dalla
+     decisione del 19/11/2026, confermata e precisata il 05/12/2026 da
+     chi mantiene il progetto: i documenti pubblici dei bandi si
+     scaricano anche dove il robots.txt li esclude, con misura
+     (`docs/roadmap.md`, "Decisioni prese", "Lettura dei siti");
    - fuori dal passo: estrazione di punteggio minimo, criteri,
      premialità e cumulo dagli avvisi;
    - nota: oggi l'app consulta i documenti solo quando il router lo
@@ -5751,6 +5757,10 @@ nuovo, passo 25 (28/11/2026)").
   domanda non è più vaga, e le voci date al primo giro restano valide per
   le domande successive. Una risposta assente al secondo gradino non è
   vaghezza: è il "non lo trovo" della fermata 4 (`docs/piano-19e.md`).
+- (05/12/2026) **Piano della tappa 7**, PROPOSTA da approvare:
+  `docs/piano-tappa-7.md`. Due fette (scelta tra candidati; selezione da
+  un elenco) e uno stato dei selezionati progettato anche per il passo 20.
+  La domanda vaga con le tre voci resta fuori (passo 25).
 
 ## Idee di chi mantiene il progetto, da decidere (03/12/2026)
 
@@ -5808,6 +5818,10 @@ nuovo, passo 25 (28/11/2026)").
   chiuse, poi i dati (schema dei campi, controlli sui valori,
   `docs/ricognizione-voci-bandi.md`, parte 4). I PDF stanno in
   `..\dati-grezzi\`, con il registro delle richieste come gli altri.
+  (07/12/2026) Elenco scelto, niente scaricato:
+  `docs/candidati-pdf-scaduti.md` (20 candidati e 10 riserve su 65
+  scaduti senza avviso; graduatoria non ricavabile dai dati; proposta
+  di corpo separato da approvare).
 
 ## Controllo dei dati contro gli avvisi (03/12/2026)
 
@@ -5881,6 +5895,225 @@ sezione 0). Prima stavano solo nei piani citati; indice:
   documentazione del progetto: da verificare con la rete. In ogni caso
   impostarla cambierebbe la richiesta di tutte le domande: è una
   decisione a sé, con la sua regressione". Parcheggio.
+
+## Incontro del 04/12/2026
+
+Note dell'incontro del 04/12/2026 riportate da chi mantiene il progetto,
+scritte da Claude Code il 05/12/2026. Regola c: nessuna entra nel passo in
+corso (fermata 5). Indice: `docs/modifiche-in-attesa.md`, righe 68-75.
+
+1. (04/12/2026) **Trovare i bandi è il problema principale** di chi
+   lavora sui bandi: le fonti sono tantissime. Dopo la consegna va
+   deciso se le fonti nuove passano davanti alla rifinitura delle
+   risposte. Prima cosa da chiedere al consulente pilota: l'elenco delle
+   fonti che controlla. Legata alla sezione C della roadmap (fonti) e a
+   "Copertura dell'archivio (22/11/2026)". Punto 5 dell'ordine, come
+   decisione da prendere dopo la consegna.
+2. (04/12/2026) **L'app deve servire comuni, imprese ed enti del terzo
+   settore.** Legata al passo 18 (chi chiede). Parcheggio.
+3. (04/12/2026) **Bandi annunciati ma non pubblicati**: uno stato a
+   parte, con la fonte dell'annuncio e la scadenza vuota (un dato non
+   verificato resta vuoto). Caso: un bando attivo in GAL di altre regioni
+   e non ancora uscito in Toscana. Lo stato resta calcolato dal codice,
+   non memorizzato come valore libero. Punto 5 dell'ordine (schema dei
+   campi).
+4. (04/12/2026) **Richieste fuori bando alle fondazioni tramite enti del
+   terzo settore**: una categoria nuova, da verificare sulle fonti
+   ufficiali prima di scriverne qualunque cosa nei documenti o nei dati.
+   Parcheggio.
+5. (04/12/2026) **"Creatività" sui bandi aperti a interpretazione.**
+   L'estrazione resta rigida e uguale per tutti. I bandi aperti a
+   interpretazione si affrontano in un secondo tempo, con un agente
+   dedicato all'approfondimento; per ora al più un'appendice generica,
+   dichiarata come ipotesi. Mai un dato senza fonte, mai una lettura
+   forzata presentata come ammessa. Parcheggio.
+6. (04/12/2026) **Dopo il bando**: percorso con le date, le categorie di
+   professionisti da coinvolgere (non nomi), il follow up. Parcheggio;
+   vicina alla sezione D della roadmap (pratiche, percorso guidato).
+7. (04/12/2026) **Guida alla compilazione e precompilazione dei moduli
+   semplici.** Parcheggio.
+8. (04/12/2026) **Possibile accesso a fonti, domande e storico di chi
+   lavora sui bandi**: solo con i dati personali tolti all'origine, prima
+   che arrivino al progetto, e fuori dal repository (in `..\dati-grezzi\`
+   o altrove, mai nei file versionati). Parcheggio.
+
+## Lettura dei siti (05/12/2026)
+
+Voci nate dalla decisione di chi mantiene il progetto del 05/12/2026
+sulla lettura dei siti (`docs/roadmap.md`, "Decisioni prese"). Regola c:
+nessuna entra nel passo in corso (fermata 5). Indice:
+`docs/modifiche-in-attesa.md`, righe 76-77.
+
+1. (05/12/2026) **Chi autorizza un'eccezione, e quando, nel registro dei
+   documenti.** Oggi `documenti_bandi.csv` ha `eccezione_robots` (sì o
+   no), ma `deciso_da`, `motivo` e `deciso_il` descrivono l'uso del file,
+   non l'eccezione: chi l'ha autorizzata non risulta da nessuna colonna.
+   Colonne nuove per chi autorizza e quando. Tocca i CSV: si fa con lo
+   schema dei dati (punto 5 dell'ordine).
+2. (05/12/2026) **Canali alternativi leciti per le fonti con blocchi
+   tecnici**: newsletter a cui chi mantiene il progetto si iscrive, dati
+   aperti, richiesta all'ente, scarico a mano dalla pagina ufficiale. Si
+   valutano allo step delle fonti nuove (roadmap, sezione C).
+
+## Fermata 5, giro 5.3 (06/12/2026)
+
+Voci nate dalle misure e dalle prove a mano della fermata 5
+(`docs/piano-fermata-5.md`, sezione 0.4) e dalle note di chi mantiene il
+progetto del 06/12/2026. Regola c: nessuna entra nel passo in corso
+(fermata 5); nessuna è fatta. Indice: `docs/modifiche-in-attesa.md`,
+righe 78-84.
+
+1. (06/12/2026) **Non elencare tra i "Bandi citati" i bandi che la
+   risposta scarta.** Prova a mano del 05/12/2026 sera, non una misura:
+   una domanda aperta ha avuto una risposta corretta nei dati, ma con
+   bandi scartati dalla risposta elencati tra i "Bandi citati". Allo step
+   sulla qualità delle risposte.
+2. (06/12/2026) **Nelle domande generali l'app non cerca nei
+   documenti.** Il 06/12/2026, nelle 21 domande di fila della fermata 5,
+   nove domande generali su dieci (la 12, la 13 e dalla 15 alla 21;
+   `docs/piano-fermata-5.md`, sezione 0.4) hanno avuto recupero "-":
+   nessuna ricerca nei documenti, risposta dalle sole tabelle. Da
+   valutare per le domande aperte, insieme allo step sulla creatività
+   (qui, "Incontro del 04/12/2026", voce 5: appendice generica
+   dichiarata come ipotesi, approfondimento in un secondo tempo).
+3. (06/12/2026) **Copertura delle misure per le nuove imprese**: da
+   verificare sulle fonti ufficiali, prima di scriverne.
+4. (06/12/2026) **README fermo al 27/11/2026**, con passi non più veri
+   (li elenca `docs/mappa-del-progetto.md`, sezione 9). Giro a parte,
+   con il testo proposto da approvare.
+5. (06/12/2026) **P05 e P24: a quale lotto appartengono** lo verifica
+   chi mantiene il progetto.
+6. (06/12/2026) **Lettura dei social**: la regola di oggi è "nessuna
+   lettura automatica dei social" (CLAUDE.md, "Lettura dei siti"). Se
+   cambia l'esigenza, si rivaluta da capo, non per analogia con i PDF
+   degli avvisi.
+7. (06/12/2026) **La sezione delle impronte degli ordini dovrebbe
+   conservare il risultato tra le riesecuzioni**, se mai servirà di
+   nuovo. Il 06/12/2026 il calcolo sul file da 98, a processore ridotto,
+   è finito due volte senza mostrare il risultato: la sezione
+   `PROVA_ORDINI` lo mostra solo nell'esecuzione in cui si preme il
+   tasto, e la pagina si è ricollegata (`docs/piano-fermata-5.md`,
+   sezione 0.4). Nessuna modifica al codice per la fermata 5 (decisione
+   di chi mantiene il progetto del 06/12/2026). Parcheggio.
+   (07/12/2026) La voce resta nel parcheggio. Alla chiusura della
+   fermata 5 i tentativi falliti per questo limite sono quattro (tre il
+   06/12, uno il 07/12 sera con la seconda metà del file da 98), e le
+   ultime 49 domande del file da 98 non sono state misurate nell'ambiente
+   di Streamlit (`docs/piano-fermata-5.md`, sezione 6, punto 15). Il
+   limite pratico è **circa 49 domande per volta**: tanto l'app di prova
+   regge a processore pieno prima che Streamlit riduca il processore.
+
+## Fermata 5, chiusura (07/12/2026)
+
+Voce nata alla chiusura della fermata 5 con un limite dichiarato
+(decisione di chi mantiene il progetto del 07/12/2026;
+`docs/piano-fermata-5.md`, sezione 0.4). Regola c: non entra nel passo
+in corso; non è fatta. Indice: `docs/modifiche-in-attesa.md`, riga 85.
+
+1. (07/12/2026) **Dove ospitare l'app quando la useranno più persone.**
+   Da decidere prima della consegna. Confronto tra Streamlit Community
+   Cloud e le alternative (spazio a pagamento, altro servizio), con costi
+   e limiti aggiornati presi dalle fonti ufficiali al momento del
+   confronto, non dalla memoria. Fatti già misurati sull'app di prova:
+   riduzione del processore dopo un calcolo lungo (circa 49 domande di
+   impronte), non con l'uso normale di una persona; memoria massima
+   circa 1810 MB su 3072 per una persona sola; più persone insieme mai
+   misurate (`docs/piano-fermata-5.md`, sezione 6, punti 3 e 14). Voci
+   vicine: "Docker per l'app" nel Parcheggio qui sotto.
+
+## Osservazioni sulla qualità, 07/12/2026
+
+Osservazioni di chi mantiene il progetto sulle risposte, portate nella
+consegna del giro 2 della tappa 7 (09/12/2026). Solo annotate: nessun
+lavoro aperto, nessuna misura. Regola c: non entrano nel passo in corso
+(tappa 7). Indice: `docs/modifiche-in-attesa.md`, riga 86 (voce 1) e
+casi aggiunti alle righe 59 (voce 2) e 37 (voce 3).
+
+1. (07/12/2026) **Quali bandi generici sono pertinenti lo dovrebbe
+   decidere il codice, non il modello.** Lo stesso bando (credito
+   d'imposta per incubatori) è stato giudicato "non per chi chiede" in
+   una risposta e "generico da verificare" in un'altra.
+2. (07/12/2026) **Forma delle risposte**: date scritte come 2026-12-18 e
+   citazioni con "fonte:" ripetuto, da ripulire. Voci vicine: "Risposte
+   vere sulla demo" (date in formato tecnico) e "Citazioni ripetute".
+3. (07/12/2026) **Il verificatore conta come dati anche pezzi del titolo
+   di un bando**, per esempio "2023" e "0118".
+
+## Tappa 7, giro 2 (09/12/2026)
+
+Voce nata dal giro 2 della tappa 7 (`docs/piano-tappa-7.md`, decisioni
+11 e 12, sezione 12). Regola c: non entra nel passo in corso; non è
+fatta. Indice: `docs/modifiche-in-attesa.md`, riga 87.
+
+1. (09/12/2026) **Riusare la decisione del router nella chiamata dal
+   riquadro della scelta.** Oggi, quando l'utente sceglie un bando nel
+   riquadro, la catena richiama il router con la stessa domanda: una
+   chiamata in più, e il router vero può decidere diversamente dalla
+   prima volta (per esempio trovare per nome un altro bando, e allora D5
+   fa ignorare la scelta). L'app potrebbe passare la decisione della
+   prima chiamata insieme ai proposti: il bando lo indica già il
+   programma (D6), e il router servirebbe solo per le altre
+   interrogazioni. Cambia `prepara` più a fondo ed è un percorso nuovo da
+   provare. Con il riquadro in 4 delle 182 decisioni vere (M3) non entra
+   nella tappa (decisione di chi mantiene il progetto del 09/12/2026).
+
+## Tappa 7, giro 3 (09/12/2026)
+
+Voci annotate all'inizio e durante il giro 3 della tappa 7
+(`docs/piano-tappa-7.md`, decisioni 15-19, sezione 12). Regola c: non
+entrano nel giro; non sono fatte. Indice: `docs/modifiche-in-attesa.md`,
+righe 88-92.
+
+1. (09/12/2026) **"EU" non in grassetto nel titolo del Pmi
+   EU-Blending.** Nel riquadro della scelta le parole proprie del titolo
+   (`_parole_proprie` in `src/selezione_bandi.py`, con `_simili` di
+   `quota_titoli`) considerano "EU" simile a "euro", che sta nel titolo
+   dell'altro Pmi: "EU" non va in grassetto, anche se è proprio ciò che
+   distingue i due bandi. Visto nel giro 2 (T12 controlla "costi" e
+   "Blending").
+2. (09/12/2026) **La gestione degli errori del servizio è scritta due
+   volte in `app/app.py`**: in `main` (percorso spento) e in
+   `chiama_la_catena` (percorso acceso). Da unire a fine tappa, quando il
+   percorso spento si potrà toccare (oggi T11 e la regola "a interruttore
+   spento nessuna riga cambia" lo impediscono).
+3. (09/12/2026) **Rimandi vecchi in `docs/mappa-del-progetto.md`**: la
+   contraddizione 21 (giri della tappa 7: 2 contro 3) è superata dal tetto
+   di 4 giri (decisione 5 del 07/12/2026); i numeri di riga della sezione
+   1.2 ("Da Chiedi alla risposta") non corrispondono più ad `app/app.py`
+   dopo i giri 2 e 3. Da sistemare alla chiusura della tappa.
+4. (09/12/2026) **Dire quale bando scelto non ha avvisi.** Con più bandi
+   scelti di cui uno senza avvisi il filtro non si applica (D7) e la
+   pagina lo dice con una riga generica (decisione 18 del giro 3). La
+   riga potrebbe nominare il bando senza avvisi; serve sapere nella
+   pagina quali bandi hanno avvisi (oggi lo sa solo il motore, in
+   `prepara`).
+5. (09/12/2026) **Filtro sui soli bandi scelti con avvisi più la ricerca
+   generale per gli altri.** Oggi, con un bando scelto senza avvisi, si
+   cerca in tutto l'archivio e il bando con avvisi può non avere nessun
+   frammento. Percorso nuovo, non misurato: cambia `prepara` e va
+   misurato prima di accenderlo.
+
+## Piano Docker, giro 1 (09/12/2026)
+
+Voci annotate durante il giro 1 del piano Docker (`docs/piano-docker.md`).
+La voce 1 è un'indicazione ricevuta lo stesso giorno, non nata dal piano
+Docker. Regola c: non entrano nel giro; non sono fatte. Indice:
+`docs/modifiche-in-attesa.md`, righe 93-94.
+
+1. (09/12/2026) **Ordine delle fonti nuove.** Indicazione ricevuta il
+   09/12/2026: tra le fonti nuove, prima i ministeri (soprattutto i bandi
+   per i comuni, che non stanno su incentivi.gov); il privato (fondazioni,
+   banche, associazioni) dopo, perché ogni soggetto ha sito, accessi e
+   formati propri. Vedi `docs/piano-fonti-burt-ministeri.md`. È
+   un'indicazione sull'ordine, non una condizione.
+2. (09/12/2026) **Interruttori letti da variabili d'ambiente.** Oggi
+   l'app di prova li accende con un commit sul ramo `prova-fermata-5`, e
+   l'immagine Docker si costruisce dal ramo (decisione 3 del piano
+   Docker). Da riaprire quando anche la demo va sul server: un'immagine
+   sola per demo e app di prova, diverse solo per il file delle variabili.
+   Costo e effetti su `src/config.py`, sui test (protezione contro un
+   `.env` che li accende) e sulla M1: `docs/piano-docker.md`, sezione 3,
+   strada B.
 
 ## Parcheggio
 

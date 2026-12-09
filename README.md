@@ -155,8 +155,12 @@ rimozione si annulla. Il 13 novembre 2026 ne sono stati tolti 5.
 
 Le schede di ANCI Toscana servono a
 scoprire i bandi, ma non sono una fonte: i dati si prendono sempre dalla
-pagina ufficiale dell'ente. I social non si leggono, e `robots.txt` si
-rispetta sempre.
+pagina ufficiale dell'ente. I social non si leggono. I documenti pubblici
+dei bandi (avvisi, allegati, proroghe) si scaricano anche dove il
+`robots.txt` li esclude, se la pagina del bando è consentita, una volta
+sola, con pause e un'intestazione che dichiara il progetto; i blocchi
+tecnici (captcha, accessi con credenziali, limiti di frequenza) non si
+aggirano mai, e se un sito blocca ci si ferma.
 
 Il router sceglie una o più di queste interrogazioni:
 
@@ -689,8 +693,8 @@ Vale la pena elencarli con la stessa precisione di ciò che il sistema fa.
   dopo le correzioni G dell'insieme di prova
   (`docs/piano-correzioni-lotto1.md`). P22 prima cercava per tipo di
   beneficiario e per tema in 2 chiamate su 3; dopo G cerca solo per
-  beneficiario in 9 chiamate su 9, e risponde "Non trovo". C02 ("Il
-  Comune può chiedere fondi per sistemare una strada franata?") sceglie
+  beneficiario in 9 chiamate su 9, e risponde "Non trovo". C02 ("[testo
+  omesso: domanda del lotto 4]") sceglie
   più spesso il tema "territorio", dove il fondo strade non è, invece dei
   bandi aperti per l'ente. La causa probabile, da verificare, sono le
   modifiche di G a ciò che il router riceve.

@@ -114,6 +114,17 @@ FILTRO_PER_BANDO = True
 # tutto l'archivio; il filtro agisce solo sui bandi senza gemelli. Resta così
 # fino alla tappa 7, quando l'utente sceglierà il bando (docs/piano-19e.md).
 FILTRO_SUI_GEMELLI = False
+# Scelta e selezione dei bandi (tappa 7 del 19e, docs/piano-tappa-7.md):
+# l'utente sceglie tra i bandi candidati di una domanda, e la catena riceve
+# i bandi scelti come argomento (src/selezione_bandi.py, prepara di
+# src/chains/rag.py). Spento su main: la catena ignora i bandi scelti e la
+# richiesta al modello è identica byte per byte a quella di prima (confine
+# C4). Si accende solo sul ramo di prova, dove c'è il motore (D11).
+SELEZIONE_BANDI = False
+# Quanti bandi si possono selezionare insieme (decisione 3 del 07/12/2026).
+# Più bandi vogliono dire più testo al modello (i dati di ciascuno), quindi
+# più costo e più tempo per ogni risposta.
+MASSIMO_BANDI_SELEZIONATI = 3
 # Due bandi sono gemelli per titolo se la quota delle parole di un titolo con
 # una simile nell'altro, nella direzione più alta, è almeno questa
 # (quota_titoli in src/database/interrogazioni_bandi.py; decisione 6 del

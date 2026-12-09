@@ -19,13 +19,16 @@ class VoceBando:
     """Una riga di bando di un risultato, con la fonte di quel bando.
 
     titolo e url vengono dal database: li usa l'app per l'elenco dei bandi
-    citati, mai il modello.
+    citati, mai il modello. id_bando: l'id della riga in bandi, per la
+    selezione dei bandi citati (tappa 7, fetta B, docs/piano-tappa-7.md);
+    come titolo e url non entra nel testo per il modello.
     """
 
     testo: str
     fonte: str
     titolo: str = ""
     url: str = ""
+    id_bando: str = ""
 
 
 @dataclass
@@ -55,6 +58,13 @@ class Risultato:
     con la regola stretta (docs/piano-fermata-2.md, decisione 1 della
     sezione 13); None altrimenti. Serve al filtro per bando (bando_del_filtro
     in src/chains/rag.py): non fa parte del testo e il modello non lo vede.
+    bandi_per_titolo: gli id dei due o tre bandi che dettaglio_bando ha
+    trovato con un passo del titolo, con la stessa regola stretta (tappa 7,
+    docs/piano-tappa-7.md); vuota altrimenti. Serve alla scelta tra i
+    candidati (candidati_della_domanda in src/selezione_bandi.py): come
+    bando_per_nome, non fa parte del testo e il modello non lo vede. Una
+    lista, come gli altri campi: torna uguale dal JSON delle prove
+    (scripts/diagnostica/prova_insieme.py).
     """
 
     testo: str
@@ -63,6 +73,7 @@ class Risultato:
     voci: list[VoceBando] = field(default_factory=list)
     da_approfondire: list[Approfondimento] = field(default_factory=list)
     bando_per_nome: str | None = None
+    bandi_per_titolo: list[str] = field(default_factory=list)
 
 
 def con_etichette(testo: str, numero: int) -> str:

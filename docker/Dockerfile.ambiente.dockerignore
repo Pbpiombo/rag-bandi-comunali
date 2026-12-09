@@ -1,0 +1,6 @@
+# Esclusioni per docker/Dockerfile.ambiente (il nome <Dockerfile>.dockerignore
+# lo riconosce BuildKit per un Dockerfile fuori dalla radice). Il contesto è
+# la radice del repository, ma da lì entra solo il file delle versioni
+# fissate: niente codice, niente dati, niente .env.
+*
+!docker/requisiti-linux-py314.txt

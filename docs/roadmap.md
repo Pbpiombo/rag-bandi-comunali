@@ -1,8 +1,10 @@
 # Roadmap
 
+Per orientarsi (stato di oggi, dove sta ogni cosa, glossario): `docs/mappa-del-progetto.md`.
+
 I documenti scritti prima del 18/11/2026 citano sezioni di questa roadmap che oggi stanno in docs/coda.md con il loro numero originale (Difetti del 14/11, Dopo la demo, Prossimi passi, In coda, priorità del consulente pilota, indicazioni del revisore tecnico) e in docs/fatto.md.
 
-Stato al 3 dicembre 2026. Da aggiornare alla fine di ogni passo.
+Stato al 7 dicembre 2026. Da aggiornare alla fine di ogni passo.
 
 Qui stanno solo stato, principi, ordine dei passi e decisioni prese. Il
 lavoro chiuso è in `docs/fatto.md`; le voci in attesa, con il loro numero
@@ -33,11 +35,20 @@ originale, in `docs/coda.md`.
   passano (3 sbagliate date con sicurezza); la versione 1 di `ISTRUZIONI`
   non passa sulle 20 (n 1) né alla regressione sui lotti 1-3 (P18, P13) e
   non entra in `src/`. Le 24 domande restano chiuse fino al punto 5
-  dell'ordine. **La fermata 5 si fa ora**, su un'app di prova, con una
-  chiusura solo meccanica (`docs/piano-19e.md`, correzione a, punto 7,
-  voce del 03/12/2026; piano in `docs/piano-fermata-5.md`); tetto 4 giri,
-  fatto il 5.0 (documenti e piano); il 5.1 (codice spento su `main`,
-  03/12/2026) è alla fermata F1, in attesa del commit.
+  dell'ordine. **La fermata 5 è chiusa il 07/12/2026, con un limite
+  dichiarato** (decisione di chi mantiene il progetto;
+  `docs/piano-fermata-5.md`, sezione 0.4, "Seguito della misura 2 e
+  chiusura"): misure 1, 3 (mediana del recupero 3,76 s) e 4 (nessun
+  riavvio su 20 domande) passate; misura 2 passata per quanto misurata,
+  **non completa**: ordini identici dal PC su tutte le 147 domande del
+  controllo e nell'ambiente di Streamlit su 98 delle 147, zero
+  differenze; le ultime 49 del file da 98 non sono state misurate lì, per
+  un limite della sezione di diagnosi. Gli avvisi restano accesi
+  sull'app di prova del ramo `prova-fermata-5`; la demo non cambia. Testo
+  di prima in `docs/fatto.md`, "Spostato dalla roadmap il 7 dicembre
+  2026". **Passo in corso: la tappa 7**, selezione dei bandi
+  (`docs/piano-tappa-7.md`, proposta da approvare), in una sessione
+  nuova.
   Obiettivo: un'app che il consulente pilota possa
   provare tra gennaio e febbraio 2027, con buone fonti e buona qualità di
   risposta. La chiamata della prima settimana di dicembre serve a
@@ -95,8 +106,11 @@ la tappa 6a, la prova di memoria e le fermate 1-3, e la fermata 4 resta
 aperta come limite noto. Poi, in quest'ordine:
 
 1. **fermata 5 su un'app di prova** separata dalla demo, chiusura solo
-   meccanica, tetto 4 giri (`docs/piano-fermata-5.md`);
-2. **tappa 7** del 19e, selezione dei bandi;
+   meccanica, tetto 4 giri (`docs/piano-fermata-5.md`); **chiusa il
+   07/12/2026 con un limite dichiarato** (misura 2 non misurata
+   nell'ambiente di Streamlit sulle ultime 49 del file da 98);
+2. **tappa 7** del 19e, selezione dei bandi; **passo in corso dal
+   07/12/2026** (`docs/piano-tappa-7.md`, proposta da approvare);
 3. **passo 20 minimo**: salvataggio di tutte le domande e due tasti
    (`coda.md`, "Tasto di segnalazione sulla risposta", voce del
    03/12/2026);
@@ -334,6 +348,16 @@ Ordine previsto: PDF, valutazione, fascicolo.
   `coda.md`, 'Riscontro del consulente pilota e fonti', più le due del
   19/11 già scritte (vale la pena o cosa c'è per me; lavoro per pratica).
 
+### Decisioni aperte
+
+- **Quando la demo passa al motore con gli avvisi** (06/12/2026). Oggi
+  gli avvisi li ha solo l'app di prova del ramo `prova-fermata-5`, che
+  legge `chunk_motore`; la demo legge `chunk` con `RecuperoPostgres`.
+  Decide chi mantiene il progetto dopo la chiusura della fermata 5
+  (CLAUDE.md, "Mai": nella demo solo con il suo via esplicito).
+  (07/12/2026) La fermata 5 è chiusa, con un limite dichiarato: la
+  decisione resta aperta.
+
 ## Decisioni prese
 
 - **Si acquisiscono tutti i bandi**, anche quelli per i privati, con i tipi di
@@ -342,8 +366,11 @@ Ordine previsto: PDF, valutazione, fascicolo.
   sito.
 - **I bandi scaduti non si cancellano**: servono a riconoscere le proroghe, i
   bandi ricorrenti e a evitare di riestrarli.
-- **Nessuna lettura automatica dei social**, e nessun aggiramento di
-  `robots.txt` o di blocchi anti-bot.
+- **Nessuna lettura automatica dei social**; i blocchi tecnici non si
+  aggirano mai; i documenti pubblici dei bandi si scaricano anche dove il
+  `robots.txt` li esclude, con misura (decisione del 05/12/2026, qui
+  sotto). Testo di prima in `docs/fatto.md`, "Spostato dalla roadmap il 5
+  dicembre 2026".
 - **Apify rimandato**: le fonti attuali sono HTML leggibile. Si rivaluta solo
   se una fonte necessaria non lo è.
 - **Smistamento con un secondo modello rimandato**: il risparmio è piccolo
@@ -421,3 +448,22 @@ Ordine previsto: PDF, valutazione, fascicolo.
      compreso il giro 5.0.
   Regola di chiusura della fermata 5: `docs/piano-19e.md`, correzione a,
   punto 7, voce del 03/12/2026.
+- **Lettura dei siti** (05/12/2026, da chi mantiene il progetto; conferma
+  e precisa la decisione del 19/11/2026, che non aveva una firma):
+  - i documenti pubblici dei bandi (avvisi, allegati, proroghe) si
+    scaricano anche dove il robots.txt li esclude, quando la pagina del
+    bando è consentita. Con misura: ogni file una volta sola, pause tra
+    le richieste, intestazione che dichiara il progetto, ogni caso
+    annotato nel registro. Mai un uso che pesi sul sito. Motivo: sono
+    informazioni pubbliche, e senza l'app perde la sua utilità;
+  - i blocchi tecnici non si aggirano mai: captcha, accessi con
+    credenziali o iscrizione, limiti di frequenza, pagine che respingono
+    i programmi. Se un sito blocca, ci si ferma e lo si riporta a chi
+    mantiene il progetto;
+  - dove c'è un blocco si valutano canali alternativi leciti: newsletter
+    a cui chi mantiene il progetto si iscrive, dati aperti, richiesta
+    all'ente, scarico a mano dalla pagina ufficiale;
+  - nessuna lettura automatica dei social;
+  - l'eccezione del 19/11/2026 per i 7 file del Credito Sportivo è
+    autorizzata da chi mantiene il progetto; i file restano.
+  Stessa regola in CLAUDE.md, "Lettura dei siti".
