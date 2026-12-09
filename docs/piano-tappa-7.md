@@ -29,6 +29,46 @@ ancora aperta (giro 5.3 il 06/12); è chiusa dal 07/12/2026.
    cui solo alcuni hanno avvisi non si filtra (D7), e nei frammenti
    possono entrare quelli di altri bandi.
 
+### Decisioni del 07/12 e del 09/12/2026 (giro 2)
+
+10. **Caso misto.** Se una chiamata `dettaglio_bando` trova per nome un
+    bando e non dà candidati, `candidati_della_domanda` restituisce `()`
+    anche se un'altra chiamata dà dei candidati: la domanda nomina già un
+    bando preciso. Il 07/12 la regola valeva per il bando per nome senza
+    gemelli; il 09/12 è allargata a ogni bando per nome senza candidati,
+    quindi anche a quello con gemelli oltre il massimo. Il bando per nome
+    con gemelli entro il massimo resta un candidato. Test:
+    `test_caso_misto_un_bando_per_nome_senza_candidati_toglie_il_riquadro`.
+11. **Correzione A su D5.** Verifica del 09/12/2026, senza modello: con la
+    `prepara` vera, un router che trova per nome PMI_50 (gemello PMI_EU)
+    e la scelta di PMI_EU dal riquadro, D5 scattava, la scelta era
+    ignorata, la richiesta al modello era identica alla prima e il
+    riquadro si sarebbe riaperto. Nessun test del giro 1 fissava questo
+    comportamento. Correzione: la chiamata dal riquadro porta anche i
+    bandi proposti, `{"domanda", "bandi_scelti": (B,), "proposti": (A,
+    B)}`, e `selezione_ignorata(esiti, scelti, proposti=())` non conta un
+    bando per nome che sta tra i proposti. Con `proposti` vuoto la regola
+    è quella di prima; con un terzo bando fuori dai proposti D5 scatta
+    ancora. In `prepara` cambia solo la lettura di `proposti` e il
+    passaggio a `selezione_ignorata`. La correzione B (D5 che non conta i
+    gemelli di un bando scelto) è scartata: varrebbe per ogni domanda, e
+    nella fetta B chi nomina un bando ne riceverebbe un altro, contro D5.
+12. **Il riuso della decisione del router** nella chiamata dal riquadro
+    (oggi il router si richiama e può decidere diversamente) non entra
+    nella tappa: `docs/coda.md`, "Tappa 7, giro 2 (09/12/2026)", voce 1;
+    `docs/modifiche-in-attesa.md`, riga 87.
+13. **Pagina.** `mostra_esito` estratta da `main` (righe spostate senza
+    cambiarle); il clic su un bando invoca con `proposti` uguale ai
+    candidati della proposta; il riquadro non si riapre su una proposta
+    già "scelto" o "nessuno", anche se l'esito riporta dei candidati; se
+    dopo la scelta l'esito ha `selezione_ignorata`, al posto di "Risposta
+    sul bando" la riga "La domanda nomina per nome un altro bando: la
+    risposta è su quel bando, non su quello scelto.".
+14. **"Chiedi" e la selezione.** Nella fetta A "Chiedi" svuota tutta
+    `selezione_bandi`. **Nel giro 3 (fetta B) dovrà svuotare solo la
+    proposta**, perché i selezionati restano tra una domanda e l'altra
+    (sezione 2).
+
 Fonti lette: `docs/piano-19e.md` (tappa 7 con le note del 28/11 e del
 30/11; tappa 6b; sezione 5, punto 2; "Decisioni del 25/11/2026", punto 4);
 `docs/piano-fermata-2.md` (sezioni 1, 2, 13, 13.3, 13.4, 13.8);
@@ -119,6 +159,8 @@ sezione 3):
 - mai con un bando solo senza gemelli, mai con più di tre bandi (l'elenco
   breve), mai con i candidati del ripiego o del testo dei beneficiari
   (decisione D1).
+- (09/12/2026) mai se una chiamata trova per nome un bando che non dà
+  candidati, anche se un'altra ne dà (caso misto, decisione 10).
 
 **File.**
 - `src/config.py`: `SELEZIONE_BANDI = False`, con il commento.
@@ -409,6 +451,33 @@ controllate dal codice, non lette a mano una per una).
   sulle 147 domande del controllo Cultura o Sport sono stati trovati per
   nome in 25 e i Pmi in 15.
 
+**Esito della M3 (09/12/2026): passa, il riquadro resta sopra la
+risposta.** Script `..\dati-grezzi\prova\19e\tappa-7\conta_riquadri.py`,
+uscita in `conta_riquadri.json` e `conta_riquadri_uscita.txt` accanto.
+Stesse 334 decisioni della M1, configurazione del ramo con motore e
+riordinatore finti, interruttore acceso solo nel processo, nessun bando
+scelto. L'atteso è calcolato da un codice indipendente da
+`candidati_della_domanda` (tipo di ogni chiamata, poi la regola; i
+gemelli da `gemelli_per_titolo`, la definizione della fermata 2), con la
+regola allargata del caso misto (decisione 10). Soglia, decisa nella
+consegna del 07/12/2026 e calcolata sulle sole decisioni vere: al massimo
+45 su 182 (una su quattro).
+- **Decisioni vere dei lotti 1-3: riquadro in 4 su 182**, tutte da
+  "titolo 2-3", nessuna da "nome con gemelli". Le 4 sono **una sola
+  domanda** (P10 del lotto 1) ripetuta in 4 sessioni, con gli stessi
+  candidati (i due bandi della neve, funzionamento e investimenti 2026).
+  Senza riquadro: 170 senza `dettaglio_bando`, 7 con un bando per nome
+  senza gemelli, 1 senza bando per nome né per titolo.
+- **Decisioni costruite: riquadro in 32 su 152** (31 dei 116 titoli, 1
+  delle 36 parole comuni; 31 da "nome con gemelli", 1 da "titolo 2-3").
+  Servono solo a controllare la regola, non entrano nella frequenza.
+- **Eccezioni: 0 su 334**; errori 0.
+- **Limite**: nessuna delle 334 decisioni ha più di una chiamata
+  `dettaglio_bando`, quindi il caso misto e gli insiemi diversi non
+  compaiono nei dati: sono provati solo dai test. "Oltre tre per titolo"
+  non si distingue dal ripiego dai soli campi del risultato e sta nello
+  stesso motivo.
+
 ## 7. Che cosa dipende dalla tappa 6b
 
 La 6b (ricerca per parole raggruppata per bando, punto 5 dell'ordine) dà
@@ -527,3 +596,55 @@ personale). Non serve ora.
   verificare scrivendo il test.
 - Quanto pesa davvero un esito in sessione sull'app online: stimato, non
   misurato; la riga di diagnosi della fermata 5 lo può dire.
+
+(09/12/2026) Risposte del giro 2. M3: riquadro in 4 delle 182 decisioni
+vere (sezione 6). AppTest non simula due clic veloci: esegue la pagina in
+modo sincrono e non può far arrivare due clic dentro la stessa
+esecuzione. Il test T14b prova la protezione (la proposta si chiude come
+"scelto" prima della chiamata, e un secondo clic la trova chiusa), non il
+doppio clic.
+
+## 12. Stato dei giri (09/12/2026)
+
+Tetto: 4 giri (decisione 5). Usati: 2.
+
+**Giro 1 (07/12/2026), chiuso.** `src/`: campo `bandi_per_titolo`,
+`src/selezione_bandi.py`, ramo di `prepara`; 44 test, 28 mutazioni su 28
+rosse; M1 passa.
+
+**Giro 2 (09/12/2026), fetta A, chiuso.** Tutto spento su `main`
+(`SELEZIONE_BANDI = False`).
+- Caso misto in `candidati_della_domanda` (decisione 10).
+- Correzione A su D5 (decisione 11): `selezione_ignorata` con
+  `proposti`, `leggi_entrata` che li legge.
+- `app/app.py`, solo a interruttore acceso: `pagina_con_selezione` (ultimo
+  esito in sessione, ridisegnato senza richiamare la catena; cambio di
+  ente: esito scartato, come oggi la risposta sparisce), `mostra_riquadro`
+  (titolo con le parole proprie in grassetto, campi diversi, fonte,
+  pagina, un tasto per bando con chiave `scegli_bando_<id>`, "Nessuno di
+  questi"), `segna_scelto` e i due richiami dei tasti, `riga_della_scelta`,
+  `chiama_la_catena`, `svuota_la_scelta`; `mostra_esito` estratta da
+  `main`. A interruttore spento nessuna riga del percorso di oggi è
+  cambiata: il diff di `app/app.py` non toglie righe.
+- Test: 1 per il caso misto e 3 per la correzione A in
+  `tests/test_selezione_bandi.py`; T11, T12 (due test), T13, T14 e T14b
+  in `tests/test_pagina_selezione.py`. Mutazioni:
+  `..\dati-grezzi\prova\19e\tappa-7\mutazioni_giro_2.py`, 16 su 16 rosse
+  (3 del caso misto, 4 della correzione A, 9 della pagina). La lista di
+  riferimento di T11 è ricavata dal codice di `app/app.py` del commit
+  `43ed554`, prima delle modifiche del giro.
+- M2 per la fetta A: T11-T14 passano con l'intera suite. M3: passa
+  (sezione 6). M1 rifatta con il codice finale: 334 richieste identiche
+  nelle tre esecuzioni e nelle due configurazioni, e identiche a quelle
+  del giro 1 (le uscite del giro 1 sono in
+  `..\dati-grezzi\prova\19e\tappa-7\m1-giro-1\`).
+- Verifica della decisione 11:
+  `..\dati-grezzi\prova\19e\tappa-7\verifica_d5_gemello.py`.
+
+**Giro 3: fetta B** (sezione 1): `id_bando` in `VoceBando`, caselle sui
+bandi citati, riquadro dei selezionati con "Togli" e "Togli tutti",
+svuotamento al cambio di ente con la riga (D4), regola D5 nella pagina,
+T15-T18. Da fare insieme: "Chiedi" che svuota solo la proposta
+(decisione 14); la scelta della fetta A tra i selezionati (D2); il punto
+della decisione 9 (più bandi scelti di cui solo alcuni con avvisi).
+**Giro 4**: margine.

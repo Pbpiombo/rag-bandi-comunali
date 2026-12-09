@@ -483,17 +483,23 @@ def con_popolazione(esiti: list, codice_ente: str) -> list:
     return [*esiti, (BLOCCO_POPOLAZIONE, risultato)]
 
 
-def leggi_entrata(entrata) -> tuple[str, tuple[str, ...]]:
-    """La domanda e i bandi scelti dall'entrata della catena.
+def leggi_entrata(entrata) -> tuple[str, tuple[str, ...], tuple[str, ...]]:
+    """La domanda, i bandi scelti e i bandi proposti dall'entrata della catena.
 
     L'entrata è la domanda, come sempre, oppure un dizionario
-    {"domanda": …, "bandi_scelti": (…)} (tappa 7, docs/piano-tappa-7.md):
-    la selezione vive nella sessione dell'app e arriva a ogni chiamata,
-    perché la catena è condivisa tra gli utenti e resta senza memoria.
+    {"domanda": …, "bandi_scelti": (…), "proposti": (…)} (tappa 7,
+    docs/piano-tappa-7.md): la selezione vive nella sessione dell'app e
+    arriva a ogni chiamata, perché la catena è condivisa tra gli utenti e
+    resta senza memoria. "proposti" sono i bandi del riquadro da cui viene
+    la scelta (correzione A del 09/12/2026, regola D5); facoltativo.
     """
     if isinstance(entrata, dict):
-        return entrata["domanda"], tuple(entrata.get("bandi_scelti") or ())
-    return entrata, ()
+        return (
+            entrata["domanda"],
+            tuple(entrata.get("bandi_scelti") or ()),
+            tuple(entrata.get("proposti") or ()),
+        )
+    return entrata, (), ()
 
 
 def blocchi_dei_bandi_scelti(scelti, codice_ente: str) -> list:
@@ -586,10 +592,11 @@ def costruisci_catena(
     )
 
     def prepara(entrata) -> dict:
-        # entrata: la domanda, o {"domanda", "bandi_scelti"} (leggi_entrata).
+        # entrata: la domanda, o {"domanda", "bandi_scelti", "proposti"}
+        # (leggi_entrata).
         # Senza bandi scelti, o a SELEZIONE_BANDI spento, il percorso è
         # quello di prima, riga per riga (confine C4, docs/piano-tappa-7.md)
-        domanda, scelti = leggi_entrata(entrata)
+        domanda, scelti, proposti = leggi_entrata(entrata)
         selezione = SELEZIONE_BANDI
         if not selezione:
             scelti = ()
@@ -599,7 +606,7 @@ def costruisci_catena(
         # D5: un bando trovato per nome fuori dalla selezione vale per questa
         # domanda, con il percorso di prima; D6: altrimenti i dati sono
         # quelli dei bandi scelti, per id
-        ignorata = bool(scelti) and selezione_ignorata(esiti, scelti)
+        ignorata = bool(scelti) and selezione_ignorata(esiti, scelti, proposti)
         applicati = () if ignorata else scelti
         if applicati:
             esiti = con_i_bandi_scelti(

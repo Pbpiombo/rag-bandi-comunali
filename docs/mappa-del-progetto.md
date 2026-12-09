@@ -1,4 +1,4 @@
-# Mappa del progetto (05/12/2026, aggiornata il 07/12/2026)
+# Mappa del progetto (05/12/2026, aggiornata il 07/12 e il 09/12/2026)
 
 Scritta da Claude Code il 05/12/2026 su richiesta di chi mantiene il
 progetto, in sola lettura: nessuna chiamata al modello, nessuna rete,
@@ -49,8 +49,10 @@ già note).
   per un limite della sezione di diagnosi) (`docs/piano-fermata-5.md`,
   sezione 0.4, "Seguito della misura 2 e chiusura").
 - Il lavoro in corso è la **tappa 7**, selezione dei bandi
-  (`docs/piano-tappa-7.md`, proposta da approvare), in una sessione
-  nuova.
+  (`docs/piano-tappa-7.md`, piano approvato il 05/12 e il 07/12/2026).
+  (09/12/2026) Giri 1 e 2 su 4 fatti: la fetta A (scelta tra candidati)
+  è nel codice, spenta su `main` (`SELEZIONE_BANDI = False`); il giro 3
+  è la fetta B (sezione 12 del piano).
 - L'ordine di lavoro è quello del **03/12/2026** (`docs/roadmap.md:96-116`).
 - Obiettivo: un'app che il consulente pilota possa provare tra gennaio e
   febbraio 2027 (`docs/roadmap.md:46-50`).
@@ -85,6 +87,17 @@ già note).
 | 13 | Risposta del modello; si tiene solo il testo | `con_testo_della_risposta`, `src/chains/rag.py:616-631` |
 | 14 | **Verificatore**, nell'app: ogni dato citato si cerca nella fonte dichiarata; giudizio rosso, arancione o verde | `mostra_verifica` `app/app.py:249-308`; `verifica` `src/verification/controllo.py:561`, `giudizio` `:913` |
 | 15 | Pagina: risposta (citazioni ripetute accorciate solo a video), bandi citati, bandi da approfondire, fonti a destra | `app/app.py:469-630`; `src/citazioni.py` |
+
+(09/12/2026) A `SELEZIONE_BANDI` acceso (spento su `main`; tappa 7,
+fetta A) dopo la casella della domanda si passa a
+`pagina_con_selezione` (`app/app.py:875-928`): l'ultimo esito sta nella
+sessione e si ridisegna senza richiamare la catena; se `prepara` dà dei
+candidati (`candidati_della_domanda`, `src/selezione_bandi.py:77-111`),
+sopra la risposta compare il riquadro della scelta; il clic su un bando
+richiama la catena con `{"domanda", "bandi_scelti", "proposti"}`
+(`leggi_entrata`, `src/chains/rag.py:486-502`). Spento, i passi qui sopra
+sono gli stessi; la pagina è disegnata da `mostra_esito`
+(`app/app.py:1027`), con le righe di prima.
 
 I **contesti per frammento** restano nel motore: servono solo alla
 ricerca per parole e al riordino, non entrano nel messaggio al modello
@@ -199,7 +212,7 @@ Stati: **in vigore**, **storico**, **superato** (da che cosa),
 | `fatto.md` | lavoro chiuso fino alla fermata 3 (30/11), chiusura della fermata 5 (07/12) e testi spostati dalla roadmap | storico; senza fermata 4 e senza i giri 5.0-5.3 uno per uno |
 | `piano-19e.md` | piano del passo 19e: tappe, decisioni del 25/11, correzione a (fermate), diario fino al 03/12 | in vigore, a strati (`:573-574`, `:677-678`) |
 | `piano-fermata-5.md` | fermata 5: decisioni del 03/12, incidente del Chroma, esiti dei giri 5.2 e 5.3, chiusura del 07/12 | chiusa il 07/12 con un limite dichiarato: misure 1, 3 e 4 passate, 2 passata per quanto misurata (ultime 49 del file da 98 non misurate su Streamlit) |
-| `piano-tappa-7.md` | tappa 7, selezione dei bandi (05/12) | proposta |
+| `piano-tappa-7.md` | tappa 7, selezione dei bandi (05/12), decisioni del 05/12, 07/12 e 09/12, stato dei giri | approvato (05/12 e 07/12); giri 1 e 2 su 4 fatti, fetta A spenta su `main` |
 | `piano-risposta-a-schema.md` | risposta sì o no a schema, rimedio di n 1 (03/12) | proposta; sezione 8 superata dal 03/12 (`docs/piano-19e.md:2909-2913`) |
 | `piano-insieme-prova.md` | metodo dei lotti, regola delle misure, etichette, fatti, taratura e controllo | in vigore per metodo e regole |
 | `prova-memoria.md` | prova di memoria su Streamlit (25/11) | storico; la decisione del 25/11 è in vigore (`:785-808`) |
@@ -460,7 +473,7 @@ Elenco completo della coda, con le righe: `docs/modifiche-in-attesa.md`.
 | Punto | Passo | Che cosa c'è | Rimando |
 |---|---|---|---|
 | 1 | Fermata 5 su app di prova | **chiusa il 07/12 con un limite dichiarato**: misure 1, 3 e 4 passate, 2 passata per quanto misurata (ultime 49 del file da 98 non misurate su Streamlit) | `docs/piano-fermata-5.md` |
-| 2 | Tappa 7, selezione dei bandi | **passo in corso dal 07/12**; piano **proposto** (05/12): interruttore `SELEZIONE_BANDI`, tetto 3 giri, decisioni D1-D12 da prendere | `docs/piano-tappa-7.md:1-60`, `:431-446` |
+| 2 | Tappa 7, selezione dei bandi | **passo in corso dal 07/12**; piano **approvato** (05/12 e 07/12): interruttore `SELEZIONE_BANDI`, tetto 4 giri, D1-D12 approvate; (09/12) giri 1 e 2 fatti, fetta A spenta su `main`, M1 e M3 passate; giro 3: fetta B | `docs/piano-tappa-7.md`, "Decisioni" e sezione 12 |
 | 3 | Passo 20 minimo (salvare le domande, due tasti) | **idea** con requisiti, niente piano | `docs/roadmap.md:307-312`; `docs/coda.md:2484-2493` |
 | 4 | Una sola lettura dell'insieme, poi consegna | **idea** con una regola di massima | `docs/piano-19e.md:2905-2913` |
 | 5 | Risposta sì o no a schema | **proposta** | `docs/piano-risposta-a-schema.md` |

@@ -613,6 +613,53 @@ def test_selezione_ignorata_funzione_pura():
     assert sb.selezione_ignorata([("bandi_per_tema", Risultato("t"))], {"a"}) is False
 
 
+# --- Correzione A del 09/12/2026: la scelta di un gemello dal riquadro ---
+
+
+def test_scelto_il_gemello_dal_riquadro_la_selezione_vale(db_catena, monkeypatch):
+    # il router trova PMI_50 per nome; nel riquadro l'utente sceglie PMI_EU
+    router = decisione(dettaglio(TITOLO_PMI_50))
+    catena, _, ricevuti = catena_registrata(monkeypatch, router, acceso=True)
+    esito = chiedi(
+        catena,
+        {
+            "domanda": DOMANDA_C4,
+            "bandi_scelti": (PMI_EU,),
+            "proposti": (PMI_50, PMI_EU),
+        },
+    )
+    assert esito["selezione_ignorata"] is False
+    assert esito["bandi_scelti"] == (PMI_EU,)
+    assert esito["candidati"] == ()
+    assert TITOLO_PMI_EU in ricevuti[0]
+    assert TITOLO_PMI_50 not in ricevuti[0]
+
+
+def test_un_terzo_bando_fuori_dai_proposti_fa_ancora_ignorare(db_catena, monkeypatch):
+    router = decisione(dettaglio("Bando parcheggi 2026"))
+    catena, _, ricevuti = catena_registrata(monkeypatch, router, acceso=True)
+    esito = chiedi(
+        catena,
+        {
+            "domanda": DOMANDA_C4,
+            "bandi_scelti": (PMI_EU,),
+            "proposti": (PMI_50, PMI_EU),
+        },
+    )
+    assert esito["selezione_ignorata"] is True
+    assert esito["bandi_scelti"] == ()
+    assert "Bando parcheggi 2026" in ricevuti[0]
+    assert TITOLO_PMI_EU not in ricevuti[0]
+
+
+def test_selezione_ignorata_con_i_proposti_funzione_pura():
+    # un bando per nome tra i proposti non conta; fuori dai proposti sì
+    assert sb.selezione_ignorata([r_nome("a")], {"b"}, ("a", "b")) is False
+    assert sb.selezione_ignorata([r_nome("c")], {"b"}, ("a", "b")) is True
+    # senza proposti, la regola di prima
+    assert sb.selezione_ignorata([r_nome("a")], {"b"}) is True
+
+
 # --- T9: filtro_dei_scelti (D7) ---
 
 

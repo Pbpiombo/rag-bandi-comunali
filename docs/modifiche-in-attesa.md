@@ -48,6 +48,9 @@ erano scritte.
 (05/12/2026) Piano della tappa 7, PROPOSTA da approvare:
 `docs/piano-tappa-7.md`. Copre le righe 8 e 11; la 9 resta fuori (passo
 25), la 10 e la 12 restano in attesa (decisione D9 e sezione 0 del piano).
+(09/12/2026) Piano approvato il 05/12 e il 07/12/2026. Giri 1 e 2 su 4
+fatti: la fetta A (scelta tra candidati, parte della riga 8) è nel
+codice, spenta su `main`; il giro 3 è la fetta B (piano, sezione 12).
 
 ## Punto 3. Passo 20 minimo
 
@@ -97,7 +100,7 @@ erano scritte.
 | # | Che cosa | Difetto misurato | Dove | Tipo |
 |---|---|---|---|---|
 | 36 | Falsi rossi del verificatore ("n. 42 del 2004" e "42/2004", "punto 5.7", dato ripetuto dopo un'altra citazione, importo senza citazione) | d2; n 6, n 8 | `coda.md`, "Fermata 4", voci 7 e 11 | C |
-| 37 | Altri falsi allarmi del verificatore ("21/27", "16,00", citazione precedente della stessa voce, codici spezzati, "punto 7") | regressione del 16/11: P01, P21; D2 | `coda.md`, "Difetti 14/11", voci 1, 5, 17, 18; "In coda", voce 24; "Verificatore per categoria" | C |
+| 37 | Altri falsi allarmi del verificatore ("21/27", "16,00", citazione precedente della stessa voce, codici spezzati, "punto 7"); (09/12/2026) pezzi del titolo di un bando contati come dati ("2023", "0118") | regressione del 16/11: P01, P21; D2; (09/12/2026) osservazione del 07/12, nessuna misura | `coda.md`, "Difetti 14/11", voci 1, 5, 17, 18; "In coda", voce 24; "Verificatore per categoria"; `coda.md`, "Osservazioni sulla qualità, 07/12/2026", voce 3 | C |
 | 38 | Forme non riconosciute dal verificatore (atti, punti, articoli, orari, codici) | inventario: per esempio 594 atti con la data prima del numero | `coda.md`, "Inventario delle scritture" | C |
 | 39 | Segnale S2: frase che copia un frammento diverso da quello citato | n 3 (d1) | `coda.md`, "Fermata 4", voce 6 | C |
 | 40 | `dalla_domanda` allargato a importi e date con "del", "dal" | "30 mila" rosso (lettura del 25/11, difetto 3) | `coda.md`, "Risposte vere sulla demo"; "Ricerca per nome", voce 16 | C |
@@ -118,7 +121,7 @@ erano scritte.
 | 56 | Chi chiede (passo 18) e comune nominato nella domanda | P08 del lotto 2 | `coda.md`, "Difetti 14/11", voce 9 | C |
 | 57 | Risposta in funzioni in sequenza (passo 9); soglie di popolazione nel codice (passo 8) | G3/G5: 8 rifiuti; F01 | roadmap, passi 8 e 9; `coda.md`, "Architettura della risposta" | C, I |
 | 58 | Nomi in prompt e app ("estratti dei documenti", "DATI DELL'ARCHIVIO"); frase di "BANDO CERCATO PER NOME" | A05, L05, P08; pulmino | `coda.md`, "Difetti 14/11", voce 11; "Ricerca per nome", voce 19 | I, U |
-| 59 | Date in formato italiano e urgenza delle scadenze vicine; data dell'archivio quando il frammento ha una data superata | difetti minori 4 e 5 del 25/11; Cultura e Sport 30/09 contro 05/12 | `coda.md`, "Risposte vere sulla demo"; "Sospensioni"; "Passo 19d" | C, I |
+| 59 | Date in formato italiano e urgenza delle scadenze vicine; data dell'archivio quando il frammento ha una data superata; (09/12/2026) forma delle risposte: date scritte come 2026-12-18 e citazioni con "fonte:" ripetuto, da ripulire (per le citazioni vedi anche la riga 60) | difetti minori 4 e 5 del 25/11; Cultura e Sport 30/09 contro 05/12; (09/12/2026) osservazione del 07/12, nessuna misura | `coda.md`, "Risposte vere sulla demo"; "Sospensioni"; "Passo 19d"; `coda.md`, "Osservazioni sulla qualità, 07/12/2026", voce 2 | C, I |
 | 60 | Interfaccia: solo frammenti citati, "Fonti citate" scritte dal codice, barra laterale senza "VUOTA", prossima finestra dei bandi a più finestre | prova del 14/11; colonna Fonti vuota; caso "dopo la laurea" | `coda.md`, "Difetti 14/11", voce 2; "Citazioni ripetute"; "Prima della demo"; "Bandi a più finestre" | U |
 | 61 | Comando per bando "non c'entra con la mia domanda"; limite di 3 domande e tetto giornaliero (passo 21) | nessuno misurato | roadmap, passi 20 e 21 | U, C |
 | 62 | Scheda per bando (passo 22) e disegno dell'app in tre passi | nessuno misurato | roadmap, passo 22; `coda.md`, "Disegno dell'app" | U, C |
@@ -141,6 +144,8 @@ erano scritte.
 | 82 | P05 e P24: a quale lotto appartengono, da verificare da chi mantiene il progetto | nessuno misurato | `coda.md`, "Fermata 5, giro 5.3 (06/12/2026)", voce 5 | M |
 | 83 | Lettura dei social: regola di oggi (nessuna lettura automatica), da rivalutare da capo se cambia l'esigenza, non per analogia con i PDF | nessuno misurato | `coda.md`, "Fermata 5, giro 5.3 (06/12/2026)", voce 6 | D |
 | 84 | Sezione delle impronte degli ordini (`PROVA_ORDINI`): conservare il risultato tra le riesecuzioni della pagina, se mai servirà di nuovo. Limite pratico: circa 49 domande per volta (07/12) | misura 2 sulle 98 su Streamlit non completata due volte il 06/12: risultato perso alla riconnessione; quattro tentativi falliti in tutto, ultime 49 non misurate (07/12) | `coda.md`, "Fermata 5, giro 5.3 (06/12/2026)", voce 7; `piano-fermata-5.md` §0.4, §6 punto 15 | U, C |
+| 86 | Quali bandi generici sono pertinenti per chi chiede: deciderlo nel codice, non nel modello | stesso bando (credito d'imposta per incubatori) giudicato "non per chi chiede" in una risposta e "generico da verificare" in un'altra; osservazione del 07/12, nessuna misura | `coda.md`, "Osservazioni sulla qualità, 07/12/2026", voce 1 | C |
+| 87 | Tappa 7: nella chiamata dal riquadro della scelta riusare la decisione del router della prima chiamata invece di richiamarlo | nessuno misurato; oggi il router si richiama e può decidere diversamente dalla prima volta | `coda.md`, "Tappa 7, giro 2 (09/12/2026)", voce 1; `piano-tappa-7.md`, decisione 12 | C |
 
 **Conti.** 67 righe: punto 1, 7; punto 2, 5; punto 3, 3; punto 4, 1;
 punto 5, 20; parcheggio, 31 (dal 03/12/2026, con la riga 47 al punto 5;
@@ -154,6 +159,10 @@ righe 78-83: 83 righe; parcheggio, 44 (righe 78-83). (06/12/2026) Con
 l'esito della misura 2 sulle 98, riga 84: 84 righe; parcheggio, 45. (07/12/2026) Con
 la chiusura della fermata 5, riga 85: 85 righe; punto 4, 2 (riga 85). La riga 81 riguarda
 i documenti, non risposte o app: tipo "documenti".
+(09/12/2026) Con le osservazioni sulla qualità del 07/12 e il giro 2 della
+tappa 7, righe 86-87: 87 righe; parcheggio, 47 (righe 86-87). Due
+osservazioni del 07/12 sono casi aggiunti a righe esistenti, la 37 e la
+59, non righe nuove.
 
 ## Voci doppie o in contraddizione nella coda (non risolte)
 

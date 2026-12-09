@@ -6021,6 +6021,42 @@ in corso; non è fatta. Indice: `docs/modifiche-in-attesa.md`, riga 85.
    misurate (`docs/piano-fermata-5.md`, sezione 6, punti 3 e 14). Voci
    vicine: "Docker per l'app" nel Parcheggio qui sotto.
 
+## Osservazioni sulla qualità, 07/12/2026
+
+Osservazioni di chi mantiene il progetto sulle risposte, portate nella
+consegna del giro 2 della tappa 7 (09/12/2026). Solo annotate: nessun
+lavoro aperto, nessuna misura. Regola c: non entrano nel passo in corso
+(tappa 7). Indice: `docs/modifiche-in-attesa.md`, riga 86 (voce 1) e
+casi aggiunti alle righe 59 (voce 2) e 37 (voce 3).
+
+1. (07/12/2026) **Quali bandi generici sono pertinenti lo dovrebbe
+   decidere il codice, non il modello.** Lo stesso bando (credito
+   d'imposta per incubatori) è stato giudicato "non per chi chiede" in
+   una risposta e "generico da verificare" in un'altra.
+2. (07/12/2026) **Forma delle risposte**: date scritte come 2026-12-18 e
+   citazioni con "fonte:" ripetuto, da ripulire. Voci vicine: "Risposte
+   vere sulla demo" (date in formato tecnico) e "Citazioni ripetute".
+3. (07/12/2026) **Il verificatore conta come dati anche pezzi del titolo
+   di un bando**, per esempio "2023" e "0118".
+
+## Tappa 7, giro 2 (09/12/2026)
+
+Voce nata dal giro 2 della tappa 7 (`docs/piano-tappa-7.md`, decisioni
+11 e 12, sezione 12). Regola c: non entra nel passo in corso; non è
+fatta. Indice: `docs/modifiche-in-attesa.md`, riga 87.
+
+1. (09/12/2026) **Riusare la decisione del router nella chiamata dal
+   riquadro della scelta.** Oggi, quando l'utente sceglie un bando nel
+   riquadro, la catena richiama il router con la stessa domanda: una
+   chiamata in più, e il router vero può decidere diversamente dalla
+   prima volta (per esempio trovare per nome un altro bando, e allora D5
+   fa ignorare la scelta). L'app potrebbe passare la decisione della
+   prima chiamata insieme ai proposti: il bando lo indica già il
+   programma (D6), e il router servirebbe solo per le altre
+   interrogazioni. Cambia `prepara` più a fondo ed è un percorso nuovo da
+   provare. Con il riquadro in 4 delle 182 decisioni vere (M3) non entra
+   nella tappa (decisione di chi mantiene il progetto del 09/12/2026).
+
 ## Parcheggio
 
 Idee che non interrompono il lavoro in corso (nuova, 21/11/2026). Regola:

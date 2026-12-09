@@ -4,6 +4,7 @@ import logging
 import os
 import re
 import sys
+from dataclasses import replace
 from datetime import UTC, date, datetime
 from pathlib import Path
 
@@ -28,6 +29,7 @@ from src.config import (
     MOTORE_SU_POSTGRES,
     ORDINE_C_LR,
     PROVA_ORDINI,
+    SELEZIONE_BANDI,
 )
 from src.database.enti import elenco_enti
 from src.database.interrogazioni_bandi import (
@@ -40,6 +42,7 @@ from src.database.repertorio import stato_archivio
 from src.database.schema import connetti
 from src.normalizzazione import MESI, data, uniforma_trattini
 from src.pgstore import RecuperoPostgres
+from src.selezione_bandi import Proposta, Selezione, differenze
 from src.verification.controllo import contesto_di, dati_presenti, giudizio, verifica
 
 LOG = logging.getLogger("app")
@@ -718,6 +721,213 @@ def riga_versione() -> str:
     return f"Modello: {MODEL_NAME} · istruzioni {impronta_istruzioni()}"
 
 
+# --- Tappa 7, fetta A: la scelta tra candidati (docs/piano-tappa-7.md) ---
+# Solo a SELEZIONE_BANDI acceso. Lo stato sta nella sessione del browser,
+# mai nella catena, che è condivisa tra gli utenti (sezione 2 del piano)
+
+DOMANDA_RIQUADRO = "La domanda può riferirsi a più bandi. Vuoi la risposta su uno solo?"
+TASTO_BANDO = "Risposta solo su questo bando"
+NESSUNO_DI_QUESTI = "Nessuno di questi"
+RIGA_BANDO_SCELTO = "Risposta sul bando: {titolo}"
+RIGA_SELEZIONE_IGNORATA = (
+    "La domanda nomina per nome un altro bando: la risposta è su quel bando, "
+    "non su quello scelto."
+)
+# Le chiavi dello stato di sessione
+CHIAVE_ESITO = "ultimo_esito"
+CHIAVE_SELEZIONE = "selezione_bandi"
+CHIAVE_DA_CHIEDERE = "bando_da_chiedere"
+
+
+def segna_scelto(stato, id_bando: str) -> bool:
+    """Chiude la proposta aperta come "scelto"; vero solo la prima volta.
+
+    Si chiama al clic, prima della chiamata alla catena: un secondo clic
+    trova la proposta già chiusa e non fa partire una seconda chiamata
+    (sezione 8 del piano, doppio clic). stato: lo stato di sessione, o un
+    dizionario nei test.
+    """
+    selezione = stato.get(CHIAVE_SELEZIONE)
+    if (
+        selezione is None
+        or selezione.proposta is None
+        or selezione.proposta.esito != "aperta"
+        or id_bando not in selezione.proposta.candidati
+    ):
+        return False
+    stato[CHIAVE_SELEZIONE] = replace(
+        selezione, proposta=replace(selezione.proposta, esito="scelto")
+    )
+    return True
+
+
+def al_clic_su_un_bando(id_bando: str) -> None:
+    """Il clic su un bando del riquadro: la chiamata parte nel giro dopo."""
+    if segna_scelto(st.session_state, id_bando):
+        st.session_state[CHIAVE_DA_CHIEDERE] = id_bando
+
+
+def al_clic_su_nessuno() -> None:
+    """ "Nessuno di questi": la proposta si chiude, nessuna chiamata."""
+    selezione = st.session_state.get(CHIAVE_SELEZIONE)
+    if selezione is not None and selezione.proposta is not None:
+        if selezione.proposta.esito == "aperta":
+            st.session_state[CHIAVE_SELEZIONE] = replace(
+                selezione, proposta=replace(selezione.proposta, esito="nessuno")
+            )
+
+
+def titolo_con_parole_proprie(titolo: str, parole: tuple[str, ...]) -> str:
+    """Il titolo come testo letterale, con in grassetto le parole che lo distinguono."""
+    testo = testo_letterale(titolo)
+    for parola in parole:
+        testo = re.sub(
+            rf"(?<![^\W_]){re.escape(parola)}(?![^\W_])", f"**{parola}**", testo
+        )
+    return testo
+
+
+def mostra_riquadro(candidati: tuple[str, ...]) -> None:
+    """Il riquadro della scelta: per ogni bando titolo, differenze, fonte, pagina, tasto.
+
+    Titoli, campi e fonti li scrive il codice da SQLite (differenze); nessuna
+    frase del modello, nessuna indicazione su quale convenga (D10).
+    """
+    conn = connetti()
+    try:
+        voci = differenze(conn, candidati)
+    finally:
+        conn.close()
+    with st.container(border=True):
+        st.markdown(f"**{DOMANDA_RIQUADRO}**")
+        for voce in voci:
+            st.markdown(titolo_con_parole_proprie(voce.titolo, voce.parole_proprie))
+            for nome, valore in voce.campi:
+                st.markdown(f"- {nome}: {testo_letterale(valore)}")
+            st.caption(f"fonte: {voce.fonte}")
+            st.markdown(f"[Pagina del bando](<{voce.url}>)")
+            st.button(
+                TASTO_BANDO,
+                key=f"scegli_bando_{voce.id_bando}",
+                on_click=al_clic_su_un_bando,
+                args=(voce.id_bando,),
+            )
+        st.button(
+            NESSUNO_DI_QUESTI, key="nessuno_dei_bandi", on_click=al_clic_su_nessuno
+        )
+
+
+def riga_della_scelta(esito: dict) -> str | None:
+    """La riga in testa alla risposta data dopo una scelta; None senza scelta."""
+    if esito.get("selezione_ignorata"):
+        return RIGA_SELEZIONE_IGNORATA
+    scelti = esito.get("bandi_scelti") or ()
+    if not scelti:
+        return None
+    conn = connetti()
+    try:
+        titoli = [
+            riga["titolo"]
+            for riga in (
+                conn.execute("SELECT titolo FROM bandi WHERE id = ?", (i,)).fetchone()
+                for i in scelti
+            )
+            if riga is not None
+        ]
+    finally:
+        conn.close()
+    return RIGA_BANDO_SCELTO.format(titolo="; ".join(titoli) or ", ".join(scelti))
+
+
+def chiama_la_catena(codice_ente: str, entrata) -> dict | None:
+    """La chiamata alla catena con la riga breve per gli errori del servizio."""
+    try:
+        catena = carica_catena(codice_ente)
+        with st.spinner("Ricerca e generazione in corso..."):
+            esito = catena.invoke(entrata)
+    except ERRORI_SERVIZIO as errore:
+        # Nel log il tipo e il momento, non il testo dell'errore ne' la domanda
+        LOG.error(
+            "Servizio non disponibile: %s alle %s",
+            type(errore).__name__,
+            datetime.now(UTC).isoformat(timespec="seconds"),
+        )
+        st.error(MESSAGGIO_SERVIZIO)
+        return None
+    if DIAGNOSI_ONLINE:
+        stato = stato_del_processo()
+        stato["domande"] += 1
+        st.caption(riga_diagnosi(stato, esito.get("tempo_recupero")))
+    return esito
+
+
+def svuota_la_scelta(stato) -> None:
+    """Toglie dalla sessione l'ultimo esito e la selezione della fetta A.
+
+    Nella fetta A "Chiedi" svuota tutta la selezione; nel giro 3 (fetta B)
+    dovrà svuotare solo la proposta, perché i selezionati restano tra una
+    domanda e l'altra.
+    """
+    for chiave in (CHIAVE_ESITO, CHIAVE_SELEZIONE, CHIAVE_DA_CHIEDERE):
+        stato.pop(chiave, None)
+
+
+def pagina_con_selezione(domanda: str, codice_ente: str) -> None:
+    """Il percorso a SELEZIONE_BANDI acceso, dopo la casella della domanda.
+
+    L'ultimo esito sta nella sessione e si ridisegna a ogni riesecuzione
+    senza richiamare la catena (sezione 8 del piano); la catena si chiama
+    solo con "Chiedi" o con la scelta di un bando nel riquadro. Il riquadro
+    compare solo con una proposta aperta: mai dopo una scelta o "Nessuno di
+    questi", anche se l'esito riporta dei candidati. Al cambio di ente
+    l'esito si scarta, come oggi la risposta sparisce.
+    """
+    stato = st.session_state
+    if st.button("Chiedi", type="primary"):
+        if not domanda.strip():
+            st.warning("Scrivi una domanda.")
+            return
+        svuota_la_scelta(stato)
+        esito = chiama_la_catena(codice_ente, domanda.strip())
+        if esito is None:
+            return
+        stato[CHIAVE_ESITO] = (codice_ente, esito)
+        if esito.get("candidati"):
+            stato[CHIAVE_SELEZIONE] = Selezione(
+                ente=codice_ente,
+                proposta=Proposta(domanda.strip(), tuple(esito["candidati"])),
+            )
+
+    salvato = stato.get(CHIAVE_ESITO)
+    if salvato is None or salvato[0] != codice_ente:
+        svuota_la_scelta(stato)
+        return
+
+    selezione = stato.get(CHIAVE_SELEZIONE)
+    da_chiedere = stato.pop(CHIAVE_DA_CHIEDERE, None)
+    proposta = selezione.proposta if selezione is not None else None
+    if da_chiedere is not None and proposta is not None:
+        nuovo = chiama_la_catena(
+            codice_ente,
+            {
+                "domanda": proposta.domanda,
+                "bandi_scelti": (da_chiedere,),
+                "proposti": proposta.candidati,
+            },
+        )
+        if nuovo is not None:
+            salvato = (codice_ente, nuovo)
+            stato[CHIAVE_ESITO] = salvato
+
+    esito = salvato[1]
+    if proposta is not None and proposta.esito == "aperta":
+        mostra_riquadro(proposta.candidati)
+    riga = riga_della_scelta(esito)
+    if riga:
+        st.info(riga)
+    mostra_esito(esito)
+
+
 def main() -> None:
     registra_avvio()
     st.title("Assistente per la programmazione territoriale")
@@ -779,6 +989,12 @@ def main() -> None:
         placeholder="Scrivi una domanda sui documenti o sui dati del Comune...",
     )
 
+    # Tappa 7, fetta A: solo a SELEZIONE_BANDI acceso; spento, il percorso
+    # qui sotto è quello di prima
+    if SELEZIONE_BANDI:
+        pagina_con_selezione(domanda, codice_ente)
+        return
+
     if not st.button("Chiedi", type="primary"):
         return
 
@@ -805,6 +1021,11 @@ def main() -> None:
         stato["domande"] += 1
         st.caption(riga_diagnosi(stato, esito.get("tempo_recupero")))
 
+    mostra_esito(esito)
+
+
+def mostra_esito(esito: dict) -> None:
+    """La riga del router, l'avviso, la risposta con la verifica e le fonti."""
     decisione = esito["decisione"]
     nomi = [i.get("nome") for i in decisione.get("interrogazioni", [])]
 

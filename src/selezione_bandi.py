@@ -111,18 +111,25 @@ def candidati_della_domanda(
 # --- i bandi scelti nei dati (D5, D6) ---
 
 
-def selezione_ignorata(esiti: list, scelti: Iterable[str]) -> bool:
+def selezione_ignorata(
+    esiti: list, scelti: Iterable[str], proposti: Iterable[str] = ()
+) -> bool:
     """Regola D5: una chiamata dettaglio_bando trova per nome un bando non scelto.
 
     Allora la selezione non vale per questa domanda: vale il bando
     nominato, con il percorso di oggi. Conta solo bando_per_nome (regola
     stretta); i bandi_per_titolo non bastano a ignorare la selezione.
+
+    proposti: i bandi del riquadro da cui viene la scelta (correzione A del
+    09/12/2026). Un bando per nome tra i proposti non conta: è la stessa
+    domanda che ha fatto proporre il gemello, e l'utente ha scelto tra
+    quelli. Vuoto, la regola è quella di prima.
     """
-    scelti = frozenset(scelti)
+    ammessi = frozenset(scelti) | frozenset(proposti)
     return any(
         nome == "dettaglio_bando"
         and risultato.bando_per_nome is not None
-        and risultato.bando_per_nome not in scelti
+        and risultato.bando_per_nome not in ammessi
         for nome, risultato in esiti
     )
 
