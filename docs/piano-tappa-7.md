@@ -69,6 +69,65 @@ ancora aperta (giro 5.3 il 06/12); è chiusa dal 07/12/2026.
     proposta**, perché i selezionati restano tra una domanda e l'altra
     (sezione 2).
 
+### Decisioni del 09/12/2026 (giro 3)
+
+15. **Tasti accanto ai bandi citati (punto a).** `mostra_esito` e
+    `mostra_bandi_citati` prendono un parametro facoltativo,
+    `tasto_del_bando`; il percorso spento le chiama senza argomenti, come
+    prima, e T11 resta verde senza modifiche. Scartato un secondo elenco
+    dei bandi citati disegnato dopo `mostra_esito`: titoli ripetuti e
+    lontani dai bandi citati.
+16. **Scelta dal riquadro con la selezione piena (punto b).** La chiamata
+    parte come nella fetta A, con il solo bando scelto e i proposti; il
+    bando non entra tra i selezionati e il riquadro dei selezionati
+    mostra la riga D3. Scartati: il bando scelto al posto del più vecchio
+    (cambia in silenzio la selezione dell'utente) e il riquadro nascosto a
+    selezione piena. **Riquadro della fetta A con dei selezionati**:
+    compare solo quando la selezione è ignorata per D5 e il bando nominato
+    ha gemelli (con la selezione applicata `prepara` non dà candidati); la
+    chiamata dal riquadro porta il solo bando scelto e i proposti, senza i
+    selezionati, come vuole D5; poi il bando scelto entra tra i selezionati
+    se c'è posto (D2).
+17. **"Casella" diventa "tasto".** Accanto a ogni bando citato un tasto
+    "Seleziona" o, se è già selezionato, "Selezionato · Togli". Motivo:
+    una casella ha uno stato suo in Streamlit, che andrebbe riallineato
+    alla selezione a ogni "Togli" o "Togli tutti"; con un tasto l'unica
+    fonte è la `Selezione` in sessione. A tetto raggiunto "Seleziona" è
+    spento (con la riga D3 come suggerimento sul tasto) e la riga D3 sta
+    nel riquadro dei selezionati, dove si toglie un bando; così vale anche
+    per la decisione 16, quando il bando scelto non è tra i citati. Dove il
+    piano dice "casella" (sezione 1, fetta B; sezione 5, T15) si legga
+    "tasto".
+18. **Più bandi scelti e solo alcuni con avvisi (decisione 9, punto c).**
+    Resoconto dal codice (`src/chains/rag.py`, ramo di `prepara` con
+    `applicati`): i DATI hanno un `dettaglio_bando` per id per ciascun
+    bando scelto, completi; `filtro_dei_scelti` dà l'insieme vuoto, quindi
+    i frammenti vengono dalla ricerca generale su tutto l'archivio, con la
+    domanda com'è (per D8 anche se il router aveva detto di non cercare);
+    il bando con avvisi può non avere nessun frammento, e ne entrano di
+    altri bandi. Lo stesso senza motore (la demo), anche con un bando
+    solo. La pagina lo diceva solo con "N frammenti documentali". Da
+    questo giro, senza toccare `prepara`: se l'esito ha `bandi_scelti` non
+    vuoto e `filtro_bando` vuoto (`None`), sotto la riga in testa alla
+    risposta la pagina scrive "I documenti non sono stati ristretti ai
+    bandi scelti: i frammenti vengono da tutto l'archivio e possono
+    riguardare altri bandi. I dati dei bandi sono quelli dei bandi
+    scelti." Vale per la fetta B, per la scelta singola della fetta A e
+    dove non c'è il motore. In coda (`docs/coda.md`, "Tappa 7, giro 3",
+    voci 4 e 5): dire quale bando non ha avvisi; il filtro sui soli bandi
+    con avvisi più la ricerca generale per gli altri.
+19. **Scelte di realizzazione del giro, dichiarate.** "Chiedi" senza
+    selezionati passa alla catena la domanda come stringa, come prima
+    (confine C4: la richiesta resta identica); con dei selezionati
+    `{"domanda", "bandi_scelti"}`, senza proposti. La riga in testa alla
+    risposta dipende da dove nasce la chiamata, segnata in sessione
+    (`provenienza_esito`): dal riquadro le righe della fetta A; da
+    "Chiedi" con dei selezionati "Risposta sui bandi selezionati: …" o la
+    riga D5 della fetta B. Il riquadro dei selezionati sta sotto la
+    casella della domanda, prima di "Chiedi", e non usa `st.info`. Al
+    cambio di ente la riga D4 compare una volta, nel giro in cui il
+    cambio si vede, e solo se c'erano bandi selezionati.
+
 Fonti lette: `docs/piano-19e.md` (tappa 7 con le note del 28/11 e del
 30/11; tappa 6b; sezione 5, punto 2; "Decisioni del 25/11/2026", punto 4);
 `docs/piano-fermata-2.md` (sezioni 1, 2, 13, 13.3, 13.4, 13.8);
@@ -197,7 +256,8 @@ decisioni salvate (M3).
 1. Chiede, per esempio, "Quali bandi può usare il nostro comune per la
    palestra?". La risposta elenca alcuni bandi; sotto, come oggi, "Bandi
    citati".
-2. Accanto a ogni bando citato c'è una casella "Seleziona".
+2. Accanto a ogni bando citato c'è una casella "Seleziona". (09/12/2026:
+   un tasto, non una casella; decisione 17.)
 3. Ne spunta due. In cima alla pagina, sotto la casella della domanda,
    compare il riquadro "Bandi selezionati (2 di 3)": i due titoli, un
    tasto "Togli" per ciascuno e un tasto "Togli tutti", e la riga "Le
@@ -539,6 +599,8 @@ esistente, e aggiungerli al riquadro è una riga di
 - **Da guardare al giro 3** (decisione 9 del 07/12/2026, nessuna modifica
   ora): con più bandi scelti di cui solo alcuni hanno avvisi non si
   filtra (D7), e nei frammenti possono entrare quelli di altri bandi.
+  (09/12/2026) Guardato: decisione 18; la pagina ora lo dice con una
+  riga, `prepara` non cambia.
 
 ## 9. Decisioni che servono da chi mantiene il progetto
 
@@ -606,7 +668,7 @@ doppio clic.
 
 ## 12. Stato dei giri (09/12/2026)
 
-Tetto: 4 giri (decisione 5). Usati: 2.
+Tetto: 4 giri (decisione 5). Usati: 3.
 
 **Giro 1 (07/12/2026), chiuso.** `src/`: campo `bandi_per_titolo`,
 `src/selezione_bandi.py`, ramo di `prepara`; 44 test, 28 mutazioni su 28
@@ -647,4 +709,32 @@ svuotamento al cambio di ente con la riga (D4), regola D5 nella pagina,
 T15-T18. Da fare insieme: "Chiedi" che svuota solo la proposta
 (decisione 14); la scelta della fetta A tra i selezionati (D2); il punto
 della decisione 9 (più bandi scelti di cui solo alcuni con avvisi).
-**Giro 4**: margine.
+**Giro 3 (09/12/2026), fetta B, chiuso.** Tutto spento su
+`main` (`SELEZIONE_BANDI = False`); `src/config.py` e `src/chains/rag.py`
+non cambiano.
+- `src/database/modelli.py`: `VoceBando.id_bando`, riempito da
+  `RigheBandi.numera`; non entra nel testo per il modello.
+- `src/selezione_bandi.py`: `aggiungi`, `togli`, `togli_tutti`, `piena`,
+  funzioni pure con il tetto `MASSIMO_BANDI_SELEZIONATI`.
+- `app/app.py`, solo a interruttore acceso: riquadro "Bandi selezionati"
+  (`mostra_selezionati`), tasti accanto ai bandi citati
+  (`tasti_della_selezione`, decisione 17), "Chiedi" con i selezionati,
+  `svuota_la_scelta` che toglie solo la proposta (decisione 14),
+  svuotamento al cambio di ente con la riga D4, riga D5 della fetta B, D2
+  con la selezione piena (decisione 16), riga dei documenti non ristretti
+  (decisione 18). `mostra_esito` e `mostra_bandi_citati` hanno il
+  parametro facoltativo `tasto_del_bando` (decisione 15); a interruttore
+  spento nessuna riga di `main` è cambiata.
+- Test: 20 nuovi. In `tests/test_selezione_bandi.py` 6 per le funzioni
+  pure (T15g) e T18; in `tests/test_pagina_selezione.py` T15a-T15f (8
+  test), T16, T17 e 3 per la decisione 18. Mutazioni:
+  `..\dati-grezzi\prova\19e\tappa-7\mutazioni_giro_3.py`, 30 su 30
+  rosse (uscita in `mutazioni_giro_3_uscita.txt` accanto).
+- M2 per la fetta B: T11-T18 passano con l'intera suite. M1 rifatta con
+  il codice finale: 334 richieste identiche nelle tre esecuzioni e nelle
+  due configurazioni, e identiche a quelle del giro 1
+  (`..\dati-grezzi\prova\19e\tappa-7\m1_giro_3_contro_giro_1.txt`; le
+  uscite del giro 2 conservate in `m1-giro-2\` accanto).
+
+**Giro 4**: margine. Resta l'accensione sull'app di prova, con la
+decisione di chi mantiene il progetto.

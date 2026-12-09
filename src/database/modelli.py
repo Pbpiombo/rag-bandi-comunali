@@ -19,13 +19,16 @@ class VoceBando:
     """Una riga di bando di un risultato, con la fonte di quel bando.
 
     titolo e url vengono dal database: li usa l'app per l'elenco dei bandi
-    citati, mai il modello.
+    citati, mai il modello. id_bando: l'id della riga in bandi, per la
+    selezione dei bandi citati (tappa 7, fetta B, docs/piano-tappa-7.md);
+    come titolo e url non entra nel testo per il modello.
     """
 
     testo: str
     fonte: str
     titolo: str = ""
     url: str = ""
+    id_bando: str = ""
 
 
 @dataclass

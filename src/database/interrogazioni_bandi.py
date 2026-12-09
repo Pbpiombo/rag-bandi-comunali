@@ -594,6 +594,7 @@ class RigheBandi:
                 fonte_bando(riga),
                 titolo=riga["titolo"] or "",
                 url=riga["url"] or "",
+                id_bando=riga["id"],
             )
         )
         return f"[#{len(self.voci)}] {testo}"

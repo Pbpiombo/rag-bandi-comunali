@@ -25,6 +25,7 @@ from src.config import (
     AVVISO_PROTOTIPO,
     DIAGNOSI_ONLINE,
     ENTE_PREDEFINITO,
+    MASSIMO_BANDI_SELEZIONATI,
     MODEL_NAME,
     MOTORE_SU_POSTGRES,
     ORDINE_C_LR,
@@ -42,7 +43,15 @@ from src.database.repertorio import stato_archivio
 from src.database.schema import connetti
 from src.normalizzazione import MESI, data, uniforma_trattini
 from src.pgstore import RecuperoPostgres
-from src.selezione_bandi import Proposta, Selezione, differenze
+from src.selezione_bandi import (
+    Proposta,
+    Selezione,
+    aggiungi,
+    differenze,
+    piena,
+    togli,
+    togli_tutti,
+)
 from src.verification.controllo import contesto_di, dati_presenti, giudizio, verifica
 
 LOG = logging.getLogger("app")
@@ -469,11 +478,14 @@ def testo_per_collegamento(testo: str) -> str:
     return testo.replace("[", r"\[").replace("]", r"\]")
 
 
-def mostra_bandi_citati(esito: dict) -> None:
+def mostra_bandi_citati(esito: dict, tasto_del_bando=None) -> None:
     """I bandi citati nella risposta con [Dn.k], scritti dall'app.
 
     Titolo e indirizzo vengono dal database, non dal modello. I
     collegamenti verso altri siti Streamlit li apre in una nuova scheda.
+    tasto_del_bando: solo a SELEZIONE_BANDI acceso (tappa 7, fetta B), la
+    funzione che disegna sotto ogni bando con un id il suo tasto della
+    selezione; senza, l'elenco è quello di prima.
     """
     citati = bandi_citati(esito["risposta"], esito.get("esiti_dati"))
     if not citati:
@@ -493,6 +505,8 @@ def mostra_bandi_citati(esito: dict) -> None:
         titolo = testo_per_collegamento(voce.titolo or voce.url)
         stato = f" · {stati[voce.url]}" if stati[voce.url] else ""
         st.markdown(f"- [{titolo}](<{voce.url}>){stato}")
+        if tasto_del_bando is not None and voce.id_bando:
+            tasto_del_bando(voce.id_bando)
 
 
 def dal_in_italiano(iso: str) -> str:
@@ -733,10 +747,37 @@ RIGA_SELEZIONE_IGNORATA = (
     "La domanda nomina per nome un altro bando: la risposta è su quel bando, "
     "non su quello scelto."
 )
+# Tappa 7, fetta B: la selezione da un elenco (righe del piano, sezione 1)
+TITOLO_SELEZIONATI = "Bandi selezionati ({n} di {massimo})"
+RIGA_PROSSIME_DOMANDE = "Le prossime domande valgono per questi bandi"
+TASTO_TOGLI = "Togli"
+TASTO_TOGLI_TUTTI = "Togli tutti"
+TASTO_SELEZIONA = "Seleziona"
+TASTO_SELEZIONATO = "Selezionato · Togli"
+RIGA_TETTO = "Al massimo tre bandi: togline uno per aggiungerne un altro"
+RIGA_CAMBIO_ENTE = "Hai cambiato ente: la selezione dei bandi è stata tolta"
+RIGA_BANDI_SELEZIONATI = "Risposta sui bandi selezionati: {titoli}"
+RIGA_ALTRO_BANDO = (
+    "Questa domanda nomina un altro bando: la risposta è su quello. "
+    "I selezionati restano"
+)
+# Con dei bandi scelti e nessun filtro dei frammenti (D7, o nessun motore):
+# decisione 18 del 09/12/2026
+RIGA_NON_RISTRETTI = (
+    "I documenti non sono stati ristretti ai bandi scelti: i frammenti "
+    "vengono da tutto l'archivio e possono riguardare altri bandi. I dati "
+    "dei bandi sono quelli dei bandi scelti."
+)
 # Le chiavi dello stato di sessione
 CHIAVE_ESITO = "ultimo_esito"
 CHIAVE_SELEZIONE = "selezione_bandi"
 CHIAVE_DA_CHIEDERE = "bando_da_chiedere"
+# Da dove viene l'ultimo esito: la riga in testa alla risposta dipende da
+# questo (fetta A, fetta B, nessuna selezione)
+CHIAVE_PROVENIENZA = "provenienza_esito"
+DA_DOMANDA = "domanda"
+DA_SELEZIONATI = "selezionati"
+DA_RIQUADRO = "riquadro"
 
 
 def segna_scelto(stato, id_bando: str) -> bool:
@@ -762,9 +803,39 @@ def segna_scelto(stato, id_bando: str) -> bool:
 
 
 def al_clic_su_un_bando(id_bando: str) -> None:
-    """Il clic su un bando del riquadro: la chiamata parte nel giro dopo."""
+    """Il clic su un bando del riquadro: la chiamata parte nel giro dopo.
+
+    D2: il bando scelto entra anche tra i selezionati, con origine "scelta
+    tra candidati"; con la selezione piena non entra (aggiungi la lascia
+    uguale) e la risposta resta sul bando scelto (decisione 16 del
+    09/12/2026).
+    """
     if segna_scelto(st.session_state, id_bando):
         st.session_state[CHIAVE_DA_CHIEDERE] = id_bando
+        selezione = st.session_state[CHIAVE_SELEZIONE]
+        st.session_state[CHIAVE_SELEZIONE] = aggiungi(
+            selezione, id_bando, "scelta tra candidati"
+        )
+
+
+def al_clic_su_seleziona(id_bando: str, codice_ente: str) -> None:
+    """ "Seleziona" accanto a un bando citato: entra tra i selezionati, se c'è posto."""
+    selezione = st.session_state.get(CHIAVE_SELEZIONE) or Selezione(codice_ente)
+    st.session_state[CHIAVE_SELEZIONE] = aggiungi(selezione, id_bando, "elenco")
+
+
+def al_clic_su_togli(id_bando: str) -> None:
+    """ "Togli" (nel riquadro o accanto a un bando citato): il bando esce dai selezionati."""
+    selezione = st.session_state.get(CHIAVE_SELEZIONE)
+    if selezione is not None:
+        st.session_state[CHIAVE_SELEZIONE] = togli(selezione, id_bando)
+
+
+def al_clic_su_togli_tutti() -> None:
+    """ "Togli tutti": la selezione resta senza bandi."""
+    selezione = st.session_state.get(CHIAVE_SELEZIONE)
+    if selezione is not None:
+        st.session_state[CHIAVE_SELEZIONE] = togli_tutti(selezione)
 
 
 def al_clic_su_nessuno() -> None:
@@ -817,6 +888,25 @@ def mostra_riquadro(candidati: tuple[str, ...]) -> None:
         )
 
 
+def titoli_da_sqlite(ids) -> dict[str, str]:
+    """id -> titolo dei bandi dati, letti da SQLite; gli id assenti mancano."""
+    conn = connetti()
+    try:
+        righe = (
+            conn.execute("SELECT id, titolo FROM bandi WHERE id = ?", (i,)).fetchone()
+            for i in ids
+        )
+        return {riga["id"]: riga["titolo"] for riga in righe if riga is not None}
+    finally:
+        conn.close()
+
+
+def _titoli_in_riga(scelti) -> str:
+    """I titoli dei bandi scelti uniti da "; "; gli id se nessuno è in archivio."""
+    titoli = titoli_da_sqlite(scelti)
+    return "; ".join(titoli[i] for i in scelti if i in titoli) or ", ".join(scelti)
+
+
 def riga_della_scelta(esito: dict) -> str | None:
     """La riga in testa alla risposta data dopo una scelta; None senza scelta."""
     if esito.get("selezione_ignorata"):
@@ -824,19 +914,99 @@ def riga_della_scelta(esito: dict) -> str | None:
     scelti = esito.get("bandi_scelti") or ()
     if not scelti:
         return None
-    conn = connetti()
-    try:
-        titoli = [
-            riga["titolo"]
-            for riga in (
-                conn.execute("SELECT titolo FROM bandi WHERE id = ?", (i,)).fetchone()
-                for i in scelti
+    return RIGA_BANDO_SCELTO.format(titolo=_titoli_in_riga(scelti))
+
+
+def riga_dei_selezionati(esito: dict) -> str | None:
+    """La riga in testa alla risposta data con dei bandi selezionati (fetta B).
+
+    Con la selezione ignorata per D5 la riga lo dice e ricorda che i
+    selezionati restano; None se l'esito non ha bandi scelti.
+    """
+    if esito.get("selezione_ignorata"):
+        return RIGA_ALTRO_BANDO
+    scelti = esito.get("bandi_scelti") or ()
+    if not scelti:
+        return None
+    return RIGA_BANDI_SELEZIONATI.format(titoli=_titoli_in_riga(scelti))
+
+
+def documenti_non_ristretti(esito: dict) -> bool:
+    """Vero se l'esito ha dei bandi scelti ma i frammenti non sono stati filtrati.
+
+    Succede con un bando scelto senza avvisi (D7) o senza il motore (la
+    demo): filtro_bando è None. Decisione 18 del 09/12/2026.
+    """
+    return bool(esito.get("bandi_scelti")) and not esito.get("filtro_bando")
+
+
+def mostra_selezionati(selezione: Selezione | None) -> None:
+    """Il riquadro "Bandi selezionati", sotto la casella della domanda (fetta B).
+
+    Titoli da SQLite, un tasto "Togli" per bando, "Togli tutti" e la riga
+    sulle prossime domande; con la selezione piena anche la riga D3.
+    Nessun st.info: le righe della risposta restano le sole.
+    """
+    if selezione is None or not selezione.bandi:
+        return
+    titoli = titoli_da_sqlite(selezione.bandi)
+    with st.container(border=True):
+        st.markdown(
+            "**"
+            + TITOLO_SELEZIONATI.format(
+                n=len(selezione.bandi), massimo=MASSIMO_BANDI_SELEZIONATI
             )
-            if riga is not None
-        ]
-    finally:
-        conn.close()
-    return RIGA_BANDO_SCELTO.format(titolo="; ".join(titoli) or ", ".join(scelti))
+            + "**"
+        )
+        for id_bando in selezione.bandi:
+            st.markdown(f"- {testo_letterale(titoli.get(id_bando, id_bando))}")
+            st.button(
+                TASTO_TOGLI,
+                key=f"togli_bando_{id_bando}",
+                on_click=al_clic_su_togli,
+                args=(id_bando,),
+            )
+        st.button(
+            TASTO_TOGLI_TUTTI,
+            key="togli_tutti_i_bandi",
+            on_click=al_clic_su_togli_tutti,
+        )
+        st.caption(RIGA_PROSSIME_DOMANDE)
+        if piena(selezione):
+            st.caption(RIGA_TETTO)
+
+
+def tasti_della_selezione(codice_ente: str):
+    """La funzione che disegna il tasto della selezione sotto un bando citato.
+
+    "Seleziona", spento a selezione piena (D3, con la riga nel riquadro dei
+    selezionati), o "Selezionato · Togli" per un bando già selezionato.
+    L'unica fonte è la Selezione nella sessione: nessuno stato di widget da
+    riallineare (decisione 17 del 09/12/2026, tasto al posto della casella).
+    """
+
+    def tasto(id_bando: str) -> None:
+        selezione = st.session_state.get(CHIAVE_SELEZIONE)
+        bandi = selezione.bandi if selezione is not None else ()
+        if id_bando in bandi:
+            st.button(
+                TASTO_SELEZIONATO,
+                key=f"togli_citato_{id_bando}",
+                on_click=al_clic_su_togli,
+                args=(id_bando,),
+            )
+            return
+        spento = selezione is not None and piena(selezione)
+        st.button(
+            TASTO_SELEZIONA,
+            key=f"seleziona_bando_{id_bando}",
+            on_click=al_clic_su_seleziona,
+            args=(id_bando, codice_ente),
+            disabled=spento,
+            help=RIGA_TETTO if spento else None,
+        )
+
+    return tasto
 
 
 def chiama_la_catena(codice_ente: str, entrata) -> dict | None:
@@ -862,14 +1032,30 @@ def chiama_la_catena(codice_ente: str, entrata) -> dict | None:
 
 
 def svuota_la_scelta(stato) -> None:
-    """Toglie dalla sessione l'ultimo esito e la selezione della fetta A.
+    """Toglie dalla sessione l'ultimo esito e la proposta della fetta A.
 
-    Nella fetta A "Chiedi" svuota tutta la selezione; nel giro 3 (fetta B)
-    dovrà svuotare solo la proposta, perché i selezionati restano tra una
-    domanda e l'altra.
+    I bandi selezionati restano tra una domanda e l'altra (decisione 14):
+    si tolgono solo con "Togli", "Togli tutti" o il cambio di ente. Una
+    selezione senza bandi si toglie del tutto, come prima.
     """
-    for chiave in (CHIAVE_ESITO, CHIAVE_SELEZIONE, CHIAVE_DA_CHIEDERE):
+    for chiave in (CHIAVE_ESITO, CHIAVE_DA_CHIEDERE, CHIAVE_PROVENIENZA):
         stato.pop(chiave, None)
+    selezione = stato.get(CHIAVE_SELEZIONE)
+    if selezione is None:
+        return
+    if selezione.bandi:
+        stato[CHIAVE_SELEZIONE] = replace(selezione, proposta=None)
+    else:
+        stato.pop(CHIAVE_SELEZIONE)
+
+
+def svuota_al_cambio_di_ente(stato, codice_ente: str) -> bool:
+    """D4: al cambio di ente nel menu la selezione si toglie; vero se aveva bandi."""
+    selezione = stato.get(CHIAVE_SELEZIONE)
+    if selezione is None or selezione.ente == codice_ente:
+        return False
+    stato.pop(CHIAVE_SELEZIONE)
+    return bool(selezione.bandi)
 
 
 def pagina_con_selezione(domanda: str, codice_ente: str) -> None:
@@ -880,21 +1066,38 @@ def pagina_con_selezione(domanda: str, codice_ente: str) -> None:
     solo con "Chiedi" o con la scelta di un bando nel riquadro. Il riquadro
     compare solo con una proposta aperta: mai dopo una scelta o "Nessuno di
     questi", anche se l'esito riporta dei candidati. Al cambio di ente
-    l'esito si scarta, come oggi la risposta sparisce.
+    l'esito si scarta, come oggi la risposta sparisce, e la selezione si
+    toglie con la riga D4.
+
+    Fetta B: il riquadro dei selezionati sta sotto la casella della
+    domanda; "Chiedi" con dei selezionati li passa alla catena come
+    bandi_scelti, senza selezionati passa la domanda come prima (confine
+    C4); accanto ai bandi citati il tasto della selezione.
     """
     stato = st.session_state
+    if svuota_al_cambio_di_ente(stato, codice_ente):
+        st.info(RIGA_CAMBIO_ENTE)
+    mostra_selezionati(stato.get(CHIAVE_SELEZIONE))
     if st.button("Chiedi", type="primary"):
         if not domanda.strip():
             st.warning("Scrivi una domanda.")
             return
         svuota_la_scelta(stato)
-        esito = chiama_la_catena(codice_ente, domanda.strip())
+        selezione = stato.get(CHIAVE_SELEZIONE)
+        selezionati = selezione.bandi if selezione is not None else ()
+        entrata = (
+            {"domanda": domanda.strip(), "bandi_scelti": selezionati}
+            if selezionati
+            else domanda.strip()
+        )
+        esito = chiama_la_catena(codice_ente, entrata)
         if esito is None:
             return
         stato[CHIAVE_ESITO] = (codice_ente, esito)
+        stato[CHIAVE_PROVENIENZA] = DA_SELEZIONATI if selezionati else DA_DOMANDA
         if esito.get("candidati"):
-            stato[CHIAVE_SELEZIONE] = Selezione(
-                ente=codice_ente,
+            stato[CHIAVE_SELEZIONE] = replace(
+                selezione or Selezione(ente=codice_ente),
                 proposta=Proposta(domanda.strip(), tuple(esito["candidati"])),
             )
 
@@ -918,14 +1121,20 @@ def pagina_con_selezione(domanda: str, codice_ente: str) -> None:
         if nuovo is not None:
             salvato = (codice_ente, nuovo)
             stato[CHIAVE_ESITO] = salvato
+            stato[CHIAVE_PROVENIENZA] = DA_RIQUADRO
 
     esito = salvato[1]
     if proposta is not None and proposta.esito == "aperta":
         mostra_riquadro(proposta.candidati)
-    riga = riga_della_scelta(esito)
+    if stato.get(CHIAVE_PROVENIENZA) == DA_SELEZIONATI:
+        riga = riga_dei_selezionati(esito)
+    else:
+        riga = riga_della_scelta(esito)
     if riga:
         st.info(riga)
-    mostra_esito(esito)
+    if documenti_non_ristretti(esito):
+        st.caption(RIGA_NON_RISTRETTI)
+    mostra_esito(esito, tasti_della_selezione(codice_ente))
 
 
 def main() -> None:
@@ -1024,8 +1233,12 @@ def main() -> None:
     mostra_esito(esito)
 
 
-def mostra_esito(esito: dict) -> None:
-    """La riga del router, l'avviso, la risposta con la verifica e le fonti."""
+def mostra_esito(esito: dict, tasto_del_bando=None) -> None:
+    """La riga del router, l'avviso, la risposta con la verifica e le fonti.
+
+    tasto_del_bando: solo a SELEZIONE_BANDI acceso, per mostra_bandi_citati;
+    il percorso spento chiama mostra_esito(esito), come prima.
+    """
     decisione = esito["decisione"]
     nomi = [i.get("nome") for i in decisione.get("interrogazioni", [])]
 
@@ -1048,7 +1261,7 @@ def mostra_esito(esito: dict) -> None:
     with sinistra:
         st.markdown("#### Risposta")
         mostra_risposta(esito)
-        mostra_bandi_citati(esito)
+        mostra_bandi_citati(esito, tasto_del_bando)
         mostra_da_approfondire(esito)
         st.divider()
         st.markdown("#### Verifica")

@@ -4,6 +4,8 @@ docs/piano-tappa-7.md. Nessuna dipendenza da Streamlit: lo stato
 (Selezione, Proposta) vive nella sessione dell'app e arriva alla catena
 come argomento di ogni chiamata, mai come memoria della catena.
 
+- aggiungi, togli, togli_tutti, piena: la selezione dei bandi (fetta B),
+  con il tetto MASSIMO_BANDI_SELEZIONATI (D3);
 - candidati_della_domanda: i bandi da proporre nel riquadro della scelta
   (fetta A), dagli esiti del router;
 - selezione_ignorata e con_i_bandi_scelti: le regole D5 e D6 sui dati;
@@ -15,7 +17,7 @@ come argomento di ogni chiamata, mai come memoria della catena.
 import re
 import sqlite3
 from collections.abc import Callable, Iterable
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from src.config import MASSIMO_BANDI_SELEZIONATI
 from src.database import interrogazioni_bandi as ib
@@ -53,6 +55,51 @@ class Selezione:
     bandi: tuple[str, ...] = ()
     origine: dict[str, str] = field(default_factory=dict)
     proposta: Proposta | None = None
+
+
+# --- aggiungere e togliere (fetta B, sezione 1) ---
+
+
+def piena(selezione: Selezione, massimo: int = MASSIMO_BANDI_SELEZIONATI) -> bool:
+    """Vero se la selezione ha già il massimo di bandi (D3)."""
+    return len(selezione.bandi) >= massimo
+
+
+def aggiungi(
+    selezione: Selezione,
+    id_bando: str,
+    origine: str,
+    massimo: int = MASSIMO_BANDI_SELEZIONATI,
+) -> Selezione:
+    """La selezione con il bando in fondo, e la sua origine (ORIGINI).
+
+    Un bando già selezionato non si aggiunge una seconda volta e tiene la
+    sua origine; con la selezione piena (D3) non si aggiunge niente: la
+    selezione torna uguale, e chi chiama lo vede con piena().
+    """
+    if origine not in ORIGINI:
+        raise ValueError(f"origine sconosciuta: {origine}")
+    if id_bando in selezione.bandi or piena(selezione, massimo):
+        return selezione
+    return replace(
+        selezione,
+        bandi=(*selezione.bandi, id_bando),
+        origine={**selezione.origine, id_bando: origine},
+    )
+
+
+def togli(selezione: Selezione, id_bando: str) -> Selezione:
+    """La selezione senza il bando e senza la sua origine; gli altri restano in ordine."""
+    return replace(
+        selezione,
+        bandi=tuple(i for i in selezione.bandi if i != id_bando),
+        origine={i: o for i, o in selezione.origine.items() if i != id_bando},
+    )
+
+
+def togli_tutti(selezione: Selezione) -> Selezione:
+    """La selezione senza bandi; ente e proposta restano."""
+    return replace(selezione, bandi=(), origine={})
 
 
 # --- i candidati della domanda (fetta A, sezione 1) ---

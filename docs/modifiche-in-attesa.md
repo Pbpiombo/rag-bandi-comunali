@@ -43,6 +43,9 @@ erano scritte.
 | 9 | Domanda vaga: tre voci (chi, cosa, quale bando), consiglio su come farla, non un rifiuto | 455 frammenti giusti su 1.101 senza il bando, 820 su 983 con il bando | `coda.md`, "Domanda vaga", voci 1, 2, 7, 8 | I, C |
 | 10 | "Questo bando no" quando il filtro è giusto ma l'utente cerca altro | V19 | `coda.md`, "Fermata 2, chiusura", voce 5 | U |
 | 11 | Filtro sui gemelli riacceso, con la scelta dell'utente | 39 contro 44 | `coda.md`, "Fermata 2, gemelli", voci 1-4 | C |
+| 88 | Tappa 7: "EU" non in grassetto nel titolo del Pmi EU-Blending (le parole proprie lo considerano simile a "euro") | visto nel giro 2, nessuna misura | `coda.md`, "Tappa 7, giro 3 (09/12/2026)", voce 1 | U |
+| 89 | Tappa 7: gestione degli errori del servizio scritta due volte in `app/app.py`, da unire a fine tappa | nessuno misurato | `coda.md`, "Tappa 7, giro 3 (09/12/2026)", voce 2 | C |
+| 90 | Tappa 7: rimandi vecchi in `mappa-del-progetto.md` (contraddizione 21 superata, numeri di riga della sezione 1.2), da sistemare alla chiusura della tappa | nessuno misurato | `coda.md`, "Tappa 7, giro 3 (09/12/2026)", voce 3 | documenti |
 | 12 | Apistici: l'app chiede quale azione | 4 mancati su 11 | `coda.md`, "Passo 19d", punto 7 | U |
 
 (05/12/2026) Piano della tappa 7, PROPOSTA da approvare:
@@ -146,6 +149,8 @@ codice, spenta su `main`; il giro 3 è la fetta B (piano, sezione 12).
 | 84 | Sezione delle impronte degli ordini (`PROVA_ORDINI`): conservare il risultato tra le riesecuzioni della pagina, se mai servirà di nuovo. Limite pratico: circa 49 domande per volta (07/12) | misura 2 sulle 98 su Streamlit non completata due volte il 06/12: risultato perso alla riconnessione; quattro tentativi falliti in tutto, ultime 49 non misurate (07/12) | `coda.md`, "Fermata 5, giro 5.3 (06/12/2026)", voce 7; `piano-fermata-5.md` §0.4, §6 punto 15 | U, C |
 | 86 | Quali bandi generici sono pertinenti per chi chiede: deciderlo nel codice, non nel modello | stesso bando (credito d'imposta per incubatori) giudicato "non per chi chiede" in una risposta e "generico da verificare" in un'altra; osservazione del 07/12, nessuna misura | `coda.md`, "Osservazioni sulla qualità, 07/12/2026", voce 1 | C |
 | 87 | Tappa 7: nella chiamata dal riquadro della scelta riusare la decisione del router della prima chiamata invece di richiamarlo | nessuno misurato; oggi il router si richiama e può decidere diversamente dalla prima volta | `coda.md`, "Tappa 7, giro 2 (09/12/2026)", voce 1; `piano-tappa-7.md`, decisione 12 | C |
+| 91 | Tappa 7: dire quale bando scelto non ha avvisi, nella riga sui documenti non ristretti | nessuno misurato; oggi la riga è generica | `coda.md`, "Tappa 7, giro 3 (09/12/2026)", voce 4 | U, C |
+| 92 | Tappa 7: filtro sui soli bandi scelti con avvisi più la ricerca generale per gli altri (percorso nuovo, da misurare) | nessuno misurato; con un bando senza avvisi si cerca in tutto l'archivio | `coda.md`, "Tappa 7, giro 3 (09/12/2026)", voce 5; `piano-tappa-7.md`, decisione 9 | C |
 
 **Conti.** 67 righe: punto 1, 7; punto 2, 5; punto 3, 3; punto 4, 1;
 punto 5, 20; parcheggio, 31 (dal 03/12/2026, con la riga 47 al punto 5;
@@ -163,6 +168,9 @@ i documenti, non risposte o app: tipo "documenti".
 tappa 7, righe 86-87: 87 righe; parcheggio, 47 (righe 86-87). Due
 osservazioni del 07/12 sono casi aggiunti a righe esistenti, la 37 e la
 59, non righe nuove.
+(09/12/2026) Con il giro 3 della tappa 7, righe 88-92: 92 righe; punto
+2, 8 (righe 88-90, da fare alla chiusura della tappa); parcheggio, 49
+(righe 91-92).
 
 ## Voci doppie o in contraddizione nella coda (non risolte)
 

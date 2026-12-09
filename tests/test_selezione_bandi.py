@@ -738,3 +738,87 @@ def test_differenze_a_sportello(db):
 
 def test_differenze_id_assente_si_salta(db):
     assert [d.id_bando for d in sb.differenze(db, ("zzz", PMI_50))] == [PMI_50]
+
+
+# --- Giro 3, fetta B: aggiungere e togliere dalla selezione (T15g) ---
+
+
+def test_aggiungi_in_ordine_con_l_origine():
+    s = sb.Selezione("ente")
+    s = sb.aggiungi(s, "a", "elenco")
+    s = sb.aggiungi(s, "b", "scelta tra candidati")
+    assert s.bandi == ("a", "b")
+    assert s.origine == {"a": "elenco", "b": "scelta tra candidati"}
+    assert s.ente == "ente"
+
+
+def test_aggiungi_un_bando_gia_selezionato_non_cambia_niente():
+    s = sb.aggiungi(sb.Selezione("ente"), "a", "scelta tra candidati")
+    assert sb.aggiungi(s, "a", "elenco") == s
+
+
+def test_aggiungi_con_la_selezione_piena_non_aggiunge():
+    s = sb.Selezione("ente")
+    for i in ("a", "b", "c"):
+        s = sb.aggiungi(s, i, "elenco", massimo=3)
+    assert sb.piena(s, 3)
+    assert sb.aggiungi(s, "d", "elenco", massimo=3) == s
+    assert not sb.piena(sb.togli(s, "b"), 3)
+
+
+def test_aggiungi_origine_sconosciuta():
+    with pytest.raises(ValueError):
+        sb.aggiungi(sb.Selezione("ente"), "a", "altro")
+
+
+def test_togli_il_bando_e_la_sua_origine():
+    s = sb.Selezione("ente", proposta=sb.Proposta("d", ("a", "x")))
+    for i in ("a", "b", "c"):
+        s = sb.aggiungi(s, i, "elenco")
+    tolta = sb.togli(s, "b")
+    assert tolta.bandi == ("a", "c")
+    assert tolta.origine == {"a": "elenco", "c": "elenco"}
+    assert tolta.proposta == s.proposta
+    # un bando non selezionato: niente cambia
+    assert sb.togli(s, "z") == s
+
+
+def test_togli_tutti_lascia_ente_e_proposta():
+    s = sb.aggiungi(
+        sb.Selezione("ente", proposta=sb.Proposta("d", ("a", "x"))), "a", "elenco"
+    )
+    vuota = sb.togli_tutti(s)
+    assert vuota.bandi == ()
+    assert vuota.origine == {}
+    assert vuota.ente == "ente"
+    assert vuota.proposta == s.proposta
+
+
+# --- T18: id_bando di VoceBando, mai nel testo per il modello ---
+
+
+def test_t18_numera_riempie_id_bando_e_i_dati_non_cambiano(db):
+    import dataclasses
+
+    esiti = [
+        ("dettaglio_bando", ib.dettaglio_bando(db, "Bando 2026 Pmi")),
+        ("dettaglio_bando", ib.dettaglio_bando(db, "parcheggi")),
+    ]
+    assert [v.id_bando for v in esiti[0][1].voci] == [PMI_50, PMI_EU]
+    assert [v.id_bando for v in esiti[1][1].voci] == ["parcheggi-2026"]
+    # gli stessi esiti con le voci senza id: i DATI per il modello sono
+    # identici, byte per byte
+    senza_id = [
+        (
+            nome,
+            dataclasses.replace(
+                r, voci=[dataclasses.replace(v, id_bando="") for v in r.voci]
+            ),
+        )
+        for nome, r in esiti
+    ]
+    assert formatta_dati(esiti) == formatta_dati(senza_id)
+    # e il testo del risultato non porta l'id fuori dall'indirizzo
+    for _, r in esiti:
+        for v in r.voci:
+            assert v.id_bando not in r.testo.replace(BASE + v.id_bando, "")

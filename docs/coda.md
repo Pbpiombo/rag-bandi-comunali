@@ -6057,6 +6057,42 @@ fatta. Indice: `docs/modifiche-in-attesa.md`, riga 87.
    provare. Con il riquadro in 4 delle 182 decisioni vere (M3) non entra
    nella tappa (decisione di chi mantiene il progetto del 09/12/2026).
 
+## Tappa 7, giro 3 (09/12/2026)
+
+Voci annotate all'inizio e durante il giro 3 della tappa 7
+(`docs/piano-tappa-7.md`, decisioni 15-19, sezione 12). Regola c: non
+entrano nel giro; non sono fatte. Indice: `docs/modifiche-in-attesa.md`,
+righe 88-92.
+
+1. (09/12/2026) **"EU" non in grassetto nel titolo del Pmi
+   EU-Blending.** Nel riquadro della scelta le parole proprie del titolo
+   (`_parole_proprie` in `src/selezione_bandi.py`, con `_simili` di
+   `quota_titoli`) considerano "EU" simile a "euro", che sta nel titolo
+   dell'altro Pmi: "EU" non va in grassetto, anche se è proprio ciò che
+   distingue i due bandi. Visto nel giro 2 (T12 controlla "costi" e
+   "Blending").
+2. (09/12/2026) **La gestione degli errori del servizio è scritta due
+   volte in `app/app.py`**: in `main` (percorso spento) e in
+   `chiama_la_catena` (percorso acceso). Da unire a fine tappa, quando il
+   percorso spento si potrà toccare (oggi T11 e la regola "a interruttore
+   spento nessuna riga cambia" lo impediscono).
+3. (09/12/2026) **Rimandi vecchi in `docs/mappa-del-progetto.md`**: la
+   contraddizione 21 (giri della tappa 7: 2 contro 3) è superata dal tetto
+   di 4 giri (decisione 5 del 07/12/2026); i numeri di riga della sezione
+   1.2 ("Da Chiedi alla risposta") non corrispondono più ad `app/app.py`
+   dopo i giri 2 e 3. Da sistemare alla chiusura della tappa.
+4. (09/12/2026) **Dire quale bando scelto non ha avvisi.** Con più bandi
+   scelti di cui uno senza avvisi il filtro non si applica (D7) e la
+   pagina lo dice con una riga generica (decisione 18 del giro 3). La
+   riga potrebbe nominare il bando senza avvisi; serve sapere nella
+   pagina quali bandi hanno avvisi (oggi lo sa solo il motore, in
+   `prepara`).
+5. (09/12/2026) **Filtro sui soli bandi scelti con avvisi più la ricerca
+   generale per gli altri.** Oggi, con un bando scelto senza avvisi, si
+   cerca in tutto l'archivio e il bando con avvisi può non avere nessun
+   frammento. Percorso nuovo, non misurato: cambia `prepara` e va
+   misurato prima di accenderlo.
+
 ## Parcheggio
 
 Idee che non interrompono il lavoro in corso (nuova, 21/11/2026). Regola:
