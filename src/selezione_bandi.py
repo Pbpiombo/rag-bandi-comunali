@@ -85,19 +85,24 @@ def candidati_della_domanda(
     bandi_per_titolo (due o tre bandi trovati con un passo del titolo),
     oppure il bando_per_nome con i suoi gemelli diretti (gemelli_di(id),
     gli stessi del filtro della fermata 2), se in tutto non superano il
-    massimo. Un bando per nome senza gemelli non dà candidati. Il riquadro
-    compare solo se tutte le chiamate che danno candidati danno lo stesso
-    insieme; altrimenti nessun candidato. Mai i candidati del ripiego o del
-    testo dei beneficiari (D1): quelli non riempiono né bandi_per_titolo
-    né bando_per_nome. L'ordine è quello della prima chiamata.
+    massimo. Un bando per nome senza gemelli, o con troppi gemelli, non dà
+    candidati. Caso misto (decisioni del 07/12 e del 09/12/2026): se una
+    chiamata trova un bando per nome e non dà candidati, nessun candidato,
+    anche se un'altra chiamata ne dà; la domanda nomina già un bando
+    preciso. Il riquadro compare solo se tutte le chiamate che danno
+    candidati danno lo stesso insieme; altrimenti nessun candidato. Mai i
+    candidati del ripiego o del testo dei beneficiari (D1): quelli non
+    riempiono né bandi_per_titolo né bando_per_nome. L'ordine è quello
+    della prima chiamata.
     """
-    insiemi = [
-        candidati
+    chiamate = [
+        (risultato, _candidati_della_chiamata(risultato, gemelli_di, massimo))
         for nome, risultato in esiti
         if nome == "dettaglio_bando"
-        for candidati in [_candidati_della_chiamata(risultato, gemelli_di, massimo)]
-        if candidati
     ]
+    if any(r.bando_per_nome is not None and not c for r, c in chiamate):
+        return ()
+    insiemi = [c for _, c in chiamate if c]
     if not insiemi or len({frozenset(c) for c in insiemi}) != 1:
         return ()
     return insiemi[0]

@@ -344,10 +344,39 @@ def test_nessun_candidato_dal_ripiego_o_dal_testo_dei_beneficiari(db):
 
 
 def test_candidati_solo_se_tutte_le_chiamate_danno_lo_stesso_insieme():
-    stesso = [r_titolo("a", "b"), r_nome("a"), r_nome("solo")]
+    stesso = [r_titolo("a", "b"), r_nome("a")]
     assert sb.candidati_della_domanda(stesso, gemelli_di) == ("a", "b")
     diversi = [r_titolo("x", "y"), r_nome("a")]
     assert sb.candidati_della_domanda(diversi, gemelli_di) == ()
+
+
+def test_caso_misto_un_bando_per_nome_senza_candidati_toglie_il_riquadro():
+    # decisioni del 07/12 e del 09/12/2026: la domanda nomina già un bando
+    for per_nome in ("solo", "molti"):
+        misto = [r_titolo("a", "b"), r_nome(per_nome)]
+        assert sb.candidati_della_domanda(misto, gemelli_di) == ()
+        assert (
+            sb.candidati_della_domanda([r_nome("a"), r_nome(per_nome)], gemelli_di)
+            == ()
+        )
+    assert (
+        sb.candidati_della_domanda([r_titolo("x", "y"), r_nome("molti")], gemelli_di)
+        == ()
+    )
+    # un bando per nome con gemelli entro il massimo resta un candidato
+    assert sb.candidati_della_domanda(
+        [r_titolo("a", "b"), r_nome("a")], gemelli_di
+    ) == (
+        "a",
+        "b",
+    )
+    # una chiamata senza bando per nome non toglie il riquadro
+    assert sb.candidati_della_domanda(
+        [r_titolo("a", "b"), r_nome(None)], gemelli_di
+    ) == (
+        "a",
+        "b",
+    )
 
 
 def test_candidati_solo_dalle_chiamate_dettaglio_bando():
