@@ -5761,6 +5761,9 @@ nuovo, passo 25 (28/11/2026)").
   `docs/piano-tappa-7.md`. Due fette (scelta tra candidati; selezione da
   un elenco) e uno stato dei selezionati progettato anche per il passo 20.
   La domanda vaga con le tre voci resta fuori (passo 25).
+- (10/12/2026) Piano della domanda a tre voci scritto
+  (`docs/piano-tre-voci.md`) e **rimandato** dopo la prova a secco: voce
+  1 di "Verso la demo (10/12/2026)".
 
 ## Idee di chi mantiene il progetto, da decidere (03/12/2026)
 
@@ -6081,6 +6084,9 @@ righe 88-92.
    di 4 giri (decisione 5 del 07/12/2026); i numeri di riga della sezione
    1.2 ("Da Chiedi alla risposta") non corrispondono più ad `app/app.py`
    dopo i giri 2 e 3. Da sistemare alla chiusura della tappa.
+   (10/12/2026) Fatta: in `docs/mappa-del-progetto.md` la contraddizione
+   21 è segnata come risolta e i numeri di riga della sezione 1.2 sono
+   rifatti sul commit `2e9ffdc` (indice, riga 90).
 4. (09/12/2026) **Dire quale bando scelto non ha avvisi.** Con più bandi
    scelti di cui uno senza avvisi il filtro non si applica (D7) e la
    pagina lo dice con una riga generica (decisione 18 del giro 3). La
@@ -6114,6 +6120,9 @@ Docker. Regola c: non entrano nel giro; non sono fatte. Indice:
    Costo e effetti su `src/config.py`, sui test (protezione contro un
    `.env` che li accende) e sulla M1: `docs/piano-docker.md`, sezione 3,
    strada B.
+   (10/12/2026) **Fatta nel giro F1**, anticipata per decisione di chi
+   mantiene il progetto, con un profilo unico (`RAG_PROFILO`) invece di
+   una variabile per interruttore: `docs/piano-verso-la-demo.md`, F.7.
 
 ## Tappa 7, giro 4 (10/12/2026)
 
@@ -6181,6 +6190,9 @@ chi mantiene il progetto. Regola c: non entrano nel passo. Indice:
 
 ## Passo 20, giro 2 (10/12/2026)
 
+Indice: `docs/modifiche-in-attesa.md`, riga 104 (aggiunta il 10/12/2026,
+alla chiusura dei documenti della tappa 7).
+
 1. (10/12/2026) **`scripts/diagnostica/stato_registro.py` non si fa nel
    repository** (decisione di chi mantiene il progetto sulla proposta del
    giro 2). Il controllo dei permessi del registro (C5) sta fuori, in
@@ -6189,6 +6201,103 @@ chi mantiene il progetto. Regola c: non entrano nel passo. Indice:
    lettura. Da riaprire se servirà un controllo ripetibile, per esempio
    dopo una modifica dei permessi o prima del pilota
    (`docs/piano-passo-20.md`, sezione 7.1, nota del giro 2).
+
+## Passo 20, giro 3 (10/12/2026)
+
+Voci dall'accensione del salvataggio sull'app di prova
+(`docs/piano-passo-20.md`, sezione 12, giro 3). Regola c: non entrano nel
+passo in corso. Indice: `docs/modifiche-in-attesa.md`, righe 102 e 103.
+
+1. (10/12/2026) **Spazio del database da ricontrollare ogni mese.** Prima
+   dell'accensione il database usava 33 MB su 500; una riga di
+   `registro.domande` pesa circa 63 kB (piano, sezione 12, giro 1), fino a
+   circa 130 kB con un blocco dei DATI grande. Il controllo si fa una
+   volta al mese, insieme alla cancellazione a mano delle righe oltre la
+   conservazione (D9, 12 mesi), così che i due numeri si leggano insieme.
+2. (10/12/2026) **Connessione del registro tenuta aperta per sessione.**
+   Oggi ogni scrittura apre una connessione nuova: dal PC 0,73 s, di cui
+   circa metà è la connessione; con la connessione già aperta 0,26 s
+   (piano, sezione 12, giro 2, C7). Dal cloud il tempo non è stato
+   misurato. Da fare solo se il tempo di scrittura dal cloud risulterà un
+   problema; oggi la scrittura avviene a risposta già visibile.
+
+## Verso la demo (10/12/2026)
+
+Decisioni e voci del 10/12/2026 di chi mantiene il progetto, con il piano
+`docs/piano-verso-la-demo.md` (PROPOSTA da approvare). Regola c: le voci
+non entrano in un giro finché il piano non è approvato. Indice:
+`docs/modifiche-in-attesa.md`, righe 9, 26 e 105-110.
+
+1. (10/12/2026) **Domanda a tre voci: rimandata.** Prova a secco sulle
+   182 decisioni dei lotti 1-3: 43 domande distinte, 4 con zero voci
+   (9,3%), e nessuna delle quattro cerca bandi (A01, A02, A03, A05);
+   sulle 39 che parlano di bandi, zero. Il piano resta in
+   `docs/piano-tre-voci.md`. Si riapre quando il registro del passo 20
+   avrà domande vere: prima la stessa prova a secco su quelle, con il
+   via di chi mantiene il progetto (D10), e la condizione che il
+   controllo scatti solo sulle domande che cercano bandi (sezione "Prova
+   a secco", soluzione forse migliore).
+2. (10/12/2026) **Avvisi dei bandi aperti nell'app di prova, con il
+   taglio di oggi.** Per i bandi aperti cade la decisione 6 del
+   25/11/2026 ("nessun avviso nuovo e nessun contesto nuovo prima del
+   taglio a livelli"): la demo non aspetta il taglio; quando il taglio
+   cambierà, si ricaricano. Piano, parte A.
+3. (10/12/2026) **Bandi vecchi e scaduti solo in un corpo di prova
+   separato**: cartella, registro e Chroma a parte, fuori dal repository
+   (correzione della proposta del 07/12, che metteva il registro in
+   `data/corpo_prova/`), mai Postgres, mai mostrati agli utenti; piccolo;
+   nella prova "come se fossero aperti" senza cambiare i dati. Piano,
+   parte B.
+4. (10/12/2026) **Imparare dall'uso**: il registro del passo 20 come
+   insieme di prova; riverifica (C8) e rigioco delle domande salvate;
+   lettura settimanale delle segnalazioni; messaggio a chi prova la
+   demo. Piano, parte C.
+5. (10/12/2026) **Materiale di un ente esterno, se arriva** (fonti,
+   storico di bandi, domande reali): posto e formato pronti, nessun passo
+   lo aspetta. Fuori dal repository, in una cartella sua; niente senza un
+   accordo scritto; dove serve un parere è segnalato. Piano, parte D.
+6. (10/12/2026) **Un'app sola**, quando ci sarà il server: l'app
+   ufficiale si costruisce da `main` con motore nuovo, avvisi, selezione e
+   salvataggio accesi, e il doppio binario `main` spento più ramo di prova
+   finisce. Fino ad allora l'app di prova e la demo su Streamlit restano
+   come sono. Piano, parte F; riapre "Piano Docker, giro 1 (09/12/2026)",
+   voce 2 (interruttori da variabili d'ambiente).
+7. (10/12/2026) **Il controllo a mano** lo fa chi mantiene il progetto
+   dove l'app cita pagina e documento: apre e verifica. Strumento per il
+   corpo di prova: pagina HTML con i collegamenti alla pagina del PDF
+   (piano, B.4).
+
+## Un'app sola, giro F1 (10/12/2026)
+
+Voci nate durante il primo giro della parte A (scarico del lotto 1) e il
+giro F1 del piano `docs/piano-verso-la-demo.md` (sezioni A.8 e F.7).
+Regola c: non entrano nel giro; non sono fatte. Indice:
+`docs/modifiche-in-attesa.md`, righe 111-113.
+
+1. (10/12/2026) **`registra_avvisi` rifiuta un file di una pagina senza
+   sezioni.** Lo scarico del lotto 1 ha trovato un allegato oscurato
+   (Decreto 25139/2024, Allegato A, «oscurato in data : 30-09-2026» per la
+   protezione dei dati personali): un PDF valido di una pagina, 773 byte,
+   0 sezioni su 5, con un collegamento della pagina del bando che dice
+   «avviso pubblico». Oggi lo ferma solo il controllo a mano. Lo script
+   dovrebbe rifiutarlo da sé, come fa per un file senza decisione.
+   Indicazione di chi mantiene il progetto del 10/12/2026.
+2. (10/12/2026) **Aggiornamento periodico dei bandi.** Indicazione di chi
+   mantiene il progetto del 10/12/2026: l'aggiornamento dovrà trovare i
+   bandi nuovi, quelli cambiati (decreti di modifica e proroghe su bandi
+   già in archivio) e i documenti spariti o sostituiti (come l'allegato
+   oscurato della voce 1); caricare da solo i casi sicuri e mandare a chi
+   mantiene il progetto un elenco dei dubbi da approvare prima di
+   caricarli. Legato alla scansione regolare del Portale (decisione V9:
+   prima il MIT) e al registro delle `scansioni`.
+3. (10/12/2026) **Le righe INFO dell'app non compaiono.** L'app non
+   configura i log (`logging.getLogger("app")` senza gestori né livello):
+   compaiono solo le righe da WARNING in su, tramite il gestore di
+   riserva di Python. Per questo le righe dei profili in `src/config.py`
+   sono WARNING; ma la riga INFO di `registra_avvio` di `app/app.py`
+   sull'ordine dei frammenti non si vede né su Streamlit né nel
+   contenitore. Da decidere: un `basicConfig` a livello INFO all'avvio
+   dell'app, o le righe utili alzate a WARNING. Nessun difetto misurato.
 
 ## Parcheggio
 

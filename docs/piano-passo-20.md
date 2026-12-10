@@ -5,7 +5,10 @@ della sezione "Decisioni del 10/12/2026" qui sotto. **Giro 1 di 4 fatto il
 10/12/2026** (sezione 12): codice spento su `main`, nessuna scrittura su
 Postgres. **Giro 2 di 4 fatto il 10/12/2026** (sezione 12): schema e
 utenti creati a mano da chi mantiene il progetto, permessi controllati
-(C5), tempi misurati (C7), script di esportazione; solo righe finte. Le sezioni 0-11 sono la proposta come scritta nel giro di sola
+(C5), tempi misurati (C7), script di esportazione; solo righe finte.
+**Giro 3 di 4 fatto il 10/12/2026** (sezione 12): accensione sull'app di
+prova da parte di chi mantiene il progetto, C4 passata; C6 e C7 dal cloud
+non misurate, C8 rimandata, dichiarate come limite. Le sezioni 0-11 sono la proposta come scritta nel giro di sola
 proposta; dove una decisione la cambia, vale la decisione, e il testo di
 prima resta con la nota "Corretto dopo l'approvazione".
 
@@ -52,6 +55,15 @@ proposta del giro 1.
     progetto.
 11. Autorizzata l'aggiunta di `SALVA_DOMANDE` all'elenco degli interruttori
     spenti su `main` in `tests/test_fermata_5.py` (`SPENTI_SU_MAIN`).
+
+Decisioni annotate dopo l'accensione (giro 3, 10/12/2026), da chi mantiene
+il progetto, sul comportamento visto nelle prove a mano:
+
+12. **Dopo un Sì resta visibile "Segnala un errore".** Voluto: una
+    risposta può andare bene e avere lo stesso un dato sbagliato.
+13. **Dopo "Segnala un errore" restano Sì e No.** Voluto: il giudizio
+    sulla risposta e la segnalazione di un errore sono due informazioni
+    diverse.
 
 ---
 
@@ -768,7 +780,8 @@ indice, righe 100 e 101.
 
 ## 12. Stato dei giri
 
-Tetto: 4 giri (D14). Usati: 2.
+Tetto: 4 giri (D14). Usati: 3 (aggiornato dopo il giro 3, 10/12/2026;
+prima diceva 2).
 
 **Giro 1 (10/12/2026), chiuso.** Tutto spento su `main`
 (`SALVA_DOMANDE = False`); vale solo con `SELEZIONE_BANDI` acceso (D1).
@@ -872,3 +885,52 @@ al modello. `SALVA_DOMANDE` resta spento.
 - Per il giro 3: segreto `DATABASE_URL_DOMANDE` nei secrets dell'app di
   prova; `SALVA_DOMANDE = True` sul ramo `prova-fermata-5` con commit e
   ramo spinto (R6); C4, C6, C7 da Streamlit Cloud, C8 con `--riverifica`.
+
+**Giro 3 (10/12/2026), chiuso.** Modalità Manual. L'accensione l'ha fatta
+chi mantiene il progetto; Claude Code ha solo scritto questi documenti,
+senza rete, senza Postgres e senza leggere le domande salvate (D10).
+
+- **Accensione.** Segreto `DATABASE_URL_DOMANDE` aggiunto nei secrets
+  dell'app di prova su Streamlit. Quarta unione di `main` nel ramo
+  `prova-fermata-5` (`008c1f9`), poi `SALVA_DOMANDE = True` sul ramo
+  (`333df23`), ramo spinto su GitHub (R6) e app riavviata.
+- **Righe finte del giro 2 cancellate prima dell'accensione** da chi
+  mantiene il progetto: 0 righe in `domande` e 0 in `segnali` dopo la
+  cancellazione.
+- **C4, prove a mano nella pagina: passa.** Riga di avviso presente. Tre
+  domande scritte da chi mantiene il progetto (non dell'insieme di
+  prova); "Sì" sulla prima; "No" con una categoria sulla seconda; "Segnala
+  un errore" con una categoria sulla terza. La risposta resta a video
+  dopo ogni clic. Controllo fatto da chi mantiene il progetto dall'editor
+  SQL di Supabase: 3 righe in `registro.domande`, senza doppioni, con ora
+  ed ente giusti; 4 righe in `registro.segnali`: `ha_risposto_si`,
+  `ha_risposto_no` e due `errore`, con categoria `poco_chiara` e
+  `dato_sbagliato`; note vuote, perché non scritte. Sette righe tra le due
+  tabelle, come atteso da C4. I segnali di "Seleziona" e "Togli" non sono
+  tra le prove a mano descritte: per quelli valgono i test del giro 1.
+- **C7 dal cloud: non misurata, dichiarata come limite.** Il tempo di
+  scrittura visto da Streamlit non è stato misurato; resta la misura dal
+  PC del giro 2 (0,73 s con connessione nuova). Motivo per cui non blocca
+  il giro: la riga della domanda si scrive dopo che la risposta è a video
+  (sezione 3.4), quindi il tempo di scrittura non ritarda la risposta.
+  La connessione tenuta aperta per sessione è in coda, solo se il tempo
+  dal cloud risulterà un problema (`docs/coda.md`, "Passo 20, giro 3
+  (10/12/2026)", voce 2).
+- **C6 sull'app vera (indirizzo sbagliato): non fatta, dichiarata come
+  limite.** Stesso motivo: la scrittura avviene a risposta già visibile;
+  il caso dell'errore di connessione e di scrittura è coperto dai test
+  del giro 1 (T6, `test_t6_salvataggio_fallito_la_risposta_arriva` in
+  `tests/test_pagina_passo_20.py`; T12 in `tests/test_registro_domande.py`).
+- **C8, riverifica di una riga salvata: rimandata.** Si fa quando serve
+  e solo con il via di chi mantiene il progetto, perché legge le domande
+  salvate (D10).
+- **Decisioni 12 e 13** (sezione "Decisioni del 10/12/2026"): dopo un Sì
+  resta "Segnala un errore"; dopo "Segnala un errore" restano Sì e No.
+  Tutte e due volute.
+- **Spazio del database**: 33 MB su 500 prima dell'accensione; una riga
+  di `domande` pesa circa 63 kB (giro 1). Da ricontrollare ogni mese
+  insieme alla cancellazione della conservazione (D9): `docs/coda.md`,
+  "Passo 20, giro 3 (10/12/2026)", voce 1.
+- Su `main` nessuna modifica: `SALVA_DOMANDE` resta spento. Stato di
+  `main` al giro: pytest 2398 passed, 3 deselected, 2 xfailed; ruff 11.
+- Resta il giro 4, di margine: ritocchi solo a interruttore acceso.

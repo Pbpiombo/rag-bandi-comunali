@@ -1,4 +1,4 @@
-# Mappa del progetto (05/12/2026, aggiornata il 07/12 e il 09/12/2026)
+# Mappa del progetto (05/12/2026, aggiornata il 07/12, il 09/12 e il 10/12/2026)
 
 Scritta da Claude Code il 05/12/2026 su richiesta di chi mantiene il
 progetto, in sola lettura: nessuna chiamata al modello, nessuna rete,
@@ -29,6 +29,10 @@ dichiarato (decisione di chi mantiene il progetto dello stesso giorno):
 in breve, sezioni 3.2, 4.2, 5.1, 6 e 7. Le righe nuove rimandano alle
 sezioni dei documenti, non a numeri di riga.
 
+Aggiornata il 10/12/2026, giro 3 del passo 20 (accensione del
+salvataggio sull'app di prova): in breve, sezioni 1.3, 3.2 e 7,
+appendice C. Le righe nuove rimandano alle sezioni dei documenti.
+
 Test e controlli al momento della scrittura: `python -m pytest` 2252
 passed, 3 deselected, 2 xfailed; `ruff check` 11 segnalazioni (quelle
 già note).
@@ -42,6 +46,10 @@ già note).
   interruttori spenti, senza avvisi) e l'**app di prova** (ramo
   `prova-fermata-5`, un solo commit che accende 7 interruttori in
   `src/config.py`, con gli avvisi dei bandi) (`docs/piano-fermata-5.md:368-374`).
+  (10/12/2026) Oggi il ramo ha **otto interruttori** diversi da `main`,
+  accesi con più commit: i sei del commit `570b6fb` rimasti accesi
+  (`PROVA_ORDINI` è stato rispento), `SELEZIONE_BANDI` e `SALVA_DOMANDE`
+  (appendice C).
 - La **fermata 5** del passo 19e è **chiusa il 07/12/2026, con un
   limite dichiarato**: misure 1, 3 e 4 passate; misura 2 passata per
   quanto misurata, non completa (identici dal PC su 147 domande su 147,
@@ -60,6 +68,13 @@ già note).
   ritocchi più la riga del tetto, solo a interruttore acceso, spenti su
   `main` (decisioni 20-27 del piano; la 20 sostituisce D4). Tappa chiusa
   nel codice, 4 giri su 4.
+- (10/12/2026) La **tappa 7 è chiusa**. Il lavoro in corso è il **passo
+  20 minimo**, domande salvate e due tasti sotto la risposta
+  (`docs/piano-passo-20.md`, approvato il 10/12/2026): giri 1-3 su 4
+  fatti; **acceso sull'app di prova** (`SALVA_DOMANDE`, ramo
+  `prova-fermata-5`), spento su `main`; le righe vanno nello schema
+  `registro` di Postgres. C4 passata; C6 e C7 dal cloud non misurate,
+  dichiarate come limite; C8 rimandata (piano, sezione 12, giro 3).
 - L'ordine di lavoro è quello del **03/12/2026** (`docs/roadmap.md:96-116`).
 - Obiettivo: un'app che il consulente pilota possa provare tra gennaio e
   febbraio 2027 (`docs/roadmap.md:46-50`).
@@ -70,41 +85,41 @@ già note).
 
 | Passo | Che cosa | Dove |
 |---|---|---|
-| Avvio | Legge `.env`; senza `ANTHROPIC_API_KEY` si ferma. Modello predefinito `claude-sonnet-5` (`MODEL_NAME`) | `src/config.py:11-20` |
+| Avvio | Legge `.env`; senza `ANTHROPIC_API_KEY` si ferma. Modello predefinito `claude-sonnet-5` (`MODEL_NAME`) | `src/config.py:21-30`; (10/12/2026) prima legge `RAG_PROFILO`, `:17-18` |
 | Archivio | `USA_POSTGRES` (predefinito "1", cioè Postgres); per Chroma serve `USA_POSTGRES=0` | `app/app.py:143` |
-| Ente | Menu nella barra laterale con gli enti di SQLite; predefinito `ENTE_PREDEFINITO` | `app/app.py:733-748`; `src/config.py:138` |
+| Ente | Menu nella barra laterale con gli enti di SQLite; predefinito `ENTE_PREDEFINITO` | `app/app.py:733-748`; `src/config.py:172` |
 | Barra | Archivio in uso, modello, impronta delle istruzioni, stato dell'archivio numerico | `app/app.py:750-754`, `:710-718` |
 
 ### 1.2 Da "Chiedi" alla risposta
 
 | # | Passo | File e funzione |
 |---|---|---|
-| 1 | Bottone "Chiedi"; una catena per ente, tenuta in cache | `app/app.py:782-787`, `carica_catena` `:207-211` |
-| 2 | Scelta del recupero (vedi 1.3) | `recupero_e_riordino`, `app/app.py:146-172` |
-| 3 | Costruzione della catena: profilo dell'ente, interruttori, router, modello (`max_tokens` 16000, timeout 300 s) | `costruisci_catena`, `src/chains/rag.py:479-613` |
+| 1 | Bottone "Chiedi"; una catena per ente, tenuta in cache | `app/app.py:1618-1628`, `carica_catena` `:225-228` |
+| 2 | Scelta del recupero (vedi 1.3) | `recupero_e_riordino`, `app/app.py:163-190` |
+| 3 | Costruzione della catena: profilo dell'ente, interruttori, router, modello (`max_tokens` 16000, timeout 300 s) | `costruisci_catena`, `src/chains/rag.py:527-696` |
 | 4 | **Router**: il modello legge `ISTRUZIONI_ROUTER` e sceglie interrogazioni del repertorio e se servono documenti; se il JSON non si legge, ripiego "documenti sì, nessuna interrogazione" | `src/chains/router.py:13-94`, `decidi` `:178-210` |
-| 5 | **Interrogazioni**: repertorio chiuso di 12 voci; il codice dell'ente lo passa il programma, mai il modello | `src/database/repertorio.py:51-136`, `:165-189` |
-| 6 | La popolazione dell'ente si aggiunge sempre ai DATI | `src/chains/rag.py:462-476` |
+| 5 | **Interrogazioni**: repertorio chiuso di 12 voci; il codice dell'ente lo passa il programma, mai il modello | `src/database/repertorio.py:51-136`, `:153-189` |
+| 6 | La popolazione dell'ente si aggiunge sempre ai DATI | `src/chains/rag.py:469-483` |
 | 7 | Blocco DATI con le etichette `[Dn]` e `[Dn.k]` | `src/chains/router.py:229-261` |
-| 8 | **Recupero dei frammenti**, solo se il router chiede documenti (vedi 1.3) | `src/chains/rag.py:554-586` |
-| 9 | Filtro per bando (solo app di prova): un bando trovato per nome, senza gemelli, con avvisi; ricerca dentro quel bando | `bandi_da_filtrare` `src/chains/rag.py:87-140`; `recupera_nel_bando` `:157-181` |
+| 8 | **Recupero dei frammenti**, solo se il router chiede documenti (vedi 1.3) | `src/chains/rag.py:618-657` |
+| 9 | Filtro per bando (solo app di prova): un bando trovato per nome, senza gemelli, con avvisi; ricerca dentro quel bando | `bandi_da_filtrare` `src/chains/rag.py:94-147`; `recupera_nel_bando` `:164-188` |
 | 10 | Frammenti vicini (solo app di prova: -1 e +1) | `con_vicini`, `src/recupero_documenti.py:339-396` |
-| 11 | Stato del bando calcolato alla data di oggi e scritto nell'intestazione del frammento | `src/database/stato_documenti.py:35-111` |
-| 12 | Messaggio al modello: `ISTRUZIONI` come sistema; ente, FRAMMENTI, DATI, DOMANDA | `src/chains/rag.py:184-426` |
-| 13 | Risposta del modello; si tiene solo il testo | `con_testo_della_risposta`, `src/chains/rag.py:616-631` |
-| 14 | **Verificatore**, nell'app: ogni dato citato si cerca nella fonte dichiarata; giudizio rosso, arancione o verde | `mostra_verifica` `app/app.py:249-308`; `verifica` `src/verification/controllo.py:561`, `giudizio` `:913` |
-| 15 | Pagina: risposta (citazioni ripetute accorciate solo a video), bandi citati, bandi da approfondire, fonti a destra | `app/app.py:469-630`; `src/citazioni.py` |
+| 11 | Stato del bando calcolato alla data di oggi e scritto nell'intestazione del frammento | `src/database/stato_documenti.py:35-113` |
+| 12 | Messaggio al modello: `ISTRUZIONI` come sistema; ente, FRAMMENTI, DATI, DOMANDA | `src/chains/rag.py:191-433` |
+| 13 | Risposta del modello; si tiene solo il testo | `con_testo_della_risposta`, `src/chains/rag.py:699-726` |
+| 14 | **Verificatore**, nell'app: ogni dato citato si cerca nella fonte dichiarata; giudizio rosso, arancione o verde | `mostra_verifica` `app/app.py:297-338`; `verifica` `src/verification/controllo.py:561`, `giudizio` `:913` |
+| 15 | Pagina: risposta (citazioni ripetute accorciate solo a video), bandi citati, bandi da approfondire, fonti a destra | `app/app.py:497-666`; `src/citazioni.py` |
 
 (09/12/2026) A `SELEZIONE_BANDI` acceso (spento su `main`; tappa 7,
 fetta A) dopo la casella della domanda si passa a
-`pagina_con_selezione` (`app/app.py:875-928`): l'ultimo esito sta nella
+`pagina_con_selezione` (`app/app.py:1446-1535`): l'ultimo esito sta nella
 sessione e si ridisegna senza richiamare la catena; se `prepara` dà dei
-candidati (`candidati_della_domanda`, `src/selezione_bandi.py:77-111`),
+candidati (`candidati_della_domanda`, `src/selezione_bandi.py:126-161`),
 sopra la risposta compare il riquadro della scelta; il clic su un bando
 richiama la catena con `{"domanda", "bandi_scelti", "proposti"}`
 (`leggi_entrata`, `src/chains/rag.py:486-502`). Spento, i passi qui sopra
 sono gli stessi; la pagina è disegnata da `mostra_esito`
-(`app/app.py:1027`), con le righe di prima.
+(`app/app.py:1647`), con le righe di prima.
 (09/12/2026, giro 3, fetta B) Sotto la casella della domanda il riquadro
 "Bandi selezionati" (`mostra_selezionati`); accanto ai bandi citati il
 tasto "Seleziona" o "Selezionato · Togli" (`tasti_della_selezione`,
@@ -118,7 +133,10 @@ resta (`aggiorna_ente`); nel riquadro della scelta lo stato di ogni
 candidato (`stato_del_candidato`, `src/selezione_bandi.py`).
 I numeri di riga di questo paragrafo e della tabella sopra sono da
 rivedere alla chiusura della tappa (`docs/coda.md`, "Tappa 7, giro 3",
-voce 3).
+voce 3). (10/12/2026) Rivisti alla chiusura della tappa 7, sul commit
+`2e9ffdc`; il passo 1 della tabella indica il "Chiedi" del percorso
+spento, quello del percorso acceso sta in `pagina_con_selezione`
+(`app/app.py:1469`).
 
 I **contesti per frammento** restano nel motore: servono solo alla
 ricerca per parole e al riordino, non entrano nel messaggio al modello
@@ -134,7 +152,8 @@ né nel verificatore (`src/motore.py:674`, `:693-696`;
 | Filtro per bando | no | sì, senza gemelli (`FILTRO_SUI_GEMELLI` resta spento) |
 | Vicini | no | sì, (-1, 1) |
 | Righe in più | nessuna | riga di avviso "prototipo", riga di diagnosi, sezione delle impronte |
-| Interruttori | tutti spenti (`src/config.py:61-116`) | 7 valori cambiati, commit `570b6fb` (`git show prova-fermata-5 --stat`) |
+| Interruttori | tutti spenti (`src/config.py:71-148`); (10/12/2026) senza `RAG_PROFILO` | 7 valori cambiati, commit `570b6fb` (`git show prova-fermata-5 --stat`); (10/12/2026) oggi 8 diversi da `main`: `PROVA_ORDINI` rispento, `SELEZIONE_BANDI` e `SALVA_DOMANDE` accesi (appendice C); (10/12/2026) dal giro F1 gli stessi valori sono il profilo `prova` (`src/config.py:211-223`), scelto con `RAG_PROFILO=prova`, e l'app di prova si può pubblicare da `main` |
+| Domande salvate | no | (10/12/2026) sì: domande, risposte e segnali nello schema `registro` di Postgres, riga di avviso e due tasti sotto la risposta (`docs/piano-passo-20.md`) |
 
 In locale con `USA_POSTGRES=0`: senza interruttori `RecuperoIbrido` su
 Chroma; con `ORDINE_C_LR` il motore su Chroma e il file dei contesti
@@ -234,6 +253,7 @@ Stati: **in vigore**, **storico**, **superato** (da che cosa),
 | `piano-19e.md` | piano del passo 19e: tappe, decisioni del 25/11, correzione a (fermate), diario fino al 03/12 | in vigore, a strati (`:573-574`, `:677-678`) |
 | `piano-fermata-5.md` | fermata 5: decisioni del 03/12, incidente del Chroma, esiti dei giri 5.2 e 5.3, chiusura del 07/12 | chiusa il 07/12 con un limite dichiarato: misure 1, 3 e 4 passate, 2 passata per quanto misurata (ultime 49 del file da 98 non misurate su Streamlit) |
 | `piano-tappa-7.md` | tappa 7, selezione dei bandi (05/12), decisioni del 05/12, 07/12 e 09/12, stato dei giri | approvato (05/12 e 07/12); giri 1, 2 e 3 su 4 fatti, fette A e B spente su `main`; (10/12) giro 4 fatto, tappa chiusa nel codice, acceso solo sul ramo di prova |
+| `piano-passo-20.md` | (10/12) passo 20 minimo: domande salvate e due tasti, decisioni del 10/12, stato dei giri | approvato (10/12); giri 1-3 su 4 fatti, acceso sull'app di prova, spento su `main` |
 | `piano-risposta-a-schema.md` | risposta sì o no a schema, rimedio di n 1 (03/12) | proposta; sezione 8 superata dal 03/12 (`docs/piano-19e.md:2909-2913`) |
 | `piano-insieme-prova.md` | metodo dei lotti, regola delle misure, etichette, fatti, taratura e controllo | in vigore per metodo e regole |
 | `prova-memoria.md` | prova di memoria su Streamlit (25/11) | storico; la decisione del 25/11 è in vigore (`:785-808`) |
@@ -266,7 +286,7 @@ superata: archivio, misure e fonti (sezione 9, punti 4-7). Il ritardo
 ### 3.3 `..\dati-grezzi\` in breve
 
 Fuori dal repository; il codice la raggiunge da `DATI_GREZZI_DIR`
-(`src/config.py:37`). Dettaglio di primo e secondo livello, con gli
+(`src/config.py:47`). Dettaglio di primo e secondo livello, con gli
 script, nell'appendice A.
 
 | Cartella | Che cosa |
@@ -495,7 +515,7 @@ Elenco completo della coda, con le righe: `docs/modifiche-in-attesa.md`.
 |---|---|---|---|
 | 1 | Fermata 5 su app di prova | **chiusa il 07/12 con un limite dichiarato**: misure 1, 3 e 4 passate, 2 passata per quanto misurata (ultime 49 del file da 98 non misurate su Streamlit) | `docs/piano-fermata-5.md` |
 | 2 | Tappa 7, selezione dei bandi | **passo in corso dal 07/12**; piano **approvato** (05/12 e 07/12): interruttore `SELEZIONE_BANDI`, tetto 4 giri, D1-D12 approvate; (09/12) giri 1 e 2 fatti, fetta A spenta su `main`, M1 e M3 passate; giro 3: fetta B; (09/12) giro 3 fatto, fetta B spenta su `main`, M1 rifatta; giro 4: margine; (10/12) acceso sul ramo di prova e provato a mano, giro 4 fatto (ritocchi, D4 sostituita dalla decisione 20), tappa chiusa nel codice | `docs/piano-tappa-7.md`, "Decisioni" e sezione 12 |
-| 3 | Passo 20 minimo (salvare le domande, due tasti) | **idea** con requisiti, niente piano | `docs/roadmap.md:307-312`; `docs/coda.md:2484-2493` |
+| 3 | Passo 20 minimo (salvare le domande, due tasti) | **idea** con requisiti, niente piano; (10/12) **passo in corso**, piano approvato, tetto 4 giri; giri 1-3 fatti, acceso sull'app di prova, spento su `main`; C4 passata, C6 e C7 dal cloud dichiarate come limite, C8 rimandata | `docs/roadmap.md:307-312`; `docs/coda.md:2484-2493`; `docs/piano-passo-20.md`, sezione 12 |
 | 4 | Una sola lettura dell'insieme, poi consegna | **idea** con una regola di massima | `docs/piano-19e.md:2905-2913` |
 | 5 | Risposta sì o no a schema | **proposta** | `docs/piano-risposta-a-schema.md` |
 | 5 | Le 24 domande chiuse | regola scritta; un controllo da riscrivere prima del lancio | `docs/piano-19e.md:1969-1980`, `:2323-2331` |
@@ -530,7 +550,7 @@ secrets (`docs/roadmap.md:329-332`).
 | Contesti | righe scritte da un modello per ogni frammento di avviso; solo per cercare, mai citate (`CLAUDE.md:154-157`) |
 | c-0, c-L, c-R, c-LR | dove va il contesto: davanti al testo nella ricerca per parole (L), nel riordinatore (R), in tutti e due (LR); c-0 senza (`docs/piano-19e.md:28-29`). "c-LR tutte": con tutte le righe del contesto |
 | Ordine c-LR | ricerca densa esatta più BM25 con il contesto, fusione RRF, 30 candidati al riordinatore, primi 10 (`docs/piano-fermata-1.md:104-109`) |
-| Riordinatore | modello cross-encoder osiria che rimette in ordine i 30 candidati (`src/config.py:99`) |
+| Riordinatore | modello cross-encoder osiria che rimette in ordine i 30 candidati (`src/config.py:112`) |
 | Motore | `src/motore.py`: l'ordine c-LR in memoria. "Un solo motore, due archivi": stesso codice, frammenti letti da Chroma in locale o da Postgres online (`docs/piano-19e.md:586-591`) |
 | `chunk`, `chunk_motore` | tabelle di Postgres: la prima della demo (316 righe), la seconda dell'app di prova (1187) |
 | Documenti di sempre | i 316 frammenti che non sono avvisi (`docs/prova-memoria.md:621-642`) |
@@ -631,15 +651,18 @@ Trovati leggendo, non risolti. Per ciascuno i due passi.
     stessi tre secrets della demo" (`docs/piano-fermata-5.md:285-286`);
     non è detto se `HF_TOKEN` sia tra i tre (`docs/roadmap.md:330-332`).
 19. **Commenti del codice superati.** "Postgres no" per i vicini e
-    "l'archivio Postgres del motore non c'è ancora" (`src/config.py:59-60`,
+    "l'archivio Postgres del motore non c'è ancora" (`src/config.py:69-70`,
     `src/chains/rag.py:569-571`, `app/app.py:149-152`) contro
     `ArchivioPostgres` (`src/motore.py:546`), con cui i vicini funzionano.
 20. **`prova_insieme` e l'app di prova.** "Il recupero come in
     `carica_catena`" (`scripts/diagnostica/prova_insieme.py:739-756`)
     contro il motore su `chunk_motore` dell'app di prova
     (`app/app.py:163-166`): su `main` coincidono, sul ramo no.
-21. **Giri della tappa 7.** 2 (`docs/piano-19e.md:452`) contro 3
-    (`docs/piano-tappa-7.md:45`).
+21. **Giri della tappa 7. Risolta il 10/12/2026.** 2
+    (`docs/piano-19e.md:452`) contro 3 (`docs/piano-tappa-7.md:45`).
+    Superata dal tetto di 4 giri (decisione 5 del 07/12/2026,
+    `docs/piano-tappa-7.md:20-21`); la tappa si è chiusa con 4 giri su 4
+    (`docs/piano-tappa-7.md`, sezione 12).
 22. **Difetti del 14/11 chiusi ma non segnati.** Voce 17
     (`docs/coda.md:158`) corretta il 25/11 (`docs/coda.md:4124-4125`);
     voce 18 (`:163`) corretta a `:4128-4129`.
@@ -802,28 +825,68 @@ direttamente: `migra_beneficiari`, `migra_fonti`.
 
 | Nome | `main` | ramo di prova | Riga |
 |---|---|---|---|
-| `SPOSTAMENTI_VICINI` | `()` | `(-1, 1)` | `:61` |
-| `ORDINE_C_LR` | False | True | `:70` |
-| `CANDIDATI_RIORDINO` | 30 | 30 | `:71` |
-| `TABELLA_MOTORE` | `"chunk_motore"` | uguale | `:78` |
-| `MOTORE_SU_POSTGRES` | False | True | `:83` |
-| `AVVISO_PROTOTIPO` | False | True | `:86` |
-| `DIAGNOSI_ONLINE` | False | True | `:90` |
-| `PROVA_ORDINI` | False | False: acceso da `570b6fb`, spento da `6ec86f6` dopo la misura 2 (corretto il 09/12/2026, `docs/piano-docker.md`) | `:94` |
-| `FILTRO_PER_BANDO` | False | True | `:108` |
-| `FILTRO_SUI_GEMELLI` | False | False | `:116` |
-| `SELEZIONE_BANDI` | False | False: nel codice da `e1be4e6` (tappa 7, giro 1); sul ramo arriva con l'unione di `main` (in locale dal 09/12/2026, `docs/piano-docker.md`, giro 2) e resta spento finché non lo si accende sullo spazio nuovo; (10/12/2026) True sul ramo, acceso con `d2eab70` | `:123` |
-| `SOGLIA_GEMELLI` | 7/10 | uguale | `:134` |
-| `ACCORCIA_CITAZIONI` | True | True | `:140` |
-| `RIPIEGO_ANCHE_CON_SCADUTI` | True | True | `:146` |
-| `MODELLO_RIORDINO`, revisioni | osiria L12, revisioni fissate | uguali | `:99-101` |
+| `SPOSTAMENTI_VICINI` | `()` | `(-1, 1)` | `:71` |
+| `ORDINE_C_LR` | False | True | `:80` |
+| `CANDIDATI_RIORDINO` | 30 | 30 | `:81` |
+| `TABELLA_MOTORE` | `"chunk_motore"` | uguale | `:91` |
+| `MOTORE_SU_POSTGRES` | False | True | `:96` |
+| `AVVISO_PROTOTIPO` | False | True | `:99` |
+| `DIAGNOSI_ONLINE` | False | True | `:103` |
+| `PROVA_ORDINI` | False | False: acceso da `570b6fb`, spento da `6ec86f6` dopo la misura 2 (corretto il 09/12/2026, `docs/piano-docker.md`) | `:107` |
+| `FILTRO_PER_BANDO` | False | True | `:121` |
+| `FILTRO_SUI_GEMELLI` | False | False | `:129` |
+| `SELEZIONE_BANDI` | False | False: nel codice da `e1be4e6` (tappa 7, giro 1); sul ramo arriva con l'unione di `main` (in locale dal 09/12/2026, `docs/piano-docker.md`, giro 2) e resta spento finché non lo si accende sullo spazio nuovo; (10/12/2026) True sul ramo, acceso con `d2eab70` | `:136` |
+| `SALVA_DOMANDE` | False | (10/12/2026) True: nel codice da `9f9dd25` (passo 20, giro 1); sul ramo con la quarta unione di `main` (`008c1f9`), acceso con `333df23` | `:148` |
+| `SOGLIA_GEMELLI` | 7/10 | uguale | `:157` |
+| `ACCORCIA_CITAZIONI` | True | True | `:163` |
+| `RIPIEGO_ANCHE_CON_SCADUTI` | True | True | `:169` |
+| `MODELLO_RIORDINO`, revisioni | osiria L12, revisioni fissate | uguali | `:112-114` |
 
 Righe di `SELEZIONE_BANDI` e delle tre seguenti corrette il 09/12/2026
 (giro 2 del piano Docker): la tappa 7 aveva aggiunto l'interruttore e
-spostato le righe sotto.
+spostato le righe sotto. Righe di `SOGLIA_GEMELLI` e delle due seguenti
+corrette il 10/12/2026 (prima `:134`, `:140`, `:146`): il passo 20 ha
+aggiunto `SALVA_DOMANDE` e `NOTA_MASSIMA` e spostato le righe sotto.
+Diversi da `main` sul ramo, al 10/12/2026: otto (`SPOSTAMENTI_VICINI`,
+`ORDINE_C_LR`, `MOTORE_SU_POSTGRES`, `AVVISO_PROTOTIPO`,
+`DIAGNOSI_ONLINE`, `FILTRO_PER_BANDO`, `SELEZIONE_BANDI`,
+`SALVA_DOMANDE`).
+
+(10/12/2026) Righe della tabella spostate di 10 o 13 dal giro F1
+(`docs/piano-verso-la-demo.md`, parte F): in testa al file la lettura di
+`RAG_PROFILO`, e `SPOSTAMENTI_VICINI`-`SALVA_DOMANDE` sotto il commento
+aggiornato della fermata 5. **Profili degli interruttori**
+(`src/config.py:174-280`): una sola variabile d'ambiente, `RAG_PROFILO`,
+letta prima di `load_dotenv` (un `.env` non la sceglie), sceglie un
+profilo da `PROFILI`; senza variabile, o con un valore che non è
+esattamente un nome di profilo, valgono i valori della colonna `main` (con
+una riga "profilo non riconosciuto" nel registro, senza il valore). I
+profili cambiano nove interruttori (`INTERRUTTORI_DEI_PROFILI`): gli otto
+diversi sul ramo più `PROVA_ORDINI`.
+
+| Nome | profilo `prova` | profilo `ufficiale` |
+|---|---|---|
+| `ORDINE_C_LR`, `MOTORE_SU_POSTGRES`, `FILTRO_PER_BANDO`, `AVVISO_PROTOTIPO`, `SELEZIONE_BANDI`, `SALVA_DOMANDE` | True | True |
+| `SPOSTAMENTI_VICINI` | `(-1, 1)` | `(-1, 1)` |
+| `DIAGNOSI_ONLINE` | True | False (sola prova) |
+| `PROVA_ORDINI` | False | False (sola prova; per la misura degli ordini un profilo apposta, con un commit) |
+
+Il profilo `prova` ha, uno per uno, i valori della colonna "ramo di
+prova" (controllato da `tests/test_profili.py`). Con un profilo
+riconosciuto, all'avvio una riga nel registro con il nome e i nove
+valori; il nome va nelle versioni di ogni riga del registro delle
+domande (`profilo`, `src/registro_domande.py`, `configurazione`).
 
 Variabili d'ambiente: `ANTHROPIC_API_KEY`, `MODEL_NAME`, `USA_POSTGRES`,
 `DATABASE_URL`, `HF_TOKEN` (nomi soltanto; i valori stanno nei secrets).
+(10/12/2026) Giro F1: `RAG_PROFILO` (valori `prova`, `ufficiale`; nei
+secrets dell'app di prova, mai in quelli della demo; in Docker la passa
+`docker/compose.yaml`).
+(10/12/2026) Passo 20: `DATABASE_URL_DOMANDE` (utente dell'app, solo
+scrittura nel registro; nei secrets dell'app di prova),
+`DATABASE_URL_LETTURA` (utente di sola lettura, per
+`scripts/diagnostica/esporta_domande.py`; solo sul PC), `COMMIT_APP`
+(facoltativa).
 Proposti e non nel codice: `RISPOSTA_A_SCHEMA`
 (`docs/piano-risposta-a-schema.md:341`).
 

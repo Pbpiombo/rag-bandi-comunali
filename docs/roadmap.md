@@ -4,7 +4,7 @@ Per orientarsi (stato di oggi, dove sta ogni cosa, glossario): `docs/mappa-del-p
 
 I documenti scritti prima del 18/11/2026 citano sezioni di questa roadmap che oggi stanno in docs/coda.md con il loro numero originale (Difetti del 14/11, Dopo la demo, Prossimi passi, In coda, priorità del consulente pilota, indicazioni del revisore tecnico) e in docs/fatto.md.
 
-Stato al 7 dicembre 2026. Da aggiornare alla fine di ogni passo.
+Stato al 10 dicembre 2026. Da aggiornare alla fine di ogni passo.
 
 Qui stanno solo stato, principi, ordine dei passi e decisioni prese. Il
 lavoro chiuso è in `docs/fatto.md`; le voci in attesa, con il loro numero
@@ -46,12 +46,18 @@ originale, in `docs/coda.md`.
   un limite della sezione di diagnosi. Gli avvisi restano accesi
   sull'app di prova del ramo `prova-fermata-5`; la demo non cambia. Testo
   di prima in `docs/fatto.md`, "Spostato dalla roadmap il 7 dicembre
-  2026". **Passo in corso: la tappa 7**, selezione dei bandi
-  (`docs/piano-tappa-7.md`, proposta da approvare), in una sessione
-  nuova. (10/12/2026) La tappa 7 è chiusa nel codice (4 giri su 4,
-  selezione accesa sul ramo di prova). **Passo in corso: il passo 20
+  2026". Testo sulla tappa 7 (chiusa il 10/12/2026) in `docs/fatto.md`,
+  "Spostato dalla roadmap il 10 dicembre 2026". **Passo in corso: il passo 20
   minimo** (`docs/piano-passo-20.md`, approvato il 10/12/2026; giro 1 di 4
-  fatto, codice spento su `main`).
+  fatto, codice spento su `main`). (10/12/2026) Giri 2 e 3 di 4 fatti: il
+  salvataggio delle domande e i due tasti sono **accesi sull'app di
+  prova** (ramo `prova-fermata-5`, `SALVA_DOMANDE`), spenti su `main`;
+  C4 passata, C6 e C7 dal cloud non misurate e dichiarate come limite, C8
+  rimandata (piano, sezione 12). Resta il giro 4 di margine.
+  (10/12/2026) Decisioni di chi mantiene il progetto sulla strada verso
+  la demo ("Decisioni prese", voce del 10/12/2026) e piano
+  `docs/piano-verso-la-demo.md` (PROPOSTA da approvare); il passo delle
+  tre voci è rimandato (`docs/piano-tre-voci.md`).
   Obiettivo: un'app che il consulente pilota possa
   provare tra gennaio e febbraio 2027, con buone fonti e buona qualità di
   risposta. La chiamata della prima settimana di dicembre serve a
@@ -114,10 +120,13 @@ aperta come limite noto. Poi, in quest'ordine:
    nell'ambiente di Streamlit sulle ultime 49 del file da 98);
 2. **tappa 7** del 19e, selezione dei bandi; **passo in corso dal
    07/12/2026** (`docs/piano-tappa-7.md`, proposta da approvare);
+   **chiusa il 10/12/2026** (4 giri su 4; `SELEZIONE_BANDI` acceso sul
+   ramo di prova, spento su `main`);
 3. **passo 20 minimo**: salvataggio di tutte le domande e due tasti
    (`coda.md`, "Tasto di segnalazione sulla risposta", voce del
    03/12/2026); **passo in corso dal 10/12/2026**
-   (`docs/piano-passo-20.md`, approvato, tetto 4 giri);
+   (`docs/piano-passo-20.md`, approvato, tetto 4 giri); (10/12/2026)
+   acceso sull'app di prova, 3 giri su 4;
 4. **una sola lettura dell'insieme**: il "dopo" delle venti domande sulle
    spese e delle 20 domande vere del 25/11, come descrizione senza
    soglia; poi la **consegna al consulente pilota**;
@@ -127,6 +136,15 @@ aperta come limite noto. Poi, in quest'ordine:
    **tappa 6b** (spostata qui il 03/12/2026 da "Dopo, nell'ordine relativo
    di prima", dove era la prima voce; decisione 4 del 03/12/2026,
    `docs/piano-fermata-5.md`, sezione 0).
+
+**Ordine proposto il 10/12/2026, PROPOSTA da approvare**
+(`docs/piano-verso-la-demo.md`, "Ordine proposto"): finito il passo 20,
+(A) avvisi dei bandi aperti nell'app di prova; (C1) riverifica e rigioco
+del registro; la prima fonte nuova (MIT o scansione regolare del
+Portale); (B) corpo di prova piccolo con i bandi scaduti; (F) un'app sola
+da `main` quando ci sarà il server. La lettura settimanale delle
+segnalazioni parte subito. Finché non è approvato vale l'ordine qui
+sopra; se lo è, i punti 4 e 5 si ricollocano dopo.
 
 Dopo, nell'ordine relativo di prima: 25 (insieme di domande
 nuovo); 24 (taglio a livelli); le altre fonti (C, in sequenza, non in
@@ -433,6 +451,9 @@ Ordine previsto: PDF, valutazione, fascicolo.
   Filtro solo con un bando trovato per nome. Nessun avviso e nessun
   contesto nuovo prima del taglio a livelli. Elenco completo in
   `docs/piano-19e.md`, "Decisioni del 25/11/2026".
+  Nota del 10/12/2026: per i bandi **aperti** il divieto di avvisi e
+  contesti nuovi prima del taglio a livelli cade (voce del 10/12/2026 qui
+  sotto); per gli altri resta.
 - **Fermata 5 ora, su un'app di prova; ordine nuovo e regole di lavoro**
   (03/12/2026, ore 14:44, da chi mantiene il progetto). Ribalta la
   decisione 2 del 23/11 ("gli avvisi vanno in produzione solo con il 'non
@@ -471,3 +492,25 @@ Ordine previsto: PDF, valutazione, fascicolo.
   - l'eccezione del 19/11/2026 per i 7 file del Credito Sportivo è
     autorizzata da chi mantiene il progetto; i file restano.
   Stessa regola in CLAUDE.md, "Lettura dei siti".
+- **Verso la demo** (10/12/2026, da chi mantiene il progetto):
+  - il miglioramento verrà soprattutto dalle segnalazioni di chi userà la
+    demo su casi reali; il lavoro è portarla in condizione di essere
+    usata (più bandi con il documento, più fonti, segnalazioni che
+    funzionano); nessun grande insieme di domande controllato a mano: le
+    domande vere arriveranno dal registro del passo 20;
+  - una possibile collaborazione con un ente esterno (fonti, storico di
+    bandi, domande reali) si prepara come se fosse aperta, ma nessun
+    passo la aspetta;
+  - il passo delle tre voci è rimandato (prova a secco: 4 domande su 43
+    con zero voci, nessuna cerca bandi);
+  - gli avvisi dei bandi **aperti** entrano nell'archivio dell'app di
+    prova con il taglio di oggi: per questi cade la decisione 6 del
+    25/11/2026; quando il taglio cambierà, si ricaricano;
+  - i bandi vecchi e scaduti vanno solo in un corpo di prova separato,
+    fuori dal repository, mai Postgres, mai mostrati agli utenti;
+  - il controllo a mano si fa dove l'app cita pagina e documento;
+  - quando ci sarà il server, l'app ufficiale si costruisce da `main` con
+    motore nuovo, avvisi, selezione e salvataggio accesi, e il doppio
+    binario finisce; fino ad allora app di prova e demo restano come
+    sono.
+  Piano: `docs/piano-verso-la-demo.md` (PROPOSTA da approvare).

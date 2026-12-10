@@ -40,12 +40,12 @@ erano scritte.
 | # | Che cosa | Difetto misurato | Dove | Tipo |
 |---|---|---|---|---|
 | 8 | Selezione dei bandi da parte dell'utente; filtro sul bando scelto; scelta tra gemelli; "quale bando?" per le domande ambigue | n 3 (dato del gemello) e n 1 assegnati alla tappa 7; gemelli 39 contro 44 sul controllo | `piano-19e.md`, tappa 7; `coda.md`, "Domanda vaga", voci 3-4; "Passo 19d", punto 7 | U, C |
-| 9 | Domanda vaga: tre voci (chi, cosa, quale bando), consiglio su come farla, non un rifiuto | 455 frammenti giusti su 1.101 senza il bando, 820 su 983 con il bando | `coda.md`, "Domanda vaga", voci 1, 2, 7, 8 | I, C |
+| 9 | Domanda vaga: tre voci (chi, cosa, quale bando), consiglio su come farla, non un rifiuto. (10/12/2026) Piano scritto (`piano-tre-voci.md`) e **rimandato** dopo la prova a secco (4 su 43 con zero voci, nessuna cerca bandi); si riapre con le domande vere del registro | 455 frammenti giusti su 1.101 senza il bando, 820 su 983 con il bando | `coda.md`, "Domanda vaga", voci 1, 2, 7, 8 | I, C |
 | 10 | "Questo bando no" quando il filtro è giusto ma l'utente cerca altro | V19 | `coda.md`, "Fermata 2, chiusura", voce 5 | U |
 | 11 | Filtro sui gemelli riacceso, con la scelta dell'utente | 39 contro 44 | `coda.md`, "Fermata 2, gemelli", voci 1-4 | C |
 | 88 | Tappa 7: "EU" non in grassetto nel titolo del Pmi EU-Blending (le parole proprie lo considerano simile a "euro") | visto nel giro 2, nessuna misura | `coda.md`, "Tappa 7, giro 3 (09/12/2026)", voce 1 | U |
 | 89 | Tappa 7: gestione degli errori del servizio scritta due volte in `app/app.py`, da unire a fine tappa | nessuno misurato | `coda.md`, "Tappa 7, giro 3 (09/12/2026)", voce 2 | C |
-| 90 | Tappa 7: rimandi vecchi in `mappa-del-progetto.md` (contraddizione 21 superata, numeri di riga della sezione 1.2), da sistemare alla chiusura della tappa | nessuno misurato | `coda.md`, "Tappa 7, giro 3 (09/12/2026)", voce 3 | documenti |
+| 90 | Tappa 7: rimandi vecchi in `mappa-del-progetto.md` (contraddizione 21 superata, numeri di riga della sezione 1.2), da sistemare alla chiusura della tappa. (10/12/2026) **Fatta**: contraddizione 21 segnata come risolta, numeri di riga della sezione 1.2 rifatti sul commit `2e9ffdc` | nessuno misurato | `coda.md`, "Tappa 7, giro 3 (09/12/2026)", voce 3 | documenti |
 | 12 | Apistici: l'app chiede quale azione | 4 mancati su 11 | `coda.md`, "Passo 19d", punto 7 | U |
 
 (05/12/2026) Piano della tappa 7, PROPOSTA da approvare:
@@ -66,6 +66,30 @@ codice, spenta su `main`; il giro 3 è la fetta B (piano, sezione 12).
 (10/12/2026) Piano del passo 20 approvato: `docs/piano-passo-20.md`. Giro
 1 di 4 fatto: righe 13-15 nel codice, spente su `main`
 (`SALVA_DOMANDE = False`); tabelle su Postgres e accensione nei giri 2 e 3.
+(10/12/2026) Giri 2 e 3 fatti: righe 13-15 accese sull'app di prova (ramo
+`prova-fermata-5`), spente su `main`.
+
+| # | Che cosa | Difetto misurato | Dove | Tipo |
+|---|---|---|---|---|
+| 102 | Passo 20: spazio del database da ricontrollare ogni mese, insieme alla cancellazione della conservazione (D9) | 33 MB su 500 prima dell'accensione; una riga di `domande` circa 63 kB | `coda.md`, "Passo 20, giro 3 (10/12/2026)", voce 1 | D |
+| 103 | Passo 20: connessione del registro tenuta aperta per sessione, solo se il tempo di scrittura dal cloud risulterà un problema | dal PC 0,73 s con connessione nuova, 0,26 s con connessione aperta; dal cloud non misurato | `coda.md`, "Passo 20, giro 3 (10/12/2026)", voce 2 | C |
+| 104 | Passo 20: `scripts/diagnostica/stato_registro.py` non si fa nel repository; il controllo dei permessi (C5) resta fuori, scrive righe finte e si lancia a mano. Da riaprire se servirà un controllo ripetibile (dopo una modifica dei permessi o prima del pilota) | nessuno misurato; C5 passata il 10/12 con lo script fuori dal repository | `coda.md`, "Passo 20, giro 2 (10/12/2026)", voce 1 | C |
+
+## Verso la demo (proposta del 10/12/2026)
+
+Righe del piano `docs/piano-verso-la-demo.md`, PROPOSTA da approvare;
+l'ordine proposto è in `docs/roadmap.md`, "Ordine dei passi".
+
+| # | Che cosa | Difetto misurato | Dove | Tipo |
+|---|---|---|---|---|
+| 105 | Avvisi dei 20 file dei bandi aperti nell'app di prova, con il taglio di oggi (cade la decisione 6 del 25/11 per i bandi aperti): scarico, controllo, carico, contesti, `chunk_motore` rifatta, rimisura | 35 bandi aperti senza avviso al 10/12; 21 con un PDF che sembra l'avviso | `piano-verso-la-demo.md`, parte A; `candidati-pdf-aperti.md`; `coda.md`, "Verso la demo (10/12/2026)", voce 2 | D, C |
+| 106 | Corpo di prova piccolo con 15 bandi scaduti, fuori dal repository, "come se aperti" con la data nel passato; pagina HTML per il controllo a mano | nessuno misurato | `piano-verso-la-demo.md`, parte B; `coda.md`, "Verso la demo (10/12/2026)", voci 3 e 7 | D, M |
+| 107 | Registro come insieme di prova: riverifica (C8), rigioco delle domande salvate, un terzo delle righe di controllo, lettura settimanale, messaggio a chi prova la demo | nessuno misurato | `piano-verso-la-demo.md`, parte C; `coda.md`, "Verso la demo (10/12/2026)", voce 4 | M, C |
+| 108 | Materiale di un ente esterno, se arriva: formati, cartella fuori dal repository, regole sui dati personali, domande da chiarire prima | nessuno misurato | `piano-verso-la-demo.md`, parte D; `coda.md`, "Verso la demo (10/12/2026)", voce 5 | D |
+| 109 | Prima di dare la demo a più persone: ospitalità, accesso, parere sulla privacy, fonti per i comuni, qualità visibile al primo uso (elenco, non progetto) | nessuno misurato per più persone | `piano-verso-la-demo.md`, parte E | M |
+| 110 | Un'app sola dal server: `main` con gli interruttori ufficiali accesi, fine del ramo di prova, demo su Streamlit congelata e poi pagina di rimando (legata alla riga 94). (10/12/2026) Giro F1 fatto prima del server: profilo unico `RAG_PROFILO` (`prova`, `ufficiale`) in `src/config.py`; l'app di prova si può pubblicare da `main`; la demo resta su `main` senza profilo (V17 rimandata) | otto interruttori diversi tra `main` e il ramo, unioni a mano a ogni giro | `piano-verso-la-demo.md`, parte F e F.7; `coda.md`, "Verso la demo (10/12/2026)", voce 6 | C |
+| 111 | `registra_avvisi` rifiuta da sé un file di una pagina senza sezioni (segnaposto di un allegato oscurato) | lotto 1 del 10/12: 1 file su 14 (Decreto 25139/2024, Allegato A, 773 byte, 0 sezioni) | `coda.md`, "Un'app sola, giro F1 (10/12/2026)", voce 1; `piano-verso-la-demo.md`, A.8 | C |
+| 112 | Aggiornamento periodico dei bandi: nuovi, cambiati (decreti di modifica, proroghe), documenti spariti o sostituiti; carica da solo i casi sicuri, elenco dei dubbi a chi mantiene il progetto prima del carico | lotto 1 del 10/12: un allegato oscurato; righe 6 e 14 con modifiche posteriori al file | `coda.md`, "Un'app sola, giro F1 (10/12/2026)", voce 2 | C, D |
 
 ## Punto 4. Lettura e consegna
 
@@ -90,7 +114,7 @@ codice, spenta su `main`; il giro 3 è la fetta B (piano, sezione 12).
 | 23 | Scadenze e importi degli elenchi scritti dal codice dai DATI | anno sbagliato in 2 risposte su 12 (P18, P08) | `piano-risposta-a-schema.md` §7; `piano-19e.md`, fermata 4, analisi del 03/12, punto 1; `coda.md`, "Voci che stavano solo nei piani", voce 1 (dal 03/12/2026) | C |
 | 24 | Le 24 domande chiuse della fermata 4, una volta sola | controllo del rimedio | `piano-19e.md`, fermata 4; `piano-risposta-a-schema.md` §9 | M |
 | 25 | Misura di quanto cambiano due risposte con le stesse istruzioni | P18 e P08: stesso anno sbagliato in una vecchia e una nuova | `piano-risposta-a-schema.md` §8; `coda.md`, "Fermata 4", voce 15. Regola b: manca la decisione che ne segue | M |
-| 26 | PDF di bandi scaduti come corpo di prova, separato dall'archivio | nessuno misurato | `coda.md`, "Idee", voce del 03/12; elenco dei candidati del 07/12: `candidati-pdf-scaduti.md` | D |
+| 26 | PDF di bandi scaduti come corpo di prova, separato dall'archivio. (10/12/2026) Registro anche lui fuori dal repository; 15 bandi dai siti già letti: `piano-verso-la-demo.md`, parte B (riga 106) | nessuno misurato | `coda.md`, "Idee", voce del 03/12; elenco dei candidati del 07/12: `candidati-pdf-scaduti.md`; "Verso la demo (10/12/2026)", voce 3 | D |
 | 27 | Schema dei campi con provenienza; prima la scheda a mano dei 12 bandi con avviso | E1-E5: 5 valori su 228 che cambiano una risposta | `ricognizione-voci-bandi.md` 4a-4d; `coda.md`, "Idee", voce 4 | D |
 | 28 | Tabella delle prove per campo, `prove_bando` | 22 valori su 515 con una prova salvata | `coda.md`, "Idee", voce 4; `controllo-valore-nella-prova.md`, soluzione 1 | D, C |
 | 29 | Correzioni K1-K8 e integrazioni I1-I6 | E1-E5 | `controllo-dati-contro-avvisi.md` 3a; `coda.md`, "Controllo dei dati", voce 2 | D |
@@ -159,11 +183,12 @@ codice, spenta su `main`; il giro 3 è la fetta B (piano, sezione 12).
 | 91 | Tappa 7: dire quale bando scelto non ha avvisi, nella riga sui documenti non ristretti | nessuno misurato; oggi la riga è generica | `coda.md`, "Tappa 7, giro 3 (09/12/2026)", voce 4 | U, C |
 | 92 | Tappa 7: filtro sui soli bandi scelti con avvisi più la ricerca generale per gli altri (percorso nuovo, da misurare) | nessuno misurato; con un bando senza avvisi si cerca in tutto l'archivio | `coda.md`, "Tappa 7, giro 3 (09/12/2026)", voce 5; `piano-tappa-7.md`, decisione 9 | C |
 | 93 | Indicazione ricevuta il 09/12/2026: tra le fonti nuove, prima i ministeri (soprattutto i bandi per i comuni, che non stanno su incentivi.gov); il privato (fondazioni, banche, associazioni) dopo, perché ogni soggetto ha sito, accessi e formati propri. Vedi `piano-fonti-burt-ministeri.md`. È un'indicazione sull'ordine, non una condizione (legata alle righe 65 e 68) | nessuno misurato | `coda.md`, "Piano Docker, giro 1 (09/12/2026)", voce 1 | D |
-| 94 | Interruttori letti da variabili d'ambiente invece che dal commit del ramo di prova: da riaprire quando la demo va sul server | nessuno misurato | `coda.md`, "Piano Docker, giro 1 (09/12/2026)", voce 2; `piano-docker.md` §3, strada B | C |
+| 94 | Interruttori letti da variabili d'ambiente invece che dal commit del ramo di prova: da riaprire quando la demo va sul server. (10/12/2026) Fatta nel giro F1 con un profilo unico (riga 110) | nessuno misurato | `coda.md`, "Piano Docker, giro 1 (09/12/2026)", voce 2; `piano-docker.md` §3, strada B | C |
 | 96 | Tappa 7: i bandi che la risposta dichiara non pertinenti compaiono tra i citati con il tasto "Seleziona" (legata alla riga 78) | prova a mano del 10/12, nessuna misura | `coda.md`, "Tappa 7, giro 4 (10/12/2026)", voce 2 | C, U |
 | 98 | Grafica della pagina da rivedere nel suo insieme, forse non su Streamlit; "Dati numerici" richiudibile anche sulla demo quando passerà al motore nuovo | prova a mano del 10/12, nessuna misura | `coda.md`, "Tappa 7, giro 4 (10/12/2026)", voce 5 | U |
 | 99 | Tappa 7: condizione della riga sui documenti non ristretti da dividere in due (bando scelto senza avvisi oppure nessun motore) quando la demo passerà al motore nuovo (legata alla riga 91) | nessuno misurato; sulla demo oggi l'interruttore è spento | `coda.md`, "Tappa 7, giro 4 (10/12/2026)", voce 6 | U, C |
 | 101 | Passo 20: scrittura del registro attraverso una funzione del database (solo `EXECUTE` all'utente dell'app, controllo dei campi anche nel database) | nessuno misurato; da valutare se compaiono righe di riempimento | `coda.md`, "Passo 20, giro 1 (10/12/2026)", voce 2; `piano-passo-20.md` §11 | C |
+| 113 | Le righe INFO dell'app non compaiono nei registri (l'app non configura i log): `basicConfig` a livello INFO, o le righe utili alzate a WARNING | nessuno misurato; la riga INFO di `registra_avvio` non si vede | `coda.md`, "Un'app sola, giro F1 (10/12/2026)", voce 3 | C |
 
 **Conti.** 67 righe: punto 1, 7; punto 2, 5; punto 3, 3; punto 4, 1;
 punto 5, 20; parcheggio, 31 (dal 03/12/2026, con la riga 47 al punto 5;
@@ -192,6 +217,19 @@ osservazione del 10/12 è un caso aggiunto alla riga 37, non una riga
 nuova.
 (10/12/2026) Con il giro 1 del passo 20, righe 100-101: 101 righe; punto
 4, 3 (riga 100, "prima del pilota"); parcheggio, 55 (riga 101).
+(10/12/2026) Con i giri 2 e 3 del passo 20, righe 102-104 (le 102 e 103
+erano state aggiunte con il giro 3 senza una riga qui; la 104 è la voce
+del giro 2 su `stato_registro.py`): 104 righe; punto 3, 6 (righe 13-15 e
+102-104). Alla chiusura della tappa 7 è fatta la riga 90 (documenti);
+le righe 88 ("EU" in grassetto) e 89 (errori del servizio scritti due
+volte) sono codice e restano aperte.
+(10/12/2026) Con il piano verso la demo, righe 105-110, in una sezione
+nuova, "Verso la demo (proposta del 10/12/2026)", finché l'ordine proposto
+non è approvato: 110 righe. Righe 9 e 26 annotate, non spostate.
+(10/12/2026) Con il primo giro della parte A e il giro F1, righe 111-113:
+113 righe; "Verso la demo", 8 (righe 105-112; il piano è approvato, il
+titolo della sezione resta com'era); parcheggio, 56 (riga 113). Righe 94
+e 110 annotate: la 94 è fatta nel giro F1.
 
 ## Voci doppie o in contraddizione nella coda (non risolte)
 

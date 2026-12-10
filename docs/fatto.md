@@ -1392,3 +1392,20 @@ chiusura della fermata 5 (decisione di chi mantiene il progetto del
   risposta. La chiamata della prima settimana di dicembre serve a
   raccogliere informazioni (cosa chiede, da quali fonti), non a mostrare
   una demo finita.
+
+## Spostato dalla roadmap il 10 dicembre 2026
+
+Testo tolto da `docs/roadmap.md` il 10/12/2026, parola per parola, alla
+chiusura della tappa 7 nei documenti (consegna di chi mantiene il
+progetto del 10/12/2026: "come chiede CLAUDE.md per un passo chiuso");
+i rimandi interni sono quelli della roadmap. Fonte:
+`git show HEAD:docs/roadmap.md`, commit `2e9ffdc`. Nella roadmap resta,
+al suo posto, il rimando a questa sezione; il punto 2 di "Ordine dei
+passi" non è stato toccato.
+
+**(era parte del terzo punto di "Stato" della roadmap, righe 49-52)**
+
+**Passo in corso: la tappa 7**, selezione dei bandi
+(`docs/piano-tappa-7.md`, proposta da approvare), in una sessione
+nuova. (10/12/2026) La tappa 7 è chiusa nel codice (4 giri su 4,
+selezione accesa sul ramo di prova).

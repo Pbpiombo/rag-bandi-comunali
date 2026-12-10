@@ -16,6 +16,14 @@ services:
     container_name: abetone-prova
     env_file:
       - ${FILE_AMBIENTE:-../../dati-grezzi/docker/prova.env}
+    # Il profilo degli interruttori (src/config.py, PROFILI): "prova" per
+    # l'app di prova, "ufficiale" per l'app ufficiale. Si sceglie dalla shell
+    # prima di avviare, per esempio $env:RAG_PROFILO = "ufficiale"; senza,
+    # vale "prova". Questo valore prevale su un RAG_PROFILO scritto nel file
+    # d'ambiente. Un valore che non è il nome di un profilo lascia gli
+    # interruttori come su main, con una riga nel registro del contenitore.
+    environment:
+      RAG_PROFILO: ${RAG_PROFILO:-prova}
     # Solo sull'interfaccia locale: Docker scavalca il firewall del sistema
     # per le porte pubblicate su tutte le interfacce. Dall'esterno si entra
     # dal proxy (giro 3).
