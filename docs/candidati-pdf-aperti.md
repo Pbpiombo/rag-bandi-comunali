@@ -9,6 +9,11 @@ niente: nessuna rete, nessuna chiamata al modello, nessun database
 aperto, nessun CSV modificato. La proposta di scarico in fondo va
 approvata a parte.
 
+**Aggiornamento del 10/12/2026:** il lotto 1 è stato scaricato (14 file
+su 14) e sono stati letti i robots.txt dei siti nuovi. Esito nella
+sezione "Esito dello scarico del lotto 1 (10/12/2026)", in fondo; il
+dettaglio in `docs/piano-verso-la-demo.md`, sezione A.8.
+
 ## Da dove
 
 - `data/processed/`: `bandi.csv`, `scadenze_bando.csv`,
@@ -260,3 +265,42 @@ il testo del bando sta sul sito del partenariato, non della Regione:
    file del lotto se è già in `documenti_bandi.csv` sotto un altro bando
    prima di richiederlo. Lo fa già lo script per i file presenti nella
    cartella, non per quelli registrati da altre cartelle.
+
+## Esito dello scarico del lotto 1 (10/12/2026)
+
+Giro con rete approvato da chi mantiene il progetto il 10/12/2026 (primo
+giro della parte A di `docs/piano-verso-la-demo.md`; dettaglio, regole e
+tabella completa nella sezione A.8 di quel piano). Script fuori dal
+repository, in `..\dati-grezzi\strumenti\scarico-2026-12-10\`, con
+`Lettore`; file in `..\dati-grezzi\avvisi\2026-12-10\`. Nessuna pagina
+richiesta: gli indirizzi vengono dalle pagine salvate il 23/11, tagliate
+alla prima "faq" come in questo studio.
+
+**Riusciti: 14 file su 14** (12 da `www301.regione.toscana.it`, 2 da
+`www.regione.toscana.it`), codice 200, tutti PDF, al primo tentativo;
+nessun blocco, nessuna eccezione al robots.txt. **Falliti: nessuno.**
+I collegamenti delle pagine del 23-24/11 erano ancora validi.
+
+| Righe | Esito del file |
+|---|---|
+| 6, 7, 10 (Decreto 20652/2026), 11, 12, 13, 14, 16, 17, 18, 27, 34, 35 | PDF con testo, da 3 a 5 sezioni di un avviso; controllo meccanico "dubbio" perché gli allegati non riportano il numero del decreto; da confermare a mano |
+| 8, 9, 10 (Decreto 25139/2024, Allegato A) | **non è l'avviso**: segnaposto di una pagina, «oscurato in data : 30-09-2026» per la protezione dei dati personali. Le righe 8 e 9 restano senza avviso |
+
+Righe 6 e 14: la scheda del bando cita una modifica posteriore al decreto
+del file (270/2025; 23818/2026); il file può non essere il testo in
+vigore.
+
+**robots.txt letti il 10/12/2026** (prima mai letti dal progetto, tranne
+i due siti della Regione, riletti):
+
+| Sito | Righe | Esito |
+|---|---|---|
+| `arti.toscana.it` | 19, 21 | letto: nessun divieto; i due avvisi (`/documents/802755/…`) consentiti |
+| `cinema.cultura.gov.it` | 25, 29 | letto: `Disallow:` vuoto per tutti, tutto consentito |
+| `www.simest.it` | 30, 31 | letto: divieti solo per un programma pubblicitario, per gli altri nessuna regola |
+| `www.artea.toscana.it` | (16, solo normativa) | assente (404): nessuna regola |
+| `www301.regione.toscana.it` | lotto 1 | pagina HTML al posto del robots.txt, come il 19/11 |
+| `www.regione.toscana.it` | lotto 1 | uguale al 24/11: `/documents/` e pagine consentite |
+
+Le condizioni d'uso scritte dei siti nuovi non sono state lette. Lotti
+1b, 2 e 3 non scaricati in questo giro.

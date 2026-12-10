@@ -1,5 +1,9 @@
 # Piano verso la demo (10/12/2026)
 
+**Approvato il 10/12/2026**, con le decisioni della sezione "Decisioni
+sul piano del 10/12/2026" (V1 con una modifica, V17 rimandata). Primo
+giro della parte A fatto lo stesso giorno: sezione A.8.
+
 **PROPOSTA da approvare.** Scritta il 10/12/2026 su consegna di chi
 mantiene il progetto; nessun codice, nessuna chiamata al modello, nessuna
 rete, nessun Postgres, nessun Chroma aperto. Le domande salvate nel
@@ -46,6 +50,31 @@ costi).
    avvisi, selezione e salvataggio accesi, e il doppio binario finisce.
    Fino ad allora l'app di prova resta quella di oggi e la demo su
    Streamlit resta com'è. Parte F.
+
+## Decisioni sul piano del 10/12/2026
+
+Prese da chi mantiene il progetto sulla tabella "Decisioni che servono da
+chi mantiene il progetto" in fondo a questo documento.
+
+| # | Decisione |
+|---|---|
+| V1 | **Approvata con una modifica.** Dopo il primo giro della parte A (lo scarico, A.8) si fa **F1** (gli interruttori letti dalle variabili d'ambiente, F.4), **poi** il carico (A3, A4). Il resto dell'ordine come raccomandato: A, C1, prima fonte nuova, B |
+| V2 | Approvata: si scaricano i 20 file; si caricano solo quelli non scaduti alla data del carico |
+| V3 | Approvata: il robots.txt di `arti.toscana.it` si legge (fatto il 10/12, A.8); i due file solo se consentito |
+| V4 | Come raccomandata: limite di riferimento 3072 MB letti dal contenitore; da confermare da dove viene il 2,7 GB |
+| V5 | Come raccomandata: recupero sulla taratura del 19d senza modello; misure 3 e 4 e identità degli ordini sulle 21 domande della fermata 5, non sul controllo |
+| V6 | Come raccomandata: `chunk_motore` rifatta intera in una transazione, con l'app ferma, poi protezione e permessi; copia prima |
+| V7 | Come raccomandata: corpo di prova di 15 bandi dai siti già letti, Regione oltre il tetto di 4 (7), con i contesti |
+| V8 | Come raccomandata: data di riferimento nel passato, una per domanda; nessun interruttore |
+| V9 | **Prima fonte nuova: il MIT** |
+| V10 | Come raccomandata: pagina HTML statica con i collegamenti alla pagina del PDF, CSV dei giudizi |
+| V11 | Come raccomandata: un terzo delle righe di controllo, scelto dall'impronta di `id_risposta` |
+| V12 | Come raccomandata: il testo di C.3 |
+| V13 | Come raccomandata: `..\dati-esterni\<consegna>\` con `LEGGIMI.txt` |
+| V14 | Come raccomandata: A 5 giri, B 3, C 3, F 4 più F0; costi ai tetti della tabella |
+| V15 | **Approvata**: variabili d'ambiente con valore predefinito spento e lettura stretta, più un file degli interruttori ufficiali versionato; immagine da `main` |
+| V16 | **Approvata**: `PROVA_ORDINI` e `DIAGNOSI_ONLINE` spenti nell'app ufficiale |
+| V17 | **Rimandata.** La demo resta su `main`, con gli interruttori spenti per difetto (V15): nessun ramo congelato per ora (F0 non si fa) |
 
 ---
 
@@ -207,6 +236,139 @@ rimisura è l'identità degli ordini") vale per l'archivio nuovo.
 | A5 | margine | | | |
 
 **Tetto: 5 giri.**
+
+### A.8 Primo giro: scarico del lotto 1 (10/12/2026)
+
+**Giro 1 di 5 della parte A.** Consegna di chi mantiene il progetto del
+10/12/2026: solo lo scarico del lotto 1 (`docs/candidati-pdf-aperti.md`)
+e la lettura dei robots.txt dei siti nuovi dello studio. Niente carico,
+niente contesti, niente archivio; nessuna chiamata al modello, nessun
+Postgres, nessun Chroma aperto, nessun file che l'app o i test leggono
+toccato (registro degli avvisi compreso). L'ordine di A.7 è cambiato: lo
+scarico viene prima del codice di A1, perché si è fatto senza toccare
+gli script del repository.
+
+**Strumento.** Tre script fuori dal repository, in
+`..\dati-grezzi\strumenti\scarico-2026-12-10\`, che usano le funzioni del
+progetto senza cambiarle:
+- `piano.py` (senza rete): per i 15 bandi del lotto 1, la pagina salvata
+  il 23/11 in `..\dati-grezzi\scansioni\`, tagliata alla prima riga con
+  "faq" o "frequent" come nello studio (la parte dopo non si legge), i
+  collegamenti con `link_ai_documenti`, il file atteso dal numero di
+  decreto dello studio. Nessuna pagina si è richiesta di nuovo;
+- `scarica.py`: i 14 file con `Lettore` (intestazione del progetto,
+  robots.txt prima di tutto, 5 s tra due richieste allo stesso sito,
+  `richieste.csv`, tetto di 20 MB a file, solo PDF). Più stretto del
+  `Lettore` per la consegna: al più un nuovo tentativo su un errore
+  temporaneo, nessuno su un 429; 401, 403 o 429 fermano il sito; più di
+  tre fallimenti di fila sullo stesso sito, o un file non PDF, fermano
+  tutto;
+- `verifica.py` (senza rete): il controllo meccanico qui sotto, il file
+  per il controllo a mano e le righe di registro proposte.
+
+Per la riga 27 la pagina ha due collegamenti allo stesso file, uno con un
+indirizzo rotto ("http://https://…", già notato nello studio): si è
+preso quello valido.
+
+**Richieste: 20**, tutte al primo tentativo: 6 robots.txt e 14 file.
+**14 file su 14 scaricati**, codice 200, `application/pdf`, contenuto che
+comincia con `%PDF`. Nessun sito fermato, nessun captcha, nessun 403 o
+429, nessuna eccezione al robots.txt usata. Cartella:
+`..\dati-grezzi\avvisi\2026-12-10\` (`file\<id del bando>\`,
+`richieste.csv`, `robots\`, `esiti_scarico.json`).
+
+**Controllo meccanico.** Regola scritta prima di guardare i file: per
+ogni decreto citato in `bandi.riferimento_atto` (il primo e le
+modifiche), numero e data nelle prime 3 pagine; quota delle parole del
+titolo del bando (`parole_titolo` del recupero) nelle prime 3 pagine.
+"Corrisponde" se un decreto della scheda ha numero e data nelle prime
+pagine e la quota del titolo è almeno 0,6; "non corrisponde" se il file
+non ha testo, o se nessun numero di decreto compare e la quota è sotto
+0,3; "dubbio" negli altri casi. Aggiunta **dopo** aver visto il primo
+esito, e dichiarata qui: un file di una pagina con meno di 500 caratteri
+è un segnaposto, "non corrisponde".
+
+**Esito: 0 corrisponde, 13 dubbio, 1 non corrisponde.** Il controllo
+dell'atto non distingue: i 13 file sono **allegati** dei decreti e non
+riportano il numero del decreto che li approva (in tutto il testo, il
+numero compare in un solo file, la riga 27, a pagina 39). Il "dubbio"
+viene da lì, non dal contenuto. Due segnali in più, solo informativi, che
+non cambiano l'esito: l'allegato del nome del file ("Allegato A",
+"Allegato 1") in testa alla prima pagina (11 su 13; la riga 11 comincia
+con "AVVISO PUBBLICO", la riga 35 non ha un allegato nel nome) e le
+modifiche citate dalla scheda posteriori al decreto del file (righe 6 e
+14).
+
+| Righe dello studio | Atto (dal nome del file) | Pagine | Byte | sha256 (inizio) | Sezioni di un avviso | Titolo | Allegato in testa | Esito | Modifiche posteriori nella scheda |
+|---|---|---|---|---|---|---|---|---|---|
+| 6 | Decreto n. 10659 del 19/05/2023, Allegato A | 14 | 870.108 | `2def244de286` | 4 su 5 | 57% | sì | dubbio | 270 del 25/01/2025 |
+| 7 | Decreto n. 22299 del 21/10/2025, Allegato A | 17 | 297.958 | `9f956c5afa20` | 4 su 5 | 86% | sì | dubbio | |
+| 8, 9, 10 | Decreto n. 25139 del 11/11/2024, Allegato A | 1 | 773 | `469e5d142704` | 0 su 5 | 33% | no | **non corrisponde** | |
+| 10 | Decreto n. 20652 del 18/09/2026, Allegato A | 21 | 337.000 | `c8727bc506b4` | 5 su 5 | 75% | sì | dubbio | |
+| 11 | Decreto n. 23619 del 20/10/2026, Allegato A | 27 | 293.234 | `d09103666a85` | 4 su 5 | 100% | no | dubbio | |
+| 12 | Decreto n. 12931 del 12/06/2026, Allegato A | 44 | 431.916 | `31fa575d7487` | 3 su 5 | 100% | sì | dubbio | |
+| 13 | Decreto n. 7145 del 27/03/2026, Allegato 1 | 17 | 270.435 | `0678c1d22eab` | 5 su 5 | 50% | sì | dubbio | |
+| 14 | Decreto n. 13543 del 15/06/2026, Allegato A | 29 | 472.265 | `8351101f757b` | 4 su 5 | 88% | sì | dubbio | 23818 del 27/10/2026 |
+| 16 | Decreto n. 10265 del 12/05/2026, Allegato A | 16 | 149.469 | `2046a1eab508` | 3 su 5 | 100% | sì | dubbio | |
+| 17 | Decreto n. 22694 del 09/10/2026, Allegato A | 28 | 634.966 | `8495f0a67602` | 4 su 5 | 67% | sì | dubbio | |
+| 18 | allegato A del decreto Arti 329/2026 (nome del file senza data) | 28 | 550.675 | `d57044b91c4c` | 5 su 5 | 88% | sì | dubbio | |
+| 27 | Decreto n. 1246 del 23/01/2026, Allegato 1 | 45 | 1.669.608 | `8921bd3d0976` | 4 su 5 | 89% | sì | dubbio | |
+| 34 | Decreto n. 4598 del 25/02/2025, Allegato 1 | 46 | 789.299 | `0b47a2cfabe0` | 4 su 5 | 100% | sì | dubbio | |
+| 35 | avviso coordinato (`avviso-coord.pdf`, nessun atto nel nome) | 47 | 517.291 | `d61857fe0d28` | 4 su 5 | 100% | non applicabile | dubbio | |
+
+Nessuna delle 14 impronte è già in `documenti_bandi.csv`. Tutti i 13
+file con testo sono leggibili (testo estraibile, nessun OCR necessario).
+
+**Il file delle righe 8, 9 e 10 non è l'avviso.** È un PDF di una pagina
+che dice: «L'allegato : A_ - Avviso misure di conciliazione indipendenti
+e' stato oscurato in data : 30-09-2026 in ottemperanza alle disposizioni
+vigenti in materia di protezione dei dati personali». Le righe 8 e 9
+restano senza avviso. La riga 10 ha l'avviso del 2026 (Decreto
+20652/2026, Allegato A), il cui titolo è «Avviso pubblico per il
+finanziamento di misure di conciliazione vita-lavoro a sostegno di
+lavoratrici e lavoratori indipendenti», lo stesso del file oscurato: se
+valga anche per le righe 8 e 9 è una decisione (sotto).
+
+**robots.txt letti il 10/12/2026** (copie in
+`..\dati-grezzi\avvisi\2026-12-10\robots\`):
+
+| Sito | Esito | Che cosa dice per i percorsi che ci servirebbero |
+|---|---|---|
+| `www301.regione.toscana.it` | pagina HTML al posto del robots.txt, come il 19/11 | nessuna regola: i file di `/bancadati/atti/` si chiedono |
+| `www.regione.toscana.it` | letto, uguale al 24/11 (424 byte) | `/documents/` e le pagine `/-/…` consentite; vietate ricerca, `asset_publisher`, accesso |
+| `arti.toscana.it` | letto (99 byte) | solo `User-Agent: *` e le mappe del sito, nessun divieto: consentiti i due avvisi delle righe 19 e 21 (`/documents/802755/…`) |
+| `cinema.cultura.gov.it` | letto (189 byte) | `User-agent: *` con `Disallow:` vuoto: tutto consentito (righe 25 e 29, pagine ancora da trovare) |
+| `www.simest.it` | letto (185 byte) | divieti solo per `Mediapartners-Google*`; per gli altri nessuna regola: tutto consentito (righe 30 e 31) |
+| `www.artea.toscana.it` | assente (404) | nessuna regola (compare solo come normativa della riga 16) |
+
+Nessun sito indica un Crawl-delay: resta la pausa di 5 s. Le condizioni d'uso
+scritte dei siti nuovi non sono state lette (non era nella consegna).
+
+**Per il controllo a mano:** `..\dati-grezzi\avvisi\2026-12-10\controllo_a_mano.html`
+(per ogni file: bando, collegamento alla pagina ufficiale e al file su
+disco, esito e motivo, decreti cercati, parole del titolo mancanti,
+sezioni, testo della prima pagina). Accanto: `controllo_meccanico.csv`
+e **`registro_proposto.csv`**, le 14 righe proposte con le colonne di
+`documenti_bandi.csv` (`deciso_da` "proposta", `uso` "da decidere",
+`scaricato_il` 2026-12-10). Il registro vero non è stato toccato.
+
+**Decisioni per il prossimo giro:**
+1. il controllo a mano dei 13 file e l'uso di ciascuno (raccomando
+   "frammenti" per quelli che la prima pagina conferma; tutti hanno da 3
+   a 5 sezioni di un avviso);
+2. il file oscurato delle righe 8, 9 e 10: raccomando di non registrarlo
+   come avviso (al più "solo_registro", con il motivo);
+3. se l'avviso 20652/2026 vale anche per le righe 8 e 9 (stesso titolo):
+   da leggere a mano nel file;
+4. righe 6 e 14: la scheda cita una modifica posteriore al file
+   (decreto 270/2025; decreto 23818/2026). Il file scaricato può non
+   essere il testo in vigore: da vedere sulla pagina ufficiale se c'è un
+   testo coordinato;
+5. lotti 1b (4 file) e 2 (Arti, 2 file, robots.txt che consente): non
+   scaricati in questo giro; scadono entro il 31/12/2026 (V2: si scaricano,
+   si caricano solo se non scaduti).
+
+Prossimo passo secondo V1: F1, poi il carico.
 
 ---
 
@@ -743,6 +905,9 @@ nuova. Tutti i giri con rete, modello o Postgres in scrittura sono
 - Che cosa l'ente esterno potrà dare e a quali condizioni.
 
 ## Decisioni che servono da chi mantiene il progetto
+
+Prese il 10/12/2026: sezione "Decisioni sul piano del 10/12/2026", in
+testa al documento. La tabella resta com'era scritta nella proposta.
 
 | # | Decisione | Raccomandazione |
 |---|---|---|
