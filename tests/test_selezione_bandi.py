@@ -717,7 +717,7 @@ def test_differenze_la_scadenza_con_lo_stato_calcolato(db):
     vecchio, nuovo = sb.differenze(db, ("cop-2025", "cop-2026"))
     assert dict(vecchio.campi) == {
         "scadenza": "2025-06-30, scaduto",
-        "contributo massimo": "non indicata",
+        "contributo massimo": "non indicato",
         "percentuale del contributo": "non indicata",
     }
     assert dict(nuovo.campi) == {
@@ -822,3 +822,110 @@ def test_t18_numera_riempie_id_bando_e_i_dati_non_cambiano(db):
     for _, r in esiti:
         for v in r.voci:
             assert v.id_bando not in r.testo.replace(BASE + v.id_bando, "")
+
+
+# --- Giro 4: valore mancante accordato al campo (ritocco 1) ---
+
+
+def test_differenze_valore_mancante_accordato_al_campo(db):
+    bando(db, "vuoto-1", titolo="Bando vuoto uno", scadenza=None)
+    bando(
+        db,
+        "pieno-2",
+        titolo="Bando pieno due",
+        scadenza="2027-06-30",
+        dotazione=1_000_000,
+        contributo_max=100_000,
+        contributo_perc=80,
+    )
+    vuoto, _ = sb.differenze(db, ("vuoto-1", "pieno-2"))
+    assert dict(vuoto.campi) == {
+        "scadenza": "non indicata",
+        "dotazione": "non indicata",
+        "contributo massimo": "non indicato",
+        "percentuale del contributo": "non indicata",
+    }
+
+
+# --- Giro 4: lo stato dei candidati (ritocco 2) ---
+
+OGGI_PROVA = "2026-11-11"
+
+
+def stato(db, id_bando: str) -> str:
+    riga = db.execute("SELECT * FROM bandi WHERE id = ?", (id_bando,)).fetchone()
+    return sb.stato_del_candidato(db, riga, OGGI_PROVA)
+
+
+def test_stato_del_candidato_aperto(db):
+    bando(db, "aperto", scadenza="2027-06-30")
+    assert stato(db, "aperto") == "aperto"
+
+
+def test_stato_del_candidato_scaduto(db):
+    bando(db, "vecchio", scadenza="2025-06-30")
+    assert stato(db, "vecchio") == "scaduto il 2025-06-30"
+
+
+def test_stato_del_candidato_senza_scadenza_non_a_sportello(db):
+    bando(db, "senza", scadenza=None, a_sportello=0)
+    assert stato(db, "senza") == "scadenza non indicata"
+
+
+def test_stato_del_candidato_a_sportello_con_la_regola_di_dettaglio_bando(db):
+    bando(db, "sportello", scadenza=None, a_sportello=1, pubblicato_il="2026-05-01")
+    riga = db.execute("SELECT * FROM bandi WHERE id = 'sportello'").fetchone()
+    assert stato(db, "sportello") == ib.stato_sportello(riga, OGGI_PROVA)
+    assert stato(db, "sportello").startswith("a sportello")
+    assert "esaurito" not in stato(db, "sportello")
+
+
+def test_stato_del_candidato_sportello_probabilmente_esaurito(db):
+    bando(db, "esaurito", scadenza=None, a_sportello=1, pubblicato_il="2023-01-01")
+    assert stato(db, "esaurito").startswith("a sportello")
+    assert stato(db, "esaurito").endswith(
+        "pubblicato da oltre 2 anni: probabilmente esaurito"
+    )
+
+
+def test_stato_del_candidato_sportello_con_scadenza_futura(db):
+    bando(db, "fino", scadenza="2027-01-31", a_sportello=1, pubblicato_il="2023-01-01")
+    assert stato(db, "fino") == (
+        "a sportello fino al 2027-01-31, verificare la disponibilità delle risorse"
+    )
+
+
+def test_stato_del_candidato_con_le_finestre(db):
+    from tests.test_interrogazioni_bandi import FINESTRE_LAUREA, scadenze
+
+    bando(db, "laurea", scadenza="2027-07-15")
+    scadenze(db, "laurea", FINESTRE_LAUREA)
+    assert stato(db, "laurea").startswith("finestra aperta fino al 2026-12-11")
+
+
+def test_stato_del_candidato_sospeso_prima_di_tutto(db):
+    from tests.test_sospensioni import sospendi
+
+    bando(db, "sospeso", scadenza="2027-06-30")
+    sospendi(db, "sospeso", dal="2026-07-08")
+    assert stato(db, "sospeso") == "sospeso"
+    # anche se la scadenza è passata: il primo caso è la sospensione
+    bando(db, "sospeso-scaduto", scadenza="2025-06-30")
+    sospendi(db, "sospeso-scaduto", dal="2025-01-08")
+    assert stato(db, "sospeso-scaduto") == "sospeso"
+
+
+def test_stato_del_candidato_sospeso_in_parte_non_conta(db):
+    from tests.test_sospensioni import sospendi
+
+    bando(db, "in-parte", scadenza="2027-06-30")
+    sospendi(db, "in-parte", ambito="in_parte", dal="2026-07-08")
+    assert stato(db, "in-parte") == "aperto"
+
+
+def test_differenze_portano_lo_stato_di_ogni_bando(db):
+    bando(db, "cop-2025", titolo="Coproduzioni 2025", scadenza="2025-06-30")
+    bando(db, "cop-2026", titolo="Coproduzioni 2026", scadenza="2027-06-30")
+    vecchio, nuovo = sb.differenze(db, ("cop-2025", "cop-2026"))
+    assert vecchio.stato == "scaduto il 2025-06-30"
+    assert nuovo.stato == "aperto"

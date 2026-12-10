@@ -11,7 +11,9 @@ come argomento di ogni chiamata, mai come memoria della catena.
 - selezione_ignorata e con_i_bandi_scelti: le regole D5 e D6 sui dati;
 - filtro_dei_scelti: su quali bandi restringere i frammenti (D7);
 - differenze: che cosa distingue i bandi proposti, scritto dal codice con
-  le fonti, senza frasi del modello (D10).
+  le fonti, senza frasi del modello (D10);
+- stato_del_candidato: lo stato di un bando proposto, dalle regole di
+  interrogazioni_bandi (giro 4).
 """
 
 import re
@@ -228,6 +230,17 @@ CAMPI_DIFFERENZE = (
     ("contributo_max", "contributo massimo"),
     ("contributo_perc", "percentuale del contributo"),
 )
+# Il valore mancante accordato al campo (giro 4, ritocco 1)
+NON_INDICATO = {
+    "scadenza": "non indicata",
+    "dotazione": "non indicata",
+    "contributo_max": "non indicato",
+    "contributo_perc": "non indicata",
+}
+# Lo stato di un bando senza scadenza che non è a sportello (giro 4, ritocco 2)
+STATO_SENZA_SCADENZA = "scadenza non indicata"
+STATO_SOSPESO = "sospeso"
+STATO_APERTO = "aperto"
 
 
 @dataclass(frozen=True)
@@ -237,7 +250,8 @@ class Differenza:
     parole_proprie: le parole del titolo, come vi sono scritte, che nessun
     altro titolo ha (le stesse regole di quota_titoli: _parole e _simili);
     campi: (nome, valore) dei soli campi che non sono uguali in tutti i
-    bandi; url e fonte: la pagina del bando e la fonte dei suoi campi.
+    bandi; url e fonte: la pagina del bando e la fonte dei suoi campi;
+    stato: lo stato alla data di oggi (stato_del_candidato), sempre.
     """
 
     id_bando: str
@@ -246,6 +260,7 @@ class Differenza:
     campi: tuple[tuple[str, str], ...]
     url: str
     fonte: str
+    stato: str = ""
 
 
 def _valore(conn: sqlite3.Connection, riga, campo: str, oggi: str) -> str:
@@ -253,7 +268,7 @@ def _valore(conn: sqlite3.Connection, riga, campo: str, oggi: str) -> str:
     valore = riga[campo]
     if campo == "scadenza":
         if not valore:
-            return "non indicata"
+            return NON_INDICATO[campo]
         stato = (
             "scaduto"
             if ib.scaduto(riga, ib.scadenze_di(conn, riga["id"]), oggi)
@@ -263,10 +278,36 @@ def _valore(conn: sqlite3.Connection, riga, campo: str, oggi: str) -> str:
     if campo == "a_sportello":
         return "sì" if valore else "no"
     if not valore:
-        return "non indicata"
+        return NON_INDICATO[campo]
     if campo == "contributo_perc":
         return f"{valore:.0f}%"
     return f"{ib.euro(valore)} euro"
+
+
+def stato_del_candidato(conn: sqlite3.Connection, riga, oggi: str) -> str:
+    """Lo stato di un bando proposto alla data oggi (ISO), in poche parole.
+
+    Solo le regole che dettaglio_bando già usa, in interrogazioni_bandi,
+    nessuna frase del modello (giro 4, ritocco 2). Nell'ordine: sospeso del
+    tutto (sospeso_del_tutto); scaduto (scaduto, "scaduto il ..."); con più
+    date, lo stato delle finestre (stato_finestre); a sportello, lo stato
+    dello sportello, con "probabilmente esaurito" se vale
+    (stato_sportello); senza scadenza e non a sportello, "scadenza non
+    indicata" (senza_scadenza); altrimenti "aperto".
+    """
+    if ib.sospeso_del_tutto(ib.sospensioni_di(conn, riga["id"]), oggi):
+        return STATO_SOSPESO
+    scadenze = ib.scadenze_di(conn, riga["id"])
+    if ib.scaduto(riga, scadenze, oggi):
+        return f"scaduto il {riga['scadenza']}"
+    finestre = ib.stato_finestre(riga, scadenze, oggi)
+    if finestre:
+        return finestre
+    if riga["a_sportello"]:
+        return ib.stato_sportello(riga, oggi)
+    if ib.senza_scadenza(riga):
+        return STATO_SENZA_SCADENZA
+    return STATO_APERTO
 
 
 def _parole_proprie(titolo: str, altri: list[str]) -> tuple[str, ...]:
@@ -290,9 +331,9 @@ def differenze(conn: sqlite3.Connection, ids: Iterable[str]) -> tuple[Differenza
     Per ogni bando: il titolo con le parole che gli altri non hanno, i
     campi che non sono uguali in tutti (CAMPI_DIFFERENZE: la scadenza con
     lo stato calcolato alla data di oggi, a sportello, dotazione, contributo
-    massimo, percentuale), l'indirizzo e la fonte. I campi uguali non
-    compaiono. Nessuna frase scritta dal modello, nessuna indicazione su
-    quale convenga (D10).
+    massimo, percentuale), l'indirizzo, la fonte e lo stato
+    (stato_del_candidato). I campi uguali non compaiono. Nessuna frase
+    scritta dal modello, nessuna indicazione su quale convenga (D10).
     """
     oggi = ib.data_di_oggi().isoformat()
     righe = []
@@ -317,6 +358,7 @@ def differenze(conn: sqlite3.Connection, ids: Iterable[str]) -> tuple[Differenza
             campi=tuple((nome, v[nome]) for nome in diversi),
             url=r["url"],
             fonte=ib.fonte_bando(r),
+            stato=stato_del_candidato(conn, r, oggi),
         )
         for r, v in zip(righe, valori, strict=True)
     )

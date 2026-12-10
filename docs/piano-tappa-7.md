@@ -128,6 +128,72 @@ ancora aperta (giro 5.3 il 06/12); è chiusa dal 07/12/2026.
     cambio di ente la riga D4 compare una volta, nel giro in cui il
     cambio si vede, e solo se c'erano bandi selezionati.
 
+### Decisioni del 10/12/2026 (giro 4)
+
+Dopo l'accensione sull'app di prova del 10/12 (sezione 12, giro 4),
+sette ritocchi e una riga corretta, tutti solo a interruttore acceso.
+
+20. **Cambio di ente: la selezione resta. Sostituisce D4.** Motivo: chi
+    segue più enti vuole sapere se lo stesso bando vale per un altro
+    ente. Al cambio di ente i selezionati restano e il campo `ente` della
+    `Selezione` prende l'ente nuovo (`aggiorna_ente` in `app/app.py`, al
+    posto di `svuota_al_cambio_di_ente`); compare una volta la riga "Hai
+    cambiato ente: i bandi selezionati restano. Le prossime risposte
+    valgono per <nome dell'ente>.", solo se c'erano bandi selezionati. La
+    risposta a video, che era per l'ente di prima, sparisce come prima, e
+    con lei la proposta aperta. Ogni esito continua a portare i bandi
+    scelti usati per quella risposta: il passo 20 salverà coppie
+    ente-bandi coerenti. Il nome dell'ente lo passa `main` a
+    `pagina_con_selezione`.
+21. **Grammatica nelle differenze.** Il valore mancante è accordato al
+    campo (`NON_INDICATO` in `src/selezione_bandi.py`): contributo
+    massimo "non indicato"; scadenza, dotazione e percentuale "non
+    indicata".
+22. **Riga dei documenti non ristretti, in parole semplici.** Il testo
+    della decisione 18 diventa "Di almeno uno dei bandi scelti non abbiamo
+    in archivio il testo dell'avviso: la risposta usa i dati della scheda
+    del bando e può citare documenti di altri bandi." Resta una
+    didascalia, con la stessa condizione. La condizione è da dividere in
+    due quando la demo passerà al motore nuovo (`docs/coda.md`, "Tappa 7,
+    giro 4 (10/12/2026)", voce 6).
+23. **Riga sopra i tasti accanto ai bandi citati**: "Puoi selezionare
+    fino a 3 bandi: le domande successive varranno solo per quelli.", con
+    il numero da `MASSIMO_BANDI_SELEZIONATI`. Compare subito sotto "Bandi
+    citati", solo se almeno un bando citato ha il suo tasto.
+24. **Bandi selezionati nella barra laterale.** Il riquadro "Bandi
+    selezionati (n di 3)" con "Togli" e "Togli tutti" sta nella barra
+    laterale, subito sotto il menu dell'ente, sempre visibile quando non è
+    vuoto; sotto la casella della domanda resta una riga sola, "Le
+    prossime domande valgono per n bandi selezionati" (al singolare con un
+    bando), perché sul telefono la barra laterale è chiusa. La barra si
+    disegna prima della casella della domanda: la selezione cambia solo
+    nei richiami dei tasti (Seleziona, Togli, Togli tutti, scelta dal
+    riquadro), che Streamlit esegue prima di rieseguire la pagina, quindi
+    quando la barra si disegna è già aggiornata. "Chiedi" non cambia i
+    bandi; il cambio di ente cambia solo il campo `ente`, che la barra
+    non mostra. Le chiavi dei tasti restano quelle del giro 3. Sostituisce
+    la frase della decisione 19 "Il riquadro dei selezionati sta sotto la
+    casella della domanda".
+25. **Stato dei candidati nel riquadro della scelta.** Sotto il titolo di
+    ogni bando proposto, "stato: ...", calcolato da
+    `stato_del_candidato` in `src/selezione_bandi.py` con le sole regole
+    di `interrogazioni_bandi.py`, che non cambia: sospeso del tutto
+    (`sospeso_del_tutto`) → "sospeso"; scaduto (`scaduto`) → "scaduto il
+    ..."; con più date, lo stato delle finestre (`stato_finestre`); a
+    sportello, lo stato dello sportello come in `dettaglio_bando`
+    (`stato_sportello`, con "pubblicato da oltre 2 anni: probabilmente
+    esaurito" se vale); senza scadenza e non a sportello (`senza_scadenza`)
+    → "scadenza non indicata"; altrimenti "aperto". Nessuna frase del
+    modello. Motivo: il riquadro ha proposto alla pari un bando
+    "probabilmente esaurito".
+26. **"Dati numerici" richiudibile.** A interruttore acceso è un riquadro
+    richiudibile, chiuso in partenza; a interruttore spento resta com'era,
+    sempre aperto: la demo non cambia.
+27. **Riga del tetto con il numero della costante.** "Al massimo tre
+    bandi: ..." diventa "Al massimo 3 bandi: togline uno per aggiungerne
+    un altro", con il numero da `MASSIMO_BANDI_SELEZIONATI`, come la riga
+    della decisione 23.
+
 Fonti lette: `docs/piano-19e.md` (tappa 7 con le note del 28/11 e del
 30/11; tappa 6b; sezione 5, punto 2; "Decisioni del 25/11/2026", punto 4);
 `docs/piano-fermata-2.md` (sezioni 1, 2, 13, 13.3, 13.4, 13.8);
@@ -318,10 +384,12 @@ resta senza memoria. Niente database e niente file: il salvataggio è il
 passo 20.
 
 **Quando si svuota.** Tasto "Togli" o "Togli tutti"; cambio di ente nel
-menu (D4); nuova sessione (ricarica della pagina, sessione scaduta). Nella
+menu (D4; dal giro 4 non più: decisione 20); nuova sessione (ricarica della pagina, sessione scaduta). Nella
 fetta A da sola, la scelta si consuma con la domanda rifatta.
 
-**Come l'utente lo vede e lo toglie.** Il riquadro "Bandi selezionati"
+**Come l'utente lo vede e lo toglie.** (Dal giro 4 il riquadro sta
+nella barra laterale e sotto la casella resta una riga: decisione 24.)
+Il riquadro "Bandi selezionati"
 sta sotto la casella della domanda, sempre visibile quando non è vuoto,
 così chi scrive la domanda sa a quali bandi varrà. Ogni bando ha "Togli";
 in fondo "Togli tutti".
@@ -329,7 +397,10 @@ in fondo "Togli tutti".
 **Cambio di ente.** I bandi non dipendono dall'ente, ma le interrogazioni
 per ente, il profilo e l'ammissibilità sì; e il passo 20 deve salvare
 coppie ente-selezione coerenti. Proposta: si svuota, con la riga "Hai
-cambiato ente: la selezione dei bandi è stata tolta" (D4).
+cambiato ente: la selezione dei bandi è stata tolta" (D4). Sostituita dal
+giro 4 (decisione 20): la selezione resta e prende l'ente nuovo; la
+coerenza ente-bandi per il passo 20 la dà ogni esito, che porta i bandi
+scelti usati per quella risposta.
 
 **Che cosa ne prende il passo 20 (C2).** Ogni esito, a interruttore
 acceso, porta `bandi_scelti` (gli id usati per quella risposta, vuoto se
@@ -668,7 +739,7 @@ doppio clic.
 
 ## 12. Stato dei giri (09/12/2026)
 
-Tetto: 4 giri (decisione 5). Usati: 3.
+Tetto: 4 giri (decisione 5). Usati: 4 (10/12/2026).
 
 **Giro 1 (07/12/2026), chiuso.** `src/`: campo `bandi_per_titolo`,
 `src/selezione_bandi.py`, ramo di `prepara`; 44 test, 28 mutazioni su 28
@@ -738,3 +809,49 @@ non cambiano.
 
 **Giro 4**: margine. Resta l'accensione sull'app di prova, con la
 decisione di chi mantiene il progetto.
+
+**Accensione sull'app di prova (10/12/2026).** Chi mantiene il progetto
+ha unito `main` nel ramo `prova-fermata-5`, acceso `SELEZIONE_BANDI` sul
+ramo (`d2eab70`) e provato a mano sull'app di prova: riquadro della
+scelta, scelta di un bando, "Nessuno di questi", selezione dai bandi
+citati, domanda sui selezionati, bando nominato (D5), cambio di ente,
+riga dei documenti non ristretti. Tutto funziona. Restavano difetti di
+presentazione e tre decisioni nuove sulla pagina (decisioni 20-27); le
+altre osservazioni sono in `docs/coda.md`, "Tappa 7, giro 4
+(10/12/2026)".
+
+**Giro 4 (10/12/2026), ritocchi dopo l'accensione, chiuso. Tappa chiusa
+nel codice: 4 giri su 4.** Tutto solo a interruttore acceso, spento su
+`main`; `src/config.py` e `src/chains/rag.py` non cambiano; impronta
+delle istruzioni `03472bc0`.
+- `src/selezione_bandi.py`: `NON_INDICATO` (decisione 21),
+  `stato_del_candidato` e il campo `stato` di `Differenza` (decisione
+  25).
+- `app/app.py`: `aggiorna_ente` al posto di `svuota_al_cambio_di_ente` e
+  il nome dell'ente passato a `pagina_con_selezione` (decisione 20);
+  `RIGA_NON_RISTRETTI` (22); `RIGA_PUOI_SELEZIONARE` in
+  `mostra_bandi_citati` (23); `mostra_selezionati` nella barra laterale e
+  `riga_sotto_la_domanda` (24); lo stato in `mostra_riquadro` (25);
+  "Dati numerici" in un `st.expander` chiuso (26); `RIGA_TETTO` dalla
+  costante (27). A interruttore spento la pagina, barra laterale
+  compresa, è quella di prima.
+- Test: 25 nuovi (11 in `tests/test_selezione_bandi.py`, 14 in
+  `tests/test_pagina_selezione.py`, tra cui il riferimento della barra
+  laterale spenta ricavato dal codice di `cf3275d`). Ritoccati, con
+  l'autorizzazione di chi mantiene il progetto: la stringa attesa del
+  contributo massimo in `test_differenze_la_scadenza_con_lo_stato_calcolato`
+  e T16, che ora prova che la selezione resta
+  (`test_t16_cambio_di_ente_la_selezione_resta`). Nessun altro test
+  esistente ha cambiato esito, nemmeno per lo spostamento nella barra
+  laterale (AppTest cerca anche lì); T11 e T17 verdi senza modifiche.
+- Mutazioni: `..\dati-grezzi\prova\19e\tappa-7\mutazioni_giro_4.py`,
+  31 su 31 rosse (uscita in `mutazioni_giro_4_uscita.txt`; la R6
+  "numero dei selezionati sbagliato" era rossa solo nel test della
+  pagina, il test puro usava 3 bandi, cioè il massimo: portato a 2 e le
+  R6 rifatte, 4 su 4, in `mutazioni_giro_4_uscita_r6.txt`). La mutazione
+  T11 di `mutazioni_giro_2.py` è aggiornata alla chiamata nuova di
+  `pagina_con_selezione`.
+- M1 rifatta con il codice finale: 334 richieste identiche nelle tre
+  esecuzioni e nelle due configurazioni, e identiche a quelle del giro 1
+  (`..\dati-grezzi\prova\19e\tappa-7\m1_giro_4_contro_giro_1.txt`; le
+  uscite del giro 3 conservate in `m1-giro-3\` accanto).

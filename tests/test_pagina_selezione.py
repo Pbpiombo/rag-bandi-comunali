@@ -14,6 +14,7 @@ clic.
 """
 
 import sqlite3
+from dataclasses import replace
 from datetime import date
 
 import pytest
@@ -651,7 +652,8 @@ def test_t15f_con_la_selezione_piena_la_scelta_non_entra(db_tutti, monkeypatch):
 # --- T16: cambio di ente ---
 
 
-def test_t16_cambio_di_ente_svuota_la_selezione(db_tutti, monkeypatch):
+def test_t16_cambio_di_ente_la_selezione_resta(db_tutti, monkeypatch):
+    # Giro 4: la decisione nuova sostituisce D4, la selezione non si svuota
     import src.database.enti
     from app.app import RIGA_CAMBIO_ENTE
     from src.config import ENTE_PREDEFINITO
@@ -667,16 +669,31 @@ def test_t16_cambio_di_ente_svuota_la_selezione(db_tutti, monkeypatch):
     pagina.run()
     clic(pagina, f"seleziona_bando_{PMI_50}")
     assert selezionati(pagina) == (PMI_50,)
+    assert pagina.session_state["selezione_bandi"].ente == ENTE_PREDEFINITO
 
     pagina.selectbox[0].select(altro).run()
     assert not pagina.exception, pagina.exception
-    assert [i.value for i in pagina.info] == [RIGA_CAMBIO_ENTE]
-    assert "selezione_bandi" not in pagina.session_state
-    assert chiavi(pagina, "togli_bando_") == []
-    # la domanda dopo non porta bandi scelti
+    assert [i.value for i in pagina.info] == [
+        RIGA_CAMBIO_ENTE.format(nome="Altro ente")
+    ]
+    # i selezionati restano, con l'ente nuovo; la risposta di prima sparisce
+    selezione = pagina.session_state["selezione_bandi"]
+    assert selezione.bandi == (PMI_50,)
+    assert selezione.origine == {PMI_50: "elenco"}
+    assert selezione.ente == altro
+    assert selezione.proposta is None
+    assert chiavi(pagina, "togli_bando_") == [f"togli_bando_{PMI_50}"]
+    assert not any(
+        t.startswith("Elenco dei bandi.") for t in mostrati_nella_pagina(pagina)
+    )
+    assert "ultimo_esito" not in pagina.session_state
+    # la domanda dopo porta i bandi selezionati, e la riga non ricompare
     chiedi(pagina)
-    assert catena.entrate == [DOMANDA, DOMANDA]
-    assert list(pagina.info) == []
+    assert catena.entrate == [
+        DOMANDA,
+        {"domanda": DOMANDA, "bandi_scelti": (PMI_50,)},
+    ]
+    assert not any(i.value.startswith("Hai cambiato ente") for i in pagina.info)
 
 
 # --- T17: due pagine, due selezioni ---
@@ -740,3 +757,261 @@ def test_riga_documenti_non_ristretti_assente_con_il_filtro(db_pmi, monkeypatch)
     clic(pagina, f"scegli_bando_{PMI_EU}")
     assert "Seconda risposta, solo sul bando scelto." in mostrati_nella_pagina(pagina)
     assert RIGA_NON_RISTRETTI not in mostrati_nella_pagina(pagina)
+
+
+# --- Giro 4: ritocchi dopo l'accensione (docs/piano-tappa-7.md, decisioni 20-27) ---
+
+
+def test_cambio_di_ente_aggiorna_ente_funzione_pura():
+    from app.app import CHIAVE_SELEZIONE, aggiorna_ente
+
+    stato = {
+        CHIAVE_SELEZIONE: Selezione(
+            "a", bandi=(PMI_50,), origine={PMI_50: "elenco"}, proposta=None
+        )
+    }
+    assert not aggiorna_ente(stato, "a")
+    assert stato[CHIAVE_SELEZIONE].ente == "a"
+    assert aggiorna_ente(stato, "b")
+    assert stato[CHIAVE_SELEZIONE] == Selezione(
+        "b", bandi=(PMI_50,), origine={PMI_50: "elenco"}
+    )
+    # una seconda volta con lo stesso ente: nessuna riga
+    assert not aggiorna_ente(stato, "b")
+    # senza bandi l'ente si aggiorna, ma nessuna riga
+    vuota = {CHIAVE_SELEZIONE: Selezione("a", proposta=Proposta("d", (PMI_50,)))}
+    assert not aggiorna_ente(vuota, "b")
+    assert vuota[CHIAVE_SELEZIONE].ente == "b"
+    assert not aggiorna_ente({}, "b")
+
+
+def test_cambio_di_ente_senza_selezionati_nessuna_riga(db_tutti, monkeypatch):
+    import src.database.enti
+    from src.config import ENTE_PREDEFINITO
+
+    altro = "99999999999"
+    catena = CatenaRegistrata(PRIMA)
+    pagina = apri(monkeypatch, catena, acceso=True)
+    monkeypatch.setattr(
+        src.database.enti,
+        "elenco_enti",
+        lambda _c: [(ENTE_PREDEFINITO, "Ente"), (altro, "Altro ente")],
+    )
+    pagina.run()
+    # una proposta aperta e nessun selezionato
+    assert tasti_del_riquadro(pagina)
+    pagina.selectbox[0].select(altro).run()
+    assert not pagina.exception, pagina.exception
+    assert list(pagina.info) == []
+    # la proposta, che era per l'ente di prima, sparisce con la risposta
+    assert tasti_del_riquadro(pagina) == []
+    assert "selezione_bandi" not in pagina.session_state
+
+
+def test_riga_dei_documenti_non_ristretti_testo_del_giro_4():
+    from app.app import RIGA_NON_RISTRETTI
+
+    assert RIGA_NON_RISTRETTI == (
+        "Di almeno uno dei bandi scelti non abbiamo in archivio il testo "
+        "dell'avviso: la risposta usa i dati della scheda del bando e può citare "
+        "documenti di altri bandi."
+    )
+
+
+def test_riga_sopra_i_tasti_dei_bandi_citati(db_tutti, monkeypatch):
+    from app.app import RIGA_PUOI_SELEZIONARE
+
+    assert RIGA_PUOI_SELEZIONARE == (
+        "Puoi selezionare fino a 3 bandi: le domande successive varranno solo "
+        "per quelli."
+    )
+    pagina = apri(monkeypatch, CatenaRegistrata(ELENCO), acceso=True)
+    nella_pagina = elementi(pagina.main, [])
+    citati = nella_pagina.index(("markdown", "#### Bandi citati"))
+    assert nella_pagina[citati + 1] == ("caption", RIGA_PUOI_SELEZIONARE)
+    assert nella_pagina.count(("caption", RIGA_PUOI_SELEZIONARE)) == 1
+
+
+def test_riga_sopra_i_tasti_assente_senza_bandi_citati(db_pmi, monkeypatch):
+    from app.app import RIGA_PUOI_SELEZIONARE
+
+    pagina = apri(monkeypatch, CatenaRegistrata(PRIMA), acceso=True)
+    assert RIGA_PUOI_SELEZIONARE not in mostrati_nella_pagina(pagina)
+
+
+def test_riga_sopra_i_tasti_assente_se_nessun_citato_ha_un_id(db_tutti, monkeypatch):
+    from app.app import RIGA_PUOI_SELEZIONARE
+
+    senza_id = esito_con_elenco("Elenco senza id.")
+    blocco = senza_id["esiti_dati"][0][1]
+    voci = [replace(v, id_bando="") for v in blocco.voci]
+    senza_id["esiti_dati"] = [("bandi_per_tema", replace(blocco, voci=voci))]
+    pagina = apri(monkeypatch, CatenaRegistrata(senza_id), acceso=True)
+    assert "#### Bandi citati" in mostrati_nella_pagina(pagina)
+    assert chiavi(pagina, "seleziona_bando_") == []
+    assert RIGA_PUOI_SELEZIONARE not in mostrati_nella_pagina(pagina)
+
+
+def test_riga_sopra_i_tasti_assente_a_interruttore_spento(db_tutti, monkeypatch):
+    pagina = apri(monkeypatch, CatenaRegistrata(ELENCO), acceso=False)
+    assert not any(
+        t.startswith("Puoi selezionare") for t in mostrati_nella_pagina(pagina)
+    )
+
+
+def test_il_tetto_nelle_righe_viene_da_massimo_bandi_selezionati(db_tutti, monkeypatch):
+    import src.config
+
+    # AppTest riesegue app.py, che rilegge la costante; piena() resta a 3
+    monkeypatch.setattr(src.config, "MASSIMO_BANDI_SELEZIONATI", 4)
+    pagina = apri(monkeypatch, CatenaRegistrata(ELENCO), acceso=True)
+    assert (
+        "Puoi selezionare fino a 4 bandi: le domande successive varranno solo "
+        "per quelli."
+    ) in mostrati_nella_pagina(pagina)
+    for i in (PMI_50, PMI_EU, CULTURA):
+        clic(pagina, f"seleziona_bando_{i}")
+    tetto = "Al massimo 4 bandi: togline uno per aggiungerne un altro"
+    assert tetto in mostrati_nella_pagina(pagina)
+    assert pagina.button(key=f"seleziona_bando_{SPORT}").help == tetto
+
+
+def test_riga_tetto_con_il_numero_della_costante():
+    from app.app import RIGA_TETTO
+
+    assert RIGA_TETTO == "Al massimo 3 bandi: togline uno per aggiungerne un altro"
+
+
+def test_selezionati_nella_barra_laterale_e_una_riga_sotto_la_domanda(
+    db_tutti, monkeypatch
+):
+    from app.app import (
+        RIGA_PROSSIME_DOMANDE,
+        RIGA_SOTTO_LA_DOMANDA,
+        RIGA_SOTTO_LA_DOMANDA_UNO,
+        TASTO_TOGLI_TUTTI,
+    )
+
+    pagina = apri(monkeypatch, CatenaRegistrata(ELENCO), acceso=True)
+    nella_pagina = elementi(pagina.main, [])
+    assert not any(v.startswith("Le prossime domande") for _, v in nella_pagina)
+
+    clic(pagina, f"seleziona_bando_{PMI_50}")
+    barra = elementi(pagina.sidebar, [])
+    nella_pagina = elementi(pagina.main, [])
+    assert ("markdown", intestazione(1)) in barra
+    assert ("caption", RIGA_PROSSIME_DOMANDE) in barra
+    assert ("button", TASTO_TOGLI_TUTTI) in barra
+    assert [b.key for b in pagina.sidebar.button] == [
+        f"togli_bando_{PMI_50}",
+        "togli_tutti_i_bandi",
+    ]
+    # il riquadro sta subito dopo il menu dell'ente
+    assert barra[1] == ("selectbox", "Ente")
+    assert barra[2:4] == [("blocco", "flex_container"), ("markdown", intestazione(1))]
+    # nella pagina non c'è più il riquadro, solo la riga sotto la casella
+    assert ("markdown", intestazione(1)) not in nella_pagina
+    assert ("button", TASTO_TOGLI_TUTTI) not in nella_pagina
+    domanda = nella_pagina.index(("text_area", "Domanda"))
+    assert nella_pagina[domanda + 1] == ("caption", RIGA_SOTTO_LA_DOMANDA_UNO)
+    assert nella_pagina[domanda + 2] == ("button", "Chiedi")
+
+    clic(pagina, f"seleziona_bando_{PMI_EU}")
+    assert ("caption", RIGA_SOTTO_LA_DOMANDA.format(n=2)) in elementi(pagina.main, [])
+    assert ("markdown", intestazione(2)) in elementi(pagina.sidebar, [])
+    # "Togli" nella barra: barra e riga aggiornate nello stesso giro
+    clic(pagina, f"togli_bando_{PMI_EU}")
+    assert ("markdown", intestazione(1)) in elementi(pagina.sidebar, [])
+    assert ("caption", RIGA_SOTTO_LA_DOMANDA_UNO) in elementi(pagina.main, [])
+    clic(pagina, "togli_tutti_i_bandi")
+    assert not any(
+        v.startswith("Le prossime domande")
+        for _, v in [*elementi(pagina.main, []), *elementi(pagina.sidebar, [])]
+    )
+
+
+def test_riga_sotto_la_domanda_funzione_pura():
+    from app.app import riga_sotto_la_domanda
+
+    assert riga_sotto_la_domanda(None) is None
+    assert riga_sotto_la_domanda(Selezione("a")) is None
+    assert (
+        riga_sotto_la_domanda(Selezione("a", bandi=("x",)))
+        == "Le prossime domande valgono per 1 bando selezionato"
+    )
+    assert (
+        riga_sotto_la_domanda(Selezione("a", bandi=("x", "y")))
+        == "Le prossime domande valgono per 2 bandi selezionati"
+    )
+
+
+def test_stato_dei_candidati_nel_riquadro(db_su_file, monkeypatch):
+    from app.app import testo_letterale
+
+    c = sqlite3.connect(db_su_file)
+    c.execute("PRAGMA foreign_keys = ON")
+    bando(c, PMI_50, **{**BANDI_DI_PROVA[PMI_50], "pubblicato_il": "2023-01-01"})
+    bando(c, PMI_EU, **{**BANDI_DI_PROVA[PMI_EU], "pubblicato_il": "2026-05-01"})
+    c.commit()
+    c.close()
+    monkeypatch.setattr(ib, "_DATA_FISSA", date(2026, 12, 7))
+
+    pagina = apri(monkeypatch, CatenaRegistrata(PRIMA), acceso=True)
+    stati = [t for t in mostrati_nella_pagina(pagina) if t.startswith("- stato: ")]
+    assert stati == [
+        "- stato: "
+        + testo_letterale(
+            "a sportello, verificare la disponibilità delle risorse (pubblicato "
+            "il 2023-01-01) | pubblicato da oltre 2 anni: probabilmente esaurito"
+        ),
+        "- stato: "
+        + testo_letterale(
+            "a sportello, verificare la disponibilità delle risorse (pubblicato "
+            "il 2026-05-01)"
+        ),
+    ]
+    # ogni stato sta sotto il titolo del suo bando, prima del suo tasto
+    nella_pagina = elementi(pagina.main, [])
+    primo = nella_pagina.index(("markdown", stati[0]))
+    assert nella_pagina[primo - 1][1].startswith("Bando 2026 Pmi")
+    assert nella_pagina.index(("button", "Risposta solo su questo bando")) > primo
+
+
+# Gli elementi della barra laterale a interruttore spento, ricavati dal
+# codice di app/app.py del commit cf3275d (10/12/2026), prima del giro 4,
+# con la stessa catena finta; la riga della versione si legge dal codice
+def riferimento_barra_spenta() -> list:
+    from app.app import riga_versione
+
+    return [
+        ("blocco", "sidebar"),
+        ("selectbox", "Ente"),
+        ("caption", "Vector store: Chroma"),
+        ("caption", riga_versione()),
+        ("header", "Archivi"),
+        ("markdown", "**Dati numerici**"),
+        ("code", ""),
+        ("divider", "---"),
+        (
+            "caption",
+            (
+                "Il sistema rifiuta di rispondere quando i documenti non "
+                "contengono l'informazione. Un rifiuto è un esito corretto."
+            ),
+        ),
+    ]
+
+
+def test_dati_numerici_a_interruttore_spento_come_oggi(db_pmi, monkeypatch):
+    pagina = apri(monkeypatch, CatenaRegistrata(PRIMA), acceso=False)
+    assert elementi(pagina.sidebar, []) == riferimento_barra_spenta()
+    assert list(pagina.sidebar.expander) == []
+
+
+def test_dati_numerici_richiudibile_e_chiuso_a_interruttore_acceso(db_pmi, monkeypatch):
+    pagina = apri(monkeypatch, CatenaRegistrata(PRIMA), acceso=True)
+    [riquadro] = pagina.sidebar.expander
+    assert riquadro.label == "Dati numerici"
+    assert not riquadro.proto.expanded
+    assert [e.type for e in riquadro.children.values()] == ["code"]
+    assert "**Dati numerici**" not in [m.value for m in pagina.sidebar.markdown]
