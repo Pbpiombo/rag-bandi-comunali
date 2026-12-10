@@ -604,3 +604,151 @@ e il passo 20.
    risultasse troppo: si avviano insieme e, se la domanda è vaga, la
    risposta si scarta. Costa la risposta anche quando non serve, quindi
    solo se M-V2 mostra che le vaghe sono rare e il tempo è il problema.
+
+---
+
+## Prova a secco del 10/12/2026
+
+Proposta nella sezione 9, punto 1, e chiesta da chi mantiene il progetto
+il 10/12/2026 prima di decidere sul piano. Nessun modello, nessuna rete,
+nessun database; nessun codice nel repository.
+
+**Limite, da leggere prima dei numeri:** le domande dei lotti 1-3 le
+abbiamo scritte noi per le prove, non vengono da utenti. Dicono come si
+comporta la regola su domande pensate per provare l'app, non quante
+domande vaghe arriveranno davvero.
+
+**Decisione scritta prima (consegna del 10/12/2026).** Domande distinte
+con zero voci sotto il 5%: il passo si rimanda, va in coda con questo
+numero e si riapre quando il registro del passo 20 avrà domande vere; si
+passa allo step 5. Al 15% o più: si procede con il piano. In mezzo:
+decide chi mantiene il progetto guardando l'elenco.
+
+### Metodo
+
+Script `..\dati-grezzi\prova\tre-voci\prova_a_secco.py`, uscita in
+`prova_a_secco_uscita.txt` e `prova_a_secco.json` accanto. Fonte: le 182
+decisioni del router dei lotti 1-3 usate per M1 e M3
+(`..\dati-grezzi\prova\19e\tappa-7\insieme_m1.json`, voci con fonte
+"lotti 1-3": 82 del lotto 1, 46 del lotto 2, 54 del lotto 3), con il
+testo della domanda e la decisione. Si conta per **domande distinte**:
+la stessa domanda in più sessioni vale una.
+
+Regole meccaniche (testo della domanda in minuscolo):
+- **quale bando**: una decisione chiama `dettaglio_bando`; oppure la
+  domanda contiene "bando", "fondo" o "avviso" seguiti da una parola che
+  non è una preposizione né "perduto" ("il bando neve", "il fondo
+  strade"); oppure contiene per intero il titolo di un bando di
+  `data/processed/bandi.csv` (titoli oltre 15 caratteri);
+- **chi chiede**: nella domanda una parola dell'elenco comune, comunale,
+  unione, ente, impresa, azienda, startup, associazione, ristorante,
+  albergo, negozio, apicoltore, allevo, gestisco, professionista,
+  artigiano, guida ambientale, siamo, possiamo, "ho un"; oppure il
+  router ha scelto `bandi_per_beneficiario` (qualunque tipo, anche
+  `altra_impresa`) o `bandi_aperti_per_ente`;
+- **che cosa vuole fare**: nella domanda un verbo dell'elenco aprire,
+  avviare, ristrutturare, rifare, comprare, assumere, prendere, vendere,
+  mettere, fare, digitalizzare, rafforzare, oppure un intervento
+  dell'elenco (efficienza energetica, illuminazione, parcheggio,
+  dissesto, sentieristica, trasporto scolastico, servizi agli anziani,
+  festival, fotovoltaico, tirocinio, riproduttori, campo sportivo, mutuo,
+  palestra, data center, laghetto e simili, elenco intero nello script);
+  oppure il router ha scelto `bandi_per_tema`.
+
+Una domanda ha più decisioni, una per sessione. Tre letture: **larga**
+(il segno del router vale se c'è in almeno una decisione), **stretta**
+(vale se c'è in tutte le decisioni interpretabili), **solo testo** (il
+router non conta). Una decisione salvata con l'errore di
+interpretazione non dà segni.
+
+### Conteggi (43 domande distinte)
+
+| Lettura | Zero voci (R1) | Una voce | Due voci | Tre voci |
+|---|---|---|---|---|
+| larga | **4 (9,3%)** | 18: chi 11, cosa 6, bando 1 | 20 | 1 |
+| stretta | **4 (9,3%)** | 21: chi 11, cosa 9, bando 1 | 18 | 0 |
+| solo testo | **4 (9,3%)** | 26: chi 11, cosa 14, bando 1 | 13 | 0 |
+
+**Domande con zero voci** (le stesse in tutte e tre le letture):
+- lotto 1, A01: "Quando aprono le piste?"
+- lotto 2, A05: "Cos'è la Strategia nazionale per le aree interne?"
+- lotto 3, A02: "Che tempo fa domani all'Abetone?"
+- lotto 3, A03: "Quanti abitanti ha San Marcello Piteglio?"
+
+**Domande con una voce sola** (lettura larga):
+- chi (11): L01 "Esistono bandi per attività artigianali?"; L02 "Ho un
+  ristorante a San marcello, c'è qualche bando a cui posso accedere?";
+  P17 "Ho un'impresa edile, ci sono bandi?"; P18 "Sono una startup
+  innovativa, cosa c'è per me?"; C06 "Quali bandi può presentare
+  l'Unione dei Comuni?"; P06 "Un'associazione sportiva dilettantistica
+  può partecipare a qualche bando?"; P08 "Ho un negozio di alimentari a
+  Sambuca, ci sono aiuti?"; P12 "Sono un apicoltore, ci sono aiuti?";
+  P23 "Ho un'impresa boschiva, c'è qualcosa?"; C17 "Siamo sotto i 5.000
+  abitanti: a quali bandi per piccoli comuni possiamo accedere?"; P07
+  "Sono una guida ambientale, c'è qualcosa per i professionisti?".
+- cosa (6): C04 "Ci sono finanziamenti per ristrutturare la scuola?";
+  C11 "Ci sono bandi per il dissesto idrogeologico?"; C14 "Ci sono bandi
+  per servizi agli anziani?"; C16 "Ci sono bandi per la sentieristica e
+  il turismo outdoor?"; C01 "Ci sono contributi per rifare
+  l'illuminazione pubblica?"; C20 "Ci sono bandi per il trasporto
+  scolastico?".
+- bando (1): C10 "Quanto si può chiedere con il fondo strade del
+  Ministero?".
+
+Nella lettura stretta passano a una voce anche C05, P11 e P24; nella
+lettura solo testo anche L03, L04, P21, C18, P05 (in queste il "chi" lo
+dava solo il router, con `altra_impresa` o `bandi_aperti_per_ente`).
+
+### Quanto mi fido delle regole meccaniche
+
+- **Il numero delle zero voci regge.** Le quattro domande non hanno
+  nessun segno in nessuna lettura, e a una lettura a mano non ne hanno:
+  nessuna nomina un soggetto, un intervento o un bando. Nessun'altra delle
+  43 è vuota a mano. Il 9,3% non dipende dalle regole.
+- **Gli elenchi di parole sono stati scritti dopo aver letto queste 43
+  domande**: sono tagliati su di loro, e su domande nuove sbaglierebbero
+  di più. Valgono per contare qui, non come regola del programma.
+- **Dove sbagliano, visto a mano:** "comune dell'Unione" in L05 conta
+  come "chi" ma è un luogo; "possiamo" (C12) e "siamo" (C17) danno "chi"
+  per deduzione (l'ente); "comunali" in "uffici comunali" (C03) e
+  "edifici comunali" (C15) è il proprietario, non chi scrive; "danni dal
+  maltempo" (P20) è una situazione, non un intervento; `altra_impresa`
+  del router è il ripiego quando non c'è un settore, quindi è un "chi"
+  dedotto, non letto. Tutti questi errori sono nella stessa direzione:
+  **aggiungono** voci. Possono spostare domande tra "una", "due" e
+  "tre", non far comparire o sparire domande con zero voci, che qui non
+  ne hanno nessuno.
+- La differenza tra le letture riguarda solo le domande che passano da
+  due voci a una: il conto delle zero voci è lo stesso.
+
+### Esito: in mezzo (9,3%, tra il 5 e il 15%)
+
+Secondo la regola scritta prima, decide chi mantiene il progetto
+guardando l'elenco. Un fatto che pesa sulla decisione: **le quattro
+domande con zero voci non cercano bandi.** Sono le domande A (fuori
+ambito o di informazione: piste, Strategia per le aree interne, meteo,
+abitanti). Tra le 39 domande che parlano di bandi o contributi, quelle
+con zero voci sono **0 su 39**. E con la regola R1 così com'è nel piano,
+le quattro domande riceverebbero il consiglio "aggiungi chi chiede, che
+cosa vuoi fare, il bando", che per "Che tempo fa domani?" o "Quanti
+abitanti ha San Marcello Piteglio?" è sbagliato: la prima è fuori
+ambito, la seconda è una domanda di dati (`popolazione_ultima`), non una
+domanda vaga (nelle 3 decisioni salvate il router non sceglie nessuna
+interrogazione, ma questo è un altro difetto).
+
+Quindi, se il piano andasse avanti, R1 da sola non basta: serve anche un
+segno che la domanda cerca bandi (sezione "Soluzione migliore" qui
+sotto). Raccomandazione: **rimandare**, come nel caso sotto il 5%, perché
+sulle domande che cercano bandi il numero è zero; riaprire con le domande
+vere del registro del passo 20.
+
+### Soluzione forse migliore, dopo la prova
+
+Il controllo delle tre voci dovrebbe scattare solo se la domanda **cerca
+bandi**: una quarta voce, o un segno meccanico (il router sceglie un
+`bandi_*` o `dettaglio_bando`; oppure la domanda contiene "bando",
+"contributi", "finanziamenti", "aiuti", "incentivi", "agevolazioni").
+Con questa condizione le domande con zero voci, sulle 43, diventano 0.
+Prima di riaprire il passo, la stessa prova a secco si rifà a costo zero
+sulle domande vere del registro, quando chi mantiene il progetto darà il
+via a leggerle (D10).
