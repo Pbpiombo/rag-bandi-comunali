@@ -1,6 +1,59 @@
 # Piano del passo 20 minimo: domande salvate e due tasti sotto la risposta
 
-**Proposta da approvare.** Scritta da Claude Code il 10/12/2026, giro di
+**Approvato il 10/12/2026** da chi mantiene il progetto, con le decisioni
+della sezione "Decisioni del 10/12/2026" qui sotto. **Giro 1 di 4 fatto il
+10/12/2026** (sezione 12): codice spento su `main`, nessuna scrittura su
+Postgres. Le sezioni 0-11 sono la proposta come scritta nel giro di sola
+proposta; dove una decisione la cambia, vale la decisione, e il testo di
+prima resta con la nota "Corretto dopo l'approvazione".
+
+## Decisioni del 10/12/2026
+
+Prese da chi mantiene il progetto sulla tabella della sezione 10 e sulla
+proposta del giro 1.
+
+1. **D1, D2, D5, D6, D7, D8, D9, D10, D11, D13, D14, D15** approvate come
+   raccomandato.
+2. **D3 modificata.** Sotto la risposta restano sempre visibili solo "Ha
+   risposto alla tua domanda?" con Sì e No, e il collegamento "Segnala un
+   errore". Le categorie e la nota facoltativa compaiono solo dopo un No o
+   dopo "Segnala un errore". Categorie approvate, quattro invece di sei:
+   "Un dato è sbagliato"; "Un bando non c'entra o è scaduto"; "Manca un
+   bando che conosco"; "La risposta non è chiara". Motivo della riduzione:
+   per chi usa l'app "non c'entra" e "è scaduto" sono lo stesso giudizio
+   (il bando non andava proposto), e la differenza si legge dalla data;
+   "un link non si apre" è raro e sta nella nota.
+3. **D4 approvata** con il testo esatto della riga di avviso: "Le domande
+   e le risposte vengono salvate per migliorare l'assistente. Non salviamo
+   chi sei. Non scrivere nomi o dati personali."
+4. **D12 modificata.** L'accensione si fa sull'app di prova dove sta oggi
+   (Streamlit, ramo `prova-fermata-5`). Il passo non aspetta il server:
+   ogni dipendenza dal giro 3 del piano Docker è tolta (sezioni 2.3 e 8,
+   note "Corretto dopo l'approvazione").
+5. **D10 vale da subito**: le domande salvate Claude Code non le legge
+   senza il via di chi mantiene il progetto, nemmeno per provare
+   l'esportazione. Per le prove, righe finte.
+6. **In coda e nell'indice**, con la nota "prima del pilota": utente di
+   sola lettura su `chunk_motore` al posto del proprietario. In coda: la
+   scrittura attraverso una funzione del database (sezione 11).
+7. **Parere sulla privacy: è una condizione, non un giro.** L'app con il
+   salvataggio acceso non si dà a nessuno oltre al consulente pilota
+   prima del parere della sezione 4 (D15).
+8. **`src/chains/rag.py`**: autorizzata la sola aggiunta della chiave
+   "uso" in `con_testo_della_risposta`, dopo la risposta del modello e solo
+   con `SALVA_DOMANDE` acceso; `prepara` e tutto ciò che costruisce la
+   richiesta non cambiano.
+9. **`commit_del_codice`**: senza `COMMIT_APP` e senza la cartella `.git`
+   il campo resta vuoto e la riga si salva lo stesso, con un test.
+10. **`docs/registro-domande.sql`**: solo segnaposti; nessun nome di utente
+    del database, nessuna password, nessun indirizzo, nessun nome di
+    progetto.
+11. Autorizzata l'aggiunta di `SALVA_DOMANDE` all'elenco degli interruttori
+    spenti su `main` in `tests/test_fermata_5.py` (`SPENTI_SU_MAIN`).
+
+---
+
+**Proposta da approvare** (testo del giro di sola proposta). Scritta da Claude Code il 10/12/2026, giro di
 sola proposta: nessun codice, nessun test nuovo, nessuna chiamata al
 modello, nessuna rete, nessun Postgres. Punto 3 dell'ordine di lavoro del
 03/12/2026 (`docs/roadmap.md`, "Ordine dei passi"); righe 13, 14 e 15 di
@@ -236,6 +289,13 @@ Il commit del codice: l'app lo legge dalla variabile d'ambiente
 16.7); senza la variabile, da `git rev-parse HEAD` se la cartella `.git`
 c'è; altrimenti vuoto. Non è stabilito se su Streamlit Cloud la cartella
 `.git` ci sia (sezione 9).
+
+**Corretto dopo l'approvazione** (decisione 4 del 10/12/2026: il passo non
+aspetta il server). L'accensione è su Streamlit, dove non c'è un'immagine
+Docker: il commit si legge dai file della cartella `.git` (`HEAD` e il
+riferimento del ramo, anche in `packed-refs`), in Python e senza lanciare
+`git`; `COMMIT_APP`, se c'è, vale prima. Senza nessuno dei due il campo
+resta vuoto e la riga si salva lo stesso (decisione 9).
 
 Le impronte dell'archivio e di SQLite si calcolano **una volta all'avvio**
 (con la catena in cache), non a ogni domanda: per i frammenti lo sha256
@@ -572,6 +632,13 @@ Se il piano Docker arriva al giro 3 (server) prima del giro 3 di questo
 passo, l'accensione si fa sul server e non su Streamlit Cloud: la
 decisione è di chi mantiene il progetto (D12).
 
+**Corretto dopo l'approvazione** (decisione 4 del 10/12/2026): il paragrafo
+qui sopra non vale più. L'accensione del giro 3 si fa sull'app di prova
+dove sta oggi, su Streamlit, ramo `prova-fermata-5`; il segreto
+`DATABASE_URL_DOMANDE` va nei secrets di quell'app. Il passo non dipende
+dal giro 3 del piano Docker. Lo script di esportazione e `stato_registro.py`
+toccano Postgres: si scrivono nel giro 2, non nel giro 1.
+
 ---
 
 ## 9. Che cosa può andare storto e che cosa non ho potuto stabilire
@@ -640,7 +707,7 @@ decisione è di chi mantiene il progetto (D12).
 | D9 | Conservazione | **12 mesi**, cancellazione mensile a mano; da confermare con il parere |
 | D10 | Claude Code non legge le domande salvate senza un via esplicito | **Sì**, come per la metà di controllo |
 | D11 | Registri del proxy sul server al più 7 giorni | **Sì** |
-| D12 | Dove si accende: Streamlit Cloud o il server | **Dove sta l'app di prova quando arriva il giro 3**; nessuna dipendenza nel codice |
+| D12 | Dove si accende: Streamlit Cloud o il server | **Dove sta l'app di prova quando arriva il giro 3**; nessuna dipendenza nel codice. (Decisione del 10/12/2026: su Streamlit, dove sta oggi) |
 | D13 | Si registrano come segnali anche "Seleziona", "Togli", "Togli tutti", "Nessuno di questi" | **Sì**: sono i segnali forti della voce del 30/11 e danno la lista dei bandi senza avviso |
 | D14 | Tetto | **4 giri** |
 | D15 | Parere sulla sezione 4 prima di dare l'app con il salvataggio a chiunque oltre al consulente pilota | **Sì**; fino ad allora password sul proxy e solo il consulente pilota |
@@ -670,4 +737,55 @@ C4 o l'uso mostrano righe di riempimento.
 proprietaria, protetta dal solo `read_only` del codice. Un utente con il
 solo `SELECT` su `chunk_motore` chiuderebbe il rischio. Non entra nel
 passo (un compito alla volta): da mettere in `docs/coda.md` e
-nell'indice, se chi mantiene il progetto è d'accordo.
+nell'indice, se chi mantiene il progetto è d'accordo. (10/12/2026) Messe
+in coda tutte e due: `docs/coda.md`, "Passo 20, giro 1 (10/12/2026)";
+indice, righe 100 e 101.
+
+---
+
+## 12. Stato dei giri
+
+Tetto: 4 giri (D14). Usati: 1.
+
+**Giro 1 (10/12/2026), chiuso.** Tutto spento su `main`
+(`SALVA_DOMANDE = False`); vale solo con `SELEZIONE_BANDI` acceso (D1).
+Nessuna chiamata al modello, nessuna rete, nessun Postgres.
+- `src/config.py`: `SALVA_DOMANDE`, `NOTA_MASSIMA`.
+- `src/serializza.py`: le quattro funzioni di conversione in JSON,
+  spostate senza cambiarle da `scripts/diagnostica/prova_insieme.py`, che
+  ora le importa da lì.
+- `src/registro_domande.py`: campi chiusi (`CAMPI_DOMANDA`,
+  `CAMPI_SEGNALE`), righe della domanda, dell'errore e del segnale,
+  versioni (`commit_del_codice`, impronte), `RegistroPostgres` (solo
+  `INSERT` nello schema `registro`, con `SET LOCAL statement_timeout`),
+  `RegistroNullo`, `connetti_registro`, `salva_senza_fermare`.
+- `src/chains/rag.py`: solo `con_testo_della_risposta`, la chiave "uso" a
+  interruttore acceso; l'interruttore si legge con un'importazione dentro
+  la funzione, per non toccare altro nel file (decisione 8).
+- `app/app.py`, solo a salvataggio acceso: riga di avviso, identificativo
+  di sessione, tasti e modulo sotto la risposta (`mostra_giudizio`),
+  riga della domanda scritta dopo il disegno e una volta sola, riga
+  ridotta sugli errori del servizio, segnali nei richiami di Seleziona,
+  Togli, Togli tutti, scelta e Nessuno. `mostra_verifica` divisa:
+  `esiti_del_pannello` (righe spostate senza cambiarle) e il disegno.
+  `mostra_esito` ha il parametro facoltativo `giudizio_della_risposta`.
+- `docs/registro-domande.sql`: le istruzioni del giro 2, solo segnaposti.
+  Non ancora eseguite: si eseguono nel giro 2.
+- Test: 39 nuovi (23 in `tests/test_registro_domande.py`, 16 in
+  `tests/test_pagina_passo_20.py`); in `tests/test_fermata_5.py` la sola
+  riga `"SALVA_DOMANDE": False` (decisione 11). Nessun altro test
+  esistente ha cambiato esito; T11 verde senza modifiche.
+- Mutazioni: `..\dati-grezzi\prova\passo-20\mutazioni_giro_1.py`, 24 su
+  24 rosse (uscita in `mutazioni_giro_1_uscita.txt`; la M21 era scritta
+  sul ramo sbagliato della funzione ed era verde: corretta e rifatta, in
+  `mutazioni_giro_1_uscita_m21.txt`).
+- M1: 334 su 334 in sei esecuzioni (spento, acceso, acceso con
+  `SALVA_DOMANDE`, nelle due configurazioni), voci e richieste intere
+  identiche a quelle del giro 1 della tappa 7
+  (`..\dati-grezzi\prova\passo-20\m1\m1_passo_20_contro_giro_1.txt`).
+- Peso di una riga di `domande`, su una riga finta con dati veri da una
+  copia di SQLite: 63 kB (frammenti 21, richiesta 19, esiti della
+  verifica 11, esiti dei dati 6); circa 1.600 righe in 100 MB. Con un
+  blocco dei DATI grande (90 per cento delle richieste della M1 sotto 23
+  kB, massimo 27), che nella riga compare circa tre volte, una riga arriva
+  a circa 130 kB: circa 750 righe in 100 MB.

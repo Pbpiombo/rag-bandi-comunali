@@ -86,7 +86,6 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from langchain_core.callbacks import get_usage_metadata_callback
-from langchain_core.documents import Document
 
 from scripts.ingestione.estrai_nuovi import (
     PREZZO_INGRESSO,
@@ -103,7 +102,13 @@ from src.config import (
     PROCESSED_DIR,
     ROOT_DIR,
 )
-from src.database.modelli import Approfondimento, Risultato, VoceBando, bandi_citati
+from src.database.modelli import bandi_citati
+from src.serializza import (
+    documenti_da_json,
+    documenti_in_json,
+    esiti_dati_da_json,
+    esiti_dati_in_json,
+)
 from src.verification.controllo import giudizio, verifica
 
 CARTELLA_PROVA = DATI_GREZZI_DIR / "prova"
@@ -406,36 +411,9 @@ def esito_router(grezzi: list[str]) -> dict:
 
 
 # --- Conversione da e verso JSON, per la riverifica ---
-
-
-def esiti_dati_in_json(esiti_dati: list) -> list[dict]:
-    """Gli esiti delle interrogazioni come dizionari."""
-    return [{"nome": nome, "risultato": asdict(r)} for nome, r in esiti_dati or []]
-
-
-def esiti_dati_da_json(voci: list[dict]) -> list:
-    """Gli esiti delle interrogazioni ricostruiti dai dizionari."""
-    esiti = []
-    for voce in voci:
-        r = dict(voce["risultato"])
-        r["voci"] = [VoceBando(**v) for v in r.get("voci", [])]
-        r["da_approfondire"] = [
-            Approfondimento(**a) for a in r.get("da_approfondire", [])
-        ]
-        esiti.append((voce["nome"], Risultato(**r)))
-    return esiti
-
-
-def documenti_in_json(documenti: list[Document]) -> list[dict]:
-    """I frammenti come dizionari, con i metadati."""
-    return [{"page_content": d.page_content, "metadata": d.metadata} for d in documenti]
-
-
-def documenti_da_json(voci: list[dict]) -> list[Document]:
-    """I frammenti ricostruiti dai dizionari."""
-    return [
-        Document(page_content=v["page_content"], metadata=v["metadata"]) for v in voci
-    ]
+# Le quattro funzioni (esiti_dati_in_json, esiti_dati_da_json,
+# documenti_in_json, documenti_da_json) stanno in src/serializza.py dal
+# 10/12/2026 (passo 20): le usa anche l'app. Si importano in testa al file.
 
 
 # --- Verifica di una risposta ---

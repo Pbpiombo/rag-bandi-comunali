@@ -125,6 +125,16 @@ SELEZIONE_BANDI = False
 # Più bandi vogliono dire più testo al modello (i dati di ciascuno), quindi
 # più costo e più tempo per ogni risposta.
 MASSIMO_BANDI_SELEZIONATI = 3
+# Salvataggio delle domande e giudizio sulla risposta (passo 20,
+# docs/piano-passo-20.md): ogni risposta si salva con domanda, risposta,
+# frammenti, dati e verifica; sotto la risposta "Ha risposto alla tua
+# domanda?" e "Segnala un errore". Dell'utente non si salva niente, solo un
+# identificativo di sessione casuale. Vale solo con SELEZIONE_BANDI acceso
+# (decisione D1): sul percorso spento la risposta non resta in sessione.
+# Spento su main; si accende solo sul ramo di prova.
+SALVA_DOMANDE = False
+# Lunghezza massima della nota facoltativa di una segnalazione (D3).
+NOTA_MASSIMA = 1000
 # Due bandi sono gemelli per titolo se la quota delle parole di un titolo con
 # una simile nell'altro, nella direzione più alta, è almeno questa
 # (quota_titoli in src/database/interrogazioni_bandi.py; decisione 6 del

@@ -63,12 +63,17 @@ codice, spenta su `main`; il giro 3 è la fetta B (piano, sezione 12).
 | 14 | Due tasti: "segnala un errore", "ha risposto alla tua domanda?" | nessuno misurato | stessa voce, 28/11 e 30/11; roadmap, passo 20 | U |
 | 15 | Riga sempre visibile su che cosa si salva e di non scrivere dati personali | nessuno misurato | stessa voce, 19/11; `coda.md`, "In coda", voce 4 | U |
 
+(10/12/2026) Piano del passo 20 approvato: `docs/piano-passo-20.md`. Giro
+1 di 4 fatto: righe 13-15 nel codice, spente su `main`
+(`SALVA_DOMANDE = False`); tabelle su Postgres e accensione nei giri 2 e 3.
+
 ## Punto 4. Lettura e consegna
 
 | # | Che cosa | Difetto misurato | Dove | Tipo |
 |---|---|---|---|---|
 | 16 | "Dopo" delle venti domande sulle spese e delle 20 vere, una lettura, descrizione senza soglia | difetto 1, profondità sulle spese (lettura del 25/11) | `piano-19e.md`, correzione a, punto 7, voce del 03/12; `coda.md`, "Venti domande sulle spese" | M |
 | 85 | Dove ospitare l'app quando la useranno più persone: confronto di costi e limiti aggiornati sulle fonti ufficiali, da decidere prima della consegna | nessuno misurato per più persone; riduzione del processore dopo circa 49 domande di impronte, non con l'uso normale; memoria circa 1810 MB su 3072 per una persona | `coda.md`, "Fermata 5, chiusura (07/12/2026)", voce 1 | M |
+| 100 | **Prima del pilota**: utente di sola lettura su `chunk_motore` al posto del proprietario (oggi la sola lettura la garantisce solo il codice, `conn.read_only`) | nessuno misurato; la connessione dell'app è proprietaria e scavalca la protezione per righe (`--stato` del 04/12/2026) | `coda.md`, "Passo 20, giro 1 (10/12/2026)", voce 1 | C, D |
 
 ## Punto 5. Risposta a schema, 24 domande, dati
 
@@ -158,6 +163,7 @@ codice, spenta su `main`; il giro 3 è la fetta B (piano, sezione 12).
 | 96 | Tappa 7: i bandi che la risposta dichiara non pertinenti compaiono tra i citati con il tasto "Seleziona" (legata alla riga 78) | prova a mano del 10/12, nessuna misura | `coda.md`, "Tappa 7, giro 4 (10/12/2026)", voce 2 | C, U |
 | 98 | Grafica della pagina da rivedere nel suo insieme, forse non su Streamlit; "Dati numerici" richiudibile anche sulla demo quando passerà al motore nuovo | prova a mano del 10/12, nessuna misura | `coda.md`, "Tappa 7, giro 4 (10/12/2026)", voce 5 | U |
 | 99 | Tappa 7: condizione della riga sui documenti non ristretti da dividere in due (bando scelto senza avvisi oppure nessun motore) quando la demo passerà al motore nuovo (legata alla riga 91) | nessuno misurato; sulla demo oggi l'interruttore è spento | `coda.md`, "Tappa 7, giro 4 (10/12/2026)", voce 6 | U, C |
+| 101 | Passo 20: scrittura del registro attraverso una funzione del database (solo `EXECUTE` all'utente dell'app, controllo dei campi anche nel database) | nessuno misurato; da valutare se compaiono righe di riempimento | `coda.md`, "Passo 20, giro 1 (10/12/2026)", voce 2; `piano-passo-20.md` §11 | C |
 
 **Conti.** 67 righe: punto 1, 7; punto 2, 5; punto 3, 3; punto 4, 1;
 punto 5, 20; parcheggio, 31 (dal 03/12/2026, con la riga 47 al punto 5;
@@ -184,6 +190,8 @@ parcheggio, 51 (righe 93-94).
 5, 25 (righe 95 e 97); parcheggio, 54 (righe 96, 98 e 99). Un'altra
 osservazione del 10/12 è un caso aggiunto alla riga 37, non una riga
 nuova.
+(10/12/2026) Con il giro 1 del passo 20, righe 100-101: 101 righe; punto
+4, 3 (riga 100, "prima del pilota"); parcheggio, 55 (riga 101).
 
 ## Voci doppie o in contraddizione nella coda (non risolte)
 

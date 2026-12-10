@@ -6153,6 +6153,32 @@ misura. Regola c: non entrano nel giro; non sono fatte. Indice:
    scelto senza avvisi oppure nessun motore, ciascuna con la sua riga.
    Oggi sulla demo `SELEZIONE_BANDI` è spento e la riga non compare.
 
+## Passo 20, giro 1 (10/12/2026)
+
+Voci dal piano del passo 20 (`docs/piano-passo-20.md`, "Decisioni del
+10/12/2026", decisione 6, e sezione 11), messe in coda per decisione di
+chi mantiene il progetto. Regola c: non entrano nel passo. Indice:
+`docs/modifiche-in-attesa.md`, righe 100 e 101.
+
+1. (10/12/2026) **Prima del pilota: utente di sola lettura su
+   `chunk_motore` al posto del proprietario.** Oggi l'app di prova legge
+   `chunk_motore` con la connessione proprietaria delle tabelle, che
+   scavalca la protezione per righe (`docs/piano-fermata-5.md`, sezione 0,
+   punto 11, esito del 04/12/2026); la sola lettura la garantisce soltanto
+   `conn.read_only = True` in `connetti_postgres` (`src/motore.py`), cioè
+   il codice e non i permessi. Un utente con il solo `SELECT` su
+   `chunk_motore` chiude il rischio. Già raccomandato in
+   `docs/piano-docker.md`, sezione 2. Da fare prima di dare l'app al
+   consulente pilota.
+2. (10/12/2026) **Scrittura del registro attraverso una funzione del
+   database.** Una funzione `registro.salva(tipo, riga jsonb)` con i
+   diritti del proprietario, che controlla chiavi, lunghezze e tipi e
+   scrive nella tabella giusta; all'utente dell'app solo `EXECUTE` su
+   quella funzione, nessun `INSERT` diretto. Così il controllo dei campi
+   vale anche nel database. Costo: SQL da mantenere e da provare a mano,
+   non coperto dai test in memoria. Da valutare se l'uso mostra righe di
+   riempimento (`docs/piano-passo-20.md`, sezione 11).
+
 ## Parcheggio
 
 Idee che non interrompono il lavoro in corso (nuova, 21/11/2026). Regola:
