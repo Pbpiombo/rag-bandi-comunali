@@ -6190,6 +6190,25 @@ chi mantiene il progetto. Regola c: non entrano nel passo. Indice:
    dopo una modifica dei permessi o prima del pilota
    (`docs/piano-passo-20.md`, sezione 7.1, nota del giro 2).
 
+## Passo 20, giro 3 (10/12/2026)
+
+Voci dall'accensione del salvataggio sull'app di prova
+(`docs/piano-passo-20.md`, sezione 12, giro 3). Regola c: non entrano nel
+passo in corso. Indice: `docs/modifiche-in-attesa.md`, righe 102 e 103.
+
+1. (10/12/2026) **Spazio del database da ricontrollare ogni mese.** Prima
+   dell'accensione il database usava 33 MB su 500; una riga di
+   `registro.domande` pesa circa 63 kB (piano, sezione 12, giro 1), fino a
+   circa 130 kB con un blocco dei DATI grande. Il controllo si fa una
+   volta al mese, insieme alla cancellazione a mano delle righe oltre la
+   conservazione (D9, 12 mesi), così che i due numeri si leggano insieme.
+2. (10/12/2026) **Connessione del registro tenuta aperta per sessione.**
+   Oggi ogni scrittura apre una connessione nuova: dal PC 0,73 s, di cui
+   circa metà è la connessione; con la connessione già aperta 0,26 s
+   (piano, sezione 12, giro 2, C7). Dal cloud il tempo non è stato
+   misurato. Da fare solo se il tempo di scrittura dal cloud risulterà un
+   problema; oggi la scrittura avviene a risposta già visibile.
+
 ## Parcheggio
 
 Idee che non interrompono il lavoro in corso (nuova, 21/11/2026). Regola:

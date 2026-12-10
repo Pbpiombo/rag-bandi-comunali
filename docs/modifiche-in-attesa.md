@@ -66,6 +66,13 @@ codice, spenta su `main`; il giro 3 è la fetta B (piano, sezione 12).
 (10/12/2026) Piano del passo 20 approvato: `docs/piano-passo-20.md`. Giro
 1 di 4 fatto: righe 13-15 nel codice, spente su `main`
 (`SALVA_DOMANDE = False`); tabelle su Postgres e accensione nei giri 2 e 3.
+(10/12/2026) Giri 2 e 3 fatti: righe 13-15 accese sull'app di prova (ramo
+`prova-fermata-5`), spente su `main`.
+
+| # | Che cosa | Difetto misurato | Dove | Tipo |
+|---|---|---|---|---|
+| 102 | Passo 20: spazio del database da ricontrollare ogni mese, insieme alla cancellazione della conservazione (D9) | 33 MB su 500 prima dell'accensione; una riga di `domande` circa 63 kB | `coda.md`, "Passo 20, giro 3 (10/12/2026)", voce 1 | D |
+| 103 | Passo 20: connessione del registro tenuta aperta per sessione, solo se il tempo di scrittura dal cloud risulterà un problema | dal PC 0,73 s con connessione nuova, 0,26 s con connessione aperta; dal cloud non misurato | `coda.md`, "Passo 20, giro 3 (10/12/2026)", voce 2 | C |
 
 ## Punto 4. Lettura e consegna
 

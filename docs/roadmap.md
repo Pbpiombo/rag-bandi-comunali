@@ -51,7 +51,11 @@ originale, in `docs/coda.md`.
   nuova. (10/12/2026) La tappa 7 è chiusa nel codice (4 giri su 4,
   selezione accesa sul ramo di prova). **Passo in corso: il passo 20
   minimo** (`docs/piano-passo-20.md`, approvato il 10/12/2026; giro 1 di 4
-  fatto, codice spento su `main`).
+  fatto, codice spento su `main`). (10/12/2026) Giri 2 e 3 di 4 fatti: il
+  salvataggio delle domande e i due tasti sono **accesi sull'app di
+  prova** (ramo `prova-fermata-5`, `SALVA_DOMANDE`), spenti su `main`;
+  C4 passata, C6 e C7 dal cloud non misurate e dichiarate come limite, C8
+  rimandata (piano, sezione 12). Resta il giro 4 di margine.
   Obiettivo: un'app che il consulente pilota possa
   provare tra gennaio e febbraio 2027, con buone fonti e buona qualità di
   risposta. La chiamata della prima settimana di dicembre serve a
@@ -114,10 +118,13 @@ aperta come limite noto. Poi, in quest'ordine:
    nell'ambiente di Streamlit sulle ultime 49 del file da 98);
 2. **tappa 7** del 19e, selezione dei bandi; **passo in corso dal
    07/12/2026** (`docs/piano-tappa-7.md`, proposta da approvare);
+   **chiusa il 10/12/2026** (4 giri su 4; `SELEZIONE_BANDI` acceso sul
+   ramo di prova, spento su `main`);
 3. **passo 20 minimo**: salvataggio di tutte le domande e due tasti
    (`coda.md`, "Tasto di segnalazione sulla risposta", voce del
    03/12/2026); **passo in corso dal 10/12/2026**
-   (`docs/piano-passo-20.md`, approvato, tetto 4 giri);
+   (`docs/piano-passo-20.md`, approvato, tetto 4 giri); (10/12/2026)
+   acceso sull'app di prova, 3 giri su 4;
 4. **una sola lettura dell'insieme**: il "dopo" delle venti domande sulle
    spese e delle 20 domande vere del 25/11, come descrizione senza
    soglia; poi la **consegna al consulente pilota**;

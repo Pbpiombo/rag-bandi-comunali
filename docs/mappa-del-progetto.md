@@ -1,4 +1,4 @@
-# Mappa del progetto (05/12/2026, aggiornata il 07/12 e il 09/12/2026)
+# Mappa del progetto (05/12/2026, aggiornata il 07/12, il 09/12 e il 10/12/2026)
 
 Scritta da Claude Code il 05/12/2026 su richiesta di chi mantiene il
 progetto, in sola lettura: nessuna chiamata al modello, nessuna rete,
@@ -29,6 +29,10 @@ dichiarato (decisione di chi mantiene il progetto dello stesso giorno):
 in breve, sezioni 3.2, 4.2, 5.1, 6 e 7. Le righe nuove rimandano alle
 sezioni dei documenti, non a numeri di riga.
 
+Aggiornata il 10/12/2026, giro 3 del passo 20 (accensione del
+salvataggio sull'app di prova): in breve, sezioni 1.3, 3.2 e 7,
+appendice C. Le righe nuove rimandano alle sezioni dei documenti.
+
 Test e controlli al momento della scrittura: `python -m pytest` 2252
 passed, 3 deselected, 2 xfailed; `ruff check` 11 segnalazioni (quelle
 già note).
@@ -42,6 +46,10 @@ già note).
   interruttori spenti, senza avvisi) e l'**app di prova** (ramo
   `prova-fermata-5`, un solo commit che accende 7 interruttori in
   `src/config.py`, con gli avvisi dei bandi) (`docs/piano-fermata-5.md:368-374`).
+  (10/12/2026) Oggi il ramo ha **otto interruttori** diversi da `main`,
+  accesi con più commit: i sei del commit `570b6fb` rimasti accesi
+  (`PROVA_ORDINI` è stato rispento), `SELEZIONE_BANDI` e `SALVA_DOMANDE`
+  (appendice C).
 - La **fermata 5** del passo 19e è **chiusa il 07/12/2026, con un
   limite dichiarato**: misure 1, 3 e 4 passate; misura 2 passata per
   quanto misurata, non completa (identici dal PC su 147 domande su 147,
@@ -60,6 +68,13 @@ già note).
   ritocchi più la riga del tetto, solo a interruttore acceso, spenti su
   `main` (decisioni 20-27 del piano; la 20 sostituisce D4). Tappa chiusa
   nel codice, 4 giri su 4.
+- (10/12/2026) La **tappa 7 è chiusa**. Il lavoro in corso è il **passo
+  20 minimo**, domande salvate e due tasti sotto la risposta
+  (`docs/piano-passo-20.md`, approvato il 10/12/2026): giri 1-3 su 4
+  fatti; **acceso sull'app di prova** (`SALVA_DOMANDE`, ramo
+  `prova-fermata-5`), spento su `main`; le righe vanno nello schema
+  `registro` di Postgres. C4 passata; C6 e C7 dal cloud non misurate,
+  dichiarate come limite; C8 rimandata (piano, sezione 12, giro 3).
 - L'ordine di lavoro è quello del **03/12/2026** (`docs/roadmap.md:96-116`).
 - Obiettivo: un'app che il consulente pilota possa provare tra gennaio e
   febbraio 2027 (`docs/roadmap.md:46-50`).
@@ -134,7 +149,8 @@ né nel verificatore (`src/motore.py:674`, `:693-696`;
 | Filtro per bando | no | sì, senza gemelli (`FILTRO_SUI_GEMELLI` resta spento) |
 | Vicini | no | sì, (-1, 1) |
 | Righe in più | nessuna | riga di avviso "prototipo", riga di diagnosi, sezione delle impronte |
-| Interruttori | tutti spenti (`src/config.py:61-116`) | 7 valori cambiati, commit `570b6fb` (`git show prova-fermata-5 --stat`) |
+| Interruttori | tutti spenti (`src/config.py:61-116`) | 7 valori cambiati, commit `570b6fb` (`git show prova-fermata-5 --stat`); (10/12/2026) oggi 8 diversi da `main`: `PROVA_ORDINI` rispento, `SELEZIONE_BANDI` e `SALVA_DOMANDE` accesi (appendice C) |
+| Domande salvate | no | (10/12/2026) sì: domande, risposte e segnali nello schema `registro` di Postgres, riga di avviso e due tasti sotto la risposta (`docs/piano-passo-20.md`) |
 
 In locale con `USA_POSTGRES=0`: senza interruttori `RecuperoIbrido` su
 Chroma; con `ORDINE_C_LR` il motore su Chroma e il file dei contesti
@@ -234,6 +250,7 @@ Stati: **in vigore**, **storico**, **superato** (da che cosa),
 | `piano-19e.md` | piano del passo 19e: tappe, decisioni del 25/11, correzione a (fermate), diario fino al 03/12 | in vigore, a strati (`:573-574`, `:677-678`) |
 | `piano-fermata-5.md` | fermata 5: decisioni del 03/12, incidente del Chroma, esiti dei giri 5.2 e 5.3, chiusura del 07/12 | chiusa il 07/12 con un limite dichiarato: misure 1, 3 e 4 passate, 2 passata per quanto misurata (ultime 49 del file da 98 non misurate su Streamlit) |
 | `piano-tappa-7.md` | tappa 7, selezione dei bandi (05/12), decisioni del 05/12, 07/12 e 09/12, stato dei giri | approvato (05/12 e 07/12); giri 1, 2 e 3 su 4 fatti, fette A e B spente su `main`; (10/12) giro 4 fatto, tappa chiusa nel codice, acceso solo sul ramo di prova |
+| `piano-passo-20.md` | (10/12) passo 20 minimo: domande salvate e due tasti, decisioni del 10/12, stato dei giri | approvato (10/12); giri 1-3 su 4 fatti, acceso sull'app di prova, spento su `main` |
 | `piano-risposta-a-schema.md` | risposta sì o no a schema, rimedio di n 1 (03/12) | proposta; sezione 8 superata dal 03/12 (`docs/piano-19e.md:2909-2913`) |
 | `piano-insieme-prova.md` | metodo dei lotti, regola delle misure, etichette, fatti, taratura e controllo | in vigore per metodo e regole |
 | `prova-memoria.md` | prova di memoria su Streamlit (25/11) | storico; la decisione del 25/11 è in vigore (`:785-808`) |
@@ -495,7 +512,7 @@ Elenco completo della coda, con le righe: `docs/modifiche-in-attesa.md`.
 |---|---|---|---|
 | 1 | Fermata 5 su app di prova | **chiusa il 07/12 con un limite dichiarato**: misure 1, 3 e 4 passate, 2 passata per quanto misurata (ultime 49 del file da 98 non misurate su Streamlit) | `docs/piano-fermata-5.md` |
 | 2 | Tappa 7, selezione dei bandi | **passo in corso dal 07/12**; piano **approvato** (05/12 e 07/12): interruttore `SELEZIONE_BANDI`, tetto 4 giri, D1-D12 approvate; (09/12) giri 1 e 2 fatti, fetta A spenta su `main`, M1 e M3 passate; giro 3: fetta B; (09/12) giro 3 fatto, fetta B spenta su `main`, M1 rifatta; giro 4: margine; (10/12) acceso sul ramo di prova e provato a mano, giro 4 fatto (ritocchi, D4 sostituita dalla decisione 20), tappa chiusa nel codice | `docs/piano-tappa-7.md`, "Decisioni" e sezione 12 |
-| 3 | Passo 20 minimo (salvare le domande, due tasti) | **idea** con requisiti, niente piano | `docs/roadmap.md:307-312`; `docs/coda.md:2484-2493` |
+| 3 | Passo 20 minimo (salvare le domande, due tasti) | **idea** con requisiti, niente piano; (10/12) **passo in corso**, piano approvato, tetto 4 giri; giri 1-3 fatti, acceso sull'app di prova, spento su `main`; C4 passata, C6 e C7 dal cloud dichiarate come limite, C8 rimandata | `docs/roadmap.md:307-312`; `docs/coda.md:2484-2493`; `docs/piano-passo-20.md`, sezione 12 |
 | 4 | Una sola lettura dell'insieme, poi consegna | **idea** con una regola di massima | `docs/piano-19e.md:2905-2913` |
 | 5 | Risposta sì o no a schema | **proposta** | `docs/piano-risposta-a-schema.md` |
 | 5 | Le 24 domande chiuse | regola scritta; un controllo da riscrivere prima del lancio | `docs/piano-19e.md:1969-1980`, `:2323-2331` |
@@ -813,17 +830,29 @@ direttamente: `migra_beneficiari`, `migra_fonti`.
 | `FILTRO_PER_BANDO` | False | True | `:108` |
 | `FILTRO_SUI_GEMELLI` | False | False | `:116` |
 | `SELEZIONE_BANDI` | False | False: nel codice da `e1be4e6` (tappa 7, giro 1); sul ramo arriva con l'unione di `main` (in locale dal 09/12/2026, `docs/piano-docker.md`, giro 2) e resta spento finché non lo si accende sullo spazio nuovo; (10/12/2026) True sul ramo, acceso con `d2eab70` | `:123` |
-| `SOGLIA_GEMELLI` | 7/10 | uguale | `:134` |
-| `ACCORCIA_CITAZIONI` | True | True | `:140` |
-| `RIPIEGO_ANCHE_CON_SCADUTI` | True | True | `:146` |
+| `SALVA_DOMANDE` | False | (10/12/2026) True: nel codice da `9f9dd25` (passo 20, giro 1); sul ramo con la quarta unione di `main` (`008c1f9`), acceso con `333df23` | `:135` |
+| `SOGLIA_GEMELLI` | 7/10 | uguale | `:144` |
+| `ACCORCIA_CITAZIONI` | True | True | `:150` |
+| `RIPIEGO_ANCHE_CON_SCADUTI` | True | True | `:156` |
 | `MODELLO_RIORDINO`, revisioni | osiria L12, revisioni fissate | uguali | `:99-101` |
 
 Righe di `SELEZIONE_BANDI` e delle tre seguenti corrette il 09/12/2026
 (giro 2 del piano Docker): la tappa 7 aveva aggiunto l'interruttore e
-spostato le righe sotto.
+spostato le righe sotto. Righe di `SOGLIA_GEMELLI` e delle due seguenti
+corrette il 10/12/2026 (prima `:134`, `:140`, `:146`): il passo 20 ha
+aggiunto `SALVA_DOMANDE` e `NOTA_MASSIMA` e spostato le righe sotto.
+Diversi da `main` sul ramo, al 10/12/2026: otto (`SPOSTAMENTI_VICINI`,
+`ORDINE_C_LR`, `MOTORE_SU_POSTGRES`, `AVVISO_PROTOTIPO`,
+`DIAGNOSI_ONLINE`, `FILTRO_PER_BANDO`, `SELEZIONE_BANDI`,
+`SALVA_DOMANDE`).
 
 Variabili d'ambiente: `ANTHROPIC_API_KEY`, `MODEL_NAME`, `USA_POSTGRES`,
 `DATABASE_URL`, `HF_TOKEN` (nomi soltanto; i valori stanno nei secrets).
+(10/12/2026) Passo 20: `DATABASE_URL_DOMANDE` (utente dell'app, solo
+scrittura nel registro; nei secrets dell'app di prova),
+`DATABASE_URL_LETTURA` (utente di sola lettura, per
+`scripts/diagnostica/esporta_domande.py`; solo sul PC), `COMMIT_APP`
+(facoltativa).
 Proposti e non nel codice: `RISPOSTA_A_SCHEMA`
 (`docs/piano-risposta-a-schema.md:341`).
 
