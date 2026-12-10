@@ -4,6 +4,7 @@ import logging
 import os
 import re
 import sys
+import time
 from dataclasses import replace
 from datetime import UTC, date, datetime
 from pathlib import Path
@@ -18,7 +19,8 @@ import anthropic
 import psycopg
 import streamlit as st
 
-from src.chains.rag import costruisci_catena, impronta_istruzioni
+from src import registro_domande as rd
+from src.chains.rag import K_DEFAULT, costruisci_catena, impronta_istruzioni
 from src.citazioni import accorcia_citazioni
 from src.config import (
     ACCORCIA_CITAZIONI,
@@ -28,10 +30,13 @@ from src.config import (
     MASSIMO_BANDI_SELEZIONATI,
     MODEL_NAME,
     MOTORE_SU_POSTGRES,
+    NOTA_MASSIMA,
     ORDINE_C_LR,
     PROVA_ORDINI,
+    SALVA_DOMANDE,
     SELEZIONE_BANDI,
 )
+from src.database import schema as schema_sqlite
 from src.database.enti import elenco_enti
 from src.database.interrogazioni_bandi import (
     data_di_oggi,
@@ -258,15 +263,19 @@ def avviso_router(decisione: dict) -> str | None:
     return AVVISO_ROUTER if "errore" in decisione else None
 
 
-def mostra_verifica(esito: dict) -> None:
-    """Il pannello di verifica dei dati citati."""
+def esiti_del_pannello(esito: dict) -> tuple[list, dict, str, str]:
+    """Gli esiti, le ripetizioni, il livello e il messaggio del pannello di verifica.
+
+    Le righe erano in mostra_verifica e sono spostate qui senza cambiarle
+    (passo 20): il salvataggio delle domande usa lo stesso calcolo, così si
+    salva il colore che l'utente vede.
+    """
     esiti = verifica(
         esito["risposta"],
         esito["documenti"],
         esito.get("esiti_dati"),
         domanda=esito.get("domanda"),
     )
-    collegamenti = collegamenti_bandi(esito.get("esiti_dati"))
     # Le due date di un intervallo rosso restano solo nella sua riga rossa:
     # tra i dati presenti sembrerebbero confermate (25/11/2026). Si tolgono
     # prima di raggruppare, cosi' la stessa data scritta altrove resta, e il
@@ -282,6 +291,13 @@ def mostra_verifica(esito: dict) -> None:
 
     livello, messaggio = giudizio(esiti)
     messaggio = singolare_o_plurale(messaggio)
+    return esiti, volte, livello, messaggio
+
+
+def mostra_verifica(esito: dict) -> None:
+    """Il pannello di verifica dei dati citati."""
+    esiti, volte, livello, messaggio = esiti_del_pannello(esito)
+    collegamenti = collegamenti_bandi(esito.get("esiti_dati"))
     della_domanda = [e for e in esiti if e.stato == "dalla_domanda"]
     if livello == "nessuno":
         st.caption(messaggio)
@@ -798,6 +814,310 @@ DA_DOMANDA = "domanda"
 DA_SELEZIONATI = "selezionati"
 DA_RIQUADRO = "riquadro"
 
+# --- Passo 20: domande salvate e giudizio sulla risposta ---
+# (docs/piano-passo-20.md). Solo con SALVA_DOMANDE e SELEZIONE_BANDI accesi
+# (decisione D1): sul percorso a selezione spenta la risposta non resta in
+# sessione, e un clic su un tasto la farebbe sparire. Spento, nessuna riga,
+# nessun tasto, nessuna chiave nuova nello stato, nessun registro.
+
+# Sotto la casella della domanda, sempre visibile (decisione D4 del 10/12/2026)
+RIGA_SALVATAGGIO = (
+    "Le domande e le risposte vengono salvate per migliorare l'assistente. "
+    "Non salviamo chi sei. Non scrivere nomi o dati personali."
+)
+# Sotto la risposta (decisione D3 del 10/12/2026): sempre visibili solo la
+# domanda con Sì e No e il collegamento; categorie e nota dopo un No o dopo
+# "Segnala un errore"
+DOMANDA_HA_RISPOSTO = "Ha risposto alla tua domanda?"
+TASTO_SI = "Sì"
+TASTO_NO = "No"
+TASTO_SEGNALA = "Segnala un errore"
+ETICHETTA_CATEGORIA = "Che cosa non va? (facoltativo)"
+ETICHETTA_NOTA = "Nota"
+SEGNAPOSTO_NOTA = "Facoltativa. Non scrivere nomi o dati personali."
+TASTO_INVIA = "Invia"
+GRAZIE_GIUDIZIO = "Grazie: giudizio registrato."
+GRAZIE_SEGNALAZIONE = "Grazie: segnalazione registrata."
+ERRORE_GIUDIZIO = "Non è stato possibile registrare il giudizio. Riprova più tardi."
+ERRORE_SEGNALAZIONE = (
+    "Non è stato possibile registrare la segnalazione. Riprova più tardi."
+)
+# Le chiavi dello stato di sessione del passo 20
+CHIAVE_SESSIONE = "id_sessione"
+CHIAVE_ID_RISPOSTA = "id_risposta"
+CHIAVE_DA_SALVARE = "domanda_da_salvare"
+CHIAVE_GIUDIZI = "giudizi"
+
+
+def salvataggio_acceso() -> bool:
+    """Il passo 20 vale solo con i due interruttori accesi (D1)."""
+    return SALVA_DOMANDE and SELEZIONE_BANDI
+
+
+@st.cache_resource(show_spinner=False)
+def carica_registro():
+    """Il registro delle domande, uno per processo (src/registro_domande.py)."""
+    return rd.registro_dell_app()
+
+
+@st.cache_resource(show_spinner=False)
+def versioni_all_avvio() -> dict:
+    """Commit e impronte di archivio e SQLite, calcolati una volta per processo."""
+    recupero, _ = carica_recupero()
+    frammenti = getattr(recupero, "frammenti", None)
+    return {
+        "commit": rd.commit_del_codice(RADICE),
+        "impronta_archivio": (
+            rd.impronta_archivio(frammenti.ids, frammenti.testi)
+            if frammenti is not None
+            else None
+        ),
+        "impronta_sqlite": rd.impronta_file(schema_sqlite.SQLITE_PATH),
+    }
+
+
+def versioni_dell_app() -> dict:
+    """Con che cosa nasce una risposta: istruzioni, modello, codice, archivi, interruttori."""
+    return {
+        "impronta_istruzioni": impronta_istruzioni(),
+        "modello": MODEL_NAME,
+        "k": K_DEFAULT,
+        "usa_postgres": USA_POSTGRES,
+        "data_riferimento": data_di_oggi().isoformat(),
+        **versioni_all_avvio(),
+        **rd.configurazione(),
+    }
+
+
+def bandi_con_avvisi_del_motore():
+    """I bandi con frammenti di avviso nel motore; None senza motore."""
+    recupero, _ = carica_recupero()
+    return getattr(recupero, "bandi_con_avvisi", None)
+
+
+def id_sessione(stato) -> str:
+    """L'identificativo casuale della visita: nasce al primo bisogno e resta in sessione."""
+    if CHIAVE_SESSIONE not in stato:
+        stato[CHIAVE_SESSIONE] = rd.nuovo_id()
+    return stato[CHIAVE_SESSIONE]
+
+
+def ente_corrente(stato) -> str | None:
+    """L'ente della risposta a video, o quello della selezione."""
+    salvato = stato.get(CHIAVE_ESITO)
+    if salvato is not None:
+        return salvato[0]
+    selezione = stato.get(CHIAVE_SELEZIONE)
+    return selezione.ente if selezione is not None else None
+
+
+def registra_segnale(
+    tipo: str,
+    *,
+    id_risposta: str | None = None,
+    id_bando: str | None = None,
+    categoria: str | None = None,
+    nota: str | None = None,
+) -> bool:
+    """Scrive un gesto dell'utente nel registro; vero se riesce.
+
+    Spento, non fa niente. Senza id_risposta vale l'ultima risposta a video.
+    """
+    if not salvataggio_acceso():
+        return False
+    stato = st.session_state
+    avviso = (
+        rd.senza_avviso(id_bando, bandi_con_avvisi_del_motore())
+        if id_bando and tipo in rd.TIPI_CON_AVVISO
+        else None
+    )
+    riga = rd.segnale(
+        tipo,
+        id_risposta=id_risposta or stato.get(CHIAVE_ID_RISPOSTA),
+        id_sessione=id_sessione(stato),
+        creato_il=rd.adesso(),
+        ente=ente_corrente(stato),
+        categoria=categoria,
+        nota=nota,
+        id_bando=id_bando,
+        senza_avviso=avviso,
+    )
+    return rd.salva_senza_fermare(lambda: carica_registro().salva_segnale(riga))
+
+
+def prepara_il_salvataggio(codice_ente: str, entrata, secondi: float) -> None:
+    """Dopo una risposta: l'identificativo e i dati della riga da scrivere.
+
+    La riga si scrive dopo il disegno della risposta (salva_la_domanda), una
+    volta sola: qui si tengono solo i dati che il disegno non conosce.
+    """
+    stato = st.session_state
+    provenienza = rd.provenienza_dell_entrata(entrata)
+    origine = stato.get(CHIAVE_ID_RISPOSTA) if provenienza == DA_RIQUADRO else None
+    id_risposta = rd.nuovo_id()
+    stato[CHIAVE_ID_RISPOSTA] = id_risposta
+    stato[CHIAVE_DA_SALVARE] = {
+        "id_risposta": id_risposta,
+        "creato_il": rd.adesso(),
+        "ente": codice_ente,
+        "provenienza": provenienza,
+        "id_risposta_origine": origine,
+        "proposti": tuple(entrata.get("proposti") or ())
+        if isinstance(entrata, dict)
+        else (),
+        "tempo_totale": secondi,
+    }
+
+
+def salva_la_domanda(stato, esito: dict) -> bool:
+    """Scrive la riga della risposta appena disegnata; una volta sola.
+
+    I dati in attesa si tolgono prima di scrivere: anche se la scrittura
+    fallisce, una riesecuzione della pagina non la ritenta.
+    """
+    attesa = stato.pop(CHIAVE_DA_SALVARE, None)
+    if attesa is None:
+        return False
+
+    def scrivi() -> None:
+        esiti, _, livello, messaggio = esiti_del_pannello(esito)
+        riga = rd.riga_della_domanda(
+            esito,
+            id_sessione=id_sessione(stato),
+            verifica=(livello, messaggio, esiti),
+            bandi_citati=bandi_citati(esito["risposta"], esito.get("esiti_dati")),
+            scelti_senza_avviso=rd.scelti_senza_avviso(
+                esito.get("bandi_scelti") or (), bandi_con_avvisi_del_motore()
+            ),
+            versioni=versioni_dell_app(),
+            **attesa,
+        )
+        carica_registro().salva_domanda(riga)
+
+    return rd.salva_senza_fermare(scrivi)
+
+
+def salva_l_errore(codice_ente: str, entrata, errore: Exception) -> bool:
+    """La riga ridotta di una domanda finita in un errore del servizio (D6)."""
+    stato = st.session_state
+
+    def scrivi() -> None:
+        riga = rd.riga_dell_errore(
+            id_risposta=rd.nuovo_id(),
+            id_sessione=id_sessione(stato),
+            creato_il=rd.adesso(),
+            ente=codice_ente,
+            provenienza=rd.provenienza_dell_entrata(entrata),
+            domanda=rd.domanda_dell_entrata(entrata),
+            errore=type(errore).__name__,
+            versioni=versioni_dell_app(),
+        )
+        carica_registro().salva_domanda(riga)
+
+    return rd.salva_senza_fermare(scrivi)
+
+
+def stato_del_giudizio(id_risposta: str) -> dict:
+    """Lo stato dei tasti di una risposta: giudizio dato, modulo aperto, errori."""
+    giudizi = st.session_state.setdefault(CHIAVE_GIUDIZI, {})
+    return giudizi.setdefault(id_risposta, {})
+
+
+def al_clic_su_giudizio(id_risposta: str, valore: str) -> None:
+    """Sì o No: il segnale si scrive subito; dopo un No si apre il modulo."""
+    tipo = "ha_risposto_si" if valore == "si" else "ha_risposto_no"
+    stato = stato_del_giudizio(id_risposta)
+    if registra_segnale(tipo, id_risposta=id_risposta):
+        stato["giudizio"] = valore
+        stato["errore_giudizio"] = False
+        if valore == "no":
+            stato["modulo"] = True
+    else:
+        stato["errore_giudizio"] = True
+
+
+def al_clic_su_segnala(id_risposta: str) -> None:
+    """ "Segnala un errore": si apre il modulo, nessuna scrittura."""
+    stato_del_giudizio(id_risposta)["modulo"] = True
+
+
+def al_invio_della_segnalazione(id_risposta: str) -> None:
+    """Il modulo: categoria e nota facoltative, un segnale "errore"."""
+    stato = stato_del_giudizio(id_risposta)
+    if registra_segnale(
+        "errore",
+        id_risposta=id_risposta,
+        categoria=st.session_state.get(f"categoria_{id_risposta}"),
+        nota=st.session_state.get(f"nota_{id_risposta}"),
+    ):
+        stato["inviata"] = True
+        stato["errore_segnalazione"] = False
+    else:
+        stato["errore_segnalazione"] = True
+
+
+def mostra_giudizio(id_risposta: str) -> None:
+    """Sotto la risposta: "Ha risposto alla tua domanda?" e "Segnala un errore".
+
+    Nessuna chiamata alla catena: i tasti scrivono solo nel registro, e la
+    risposta si ridisegna dalla sessione.
+    """
+    stato = st.session_state.get(CHIAVE_GIUDIZI, {}).get(id_risposta, {})
+    if stato.get("giudizio"):
+        st.caption(GRAZIE_GIUDIZIO)
+    else:
+        st.markdown(f"**{DOMANDA_HA_RISPOSTO}**")
+        si, no, _ = st.columns([1, 1, 6])
+        with si:
+            st.button(
+                TASTO_SI,
+                key=f"giudizio_si_{id_risposta}",
+                on_click=al_clic_su_giudizio,
+                args=(id_risposta, "si"),
+            )
+        with no:
+            st.button(
+                TASTO_NO,
+                key=f"giudizio_no_{id_risposta}",
+                on_click=al_clic_su_giudizio,
+                args=(id_risposta, "no"),
+            )
+        if stato.get("errore_giudizio"):
+            st.caption(ERRORE_GIUDIZIO)
+
+    if stato.get("inviata"):
+        st.caption(GRAZIE_SEGNALAZIONE)
+    elif stato.get("modulo"):
+        with st.form(key=f"modulo_{id_risposta}"):
+            st.radio(
+                ETICHETTA_CATEGORIA,
+                options=list(rd.CATEGORIE),
+                format_func=rd.CATEGORIE.get,
+                index=None,
+                key=f"categoria_{id_risposta}",
+            )
+            st.text_area(
+                ETICHETTA_NOTA,
+                max_chars=NOTA_MASSIMA,
+                placeholder=SEGNAPOSTO_NOTA,
+                key=f"nota_{id_risposta}",
+            )
+            st.form_submit_button(
+                TASTO_INVIA,
+                on_click=al_invio_della_segnalazione,
+                args=(id_risposta,),
+            )
+        if stato.get("errore_segnalazione"):
+            st.caption(ERRORE_SEGNALAZIONE)
+    else:
+        st.button(
+            TASTO_SEGNALA,
+            key=f"segnala_{id_risposta}",
+            type="tertiary",
+            on_click=al_clic_su_segnala,
+            args=(id_risposta,),
+        )
+
 
 def segna_scelto(stato, id_bando: str) -> bool:
     """Chiude la proposta aperta come "scelto"; vero solo la prima volta.
@@ -835,12 +1155,18 @@ def al_clic_su_un_bando(id_bando: str) -> None:
         st.session_state[CHIAVE_SELEZIONE] = aggiungi(
             selezione, id_bando, "scelta tra candidati"
         )
+        # passo 20: la scelta è un segnale (spento, nessun effetto)
+        registra_segnale("scelto", id_bando=id_bando)
 
 
 def al_clic_su_seleziona(id_bando: str, codice_ente: str) -> None:
     """ "Seleziona" accanto a un bando citato: entra tra i selezionati, se c'è posto."""
     selezione = st.session_state.get(CHIAVE_SELEZIONE) or Selezione(codice_ente)
-    st.session_state[CHIAVE_SELEZIONE] = aggiungi(selezione, id_bando, "elenco")
+    nuova = aggiungi(selezione, id_bando, "elenco")
+    st.session_state[CHIAVE_SELEZIONE] = nuova
+    # passo 20: solo se il bando è entrato davvero (spento, nessun effetto)
+    if id_bando in nuova.bandi and id_bando not in selezione.bandi:
+        registra_segnale("seleziona", id_bando=id_bando)
 
 
 def al_clic_su_togli(id_bando: str) -> None:
@@ -848,6 +1174,7 @@ def al_clic_su_togli(id_bando: str) -> None:
     selezione = st.session_state.get(CHIAVE_SELEZIONE)
     if selezione is not None:
         st.session_state[CHIAVE_SELEZIONE] = togli(selezione, id_bando)
+        registra_segnale("togli", id_bando=id_bando)
 
 
 def al_clic_su_togli_tutti() -> None:
@@ -855,6 +1182,7 @@ def al_clic_su_togli_tutti() -> None:
     selezione = st.session_state.get(CHIAVE_SELEZIONE)
     if selezione is not None:
         st.session_state[CHIAVE_SELEZIONE] = togli_tutti(selezione)
+        registra_segnale("togli_tutti")
 
 
 def al_clic_su_nessuno() -> None:
@@ -865,6 +1193,7 @@ def al_clic_su_nessuno() -> None:
             st.session_state[CHIAVE_SELEZIONE] = replace(
                 selezione, proposta=replace(selezione.proposta, esito="nessuno")
             )
+            registra_segnale("nessuno")
 
 
 def titolo_con_parole_proprie(titolo: str, parole: tuple[str, ...]) -> str:
@@ -1043,9 +1372,15 @@ def tasti_della_selezione(codice_ente: str):
 
 
 def chiama_la_catena(codice_ente: str, entrata) -> dict | None:
-    """La chiamata alla catena con la riga breve per gli errori del servizio."""
+    """La chiamata alla catena con la riga breve per gli errori del servizio.
+
+    Passo 20, solo a salvataggio acceso: dopo una risposta prepara la riga da
+    scrivere (con il tempo della chiamata); dopo un errore del servizio
+    scrive la riga ridotta.
+    """
     try:
         catena = carica_catena(codice_ente)
+        inizio = time.perf_counter()
         with st.spinner("Ricerca e generazione in corso..."):
             esito = catena.invoke(entrata)
     except ERRORI_SERVIZIO as errore:
@@ -1056,7 +1391,11 @@ def chiama_la_catena(codice_ente: str, entrata) -> dict | None:
             datetime.now(UTC).isoformat(timespec="seconds"),
         )
         st.error(MESSAGGIO_SERVIZIO)
+        if salvataggio_acceso():
+            salva_l_errore(codice_ente, entrata, errore)
         return None
+    if salvataggio_acceso():
+        prepara_il_salvataggio(codice_ente, entrata, time.perf_counter() - inizio)
     if DIAGNOSI_ONLINE:
         stato = stato_del_processo()
         stato["domande"] += 1
@@ -1071,7 +1410,13 @@ def svuota_la_scelta(stato) -> None:
     si tolgono solo con "Togli", "Togli tutti" o il cambio di ente. Una
     selezione senza bandi si toglie del tutto, come prima.
     """
-    for chiave in (CHIAVE_ESITO, CHIAVE_DA_CHIEDERE, CHIAVE_PROVENIENZA):
+    # CHIAVE_ID_RISPOSTA: passo 20, la risposta tolta non si giudica più
+    for chiave in (
+        CHIAVE_ESITO,
+        CHIAVE_DA_CHIEDERE,
+        CHIAVE_PROVENIENZA,
+        CHIAVE_ID_RISPOSTA,
+    ):
         stato.pop(chiave, None)
     selezione = stato.get(CHIAVE_SELEZIONE)
     if selezione is None:
@@ -1177,7 +1522,17 @@ def pagina_con_selezione(domanda: str, codice_ente: str, nome_ente: str) -> None
         st.info(riga)
     if documenti_non_ristretti(esito):
         st.caption(RIGA_NON_RISTRETTI)
-    mostra_esito(esito, tasti_della_selezione(codice_ente))
+    # Passo 20: i tasti del giudizio sotto la risposta e, dopo il disegno, la
+    # riga della risposta nel registro (una volta sola)
+    id_risposta = stato.get(CHIAVE_ID_RISPOSTA)
+    giudizio_della_risposta = (
+        (lambda: mostra_giudizio(id_risposta))
+        if salvataggio_acceso() and id_risposta
+        else None
+    )
+    mostra_esito(esito, tasti_della_selezione(codice_ente), giudizio_della_risposta)
+    if salvataggio_acceso():
+        salva_la_domanda(stato, esito)
 
 
 def main() -> None:
@@ -1249,6 +1604,10 @@ def main() -> None:
         height=80,
         placeholder="Scrivi una domanda sui documenti o sui dati del Comune...",
     )
+    # Passo 20: la riga sul salvataggio, sempre visibile accanto alla casella
+    if salvataggio_acceso():
+        id_sessione(st.session_state)
+        st.caption(RIGA_SALVATAGGIO)
 
     # Tappa 7, fetta A: solo a SELEZIONE_BANDI acceso; spento, il percorso
     # qui sotto è quello di prima
@@ -1285,11 +1644,15 @@ def main() -> None:
     mostra_esito(esito)
 
 
-def mostra_esito(esito: dict, tasto_del_bando=None) -> None:
+def mostra_esito(
+    esito: dict, tasto_del_bando=None, giudizio_della_risposta=None
+) -> None:
     """La riga del router, l'avviso, la risposta con la verifica e le fonti.
 
     tasto_del_bando: solo a SELEZIONE_BANDI acceso, per mostra_bandi_citati;
     il percorso spento chiama mostra_esito(esito), come prima.
+    giudizio_della_risposta: solo a salvataggio acceso (passo 20), la
+    funzione che disegna i tasti del giudizio prima della verifica.
     """
     decisione = esito["decisione"]
     nomi = [i.get("nome") for i in decisione.get("interrogazioni", [])]
@@ -1315,6 +1678,8 @@ def mostra_esito(esito: dict, tasto_del_bando=None) -> None:
         mostra_risposta(esito)
         mostra_bandi_citati(esito, tasto_del_bando)
         mostra_da_approfondire(esito)
+        if giudizio_della_risposta is not None:
+            giudizio_della_risposta()
         st.divider()
         st.markdown("#### Verifica")
         mostra_verifica(esito)

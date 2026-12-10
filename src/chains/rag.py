@@ -703,12 +703,24 @@ def con_testo_della_risposta(esito: dict) -> dict:
     blocchi di testo, non il ragionamento). stop_reason_risposta e'
     "max_tokens" se la risposta e' stata troncata: l'app lo dice e la prova
     lo conta (correzione D1). Il messaggio intero non resta nell'esito.
+
+    Solo a SALVA_DOMANDE acceso (passo 20, decisione D7), la chiave "uso":
+    i token della risposta, letti dal messaggio dopo il modello. La
+    richiesta al modello non cambia; spento, l'esito è quello di prima.
+    L'interruttore si legge qui dentro, non tra le importazioni in testa,
+    perché la modifica autorizzata è solo in questa funzione.
     """
+    from src import config
+
     esito = dict(esito)
     messaggio = esito.pop("messaggio")
     metadati = getattr(messaggio, "response_metadata", None) or {}
-    return {
+    risultato = {
         **esito,
         "risposta": StrOutputParser().invoke(messaggio),
         "stop_reason_risposta": metadati.get("stop_reason"),
     }
+    if config.SALVA_DOMANDE:
+        uso = getattr(messaggio, "usage_metadata", None)
+        risultato["uso"] = dict(uso) if uso else None
+    return risultato

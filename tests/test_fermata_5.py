@@ -52,6 +52,7 @@ SPENTI_SU_MAIN = {
     "AVVISO_PROTOTIPO": False,
     "DIAGNOSI_ONLINE": False,
     "PROVA_ORDINI": False,
+    "SALVA_DOMANDE": False,
 }
 
 
