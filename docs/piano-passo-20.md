@@ -3,7 +3,9 @@
 **Approvato il 10/12/2026** da chi mantiene il progetto, con le decisioni
 della sezione "Decisioni del 10/12/2026" qui sotto. **Giro 1 di 4 fatto il
 10/12/2026** (sezione 12): codice spento su `main`, nessuna scrittura su
-Postgres. Le sezioni 0-11 sono la proposta come scritta nel giro di sola
+Postgres. **Giro 2 di 4 fatto il 10/12/2026** (sezione 12): schema e
+utenti creati a mano da chi mantiene il progetto, permessi controllati
+(C5), tempi misurati (C7), script di esportazione; solo righe finte. Le sezioni 0-11 sono la proposta come scritta nel giro di sola
 proposta; dove una decisione la cambia, vale la decisione, e il testo di
 prima resta con la nota "Corretto dopo l'approvazione".
 
@@ -541,6 +543,15 @@ Per lavorarci: il file JSONL si legge con gli stessi strumenti delle
 risposte dell'insieme di prova (stessa forma di `esiti_dati` e
 `documenti`).
 
+**Corretto dopo l'approvazione** (giro 2, 10/12/2026, decisione di chi
+mantiene il progetto): la variabile dell'utente di sola lettura si chiama
+`DATABASE_URL_LETTURA`, non `DATABASE_URL_LETTURA_DOMANDE`; il file va
+sotto `..\dati-grezzi\registro\`, non `..\dati-grezzi\domande\`, e si
+chiama `domande_<data>_<ora>.jsonl` (un file esistente non si
+sovrascrive). In più: `--provenienza` (per provare sulle sole righe finte,
+D10); i segnali senza una risposta esportata escono come righe a sé, tranne
+con `--provenienza`. `--riverifica` resta al giro 3.
+
 ---
 
 ## 7. File, test, mutazioni, misure di chiusura
@@ -561,6 +572,13 @@ risposte dell'insieme di prova (stessa forma di `esiti_dati` e
 | `tests/test_registro_domande.py`, `tests/test_pagina_passo_20.py` | nuovi | sezione 7.2 |
 | `tests/test_fermata_5.py` | esistente | **da chiedere prima**: aggiungere `SALVA_DOMANDE` all'elenco degli interruttori del ramo |
 | `docs/piano-passo-20.md`, `docs/coda.md`, `docs/modifiche-in-attesa.md`, `docs/roadmap.md` | esistenti | esiti dei giri, voci nuove in coda, stato |
+
+**Corretto dopo l'approvazione** (giro 2, 10/12/2026): niente
+`scripts/diagnostica/stato_registro.py` nel repository. Il controllo dei
+permessi (C5) è uno script fuori dal repository,
+`..\dati-grezzi\prova\passo-20\controllo_permessi_giro_2.py`, che usa solo
+i due utenti nuovi; annotato in `docs/coda.md`, "Passo 20, giro 2
+(10/12/2026)", voce 1. Nuovo nel giro 2: `tests/test_esporta_domande.py`.
 
 ### 7.2 Test
 
@@ -638,6 +656,11 @@ dove sta oggi, su Streamlit, ramo `prova-fermata-5`; il segreto
 `DATABASE_URL_DOMANDE` va nei secrets di quell'app. Il passo non dipende
 dal giro 3 del piano Docker. Lo script di esportazione e `stato_registro.py`
 toccano Postgres: si scrivono nel giro 2, non nel giro 1.
+
+**Corretto dopo l'approvazione** (giro 2, 10/12/2026): nel giro 2 non c'è
+`stato_registro.py --stato` (sezione 7.1, nota del giro 2) e non c'è "un
+solo inserimento di prova": le righe finte sono 18 (sezione 12, giro 2),
+cancellate a mano da chi mantiene il progetto.
 
 ---
 
@@ -745,7 +768,7 @@ indice, righe 100 e 101.
 
 ## 12. Stato dei giri
 
-Tetto: 4 giri (D14). Usati: 1.
+Tetto: 4 giri (D14). Usati: 2.
 
 **Giro 1 (10/12/2026), chiuso.** Tutto spento su `main`
 (`SALVA_DOMANDE = False`); vale solo con `SELEZIONE_BANDI` acceso (D1).
@@ -789,3 +812,63 @@ Nessuna chiamata al modello, nessuna rete, nessun Postgres.
   blocco dei DATI grande (90 per cento delle richieste della M1 sotto 23
   kB, massimo 27), che nella riga compare circa tre volte, una riga arriva
   a circa 130 kB: circa 750 righe in 100 MB.
+
+**Giro 2 (10/12/2026), chiuso.** Modalità Manual. Chi mantiene il
+progetto ha eseguito `docs/registro-domande.sql` (sezioni 1-6)
+dall'editor SQL di Supabase; i controlli della sezione 7 davano la
+protezione accesa sulle due tabelle e il solo `INSERT` all'utente
+dell'app. Spazio usato dal database prima del giro: 33 MB su 500. Claude
+Code ha usato solo `DATABASE_URL_DOMANDE` (utente dell'app) e
+`DATABASE_URL_LETTURA` (utente di sola lettura), mai `DATABASE_URL`;
+nessuna modifica a schema, tabelle, utenti o permessi; nessuna chiamata
+al modello. `SALVA_DOMANDE` resta spento.
+
+- **C5, permessi: passa.** Script fuori dal repository,
+  `..\dati-grezzi\prova\passo-20\controllo_permessi_giro_2.py`, uscita in
+  `controllo_permessi_giro_2_uscita.txt` accanto. 40 tentativi, 40 come
+  attesi. Ogni tentativo che doveva fallire in una transazione sua chiusa
+  con ROLLBACK; come atteso conta solo l'errore di permesso
+  (`InsufficientPrivilege`, 42501), non un fallimento per altro motivo.
+  - Utente dell'app: `INSERT` di 1 domanda e 2 segnali riuscito,
+    attraverso `RegistroPostgres`, `riga_della_domanda` e `segnale`;
+    `SELECT`, `UPDATE`, `DELETE` su `domande` e `segnali`, `SELECT` sulle
+    due viste, `CREATE TABLE registro.prova_x` rifiutati.
+  - Utente di lettura: `SELECT` su `domande`, `segnali` e sulle due viste
+    riuscito sulle righe finte (filtrate per provenienza, sessione e bando
+    finti, D10); `INSERT` (con la riga intera, non con valori che
+    fallirebbero per un vincolo), `UPDATE`, `DELETE` rifiutati.
+  - Tutti e due: `SELECT`, `INSERT`, `UPDATE`, `DELETE` su `public.chunk`
+    e `public.chunk_motore` rifiutati con errore di permesso, non con 0
+    righe: i due utenti non hanno nessun permesso sulle tabelle di
+    `public`. `CREATE TABLE public.prova_x` rifiutato (unico tentativo
+    fuori da `registro` autorizzato, con ROLLBACK).
+  - Righe nelle tabelle prima della prova: 0 domande, 0 segnali.
+- **C7, tempo di un inserimento: passa dal PC** (sotto 1 s). Mediana su 5,
+  connessione compresa, come la fa l'app: riga tipica (65 kB) 0,731 s, di
+  cui connessione 0,340 s; riga pesante (132 kB) 0,739 s, di cui
+  connessione 0,334 s. Con la connessione già aperta, riga tipica: 0,259
+  s. Il peso della riga conta poco; circa metà del tempo è la
+  connessione. Da Streamlit Cloud il tempo va rimisurato nel giro 3 (C7
+  sulle tre domande di C4).
+- **Pooler: accetta i due utenti.** Tutti e due gli indirizzi passano dal
+  pooler di Supabase, in modalità sessione; le connessioni riescono. R3 e
+  il punto 2 dei "Non stabilito" della sezione 9 sono chiusi.
+- **Esportazione**: `scripts/diagnostica/esporta_domande.py` (sezione 6,
+  con la correzione del giro 2), provato con `--provenienza
+  prova-permessi`: 16 domande, 2 segnali, i segnali attaccati alla loro
+  risposta, le righe lette per intero nei campi principali. Provati anche
+  i filtri `--dal`, `--al`, `--ente` (16 righe) e un giorno senza righe (0).
+  File in `..\dati-grezzi\registro\`.
+- Test: 8 nuovi in `tests/test_esporta_domande.py` (T13 e la sola
+  lettura di `DATABASE_URL_LETTURA`). Mutazioni:
+  `..\dati-grezzi\prova\passo-20\mutazioni_giro_2.py`, 8 su 8 rosse
+  (`mutazioni_giro_2_uscita.txt`).
+- Righe finte scritte: 18 (16 in `domande`, 2 in `segnali`), provenienza
+  `prova-permessi`, una sola sessione finta; identificativi in
+  `..\dati-grezzi\prova\passo-20\controllo_permessi_giro_2_id.json`. Il
+  comando di cancellazione,
+  `..\dati-grezzi\prova\passo-20\cancella_righe_finte_giro_2.sql`, lo
+  esegue chi mantiene il progetto dall'editor SQL.
+- Per il giro 3: segreto `DATABASE_URL_DOMANDE` nei secrets dell'app di
+  prova; `SALVA_DOMANDE = True` sul ramo `prova-fermata-5` con commit e
+  ramo spinto (R6); C4, C6, C7 da Streamlit Cloud, C8 con `--riverifica`.

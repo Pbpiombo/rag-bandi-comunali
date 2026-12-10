@@ -6179,6 +6179,17 @@ chi mantiene il progetto. Regola c: non entrano nel passo. Indice:
    non coperto dai test in memoria. Da valutare se l'uso mostra righe di
    riempimento (`docs/piano-passo-20.md`, sezione 11).
 
+## Passo 20, giro 2 (10/12/2026)
+
+1. (10/12/2026) **`scripts/diagnostica/stato_registro.py` non si fa nel
+   repository** (decisione di chi mantiene il progetto sulla proposta del
+   giro 2). Il controllo dei permessi del registro (C5) sta fuori, in
+   `..\dati-grezzi\prova\passo-20\controllo_permessi_giro_2.py`: scrive
+   righe finte e va lanciato a mano, quindi non è un `--stato` in sola
+   lettura. Da riaprire se servirà un controllo ripetibile, per esempio
+   dopo una modifica dei permessi o prima del pilota
+   (`docs/piano-passo-20.md`, sezione 7.1, nota del giro 2).
+
 ## Parcheggio
 
 Idee che non interrompono il lavoro in corso (nuova, 21/11/2026). Regola:
