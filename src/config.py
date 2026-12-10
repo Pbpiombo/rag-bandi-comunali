@@ -132,7 +132,7 @@ MASSIMO_BANDI_SELEZIONATI = 3
 # identificativo di sessione casuale. Vale solo con SELEZIONE_BANDI acceso
 # (decisione D1): sul percorso spento la risposta non resta in sessione.
 # Spento su main; si accende solo sul ramo di prova.
-SALVA_DOMANDE = False
+SALVA_DOMANDE = True
 # Lunghezza massima della nota facoltativa di una segnalazione (D3).
 NOTA_MASSIMA = 1000
 # Due bandi sono gemelli per titolo se la quota delle parole di un titolo con
