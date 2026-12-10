@@ -5761,6 +5761,9 @@ nuovo, passo 25 (28/11/2026)").
   `docs/piano-tappa-7.md`. Due fette (scelta tra candidati; selezione da
   un elenco) e uno stato dei selezionati progettato anche per il passo 20.
   La domanda vaga con le tre voci resta fuori (passo 25).
+- (10/12/2026) Piano della domanda a tre voci scritto
+  (`docs/piano-tre-voci.md`) e **rimandato** dopo la prova a secco: voce
+  1 di "Verso la demo (10/12/2026)".
 
 ## Idee di chi mantiene il progetto, da decidere (03/12/2026)
 
@@ -6214,6 +6217,52 @@ passo in corso. Indice: `docs/modifiche-in-attesa.md`, righe 102 e 103.
    (piano, sezione 12, giro 2, C7). Dal cloud il tempo non è stato
    misurato. Da fare solo se il tempo di scrittura dal cloud risulterà un
    problema; oggi la scrittura avviene a risposta già visibile.
+
+## Verso la demo (10/12/2026)
+
+Decisioni e voci del 10/12/2026 di chi mantiene il progetto, con il piano
+`docs/piano-verso-la-demo.md` (PROPOSTA da approvare). Regola c: le voci
+non entrano in un giro finché il piano non è approvato. Indice:
+`docs/modifiche-in-attesa.md`, righe 9, 26 e 105-110.
+
+1. (10/12/2026) **Domanda a tre voci: rimandata.** Prova a secco sulle
+   182 decisioni dei lotti 1-3: 43 domande distinte, 4 con zero voci
+   (9,3%), e nessuna delle quattro cerca bandi (A01, A02, A03, A05);
+   sulle 39 che parlano di bandi, zero. Il piano resta in
+   `docs/piano-tre-voci.md`. Si riapre quando il registro del passo 20
+   avrà domande vere: prima la stessa prova a secco su quelle, con il
+   via di chi mantiene il progetto (D10), e la condizione che il
+   controllo scatti solo sulle domande che cercano bandi (sezione "Prova
+   a secco", soluzione forse migliore).
+2. (10/12/2026) **Avvisi dei bandi aperti nell'app di prova, con il
+   taglio di oggi.** Per i bandi aperti cade la decisione 6 del
+   25/11/2026 ("nessun avviso nuovo e nessun contesto nuovo prima del
+   taglio a livelli"): la demo non aspetta il taglio; quando il taglio
+   cambierà, si ricaricano. Piano, parte A.
+3. (10/12/2026) **Bandi vecchi e scaduti solo in un corpo di prova
+   separato**: cartella, registro e Chroma a parte, fuori dal repository
+   (correzione della proposta del 07/12, che metteva il registro in
+   `data/corpo_prova/`), mai Postgres, mai mostrati agli utenti; piccolo;
+   nella prova "come se fossero aperti" senza cambiare i dati. Piano,
+   parte B.
+4. (10/12/2026) **Imparare dall'uso**: il registro del passo 20 come
+   insieme di prova; riverifica (C8) e rigioco delle domande salvate;
+   lettura settimanale delle segnalazioni; messaggio a chi prova la
+   demo. Piano, parte C.
+5. (10/12/2026) **Materiale di un ente esterno, se arriva** (fonti,
+   storico di bandi, domande reali): posto e formato pronti, nessun passo
+   lo aspetta. Fuori dal repository, in una cartella sua; niente senza un
+   accordo scritto; dove serve un parere è segnalato. Piano, parte D.
+6. (10/12/2026) **Un'app sola**, quando ci sarà il server: l'app
+   ufficiale si costruisce da `main` con motore nuovo, avvisi, selezione e
+   salvataggio accesi, e il doppio binario `main` spento più ramo di prova
+   finisce. Fino ad allora l'app di prova e la demo su Streamlit restano
+   come sono. Piano, parte F; riapre "Piano Docker, giro 1 (09/12/2026)",
+   voce 2 (interruttori da variabili d'ambiente).
+7. (10/12/2026) **Il controllo a mano** lo fa chi mantiene il progetto
+   dove l'app cita pagina e documento: apre e verifica. Strumento per il
+   corpo di prova: pagina HTML con i collegamenti alla pagina del PDF
+   (piano, B.4).
 
 ## Parcheggio
 

@@ -1,5 +1,13 @@
 # Piano della domanda a tre voci (10/12/2026)
 
+**Stato (10/12/2026): passo RIMANDATO** per decisione di chi mantiene il
+progetto, dopo la prova a secco in fondo a questo documento: 4 domande
+distinte su 43 (9,3%) con zero voci, nessuna delle quattro cerca bandi.
+Il piano resta come era scritto. Si riapre quando il registro del passo
+20 avrà domande vere: prima si rifà la prova a secco su quelle, con il
+via di chi mantiene il progetto (D10). Voce in `docs/coda.md`, "Verso la
+demo (10/12/2026)", voce 1; indice, riga 9.
+
 **PROPOSTA da approvare.** Scritta il 10/12/2026 su consegna di chi
 mantiene il progetto ("step 4: la domanda a tre voci"); nessun codice,
 nessun test nuovo, nessuna chiamata al modello, nessuna rete, nessun
