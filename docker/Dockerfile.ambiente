@@ -9,6 +9,8 @@
 #
 #   docker build -f docker/Dockerfile.ambiente
 #       --build-context modelli=..\dati-grezzi\docker\modelli
+#       --build-context ruote=..\dati-grezzi\docker\ruote
+#       --network none
 #       -t abetone-ambiente:1 .
 #
 # Dal contesto (la radice) entra solo il file delle versioni fissate
@@ -17,10 +19,11 @@
 # dalla cache di Hugging Face del PC (piano, sezione 15, passo 2): i modelli
 # non entrano mai nel repository.
 
-# Immagine di base. Al giro 2, dopo il primo pull, l'etichetta si sostituisce
-# con l'impronta (python:3.14.N-slim@sha256:...), così la base non cambia
-# sotto i piedi (piano, sezione 15, passo 3).
-ARG BASE=python:3.14-slim
+# Immagine di base, fissata per impronta al giro 2 (09/12/2026): la stessa
+# patch di Python di Streamlit (3.14.10), Debian 13. Con l'impronta la base
+# non cambia sotto i piedi anche se l'etichetta viene ricostruita (piano,
+# sezione 15, passo 4).
+ARG BASE=python:3.14.10-slim@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604
 FROM ${BASE}
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
@@ -37,10 +40,27 @@ RUN python -m venv /opt/venv
 # docker/requisiti-linux-py314.txt. --no-deps: entra solo ciò che è scritto
 # nel file; --require-hashes: un file diverso da quello fissato ferma la
 # costruzione; pip check: il file è completo e coerente.
+#
+# Nessuna rete nella costruzione (giro 2, strada 1): le ruote si scaricano
+# sul PC con le stesse impronte in una cartella fuori dal repository e
+# arrivano dal contesto con nome "ruote", montate solo per questo passo:
+# non restano nell'immagine. --no-index: pip non cerca altrove.
+#
+# La riga di torch: uv la scrive come indirizzo diretto della ruota
+# (torch @ https://...whl#sha256=...), e per un indirizzo diretto pip va in
+# rete anche con --no-index. Nella costruzione se ne fa una copia locale in
+# cui quella sola riga diventa torch==2.15.0+cpu, con la stessa riga --hash
+# sotto: la ruota si prende dalla cartella e la sua impronta resta la stessa.
+# Il grep ferma la costruzione se la sostituzione non è avvenuta. Il file
+# delle versioni resta l'uscita di uv, senza ritocchi.
 COPY docker/requisiti-linux-py314.txt /tmp/requisiti.txt
-RUN pip install --no-deps --require-hashes -r /tmp/requisiti.txt \
+RUN --mount=type=bind,from=ruote,target=/tmp/ruote \
+    sed -E 's|^torch @ https://[^ ]*/torch-2\.15\.0%2Bcpu-cp314-cp314-manylinux_2_28_x86_64\.whl#sha256=[0-9a-f]{64}|torch==2.15.0+cpu|' \
+        /tmp/requisiti.txt > /tmp/requisiti-locali.txt \
+    && grep -q '^torch==2\.15\.0+cpu ' /tmp/requisiti-locali.txt \
+    && pip install --no-index --find-links /tmp/ruote --no-deps --require-hashes -r /tmp/requisiti-locali.txt \
     && pip check \
-    && rm /tmp/requisiti.txt
+    && rm /tmp/requisiti.txt /tmp/requisiti-locali.txt
 
 # I due modelli alle revisioni fissate in src/config.py, nella struttura
 # della cache di Hugging Face (refs, snapshots con i file veri, .no_exist).

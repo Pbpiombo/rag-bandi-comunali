@@ -802,15 +802,20 @@ direttamente: `migra_beneficiari`, `migra_fonti`.
 | `PROVA_ORDINI` | False | False: acceso da `570b6fb`, spento da `6ec86f6` dopo la misura 2 (corretto il 09/12/2026, `docs/piano-docker.md`) | `:94` |
 | `FILTRO_PER_BANDO` | False | True | `:108` |
 | `FILTRO_SUI_GEMELLI` | False | False | `:116` |
-| `SOGLIA_GEMELLI` | 7/10 | uguale | `:123` |
-| `ACCORCIA_CITAZIONI` | True | True | `:129` |
-| `RIPIEGO_ANCHE_CON_SCADUTI` | True | True | `:135` |
+| `SELEZIONE_BANDI` | False | False: nel codice da `e1be4e6` (tappa 7, giro 1); sul ramo arriva con l'unione di `main` (in locale dal 09/12/2026, `docs/piano-docker.md`, giro 2) e resta spento finché non lo si accende sullo spazio nuovo | `:123` |
+| `SOGLIA_GEMELLI` | 7/10 | uguale | `:134` |
+| `ACCORCIA_CITAZIONI` | True | True | `:140` |
+| `RIPIEGO_ANCHE_CON_SCADUTI` | True | True | `:146` |
 | `MODELLO_RIORDINO`, revisioni | osiria L12, revisioni fissate | uguali | `:99-101` |
+
+Righe di `SELEZIONE_BANDI` e delle tre seguenti corrette il 09/12/2026
+(giro 2 del piano Docker): la tappa 7 aveva aggiunto l'interruttore e
+spostato le righe sotto.
 
 Variabili d'ambiente: `ANTHROPIC_API_KEY`, `MODEL_NAME`, `USA_POSTGRES`,
 `DATABASE_URL`, `HF_TOKEN` (nomi soltanto; i valori stanno nei secrets).
-Proposti e non nel codice: `SELEZIONE_BANDI` (`docs/piano-tappa-7.md:56`),
-`RISPOSTA_A_SCHEMA` (`docs/piano-risposta-a-schema.md:341`).
+Proposti e non nel codice: `RISPOSTA_A_SCHEMA`
+(`docs/piano-risposta-a-schema.md:341`).
 
 ## Appendice D. Dove stanno le voci citate per numero nella coda
 

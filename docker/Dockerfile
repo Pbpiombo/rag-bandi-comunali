@@ -20,9 +20,14 @@ FROM ${AMBIENTE}
 # Fuso italiano: data_di_oggi usa date.today() (decisione 8 del piano).
 # Statistiche d'uso di Streamlit e telemetria di Chroma spente. Nessuna
 # sorveglianza dei file: il codice nell'immagine non cambia.
+# BROWSER_SERVER_ADDRESS: senza, Streamlit (headless, indirizzo 0.0.0.0)
+# chiede l'indirizzo pubblico a un servizio esterno all'avvio e nel controllo
+# dell'origine dei WebSocket (giro 2). Sul server il valore diventa il nome
+# pubblico, dal file di ambiente (giro 3).
 ENV TZ=Europe/Rome \
     ANONYMIZED_TELEMETRY=False \
     STREAMLIT_BROWSER_GATHER_USAGE_STATS=false \
+    STREAMLIT_BROWSER_SERVER_ADDRESS=localhost \
     STREAMLIT_SERVER_HEADLESS=true \
     STREAMLIT_SERVER_ADDRESS=0.0.0.0 \
     STREAMLIT_SERVER_PORT=8501 \

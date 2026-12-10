@@ -3,13 +3,16 @@
 **Approvato il 09/12/2026** da chi mantiene il progetto, con le
 decisioni della sezione 12 e una modifica: i file Docker stanno nella
 cartella `docker/`, non nella radice. **Giro 1 di 4 fatto il
-09/12/2026** (sezione 13): file scritti, nulla costruito. Prossimo: giro
-2, con il via (sezione 15).
+09/12/2026** (sezione 13): file scritti, nulla costruito. **Giro 2 di 4
+fatto il 09/12/2026** (sezione 16): immagine costruita e provata in
+locale; C0, C1a, C1b, SQLite, C5 passano; due correzioni ai file in
+`docker/` e una al metodo delle ruote, approvate. Prossimo: giro 3, sul
+server (sezione 16.7).
 
 Sezioni 0-11: la proposta come scritta nel giro di sola proposta del
 09/12/2026, con le correzioni rese necessarie dalle decisioni (indicate
 come "Corretto dopo l'approvazione"). Sezioni 12-15: decisioni, giro 1,
-proposta su uv, comandi del giro 2.
+proposta su uv, comandi del giro 2. Sezione 16: esiti del giro 2.
 
 **Proposta da approvare** (testo del giro di sola proposta). Scritta da
 Claude Code il 09/12/2026, giro di sola proposta: nessun codice, nessun
@@ -833,6 +836,9 @@ il confronto della sezione 14. Atteso: `Resolved N packages`, circa
 130-150; nessuna riga `DIVERSO`. Il file `docker/requisiti-linux-py314.txt`
 va poi nel commit del giro 2.
 
+**Corretto al giro 2**: il comando c ha bisogno di `--system-certs`
+(sezione 16.2).
+
 **Passo 4. La base fissata per impronta** (rete: Docker Hub)
 
 ```powershell
@@ -867,6 +873,10 @@ MB; `No broken requirements found.`; immagine di circa 2,2-2,7 GB;
 correzione è aggiungere `tzdata` allo strato pesante); `Europe/Rome`;
 `2.15.0+cpu` e un numero di thread pari ai processori visti; `modelli
 ok` senza rete.
+
+**Corretto al giro 2**: lo strato pesante si costruisce senza rete, con
+le ruote scaricate prima sul PC e montate (`--build-context ruote=…`,
+`--network none`); comandi in sezione 16.2.
 
 **Passo 6. Strato sottile, dal ramo** (worktree; nessuna rete)
 
@@ -1023,6 +1033,236 @@ il giro (il merge resta sul ramo locale).
 **Che cosa usa la rete in questo giro**: passi 3, 4, 5 (PyPI, Docker
 Hub, l'indirizzo di torch) e 11 (Postgres). **Che cosa legge Postgres**:
 solo il passo 11, `chunk_motore` in sola lettura. **Modello**: mai.
+
+---
+
+## 16. Giro 2 (09/12/2026): esiti
+
+Giro 2 di 4, in locale, con il via di chi mantiene il progetto. Comandi
+lanciati da Claude Code; l'unione di `main` nel ramo l'ha fatta chi
+mantiene il progetto (fermata F3), e così il controllo a vista della
+pagina. Nessuna chiamata al modello, nessun "Chiedi"; Postgres letto solo
+al passo 11, `chunk_motore`; Chroma vero solo copiato, mai aperto né
+montato; nessun commit. Uscite, registri, ruote, modelli e copia del
+Chroma in `..\dati-grezzi\docker\`; qui solo i numeri.
+
+### 16.1 Esiti per passo
+
+| Passo | Atteso | Ottenuto |
+|---|---|---|
+| 1 | `x86_64 linux`, almeno 6 GB; opzioni di uv | Docker Desktop 29.6.1 (era spento, avviato): `x86_64 linux`, 8.246.669.312 byte, 12 processori. uv 0.13.12: l'aiuto chiama `--constraints` l'opzione, `--constraint` è accettato; `--python-version`, `--python-platform` con `x86_64-manylinux_2_28`, `--generate-hashes` ci sono |
+| 2 | robocopy 1, nessun collegamento, due impronte, circa 590 MB | come atteso: 586,3 MB, impronte `EAA086F0…917B` e `43950684…5D046`, una revisione per modello, `refs/main`, `.no_exist` |
+| 3 | circa 130-150 pacchetti, nessun `DIVERSO` | **scostamento 1** (16.2): serve `--system-certs`. `Resolved 133 packages`; nessun `DIVERSO`; una riga `SOLO LINUX`, `uvloop==0.24.0` (via `uvicorn`, via chromadb e streamlit), fuori dal calcolo. Torch con l'indirizzo della 2.15.0+cpu e `--hash`. Per i metadati uv ha scaricato un Python 3.14.10 gestito |
+| 4 | `python@sha256:…`, Python 3.14.N | `python:3.14-slim` era la 3.14.11 (`sha256:38252129…0e58`); esiste `3.14.10-slim`, la patch di Streamlit (sezione 4): approvata e fissata, `python:3.14.10-slim@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604`. Debian 13, glibc 2.41, dati dei fusi presenti |
+| 5 | costruzione riuscita, `No broken requirements found.`, freeze identico | dopo le correzioni di 16.2: costruzione **senza rete** in 248 s, `No broken requirements found.`. `abetone-ambiente:1` = `sha256:e48f89f66fab5835c7b94b3ebc0b2ad918a7eb83656d78f9783202fb77f21ba2`. Freeze identico al file (133 pacchetti, `torch==2.15.0+cpu`). Python 3.14.10; `date` con `CET`; `Europe/Rome`; `modelli ok` senza rete. torch: 6 thread su 12 processori visti (i core fisici, non i processori) |
+| 6 | merge pulito, pochi secondi, interruttori del ramo | merge fatto da chi mantiene il progetto: `1335d5e`, albero `dcdf92eaf1e20fa924e36a72f9449a04ef74abd0`, uguale a quello previsto con `git merge-tree`. Costruzione in 16 s senza rete, contesto 2,86 MB; interruttori esattamente come atteso |
+| 7 (C0) | nessuna differenza, nessun file proibito | 123 file nell'immagine, 123 attesi, nessuna differenza; nessun file proibito. In più: i valori di `ANTHROPIC_API_KEY`, `DATABASE_URL` e della sua password e del suo host cercati come byte in tutto il filesystem dell'immagine (2.867.638.784 byte), nella configurazione e nella storia degli strati: **0**; controllo positivo sul file `.env`: trovati. Rifatto dopo la correzione del passo 10: uguale |
+| 8 (F4) | due impronte uguali | `cdeed3bf433a1224c44df2722b3f18a03526cffb4cb7a587127356f73c20850f` per tutti e due; righe uguali in tutte le 14 tabelle. Rifatto dopo la correzione del passo 10: uguale. **Il SQLite tracciato coincide con quello ricreato dai CSV** (punto aperto della sezione 10) |
+| 9 (C1a) | `0f6997a65dfb5c80` (49), `2eaa3c0460c60204` (98); 98 riga per riga | **passa**: le due impronte complessive identiche; **0 righe diverse** su 49 e su 98 rispetto alle impronte per domanda del PC (Chroma). 699 s e 1.244 s |
+| 10 | `healthy` dopo circa 30 s, porta locale, 4 GiB; pagina | **scostamento 2** (16.3): Streamlit chiedeva l'indirizzo pubblico a un servizio esterno all'avvio; corretto. Dopo la correzione: `healthy` dopo 8 s (20 s alla prima accensione), `127.0.0.1:8501`, 4 GiB, riavvio `unless-stopped`, registri 10 MB × 3, utente `app`, 49-57 MiB a riposo. Controllo a vista (chi mantiene il progetto): titolo, avviso del prototipo, barra laterale con Postgres, modello e impronta `03472bc0`; nessun tasto di selezione |
+| 11 (C1b, C2) | le impronte di C1a; `1187 frammenti, 835 contesti` | **passa**: `0f6997a65dfb5c80` e `2eaa3c0460c60204`; **0 righe diverse** dalle impronte Postgres del PC e da C1a, su 49 e su 98. 635 s e 1.464 s. Motore da Postgres: `1187 frammenti, 835 contesti, caricato in 17.3 s` (contenitore intero 25 s) |
+| 12a (C5) | "servizio non disponibile" entro 15 s | fatto da riga di comando, non dalla pagina (decisione del 09/12/2026, 16.4): `psycopg.OperationalError` dopo **11,6 s** con `connect_timeout=10`, ed è tra gli `ERRORI_SERVIZIO` di `app/app.py`: la pagina mostrerebbe la riga "servizio non disponibile". **Passa** |
+| 12b (C5) | `1 running`, poi `healthy` | `kill 1`: `1 running`, `healthy` dopo circa 9 s. **Passa** |
+| 13 | `compose down`, impronte | spento. Registri dell'app e tutte le uscite in `..\dati-grezzi\docker\`: 0 occorrenze di chiavi e indirizzo del database |
+
+Immagini (`docker image inspect`, `Id` e dimensione compressa):
+
+| Immagine | Id | Compressa | Scompattata |
+|---|---|---|---|
+| `abetone-ambiente:1` | `sha256:e48f89f6…1ba2` | 1.214.037.226 byte (1,21 GB) | 2.842 MB (`du` del filesystem): ambiente Python 2.131 MB (di cui torch 817 MB), modelli 587 MB; poco sopra la stima di 2,2-2,7 GB |
+| `abetone-prova:1335d5e-locale` | `sha256:dba71386…53ba` | 1.214.724.264 byte | lo strato sottile aggiunge circa 0,7 MB compressi |
+| `abetone-prova:1335d5e` | `sha256:c00a2c15…acbe` | | **da non usare**: Dockerfile senza la correzione del passo 10 |
+
+Docker Desktop mostra 4,2 GB di "disk usage" per ciascuna: somma gli
+strati compressi e quelli scompattati, e sono gli stessi strati.
+
+### 16.2 Le ruote e le versioni: comandi che hanno funzionato
+
+**Causa dei due scostamenti di rete.** Sul PC un antivirus ispeziona le
+connessioni HTTPS con una sua autorità, installata solo nell'archivio
+dei certificati di Windows. uv (con i suoi certificati) e pip dentro la
+costruzione (con quelli di Debian) non la riconoscono:
+`invalid peer certificate: UnknownIssuer` e `CERTIFICATE_VERIFY_FAILED`.
+Non è un blocco dei siti. Decisioni del 09/12/2026: l'antivirus non si
+tocca, nessun certificato entra nella costruzione, la verifica dei
+certificati non si spegne mai.
+
+**Passo 3, versioni fissate** (radice; rete: PyPI, l'indirizzo di torch,
+il Python gestito di uv). `--system-certs` fa usare a uv l'archivio dei
+certificati di Windows (approvato):
+
+```powershell
+uv pip compile requirements.txt --constraint ..\dati-grezzi\docker\vincoli-venv.txt --python-version 3.14 --python-platform x86_64-manylinux_2_28 --generate-hashes --system-certs --output-file docker\requisiti-linux-py314.txt
+```
+
+**Passo 5a, le ruote sul PC** (radice; rete: PyPI e l'indirizzo di
+torch). pip 25.3 usa già l'archivio di sistema: nessun certificato in
+più. In una riga:
+
+```powershell
+$pl = @(); foreach ($v in 28..5) { $pl += "--platform"; $pl += "manylinux_2_$($v)_x86_64" }; $pl += "--platform","manylinux2014_x86_64","--platform","manylinux2010_x86_64","--platform","manylinux1_x86_64"
+.venv\Scripts\python.exe -m pip download --disable-pip-version-check --no-deps --require-hashes --only-binary=:all: @pl --python-version 3.14 --implementation cp --abi cp314 --abi abi3 --abi none -r docker\requisiti-linux-py314.txt -d ..\dati-grezzi\docker\ruote
+```
+
+Esito: 133 ruote, 464,9 MB, nessun pacchetto solo sorgente (pypika 0.51.1
+ha una ruota). Perché ciascuna opzione:
+
+- `--require-hashes`: ogni file scaricato deve avere un'impronta del
+  file delle versioni;
+- `--only-binary=:all:`: nessun sorgente da compilare; un pacchetto solo
+  sorgente fermerebbe lo scarico (decisione: in quel caso ci si ferma e
+  si chiede);
+- `--abi cp314 --abi abi3 --abi none`: con il solo `cp314` pip scarta le
+  ruote `abi3`, e chromadb 1.5.9 su Linux esiste solo come
+  `cp39-abi3-manylinux_2_17_x86_64` (primo tentativo fallito: `No
+  matching distribution found for chromadb==1.5.9`); `none` per le ruote
+  in puro Python;
+- l'elenco delle etichette manylinux dalla 2_28 alla 2_5 più le tre
+  storiche: con la sola `manylinux_2_28_x86_64` pip 25.3 non accetta le
+  ruote con etichette più vecchie (secondo tentativo fallito, ancora su
+  chromadb), mentre uv sì. Tutte sono installabili con la glibc 2.41
+  dell'immagine.
+
+**Passo 5b, lo strato pesante senza rete** (radice):
+
+```powershell
+docker build --network none -f docker/Dockerfile.ambiente --build-context modelli=..\dati-grezzi\docker\modelli --build-context ruote=..\dati-grezzi\docker\ruote -t abetone-ambiente:1 .
+```
+
+`docker/Dockerfile.ambiente` monta le ruote solo per il passo
+dell'installazione (`RUN --mount=type=bind,from=ruote`): non restano
+nell'immagine. `--no-index --find-links`: pip non cerca altrove. La
+rete serve solo a BuildKit per l'immagine del frontend
+(`docker/dockerfile:1`) e per la base, se non è già sul PC.
+
+**La riga di torch.** uv la scrive come indirizzo diretto
+(`torch @ https://…whl#sha256=…`), e per un indirizzo diretto pip va in
+rete anche con `--no-index` (terzo tentativo fallito, questa volta con
+la rete spenta: `NameResolutionError`). Correzione approvata: nella
+costruzione si fa una copia locale del file in cui quella sola riga
+diventa `torch==2.15.0+cpu`, con la stessa riga `--hash=sha256:f089c949…a723`
+sotto; un `grep` ferma la costruzione se la sostituzione non è avvenuta.
+Il file `docker/requisiti-linux-py314.txt` resta l'uscita di uv. Provata
+prima a secco (`pip install --dry-run --no-index`, senza rete): 133
+pacchetti trovati.
+
+### 16.3 La connessione di Streamlit all'avvio
+
+Con `server.headless` attivo, `server.address` a `0.0.0.0` e
+`browser.serverAddress` non impostato, Streamlit chiede l'indirizzo
+pubblico a `checkip.amazonaws.com` (1 s di attesa) per stamparlo
+all'avvio, e lo stesso nel controllo dell'origine dei WebSocket quando
+il browser arriva da un nome che non è `localhost`. Visto nel registro
+della prima accensione (riga "External URL"); l'app è stata spenta
+subito. Correzione approvata: `STREAMLIT_BROWSER_SERVER_ADDRESS=localhost`
+nell'`ENV` di `docker/Dockerfile`. Dopo la correzione: all'avvio il
+registro dice solo `URL: http://localhost:8501` (nessuna riga "External
+URL", e nel codice di Streamlit la richiesta sta solo in quel ramo);
+nella tabella delle connessioni del contenitore 0 indirizzi remoti non
+locali; lo stesso dopo il riavvio del passo 12b.
+
+**Allineamento senza commit in questo giro.** Il Dockerfile corretto sta
+nella copia di lavoro di `main`; la cartella del ramo
+(`..\abetone-rag-immagine`, a `1335d5e`) non è stata toccata. L'immagine
+si è costruita con il contesto del ramo e il Dockerfile di `main`
+(`docker build -f ..\abetone-rag\docker\Dockerfile …`), etichetta
+`abetone-prova:1335d5e-locale`; il file di esclusione letto è quello
+accanto a quel Dockerfile, uguale a quello del ramo a meno dei fine
+riga. Dopo il commit su `main` e la seconda unione nel ramo, l'immagine
+per il server si ricostruisce dal commit nuovo (16.7).
+
+### 16.4 Il passo 12a da riga di comando
+
+Decisione del 09/12/2026: nella pagina non si preme "Chiedi". La prova
+si è fatta in un contenitore a parte, con una chiave finta e
+`DATABASE_URL` verso 192.0.2.1 (indirizzo di documentazione, non
+instradabile) con `connect_timeout=10`: `carica_motore` con
+`ArchivioPostgres`, lo stesso che la pagina chiama alla prima domanda.
+Importazione 7,3 s (fuori dal conteggio), poi `psycopg.OperationalError`
+dopo 11,6 s, compresa in `ERRORI_SERVIZIO`. Che la pagina mostri la riga
+lo dice il codice (`ERRORI_SERVIZIO`), non una prova nella pagina.
+
+### 16.5 Tempi: che cosa costa una domanda
+
+Lo script delle impronte calcola per ogni domanda **due** ordini, A (il
+percorso dell'app: 30 candidati e riordino) e B (nel bando: 30
+candidati e riordino), più il caricamento del motore una volta: i 13-15
+s a domanda di C1a e C1b sono A+B. Misura a parte, senza rete e senza
+modello, con 10 domande scritte per la misura (fuori da ogni insieme di
+prova), sulla copia del Chroma; mediane per domanda, secondo giro:
+
+| | contenitore, 12 processori | contenitore, 4 processori (`--cpuset-cpus=0-3`) | PC, fuori dal contenitore |
+|---|---|---|---|
+| thread di torch | 6 | 4 | 6 |
+| importazione torch e sentence-transformers | 8,9 s | 11,7 s | 50,3 s (primo avvio, dischi di Windows) |
+| caricamento del motore (archivio, BM25, due modelli) | 5,1 s | 5,7 s | 6,1 s |
+| ricerca dei 30 candidati | 0,05 s | 0,03 s | 0,05 s |
+| riordino di 30 coppie | 7,96 s | 7,02 s | 7,19 s |
+| ordine A (= una domanda dell'app, senza modello) | 8,01 s | 7,05 s | 7,25 s |
+| A+B (= una domanda della misura degli ordini) | 16,13 s | 13,88 s | 14,18 s |
+
+- **Quasi tutto il tempo è il riordino.** La ricerca costa centesimi di
+  secondo.
+- **Il contenitore non rallenta**: il PC fuori dal contenitore dà gli
+  stessi tempi. Il riordino è più lento che su Streamlit (2,5-2,9 s per
+  30 coppie in `docs/prova-memoria.md`, 3,76 s di mediana del recupero
+  nella fermata 5) perché il processore di questo PC è più lento di
+  quello di Streamlit, non per Docker.
+- **Più thread non aiutano qui**: 4 processori non sono più lenti di 12
+  (il primo giro a 4 processori: 8,96 s di riordino; il secondo: 7,02 s).
+- **Per il server con 4 processori condivisi**: il tempo di una domanda
+  dipende dalla velocità del singolo processore, non dal numero. Su un
+  processore come quello di Streamlit ci si aspetta 3-4 s di recupero;
+  su uno come questo PC circa 7-8 s, vicino alla soglia di 10 s di C4;
+  con processori condivisi e "rubati" può superarla. Si sa solo
+  misurando sul server (C4, giro 3).
+- C2 (ii) in locale: motore da Postgres in 17,3 s (lettura di
+  `chunk_motore` compresa). Descrittivo: WSL non è il server.
+- Memoria: in locale solo a riposo (49-57 MiB, limite 4 GiB attivo);
+  la memoria vera si misura con C3 sul server.
+
+### 16.6 Che cosa non è andato come previsto
+
+1. Docker Desktop spento all'inizio: avviato.
+2. Certificati: uv con `--system-certs`; pip dentro la costruzione non
+   può scaricare, da cui le ruote sul PC (16.2).
+3. Tre tentativi falliti per le ruote e la costruzione (16.2): `abi3`,
+   etichette manylinux, riga di torch. Ogni correzione approvata prima.
+4. Streamlit chiedeva l'indirizzo pubblico all'avvio (16.3): una
+   connessione non prevista, una volta. Corretta.
+5. Dimensione dello strato pesante 2,84 GB scompattata, poco sopra la
+   stima.
+6. torch usa i core fisici (6), non i processori visti (12).
+7. La worktree è estratta con `core.autocrlf=true`: i file di testo
+   dell'immagine (Python, CSV) hanno fine riga CRLF, come nella copia
+   di lavoro del PC da cui vengono le misure; il SQLite ricreato è
+   identico, le impronte degli ordini anche.
+8. I contenitori usa e getta (script, SQLite) risultano `unhealthy`: il
+   controllo di salute dell'immagine cerca Streamlit, che lì non gira.
+   Non conta.
+
+### 16.7 Che cosa serve per il giro 3 (server)
+
+- **Da chi mantiene il progetto**: fornitore e server (x86_64, circa 8
+  GB), accesso SSH con chiave, firewall (SSH, 80, 443), Docker Engine,
+  proxy con HTTPS e password (decisioni 4 e 5), il file di ambiente sul
+  server leggibile solo dall'utente che avvia il contenitore, con la
+  chiave vera di Anthropic e l'indirizzo di Postgres (con
+  `connect_timeout=10`; IPv6 o pooler, sezione 5).
+- **`STREAMLIT_BROWSER_SERVER_ADDRESS`** sul server: il nome pubblico
+  con cui il browser arriva (dal file di ambiente), al posto di
+  `localhost`. Senza, il controllo dell'origine dei WebSocket rifà la
+  richiesta dell'indirizzo pubblico (16.3).
+- **Immagine da portare**: commit su `main` dei file di questo giro,
+  seconda unione di `main` nel ramo, poi lo strato sottile ricostruito
+  dal commit nuovo (etichetta con il commit, senza `-locale`); lo strato
+  pesante resta `abetone-ambiente:1`, lo stesso misurato da C1a e C1b.
+  Trasferimento con `docker save` dei due strati (circa 1,2 GB
+  compressi).
+- **Misure sul server**: C1c (49 e 98, riga per riga), C2, C6, poi C3 e
+  C4 con il modello (circa 1,05 $). C4 è quella a rischio (16.5).
+- La cartella delle ruote e quella dei modelli in `..\dati-grezzi\docker\`
+  si conservano: con quelle lo strato pesante si rifà senza rete.
 
 ---
 
