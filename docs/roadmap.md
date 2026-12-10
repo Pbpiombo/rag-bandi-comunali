@@ -4,7 +4,7 @@ Per orientarsi (stato di oggi, dove sta ogni cosa, glossario): `docs/mappa-del-p
 
 I documenti scritti prima del 18/11/2026 citano sezioni di questa roadmap che oggi stanno in docs/coda.md con il loro numero originale (Difetti del 14/11, Dopo la demo, Prossimi passi, In coda, priorità del consulente pilota, indicazioni del revisore tecnico) e in docs/fatto.md.
 
-Stato al 7 dicembre 2026. Da aggiornare alla fine di ogni passo.
+Stato al 10 dicembre 2026. Da aggiornare alla fine di ogni passo.
 
 Qui stanno solo stato, principi, ordine dei passi e decisioni prese. Il
 lavoro chiuso è in `docs/fatto.md`; le voci in attesa, con il loro numero
@@ -46,10 +46,8 @@ originale, in `docs/coda.md`.
   un limite della sezione di diagnosi. Gli avvisi restano accesi
   sull'app di prova del ramo `prova-fermata-5`; la demo non cambia. Testo
   di prima in `docs/fatto.md`, "Spostato dalla roadmap il 7 dicembre
-  2026". **Passo in corso: la tappa 7**, selezione dei bandi
-  (`docs/piano-tappa-7.md`, proposta da approvare), in una sessione
-  nuova. (10/12/2026) La tappa 7 è chiusa nel codice (4 giri su 4,
-  selezione accesa sul ramo di prova). **Passo in corso: il passo 20
+  2026". Testo sulla tappa 7 (chiusa il 10/12/2026) in `docs/fatto.md`,
+  "Spostato dalla roadmap il 10 dicembre 2026". **Passo in corso: il passo 20
   minimo** (`docs/piano-passo-20.md`, approvato il 10/12/2026; giro 1 di 4
   fatto, codice spento su `main`). (10/12/2026) Giri 2 e 3 di 4 fatti: il
   salvataggio delle domande e i due tasti sono **accesi sull'app di

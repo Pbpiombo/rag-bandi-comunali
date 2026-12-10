@@ -45,7 +45,7 @@ erano scritte.
 | 11 | Filtro sui gemelli riacceso, con la scelta dell'utente | 39 contro 44 | `coda.md`, "Fermata 2, gemelli", voci 1-4 | C |
 | 88 | Tappa 7: "EU" non in grassetto nel titolo del Pmi EU-Blending (le parole proprie lo considerano simile a "euro") | visto nel giro 2, nessuna misura | `coda.md`, "Tappa 7, giro 3 (09/12/2026)", voce 1 | U |
 | 89 | Tappa 7: gestione degli errori del servizio scritta due volte in `app/app.py`, da unire a fine tappa | nessuno misurato | `coda.md`, "Tappa 7, giro 3 (09/12/2026)", voce 2 | C |
-| 90 | Tappa 7: rimandi vecchi in `mappa-del-progetto.md` (contraddizione 21 superata, numeri di riga della sezione 1.2), da sistemare alla chiusura della tappa | nessuno misurato | `coda.md`, "Tappa 7, giro 3 (09/12/2026)", voce 3 | documenti |
+| 90 | Tappa 7: rimandi vecchi in `mappa-del-progetto.md` (contraddizione 21 superata, numeri di riga della sezione 1.2), da sistemare alla chiusura della tappa. (10/12/2026) **Fatta**: contraddizione 21 segnata come risolta, numeri di riga della sezione 1.2 rifatti sul commit `2e9ffdc` | nessuno misurato | `coda.md`, "Tappa 7, giro 3 (09/12/2026)", voce 3 | documenti |
 | 12 | Apistici: l'app chiede quale azione | 4 mancati su 11 | `coda.md`, "Passo 19d", punto 7 | U |
 
 (05/12/2026) Piano della tappa 7, PROPOSTA da approvare:
@@ -73,6 +73,7 @@ codice, spenta su `main`; il giro 3 è la fetta B (piano, sezione 12).
 |---|---|---|---|---|
 | 102 | Passo 20: spazio del database da ricontrollare ogni mese, insieme alla cancellazione della conservazione (D9) | 33 MB su 500 prima dell'accensione; una riga di `domande` circa 63 kB | `coda.md`, "Passo 20, giro 3 (10/12/2026)", voce 1 | D |
 | 103 | Passo 20: connessione del registro tenuta aperta per sessione, solo se il tempo di scrittura dal cloud risulterà un problema | dal PC 0,73 s con connessione nuova, 0,26 s con connessione aperta; dal cloud non misurato | `coda.md`, "Passo 20, giro 3 (10/12/2026)", voce 2 | C |
+| 104 | Passo 20: `scripts/diagnostica/stato_registro.py` non si fa nel repository; il controllo dei permessi (C5) resta fuori, scrive righe finte e si lancia a mano. Da riaprire se servirà un controllo ripetibile (dopo una modifica dei permessi o prima del pilota) | nessuno misurato; C5 passata il 10/12 con lo script fuori dal repository | `coda.md`, "Passo 20, giro 2 (10/12/2026)", voce 1 | C |
 
 ## Punto 4. Lettura e consegna
 
@@ -199,6 +200,12 @@ osservazione del 10/12 è un caso aggiunto alla riga 37, non una riga
 nuova.
 (10/12/2026) Con il giro 1 del passo 20, righe 100-101: 101 righe; punto
 4, 3 (riga 100, "prima del pilota"); parcheggio, 55 (riga 101).
+(10/12/2026) Con i giri 2 e 3 del passo 20, righe 102-104 (le 102 e 103
+erano state aggiunte con il giro 3 senza una riga qui; la 104 è la voce
+del giro 2 su `stato_registro.py`): 104 righe; punto 3, 6 (righe 13-15 e
+102-104). Alla chiusura della tappa 7 è fatta la riga 90 (documenti);
+le righe 88 ("EU" in grassetto) e 89 (errori del servizio scritti due
+volte) sono codice e restano aperte.
 
 ## Voci doppie o in contraddizione nella coda (non risolte)
 

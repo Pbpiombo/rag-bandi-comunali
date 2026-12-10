@@ -6081,6 +6081,9 @@ righe 88-92.
    di 4 giri (decisione 5 del 07/12/2026); i numeri di riga della sezione
    1.2 ("Da Chiedi alla risposta") non corrispondono più ad `app/app.py`
    dopo i giri 2 e 3. Da sistemare alla chiusura della tappa.
+   (10/12/2026) Fatta: in `docs/mappa-del-progetto.md` la contraddizione
+   21 è segnata come risolta e i numeri di riga della sezione 1.2 sono
+   rifatti sul commit `2e9ffdc` (indice, riga 90).
 4. (09/12/2026) **Dire quale bando scelto non ha avvisi.** Con più bandi
    scelti di cui uno senza avvisi il filtro non si applica (D7) e la
    pagina lo dice con una riga generica (decisione 18 del giro 3). La
@@ -6180,6 +6183,9 @@ chi mantiene il progetto. Regola c: non entrano nel passo. Indice:
    riempimento (`docs/piano-passo-20.md`, sezione 11).
 
 ## Passo 20, giro 2 (10/12/2026)
+
+Indice: `docs/modifiche-in-attesa.md`, riga 104 (aggiunta il 10/12/2026,
+alla chiusura dei documenti della tappa 7).
 
 1. (10/12/2026) **`scripts/diagnostica/stato_registro.py` non si fa nel
    repository** (decisione di chi mantiene il progetto sulla proposta del

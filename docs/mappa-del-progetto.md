@@ -94,32 +94,32 @@ già note).
 
 | # | Passo | File e funzione |
 |---|---|---|
-| 1 | Bottone "Chiedi"; una catena per ente, tenuta in cache | `app/app.py:782-787`, `carica_catena` `:207-211` |
-| 2 | Scelta del recupero (vedi 1.3) | `recupero_e_riordino`, `app/app.py:146-172` |
-| 3 | Costruzione della catena: profilo dell'ente, interruttori, router, modello (`max_tokens` 16000, timeout 300 s) | `costruisci_catena`, `src/chains/rag.py:479-613` |
+| 1 | Bottone "Chiedi"; una catena per ente, tenuta in cache | `app/app.py:1618-1628`, `carica_catena` `:225-228` |
+| 2 | Scelta del recupero (vedi 1.3) | `recupero_e_riordino`, `app/app.py:163-190` |
+| 3 | Costruzione della catena: profilo dell'ente, interruttori, router, modello (`max_tokens` 16000, timeout 300 s) | `costruisci_catena`, `src/chains/rag.py:527-696` |
 | 4 | **Router**: il modello legge `ISTRUZIONI_ROUTER` e sceglie interrogazioni del repertorio e se servono documenti; se il JSON non si legge, ripiego "documenti sì, nessuna interrogazione" | `src/chains/router.py:13-94`, `decidi` `:178-210` |
-| 5 | **Interrogazioni**: repertorio chiuso di 12 voci; il codice dell'ente lo passa il programma, mai il modello | `src/database/repertorio.py:51-136`, `:165-189` |
-| 6 | La popolazione dell'ente si aggiunge sempre ai DATI | `src/chains/rag.py:462-476` |
+| 5 | **Interrogazioni**: repertorio chiuso di 12 voci; il codice dell'ente lo passa il programma, mai il modello | `src/database/repertorio.py:51-136`, `:153-189` |
+| 6 | La popolazione dell'ente si aggiunge sempre ai DATI | `src/chains/rag.py:469-483` |
 | 7 | Blocco DATI con le etichette `[Dn]` e `[Dn.k]` | `src/chains/router.py:229-261` |
-| 8 | **Recupero dei frammenti**, solo se il router chiede documenti (vedi 1.3) | `src/chains/rag.py:554-586` |
-| 9 | Filtro per bando (solo app di prova): un bando trovato per nome, senza gemelli, con avvisi; ricerca dentro quel bando | `bandi_da_filtrare` `src/chains/rag.py:87-140`; `recupera_nel_bando` `:157-181` |
+| 8 | **Recupero dei frammenti**, solo se il router chiede documenti (vedi 1.3) | `src/chains/rag.py:618-657` |
+| 9 | Filtro per bando (solo app di prova): un bando trovato per nome, senza gemelli, con avvisi; ricerca dentro quel bando | `bandi_da_filtrare` `src/chains/rag.py:94-147`; `recupera_nel_bando` `:164-188` |
 | 10 | Frammenti vicini (solo app di prova: -1 e +1) | `con_vicini`, `src/recupero_documenti.py:339-396` |
-| 11 | Stato del bando calcolato alla data di oggi e scritto nell'intestazione del frammento | `src/database/stato_documenti.py:35-111` |
-| 12 | Messaggio al modello: `ISTRUZIONI` come sistema; ente, FRAMMENTI, DATI, DOMANDA | `src/chains/rag.py:184-426` |
-| 13 | Risposta del modello; si tiene solo il testo | `con_testo_della_risposta`, `src/chains/rag.py:616-631` |
-| 14 | **Verificatore**, nell'app: ogni dato citato si cerca nella fonte dichiarata; giudizio rosso, arancione o verde | `mostra_verifica` `app/app.py:249-308`; `verifica` `src/verification/controllo.py:561`, `giudizio` `:913` |
-| 15 | Pagina: risposta (citazioni ripetute accorciate solo a video), bandi citati, bandi da approfondire, fonti a destra | `app/app.py:469-630`; `src/citazioni.py` |
+| 11 | Stato del bando calcolato alla data di oggi e scritto nell'intestazione del frammento | `src/database/stato_documenti.py:35-113` |
+| 12 | Messaggio al modello: `ISTRUZIONI` come sistema; ente, FRAMMENTI, DATI, DOMANDA | `src/chains/rag.py:191-433` |
+| 13 | Risposta del modello; si tiene solo il testo | `con_testo_della_risposta`, `src/chains/rag.py:699-726` |
+| 14 | **Verificatore**, nell'app: ogni dato citato si cerca nella fonte dichiarata; giudizio rosso, arancione o verde | `mostra_verifica` `app/app.py:297-338`; `verifica` `src/verification/controllo.py:561`, `giudizio` `:913` |
+| 15 | Pagina: risposta (citazioni ripetute accorciate solo a video), bandi citati, bandi da approfondire, fonti a destra | `app/app.py:497-666`; `src/citazioni.py` |
 
 (09/12/2026) A `SELEZIONE_BANDI` acceso (spento su `main`; tappa 7,
 fetta A) dopo la casella della domanda si passa a
-`pagina_con_selezione` (`app/app.py:875-928`): l'ultimo esito sta nella
+`pagina_con_selezione` (`app/app.py:1446-1535`): l'ultimo esito sta nella
 sessione e si ridisegna senza richiamare la catena; se `prepara` dà dei
-candidati (`candidati_della_domanda`, `src/selezione_bandi.py:77-111`),
+candidati (`candidati_della_domanda`, `src/selezione_bandi.py:126-161`),
 sopra la risposta compare il riquadro della scelta; il clic su un bando
 richiama la catena con `{"domanda", "bandi_scelti", "proposti"}`
 (`leggi_entrata`, `src/chains/rag.py:486-502`). Spento, i passi qui sopra
 sono gli stessi; la pagina è disegnata da `mostra_esito`
-(`app/app.py:1027`), con le righe di prima.
+(`app/app.py:1647`), con le righe di prima.
 (09/12/2026, giro 3, fetta B) Sotto la casella della domanda il riquadro
 "Bandi selezionati" (`mostra_selezionati`); accanto ai bandi citati il
 tasto "Seleziona" o "Selezionato · Togli" (`tasti_della_selezione`,
@@ -133,7 +133,10 @@ resta (`aggiorna_ente`); nel riquadro della scelta lo stato di ogni
 candidato (`stato_del_candidato`, `src/selezione_bandi.py`).
 I numeri di riga di questo paragrafo e della tabella sopra sono da
 rivedere alla chiusura della tappa (`docs/coda.md`, "Tappa 7, giro 3",
-voce 3).
+voce 3). (10/12/2026) Rivisti alla chiusura della tappa 7, sul commit
+`2e9ffdc`; il passo 1 della tabella indica il "Chiedi" del percorso
+spento, quello del percorso acceso sta in `pagina_con_selezione`
+(`app/app.py:1469`).
 
 I **contesti per frammento** restano nel motore: servono solo alla
 ricerca per parole e al riordino, non entrano nel messaggio al modello
@@ -655,8 +658,11 @@ Trovati leggendo, non risolti. Per ciascuno i due passi.
     `carica_catena`" (`scripts/diagnostica/prova_insieme.py:739-756`)
     contro il motore su `chunk_motore` dell'app di prova
     (`app/app.py:163-166`): su `main` coincidono, sul ramo no.
-21. **Giri della tappa 7.** 2 (`docs/piano-19e.md:452`) contro 3
-    (`docs/piano-tappa-7.md:45`).
+21. **Giri della tappa 7. Risolta il 10/12/2026.** 2
+    (`docs/piano-19e.md:452`) contro 3 (`docs/piano-tappa-7.md:45`).
+    Superata dal tetto di 4 giri (decisione 5 del 07/12/2026,
+    `docs/piano-tappa-7.md:20-21`); la tappa si è chiusa con 4 giri su 4
+    (`docs/piano-tappa-7.md`, sezione 12).
 22. **Difetti del 14/11 chiusi ma non segnati.** Voce 17
     (`docs/coda.md:158`) corretta il 25/11 (`docs/coda.md:4124-4125`);
     voce 18 (`:163`) corretta a `:4128-4129`.
