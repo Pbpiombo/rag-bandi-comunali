@@ -1,9 +1,16 @@
+import os
 import sqlite3
 import sys
 
-import pytest
+# Il profilo degli interruttori (RAG_PROFILO, src/config.py) si toglie prima
+# di ogni import di src: la suite gira sempre con i valori di main, qualunque
+# sia l'ambiente della macchina. Un .env non lo può rimettere, perché
+# src/config.py legge la variabile prima di load_dotenv.
+os.environ.pop("RAG_PROFILO", None)
 
-import src.config
+import pytest  # noqa: E402
+
+import src.config  # noqa: E402
 from src.database.schema import DDL, TABELLE_DA_CSV, carica_csv
 
 CON_DATI = "11111111111"

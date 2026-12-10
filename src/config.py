@@ -1,11 +1,21 @@
+import logging
 import os
 from fractions import Fraction
 from pathlib import Path
+from typing import TypedDict
 
 from dotenv import load_dotenv
 
 # Percorso assoluto della cartella radice del progetto
 ROOT_DIR = Path(__file__).resolve().parents[1]
+
+# Il profilo degli interruttori (PROFILI, in fondo al file): l'unica variabile
+# d'ambiente che li cambia. Si legge PRIMA di load_dotenv: un .env non può
+# sceglierlo, né nell'app locale né nei test (tests/conftest.py la toglie
+# dall'ambiente prima di importare src). Si scrive nei secrets di Streamlit,
+# nel file d'ambiente di Docker o nella shell.
+VARIABILE_PROFILO = "RAG_PROFILO"
+_PROFILO_DALL_AMBIENTE = os.environ.get(VARIABILE_PROFILO)
 
 # Legge il file .env e rende disponibili le variabili al programma
 load_dotenv(ROOT_DIR / ".env")
@@ -71,7 +81,10 @@ ORDINE_C_LR = False
 CANDIDATI_RIORDINO = 30
 
 # Fermata 5 del 19e, app di prova (docs/piano-fermata-5.md, sezione 0).
-# Tutti spenti su main; li accende solo il commit del ramo prova-fermata-5.
+# Tutti spenti su main. Fino al 10/12/2026 li accendeva il commit del ramo
+# prova-fermata-5; dal giro F1 li accende il profilo (PROFILI, in fondo al
+# file), scelto con la variabile RAG_PROFILO. I valori scritti qui sotto sono
+# quelli senza profilo.
 # La tabella del motore su Postgres: copia di tutte le righe del Chroma,
 # con gli id del Chroma, i contesti in colonna e i vettori. La tabella
 # chunk della demo non cambia e il motore non la legge mai.
@@ -157,3 +170,111 @@ RIPIEGO_ANCHE_CON_SCADUTI = True
 
 # Ente selezionato all'apertura dell'app e usato dagli script da riga di comando.
 ENTE_PREDEFINITO = "90060100477"
+
+# --- Profili degli interruttori (giro F1, docs/piano-verso-la-demo.md, parte F) ---
+# Una sola variabile d'ambiente, RAG_PROFILO, sceglie un profilo da questo
+# elenco, che è l'unico posto dove stanno i valori dell'app di prova e
+# dell'app ufficiale. Senza variabile, o con un valore che non è esattamente
+# il nome di un profilo, gli interruttori restano quelli scritti sopra (i
+# valori di main) e nessun profilo vale. Gli interruttori di sola prova
+# (DIAGNOSI_ONLINE, PROVA_ORDINI) sono spenti nel profilo ufficiale; per la
+# misura degli ordini si aggiunge un profilo apposta, con un commit.
+INTERRUTTORI_DEI_PROFILI = (
+    "ORDINE_C_LR",
+    "MOTORE_SU_POSTGRES",
+    "FILTRO_PER_BANDO",
+    "SPOSTAMENTI_VICINI",
+    "AVVISO_PROTOTIPO",
+    "DIAGNOSI_ONLINE",
+    "PROVA_ORDINI",
+    "SELEZIONE_BANDI",
+    "SALVA_DOMANDE",
+)
+
+
+class Profilo(TypedDict):
+    """I valori di un profilo: uno per ogni nome di INTERRUTTORI_DEI_PROFILI."""
+
+    ORDINE_C_LR: bool
+    MOTORE_SU_POSTGRES: bool
+    FILTRO_PER_BANDO: bool
+    SPOSTAMENTI_VICINI: tuple[int, ...]
+    AVVISO_PROTOTIPO: bool
+    DIAGNOSI_ONLINE: bool
+    PROVA_ORDINI: bool
+    SELEZIONE_BANDI: bool
+    SALVA_DOMANDE: bool
+
+
+PROFILI: dict[str, Profilo] = {
+    # I valori del ramo prova-fermata-5 al 10/12/2026, uno per uno
+    "prova": {
+        "ORDINE_C_LR": True,
+        "MOTORE_SU_POSTGRES": True,
+        "FILTRO_PER_BANDO": True,
+        "SPOSTAMENTI_VICINI": (-1, 1),
+        "AVVISO_PROTOTIPO": True,
+        "DIAGNOSI_ONLINE": True,
+        "PROVA_ORDINI": False,
+        "SELEZIONE_BANDI": True,
+        "SALVA_DOMANDE": True,
+    },
+    # L'app ufficiale (docs/piano-verso-la-demo.md, F.1): tutto acceso tranne
+    # gli interruttori di sola prova
+    "ufficiale": {
+        "ORDINE_C_LR": True,
+        "MOTORE_SU_POSTGRES": True,
+        "FILTRO_PER_BANDO": True,
+        "SPOSTAMENTI_VICINI": (-1, 1),
+        "AVVISO_PROTOTIPO": True,
+        "DIAGNOSI_ONLINE": False,
+        "PROVA_ORDINI": False,
+        "SELEZIONE_BANDI": True,
+        "SALVA_DOMANDE": True,
+    },
+}
+
+# Il registro di questo modulo. Le righe sono WARNING perché l'app non
+# configura i log: le righe INFO non comparirebbero nel registro di Streamlit
+# né in quello del contenitore.
+registro_config = logging.getLogger(__name__)
+
+
+def scegli_profilo(valore: str | None) -> str | None:
+    """Il nome del profilo se valore è esattamente uno dei PROFILI, altrimenti None.
+
+    Nessuna correzione: maiuscole, spazi o un valore vuoto non valgono. Un
+    valore presente ma non riconosciuto lascia una riga nel registro, senza
+    il valore (nella variabile potrebbe esserci finito un segreto per errore).
+    """
+    if valore is None:
+        return None
+    if valore in PROFILI:
+        return valore
+    registro_config.warning(
+        "%s: profilo non riconosciuto; interruttori come su main", VARIABILE_PROFILO
+    )
+    return None
+
+
+def riga_del_profilo(nome: str) -> str:
+    """La riga del registro all'avvio: il profilo e i valori, solo nomi e valori."""
+    valori: dict[str, object] = dict(PROFILI[nome])
+    return f"{VARIABILE_PROFILO}={nome}: " + ", ".join(
+        f"{n}={valori[n]!r}" for n in INTERRUTTORI_DEI_PROFILI
+    )
+
+
+PROFILO = scegli_profilo(_PROFILO_DALL_AMBIENTE)
+if PROFILO is not None:
+    _valori = PROFILI[PROFILO]
+    ORDINE_C_LR = _valori["ORDINE_C_LR"]
+    MOTORE_SU_POSTGRES = _valori["MOTORE_SU_POSTGRES"]
+    FILTRO_PER_BANDO = _valori["FILTRO_PER_BANDO"]
+    SPOSTAMENTI_VICINI = _valori["SPOSTAMENTI_VICINI"]
+    AVVISO_PROTOTIPO = _valori["AVVISO_PROTOTIPO"]
+    DIAGNOSI_ONLINE = _valori["DIAGNOSI_ONLINE"]
+    PROVA_ORDINI = _valori["PROVA_ORDINI"]
+    SELEZIONE_BANDI = _valori["SELEZIONE_BANDI"]
+    SALVA_DOMANDE = _valori["SALVA_DOMANDE"]
+    registro_config.warning(riga_del_profilo(PROFILO))

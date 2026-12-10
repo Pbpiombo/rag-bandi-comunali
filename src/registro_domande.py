@@ -240,13 +240,18 @@ def commit_del_codice(radice: Path) -> str | None:
 
 
 def configurazione() -> dict:
-    """Interruttori e modelli di src/config.py, letti al momento della chiamata."""
+    """Profilo, interruttori e modelli di src/config.py, letti al momento della chiamata.
+
+    profilo: il nome del profilo degli interruttori (RAG_PROFILO), None senza
+    profilo (giro F1, docs/piano-verso-la-demo.md, parte F).
+    """
     from src import config
 
     def semplice(valore):
         return list(valore) if isinstance(valore, tuple) else valore
 
     return {
+        "profilo": config.PROFILO,
         "interruttori": {n: semplice(getattr(config, n)) for n in INTERRUTTORI},
         "modelli": {n: getattr(config, n) for n in MODELLI},
     }

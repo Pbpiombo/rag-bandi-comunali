@@ -6120,6 +6120,9 @@ Docker. Regola c: non entrano nel giro; non sono fatte. Indice:
    Costo e effetti su `src/config.py`, sui test (protezione contro un
    `.env` che li accende) e sulla M1: `docs/piano-docker.md`, sezione 3,
    strada B.
+   (10/12/2026) **Fatta nel giro F1**, anticipata per decisione di chi
+   mantiene il progetto, con un profilo unico (`RAG_PROFILO`) invece di
+   una variabile per interruttore: `docs/piano-verso-la-demo.md`, F.7.
 
 ## Tappa 7, giro 4 (10/12/2026)
 
@@ -6263,6 +6266,38 @@ non entrano in un giro finché il piano non è approvato. Indice:
    dove l'app cita pagina e documento: apre e verifica. Strumento per il
    corpo di prova: pagina HTML con i collegamenti alla pagina del PDF
    (piano, B.4).
+
+## Un'app sola, giro F1 (10/12/2026)
+
+Voci nate durante il primo giro della parte A (scarico del lotto 1) e il
+giro F1 del piano `docs/piano-verso-la-demo.md` (sezioni A.8 e F.7).
+Regola c: non entrano nel giro; non sono fatte. Indice:
+`docs/modifiche-in-attesa.md`, righe 111-113.
+
+1. (10/12/2026) **`registra_avvisi` rifiuta un file di una pagina senza
+   sezioni.** Lo scarico del lotto 1 ha trovato un allegato oscurato
+   (Decreto 25139/2024, Allegato A, «oscurato in data : 30-09-2026» per la
+   protezione dei dati personali): un PDF valido di una pagina, 773 byte,
+   0 sezioni su 5, con un collegamento della pagina del bando che dice
+   «avviso pubblico». Oggi lo ferma solo il controllo a mano. Lo script
+   dovrebbe rifiutarlo da sé, come fa per un file senza decisione.
+   Indicazione di chi mantiene il progetto del 10/12/2026.
+2. (10/12/2026) **Aggiornamento periodico dei bandi.** Indicazione di chi
+   mantiene il progetto del 10/12/2026: l'aggiornamento dovrà trovare i
+   bandi nuovi, quelli cambiati (decreti di modifica e proroghe su bandi
+   già in archivio) e i documenti spariti o sostituiti (come l'allegato
+   oscurato della voce 1); caricare da solo i casi sicuri e mandare a chi
+   mantiene il progetto un elenco dei dubbi da approvare prima di
+   caricarli. Legato alla scansione regolare del Portale (decisione V9:
+   prima il MIT) e al registro delle `scansioni`.
+3. (10/12/2026) **Le righe INFO dell'app non compaiono.** L'app non
+   configura i log (`logging.getLogger("app")` senza gestori né livello):
+   compaiono solo le righe da WARNING in su, tramite il gestore di
+   riserva di Python. Per questo le righe dei profili in `src/config.py`
+   sono WARNING; ma la riga INFO di `registra_avvio` di `app/app.py`
+   sull'ordine dei frammenti non si vede né su Streamlit né nel
+   contenitore. Da decidere: un `basicConfig` a livello INFO all'avvio
+   dell'app, o le righe utili alzate a WARNING. Nessun difetto misurato.
 
 ## Parcheggio
 

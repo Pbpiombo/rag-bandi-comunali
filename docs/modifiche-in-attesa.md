@@ -87,7 +87,9 @@ l'ordine proposto è in `docs/roadmap.md`, "Ordine dei passi".
 | 107 | Registro come insieme di prova: riverifica (C8), rigioco delle domande salvate, un terzo delle righe di controllo, lettura settimanale, messaggio a chi prova la demo | nessuno misurato | `piano-verso-la-demo.md`, parte C; `coda.md`, "Verso la demo (10/12/2026)", voce 4 | M, C |
 | 108 | Materiale di un ente esterno, se arriva: formati, cartella fuori dal repository, regole sui dati personali, domande da chiarire prima | nessuno misurato | `piano-verso-la-demo.md`, parte D; `coda.md`, "Verso la demo (10/12/2026)", voce 5 | D |
 | 109 | Prima di dare la demo a più persone: ospitalità, accesso, parere sulla privacy, fonti per i comuni, qualità visibile al primo uso (elenco, non progetto) | nessuno misurato per più persone | `piano-verso-la-demo.md`, parte E | M |
-| 110 | Un'app sola dal server: `main` con gli interruttori ufficiali accesi, fine del ramo di prova, demo su Streamlit congelata e poi pagina di rimando (legata alla riga 94) | otto interruttori diversi tra `main` e il ramo, unioni a mano a ogni giro | `piano-verso-la-demo.md`, parte F; `coda.md`, "Verso la demo (10/12/2026)", voce 6 | C |
+| 110 | Un'app sola dal server: `main` con gli interruttori ufficiali accesi, fine del ramo di prova, demo su Streamlit congelata e poi pagina di rimando (legata alla riga 94). (10/12/2026) Giro F1 fatto prima del server: profilo unico `RAG_PROFILO` (`prova`, `ufficiale`) in `src/config.py`; l'app di prova si può pubblicare da `main`; la demo resta su `main` senza profilo (V17 rimandata) | otto interruttori diversi tra `main` e il ramo, unioni a mano a ogni giro | `piano-verso-la-demo.md`, parte F e F.7; `coda.md`, "Verso la demo (10/12/2026)", voce 6 | C |
+| 111 | `registra_avvisi` rifiuta da sé un file di una pagina senza sezioni (segnaposto di un allegato oscurato) | lotto 1 del 10/12: 1 file su 14 (Decreto 25139/2024, Allegato A, 773 byte, 0 sezioni) | `coda.md`, "Un'app sola, giro F1 (10/12/2026)", voce 1; `piano-verso-la-demo.md`, A.8 | C |
+| 112 | Aggiornamento periodico dei bandi: nuovi, cambiati (decreti di modifica, proroghe), documenti spariti o sostituiti; carica da solo i casi sicuri, elenco dei dubbi a chi mantiene il progetto prima del carico | lotto 1 del 10/12: un allegato oscurato; righe 6 e 14 con modifiche posteriori al file | `coda.md`, "Un'app sola, giro F1 (10/12/2026)", voce 2 | C, D |
 
 ## Punto 4. Lettura e consegna
 
@@ -181,11 +183,12 @@ l'ordine proposto è in `docs/roadmap.md`, "Ordine dei passi".
 | 91 | Tappa 7: dire quale bando scelto non ha avvisi, nella riga sui documenti non ristretti | nessuno misurato; oggi la riga è generica | `coda.md`, "Tappa 7, giro 3 (09/12/2026)", voce 4 | U, C |
 | 92 | Tappa 7: filtro sui soli bandi scelti con avvisi più la ricerca generale per gli altri (percorso nuovo, da misurare) | nessuno misurato; con un bando senza avvisi si cerca in tutto l'archivio | `coda.md`, "Tappa 7, giro 3 (09/12/2026)", voce 5; `piano-tappa-7.md`, decisione 9 | C |
 | 93 | Indicazione ricevuta il 09/12/2026: tra le fonti nuove, prima i ministeri (soprattutto i bandi per i comuni, che non stanno su incentivi.gov); il privato (fondazioni, banche, associazioni) dopo, perché ogni soggetto ha sito, accessi e formati propri. Vedi `piano-fonti-burt-ministeri.md`. È un'indicazione sull'ordine, non una condizione (legata alle righe 65 e 68) | nessuno misurato | `coda.md`, "Piano Docker, giro 1 (09/12/2026)", voce 1 | D |
-| 94 | Interruttori letti da variabili d'ambiente invece che dal commit del ramo di prova: da riaprire quando la demo va sul server | nessuno misurato | `coda.md`, "Piano Docker, giro 1 (09/12/2026)", voce 2; `piano-docker.md` §3, strada B | C |
+| 94 | Interruttori letti da variabili d'ambiente invece che dal commit del ramo di prova: da riaprire quando la demo va sul server. (10/12/2026) Fatta nel giro F1 con un profilo unico (riga 110) | nessuno misurato | `coda.md`, "Piano Docker, giro 1 (09/12/2026)", voce 2; `piano-docker.md` §3, strada B | C |
 | 96 | Tappa 7: i bandi che la risposta dichiara non pertinenti compaiono tra i citati con il tasto "Seleziona" (legata alla riga 78) | prova a mano del 10/12, nessuna misura | `coda.md`, "Tappa 7, giro 4 (10/12/2026)", voce 2 | C, U |
 | 98 | Grafica della pagina da rivedere nel suo insieme, forse non su Streamlit; "Dati numerici" richiudibile anche sulla demo quando passerà al motore nuovo | prova a mano del 10/12, nessuna misura | `coda.md`, "Tappa 7, giro 4 (10/12/2026)", voce 5 | U |
 | 99 | Tappa 7: condizione della riga sui documenti non ristretti da dividere in due (bando scelto senza avvisi oppure nessun motore) quando la demo passerà al motore nuovo (legata alla riga 91) | nessuno misurato; sulla demo oggi l'interruttore è spento | `coda.md`, "Tappa 7, giro 4 (10/12/2026)", voce 6 | U, C |
 | 101 | Passo 20: scrittura del registro attraverso una funzione del database (solo `EXECUTE` all'utente dell'app, controllo dei campi anche nel database) | nessuno misurato; da valutare se compaiono righe di riempimento | `coda.md`, "Passo 20, giro 1 (10/12/2026)", voce 2; `piano-passo-20.md` §11 | C |
+| 113 | Le righe INFO dell'app non compaiono nei registri (l'app non configura i log): `basicConfig` a livello INFO, o le righe utili alzate a WARNING | nessuno misurato; la riga INFO di `registra_avvio` non si vede | `coda.md`, "Un'app sola, giro F1 (10/12/2026)", voce 3 | C |
 
 **Conti.** 67 righe: punto 1, 7; punto 2, 5; punto 3, 3; punto 4, 1;
 punto 5, 20; parcheggio, 31 (dal 03/12/2026, con la riga 47 al punto 5;
@@ -223,6 +226,10 @@ volte) sono codice e restano aperte.
 (10/12/2026) Con il piano verso la demo, righe 105-110, in una sezione
 nuova, "Verso la demo (proposta del 10/12/2026)", finché l'ordine proposto
 non è approvato: 110 righe. Righe 9 e 26 annotate, non spostate.
+(10/12/2026) Con il primo giro della parte A e il giro F1, righe 111-113:
+113 righe; "Verso la demo", 8 (righe 105-112; il piano è approvato, il
+titolo della sezione resta com'era); parcheggio, 56 (riga 113). Righe 94
+e 110 annotate: la 94 è fatta nel giro F1.
 
 ## Voci doppie o in contraddizione nella coda (non risolte)
 

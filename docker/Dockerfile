@@ -3,9 +3,12 @@
 # Strato sottile dell'immagine dell'app di prova (docs/piano-docker.md,
 # sezione 13): codice e dati sopra lo strato pesante (docker/Dockerfile.ambiente).
 #
-# Si costruisce dalla radice di una copia del ramo prova-fermata-5 (gli
-# interruttori stanno nel commit del ramo, decisione 3 del piano), per
-# esempio una worktree accanto al progetto (piano, sezione 15, passo 6):
+# Si costruisce dalla radice di main (giro F1 del 10/12/2026,
+# docs/piano-verso-la-demo.md, parte F; prima si costruiva dal ramo
+# prova-fermata-5, decisione 3 del piano Docker). L'immagine è la stessa per
+# ogni app: gli interruttori li sceglie all'avvio la variabile RAG_PROFILO
+# (src/config.py, PROFILI), che passa docker/compose.yaml. Senza variabile
+# gli interruttori sono quelli di main.
 #
 #   docker build -f docker/Dockerfile
 #       --build-arg AMBIENTE=abetone-ambiente:1

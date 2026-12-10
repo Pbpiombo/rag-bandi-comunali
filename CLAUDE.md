@@ -34,6 +34,7 @@ ruff check                                        # controlli
 ruff format <file modificati>                     # formattazione
 python -m scripts.tutorial.step4_crea_db          # crea e popola SQLite dai CSV
 streamlit run app/app.py                          # interfaccia
+$env:RAG_PROFILO = "prova"; streamlit run app/app.py   # con un profilo
 ```
 
 Il registro dei PDF degli avvisi (`data/processed/documenti_bandi.csv`) si
@@ -131,6 +132,14 @@ bandi e scansioni siano esportati nei CSV (`aggiorna_csv` in `schema.py`).
 - Lo stato di un bando (aperto o chiuso) si calcola dalla scadenza, non si
   memorizza.
 - Percorso fisso, niente agent: il router decide una volta, il codice esegue.
+- Interruttori (dal 10/12/2026, giro F1): i valori scritti in
+  `src/config.py` sono quelli di `main`, senza profilo, e non si cambiano
+  per accendere un'app. L'app di prova e l'app ufficiale si accendono con
+  un profilo di `PROFILI` (`src/config.py`), scelto dalla sola variabile
+  `RAG_PROFILO` (`prova`, `ufficiale`); niente commit di interruttori su un
+  ramo. Un profilo nuovo o cambiato è un commit, con test e M1.
+  `RAG_PROFILO` non va mai nei secrets della demo, e un `.env` non la
+  legge.
 - Lettura dei siti (decisione di chi mantiene il progetto del 05/12/2026,
   che conferma e precisa quella del 19/11/2026):
   - I documenti pubblici dei bandi (avvisi, allegati, proroghe) si

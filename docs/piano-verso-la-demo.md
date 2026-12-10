@@ -72,7 +72,7 @@ chi mantiene il progetto" in fondo a questo documento.
 | V12 | Come raccomandata: il testo di C.3 |
 | V13 | Come raccomandata: `..\dati-esterni\<consegna>\` con `LEGGIMI.txt` |
 | V14 | Come raccomandata: A 5 giri, B 3, C 3, F 4 più F0; costi ai tetti della tabella |
-| V15 | **Approvata**: variabili d'ambiente con valore predefinito spento e lettura stretta, più un file degli interruttori ufficiali versionato; immagine da `main` |
+| V15 | **Approvata**: variabili d'ambiente con valore predefinito spento e lettura stretta, più un file degli interruttori ufficiali versionato; immagine da `main`. (10/12/2026, giro F1) **Precisata**: una sola variabile, `RAG_PROFILO`, che sceglie un profilo da `PROFILI` in `src/config.py` (il "file ufficiale versionato"); nessuna variabile per interruttore (F.7) |
 | V16 | **Approvata**: `PROVA_ORDINI` e `DIAGNOSI_ONLINE` spenti nell'app ufficiale |
 | V17 | **Rimandata.** La demo resta su `main`, con gli interruttori spenti per difetto (V15): nessun ramo congelato per ora (F0 non si fa) |
 
@@ -834,6 +834,131 @@ rischio è quello del 03/12/2026: un secret con quel nome messo per errore
 nella demo la accenderebbe. Con la demo su un ramo congelato (F0) e la
 lettura stretta, il rischio è basso, ma resta un errore di pannello
 possibile. Decisione V17.
+
+### F.7 Giro F1 (10/12/2026): profilo unico
+
+**Anticipato** per decisione di chi mantiene il progetto del 10/12/2026
+(V1), prima del server. Con la "soluzione migliore" della proposta: **una
+sola variabile d'ambiente, `RAG_PROFILO`**, invece di una per
+interruttore; nessuna variabile abilitante. Nessuna chiamata al modello,
+nessuna rete, nessun Postgres, nessun Chroma aperto; il ramo
+`prova-fermata-5` e `..\abetone-rag-immagine` non toccati.
+
+**Decisioni del 10/12/2026 per il giro.**
+- Valori previsti: `prova` e `ufficiale`. Variabile assente: tutto come
+  `main` di oggi. Valore sconosciuto o scritto male (maiuscole, spazi,
+  vuoto): tutto come `main`, più una riga nel registro "profilo non
+  riconosciuto", senza il valore.
+- Profilo `prova`: i valori del ramo di oggi, uno per uno. Profilo
+  `ufficiale`: tutto acceso tranne `DIAGNOSI_ONLINE` e `PROVA_ORDINI`.
+  `PROVA_ORDINI` entra nei profili, spento in tutti e due: per la misura
+  degli ordini si aggiungerà un profilo apposta, con un commit.
+- Con un profilo riconosciuto, all'avvio una riga nel registro con il
+  nome e i valori (solo nomi e valori). Il nome va tra le "versioni" di
+  ogni riga del registro delle domande (campo `jsonb`, nessuna modifica
+  alla tabella).
+- `tests/conftest.py`: approvata la riga che toglie `RAG_PROFILO`
+  dall'ambiente prima di ogni import di `src`.
+
+**Dove stanno i profili: una costante in `src/config.py`** (`PROFILI`,
+con il tipo `Profilo`), non un file. Motivi: stanno accanto agli
+interruttori che configurano e alle loro note; nessun file da leggere né
+percorso da trovare all'avvio (l'immagine contiene già `src/`); i test li
+importano direttamente; un profilo cambiato è un commit di codice, con la
+sua revisione e la sua M1, come prima lo era il commit del ramo.
+
+**Una scelta in più, necessaria: la variabile si legge prima di
+`load_dotenv`.** `load_dotenv` non sovrascrive una variabile già
+presente, ma una variabile tolta la rimette dal `.env`: togliere
+`RAG_PROFILO` nel conftest non sarebbe bastato contro un `.env` che la
+contiene. Letta prima, nessun `.env` sceglie il profilo, né nella suite
+né nell'app locale: in locale il profilo si dà dalla shell
+(`$env:RAG_PROFILO = "prova"; streamlit run app/app.py`). Verificato che
+`src.config` si importa prima di ogni altro `load_dotenv` del codice
+(`src/pgstore.py` lo chiama dopo aver importato `src.vectorstore`, che
+importa `src.config`).
+
+**File cambiati.**
+- `src/config.py`: `VARIABILE_PROFILO` e la lettura in testa;
+  `INTERRUTTORI_DEI_PROFILI` (nove nomi: gli otto diversi sul ramo più
+  `PROVA_ORDINI`), `Profilo`, `PROFILI`, `scegli_profilo` (confronto
+  esatto, nessuna correzione), `riga_del_profilo` e l'applicazione in
+  fondo al file. Le righe sono WARNING perché l'app non configura i log
+  (`docs/coda.md`, "Un'app sola, giro F1", voce 3). I valori scritti
+  sopra, quelli di `main`, non cambiano; aggiornato il commento della
+  fermata 5.
+- `src/registro_domande.py`: `configurazione()` aggiunge `"profilo"`
+  (None senza profilo).
+- `tests/conftest.py`: la riga approvata.
+- `tests/test_profili.py`, nuovo: 39 test.
+- `docker/Dockerfile` (commento: si costruisce da `main`),
+  `docker/compose.yaml` (`environment: RAG_PROFILO: ${RAG_PROFILO:-prova}`,
+  che prevale sul file d'ambiente), `docker/prova.env.esempio` (il nome,
+  da non scrivere lì). Nessun `docker build`.
+- `app/app.py`, `ISTRUZIONI` e `ISTRUZIONI_ROUTER` non cambiano.
+  Impronta delle istruzioni: `03472bc0`.
+
+**Test e mutazioni.** `tests/test_profili.py`: senza profilo i valori di
+`main` (in un sottoprocesso con l'ambiente costruito dal test); profilo
+`prova` uguale al ramo, valore per valore (i valori del ramo scritti nel
+test da `git show prova-fermata-5:src/config.py` e confrontati); dodici
+valori sbagliati (vuoto, spazi, maiuscole, `demo`, `1`, `true`) non
+accendono e lasciano una riga senza il valore, anche all'import; profilo
+`ufficiale` con i due interruttori di sola prova spenti e gli altri accesi;
+ogni profilo con tutti e nove i nomi e i tipi di `main`; un `.env`
+simulato non sceglie il profilo; la suite gira senza profilo; il profilo
+nelle versioni; la riga all'avvio con nome e valori. Mutazioni:
+`..\dati-grezzi\prova\un-app-sola\mutazioni_f1.py`, **16 su 16 rosse**,
+file rimessi byte per byte (uscita accanto, `mutazioni_f1_uscita.txt`).
+Nessun test esistente modificato o con esito cambiato.
+
+**M1.** `..\dati-grezzi\prova\un-app-sola\m1\`: copia dello script del
+passo 20 con l'opzione `--profilo` (la variabile nell'ambiente prima
+dell'import; nessun interruttore cambiato nel processo). Senza profilo, le
+sei esecuzioni (spento, acceso, salva; configurazioni `main` e ramo):
+**334 su 334 identiche a `m1-giro-1`**, richieste intere identiche, stesso
+SQLite. Con il profilo `prova`: **334 su 334 identiche ad `acceso_ramo`
+di `m1-giro-1`**. M1 giro F1: passa (`m1_f1_uscita.txt`).
+
+**Il ramo e `main`.** Al 10/12/2026, prima di questo giro, il codice del
+ramo e quello di `main` differivano solo per gli otto valori di
+`src/config.py` (`git diff main prova-fermata-5 --stat -- src app
+requirements.txt .streamlit`; nessun commit di codice su `main` che il
+ramo non abbia). Quindi `main` con il profilo `prova` è il ramo, più le
+modifiche di questo giro.
+
+**Come la demo non si accende da sola.** La demo legge i suoi secrets,
+separati da quelli dell'app di prova; senza `RAG_PROFILO` resta com'è.
+Per accenderla servirebbe scrivere nei suoi secrets il nome esatto di un
+profilo; un valore approssimato non accende nulla e lascia una riga. Resta
+affidato a chi mantiene il progetto: non mettere `RAG_PROFILO` nei secrets
+della demo, e ricordare che ogni commit su `main` arriva alla demo (come
+già oggi).
+
+**Passi per chi mantiene il progetto, dopo il commit e il push.**
+1. **Secrets dell'app di prova**: aggiungere la riga TOML
+   `RAG_PROFILO = "prova"` (con le virgolette: in TOML è una stringa). Gli
+   altri secrets restano.
+2. **Ramo pubblicato**: nelle impostazioni dell'app di prova su
+   Streamlit, se il ramo si può cambiare, da `prova-fermata-5` a `main`.
+   Se non si può (non verificato: Streamlit potrebbe non permetterlo su
+   un'app esistente): copiare prima tutti i secrets dell'app di prova,
+   annotare indirizzo e versione di Python; cancellare l'app; pubblicarla
+   di nuovo dallo stesso repository, ramo `main`, file `app/app.py`, con
+   la stessa versione di Python e lo stesso indirizzo; incollare i secrets
+   con la riga del punto 1. Il ramo `prova-fermata-5` non si cancella.
+3. **Verifica dell'app di prova**: nei log dell'app la riga
+   `RAG_PROFILO=prova: ORDINE_C_LR=True, MOTORE_SU_POSTGRES=True, ...`
+   con i nove valori, e nessuna riga "profilo non riconosciuto"; nella
+   pagina la riga "Prototipo in prova", le caselle di selezione dei
+   bandi, la riga di diagnosi e i tasti del passo 20; nella riga del
+   registro di una domanda di prova, `versioni.profilo` = `"prova"` e
+   `versioni.commit` = il commit di `main`. Una domanda già fatta
+   sull'app del ramo recupera gli stessi frammenti (il motore è lo
+   stesso); le parole della risposta del modello possono cambiare.
+4. **Verifica della demo**: nei log nessuna riga che cominci con
+   `RAG_PROFILO`; nella pagina nessuna riga "Prototipo in prova", nessuna
+   casella di selezione; nei secrets nessun `RAG_PROFILO`.
 
 ---
 

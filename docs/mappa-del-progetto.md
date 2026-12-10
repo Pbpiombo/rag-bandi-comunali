@@ -85,9 +85,9 @@ già note).
 
 | Passo | Che cosa | Dove |
 |---|---|---|
-| Avvio | Legge `.env`; senza `ANTHROPIC_API_KEY` si ferma. Modello predefinito `claude-sonnet-5` (`MODEL_NAME`) | `src/config.py:11-20` |
+| Avvio | Legge `.env`; senza `ANTHROPIC_API_KEY` si ferma. Modello predefinito `claude-sonnet-5` (`MODEL_NAME`) | `src/config.py:21-30`; (10/12/2026) prima legge `RAG_PROFILO`, `:17-18` |
 | Archivio | `USA_POSTGRES` (predefinito "1", cioè Postgres); per Chroma serve `USA_POSTGRES=0` | `app/app.py:143` |
-| Ente | Menu nella barra laterale con gli enti di SQLite; predefinito `ENTE_PREDEFINITO` | `app/app.py:733-748`; `src/config.py:138` |
+| Ente | Menu nella barra laterale con gli enti di SQLite; predefinito `ENTE_PREDEFINITO` | `app/app.py:733-748`; `src/config.py:172` |
 | Barra | Archivio in uso, modello, impronta delle istruzioni, stato dell'archivio numerico | `app/app.py:750-754`, `:710-718` |
 
 ### 1.2 Da "Chiedi" alla risposta
@@ -152,7 +152,7 @@ né nel verificatore (`src/motore.py:674`, `:693-696`;
 | Filtro per bando | no | sì, senza gemelli (`FILTRO_SUI_GEMELLI` resta spento) |
 | Vicini | no | sì, (-1, 1) |
 | Righe in più | nessuna | riga di avviso "prototipo", riga di diagnosi, sezione delle impronte |
-| Interruttori | tutti spenti (`src/config.py:61-116`) | 7 valori cambiati, commit `570b6fb` (`git show prova-fermata-5 --stat`); (10/12/2026) oggi 8 diversi da `main`: `PROVA_ORDINI` rispento, `SELEZIONE_BANDI` e `SALVA_DOMANDE` accesi (appendice C) |
+| Interruttori | tutti spenti (`src/config.py:71-148`); (10/12/2026) senza `RAG_PROFILO` | 7 valori cambiati, commit `570b6fb` (`git show prova-fermata-5 --stat`); (10/12/2026) oggi 8 diversi da `main`: `PROVA_ORDINI` rispento, `SELEZIONE_BANDI` e `SALVA_DOMANDE` accesi (appendice C); (10/12/2026) dal giro F1 gli stessi valori sono il profilo `prova` (`src/config.py:211-223`), scelto con `RAG_PROFILO=prova`, e l'app di prova si può pubblicare da `main` |
 | Domande salvate | no | (10/12/2026) sì: domande, risposte e segnali nello schema `registro` di Postgres, riga di avviso e due tasti sotto la risposta (`docs/piano-passo-20.md`) |
 
 In locale con `USA_POSTGRES=0`: senza interruttori `RecuperoIbrido` su
@@ -286,7 +286,7 @@ superata: archivio, misure e fonti (sezione 9, punti 4-7). Il ritardo
 ### 3.3 `..\dati-grezzi\` in breve
 
 Fuori dal repository; il codice la raggiunge da `DATI_GREZZI_DIR`
-(`src/config.py:37`). Dettaglio di primo e secondo livello, con gli
+(`src/config.py:47`). Dettaglio di primo e secondo livello, con gli
 script, nell'appendice A.
 
 | Cartella | Che cosa |
@@ -550,7 +550,7 @@ secrets (`docs/roadmap.md:329-332`).
 | Contesti | righe scritte da un modello per ogni frammento di avviso; solo per cercare, mai citate (`CLAUDE.md:154-157`) |
 | c-0, c-L, c-R, c-LR | dove va il contesto: davanti al testo nella ricerca per parole (L), nel riordinatore (R), in tutti e due (LR); c-0 senza (`docs/piano-19e.md:28-29`). "c-LR tutte": con tutte le righe del contesto |
 | Ordine c-LR | ricerca densa esatta più BM25 con il contesto, fusione RRF, 30 candidati al riordinatore, primi 10 (`docs/piano-fermata-1.md:104-109`) |
-| Riordinatore | modello cross-encoder osiria che rimette in ordine i 30 candidati (`src/config.py:99`) |
+| Riordinatore | modello cross-encoder osiria che rimette in ordine i 30 candidati (`src/config.py:112`) |
 | Motore | `src/motore.py`: l'ordine c-LR in memoria. "Un solo motore, due archivi": stesso codice, frammenti letti da Chroma in locale o da Postgres online (`docs/piano-19e.md:586-591`) |
 | `chunk`, `chunk_motore` | tabelle di Postgres: la prima della demo (316 righe), la seconda dell'app di prova (1187) |
 | Documenti di sempre | i 316 frammenti che non sono avvisi (`docs/prova-memoria.md:621-642`) |
@@ -651,7 +651,7 @@ Trovati leggendo, non risolti. Per ciascuno i due passi.
     stessi tre secrets della demo" (`docs/piano-fermata-5.md:285-286`);
     non è detto se `HF_TOKEN` sia tra i tre (`docs/roadmap.md:330-332`).
 19. **Commenti del codice superati.** "Postgres no" per i vicini e
-    "l'archivio Postgres del motore non c'è ancora" (`src/config.py:59-60`,
+    "l'archivio Postgres del motore non c'è ancora" (`src/config.py:69-70`,
     `src/chains/rag.py:569-571`, `app/app.py:149-152`) contro
     `ArchivioPostgres` (`src/motore.py:546`), con cui i vicini funzionano.
 20. **`prova_insieme` e l'app di prova.** "Il recupero come in
@@ -825,22 +825,22 @@ direttamente: `migra_beneficiari`, `migra_fonti`.
 
 | Nome | `main` | ramo di prova | Riga |
 |---|---|---|---|
-| `SPOSTAMENTI_VICINI` | `()` | `(-1, 1)` | `:61` |
-| `ORDINE_C_LR` | False | True | `:70` |
-| `CANDIDATI_RIORDINO` | 30 | 30 | `:71` |
-| `TABELLA_MOTORE` | `"chunk_motore"` | uguale | `:78` |
-| `MOTORE_SU_POSTGRES` | False | True | `:83` |
-| `AVVISO_PROTOTIPO` | False | True | `:86` |
-| `DIAGNOSI_ONLINE` | False | True | `:90` |
-| `PROVA_ORDINI` | False | False: acceso da `570b6fb`, spento da `6ec86f6` dopo la misura 2 (corretto il 09/12/2026, `docs/piano-docker.md`) | `:94` |
-| `FILTRO_PER_BANDO` | False | True | `:108` |
-| `FILTRO_SUI_GEMELLI` | False | False | `:116` |
-| `SELEZIONE_BANDI` | False | False: nel codice da `e1be4e6` (tappa 7, giro 1); sul ramo arriva con l'unione di `main` (in locale dal 09/12/2026, `docs/piano-docker.md`, giro 2) e resta spento finché non lo si accende sullo spazio nuovo; (10/12/2026) True sul ramo, acceso con `d2eab70` | `:123` |
-| `SALVA_DOMANDE` | False | (10/12/2026) True: nel codice da `9f9dd25` (passo 20, giro 1); sul ramo con la quarta unione di `main` (`008c1f9`), acceso con `333df23` | `:135` |
-| `SOGLIA_GEMELLI` | 7/10 | uguale | `:144` |
-| `ACCORCIA_CITAZIONI` | True | True | `:150` |
-| `RIPIEGO_ANCHE_CON_SCADUTI` | True | True | `:156` |
-| `MODELLO_RIORDINO`, revisioni | osiria L12, revisioni fissate | uguali | `:99-101` |
+| `SPOSTAMENTI_VICINI` | `()` | `(-1, 1)` | `:71` |
+| `ORDINE_C_LR` | False | True | `:80` |
+| `CANDIDATI_RIORDINO` | 30 | 30 | `:81` |
+| `TABELLA_MOTORE` | `"chunk_motore"` | uguale | `:91` |
+| `MOTORE_SU_POSTGRES` | False | True | `:96` |
+| `AVVISO_PROTOTIPO` | False | True | `:99` |
+| `DIAGNOSI_ONLINE` | False | True | `:103` |
+| `PROVA_ORDINI` | False | False: acceso da `570b6fb`, spento da `6ec86f6` dopo la misura 2 (corretto il 09/12/2026, `docs/piano-docker.md`) | `:107` |
+| `FILTRO_PER_BANDO` | False | True | `:121` |
+| `FILTRO_SUI_GEMELLI` | False | False | `:129` |
+| `SELEZIONE_BANDI` | False | False: nel codice da `e1be4e6` (tappa 7, giro 1); sul ramo arriva con l'unione di `main` (in locale dal 09/12/2026, `docs/piano-docker.md`, giro 2) e resta spento finché non lo si accende sullo spazio nuovo; (10/12/2026) True sul ramo, acceso con `d2eab70` | `:136` |
+| `SALVA_DOMANDE` | False | (10/12/2026) True: nel codice da `9f9dd25` (passo 20, giro 1); sul ramo con la quarta unione di `main` (`008c1f9`), acceso con `333df23` | `:148` |
+| `SOGLIA_GEMELLI` | 7/10 | uguale | `:157` |
+| `ACCORCIA_CITAZIONI` | True | True | `:163` |
+| `RIPIEGO_ANCHE_CON_SCADUTI` | True | True | `:169` |
+| `MODELLO_RIORDINO`, revisioni | osiria L12, revisioni fissate | uguali | `:112-114` |
 
 Righe di `SELEZIONE_BANDI` e delle tre seguenti corrette il 09/12/2026
 (giro 2 del piano Docker): la tappa 7 aveva aggiunto l'interruttore e
@@ -852,8 +852,36 @@ Diversi da `main` sul ramo, al 10/12/2026: otto (`SPOSTAMENTI_VICINI`,
 `DIAGNOSI_ONLINE`, `FILTRO_PER_BANDO`, `SELEZIONE_BANDI`,
 `SALVA_DOMANDE`).
 
+(10/12/2026) Righe della tabella spostate di 10 o 13 dal giro F1
+(`docs/piano-verso-la-demo.md`, parte F): in testa al file la lettura di
+`RAG_PROFILO`, e `SPOSTAMENTI_VICINI`-`SALVA_DOMANDE` sotto il commento
+aggiornato della fermata 5. **Profili degli interruttori**
+(`src/config.py:174-280`): una sola variabile d'ambiente, `RAG_PROFILO`,
+letta prima di `load_dotenv` (un `.env` non la sceglie), sceglie un
+profilo da `PROFILI`; senza variabile, o con un valore che non è
+esattamente un nome di profilo, valgono i valori della colonna `main` (con
+una riga "profilo non riconosciuto" nel registro, senza il valore). I
+profili cambiano nove interruttori (`INTERRUTTORI_DEI_PROFILI`): gli otto
+diversi sul ramo più `PROVA_ORDINI`.
+
+| Nome | profilo `prova` | profilo `ufficiale` |
+|---|---|---|
+| `ORDINE_C_LR`, `MOTORE_SU_POSTGRES`, `FILTRO_PER_BANDO`, `AVVISO_PROTOTIPO`, `SELEZIONE_BANDI`, `SALVA_DOMANDE` | True | True |
+| `SPOSTAMENTI_VICINI` | `(-1, 1)` | `(-1, 1)` |
+| `DIAGNOSI_ONLINE` | True | False (sola prova) |
+| `PROVA_ORDINI` | False | False (sola prova; per la misura degli ordini un profilo apposta, con un commit) |
+
+Il profilo `prova` ha, uno per uno, i valori della colonna "ramo di
+prova" (controllato da `tests/test_profili.py`). Con un profilo
+riconosciuto, all'avvio una riga nel registro con il nome e i nove
+valori; il nome va nelle versioni di ogni riga del registro delle
+domande (`profilo`, `src/registro_domande.py`, `configurazione`).
+
 Variabili d'ambiente: `ANTHROPIC_API_KEY`, `MODEL_NAME`, `USA_POSTGRES`,
 `DATABASE_URL`, `HF_TOKEN` (nomi soltanto; i valori stanno nei secrets).
+(10/12/2026) Giro F1: `RAG_PROFILO` (valori `prova`, `ufficiale`; nei
+secrets dell'app di prova, mai in quelli della demo; in Docker la passa
+`docker/compose.yaml`).
 (10/12/2026) Passo 20: `DATABASE_URL_DOMANDE` (utente dell'app, solo
 scrittura nel registro; nei secrets dell'app di prova),
 `DATABASE_URL_LETTURA` (utente di sola lettura, per
