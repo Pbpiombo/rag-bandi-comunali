@@ -94,6 +94,7 @@ approvare (V18-V26).
 | 112 | Aggiornamento periodico dei bandi: nuovi, cambiati (decreti di modifica, proroghe), documenti spariti o sostituiti; carica da solo i casi sicuri, elenco dei dubbi a chi mantiene il progetto prima del carico | lotto 1 del 10/12: un allegato oscurato; righe 6 e 14 con modifiche posteriori al file | `coda.md`, "Un'app sola, giro F1 (10/12/2026)", voce 2 | C, D |
 | 114 | Riga "Profilo: prova" nella barra laterale quando l'app gira con un profilo, assente senza; con il suo test; al prossimo giro di codice sulla pagina | nessuno misurato; oggi il profilo si vede solo nei log | `coda.md`, "Piano del carico (10/12/2026)", voce 1 | U |
 | 115 | Avviso e modifica senza precedenza: il motore non preferisce il testo più recente, `sostituisce` del registro è vuota e non letta, il verificatore non sa se la fonte è in vigore; con l'aggiornamento periodico (legata alla riga 112) | nessuno misurato; righe 6 e 14 dello studio rimandate per questo | `coda.md`, "Piano del carico (10/12/2026)", voce 2; `piano-verso-la-demo.md`, A.9.9 | C, D |
+| 116 | Regola dei numeri nel codice del controllo (`controlla_numeri` di `carica_avvisi`), al secondo carico: passa un numero con le stesse cifre e spazi in mezzo nella pagina, dentro il riferimento a un atto | carico del 10/12: 5 numeri non trovati su 771 frammenti, tutti di questo tipo | `coda.md`, "Giro A2 del carico (10/12/2026)", voce 1; `piano-verso-la-demo.md`, A.9.12 | C |
 
 ## Punto 4. Lettura e consegna
 

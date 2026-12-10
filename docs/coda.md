@@ -6325,6 +6325,29 @@ Regola c: non entrano nel giro in corso; non sono fatte. Indice:
    decidere con l'aggiornamento periodico dei bandi (voce 2 di "Un'app
    sola, giro F1"). Nessun difetto misurato.
 
+## Giro A2 del carico (10/12/2026)
+
+Voci nate nel giro A2 del carico degli avvisi
+(`docs/piano-verso-la-demo.md`, A.9.12). Regola c: non entrano nel giro in
+corso; non sono fatte. Indice: `docs/modifiche-in-attesa.md`, riga 116.
+
+1. (10/12/2026) **Regola dei numeri nel codice del controllo, al secondo
+   carico.** Decisione di chi mantiene il progetto del 10/12/2026: la
+   regola approvata per la lettura a mano del carico degli 11 (poi 10)
+   file va portata in `controlla_numeri` di
+   `scripts/ingestione/carica_avvisi.py` al secondo carico. Regola: un
+   numero passa se, tolti gli spazi tra le sue cifre nella pagina, la
+   stringa è identica a quella del frammento e il numero fa parte del
+   riferimento a un atto (Regolamento, Delibera, Decisione, Decreto con il
+   suo "n."). Difetto misurato: nel rapporto di `carica_avvisi --prova
+   --solo` del 10/12/2026 i 5 numeri non trovati dei 10 file sono tutti di
+   questo tipo («07/0 4/2014», «2 020/852» due volte, «20 21/241»,
+   «21/07/20 25»), e 7 date con lo spazio attorno alla barra passano già
+   come "ricuciti alla barra": lo spazio dentro le cifre tornerà a ogni
+   lotto. Con il suo test e una mutazione; un importo, una percentuale o
+   una data che il frammento scrive diversamente continua a fermare il
+   file.
+
 ## Parcheggio
 
 Idee che non interrompono il lavoro in corso (nuova, 21/11/2026). Regola:

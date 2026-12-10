@@ -39,7 +39,7 @@ $env:RAG_PROFILO = "prova"; streamlit run app/app.py   # con un profilo
 
 Il registro dei PDF degli avvisi (`data/processed/documenti_bandi.csv`) si
 genera da tutte le cartelle degli scarichi insieme:
-`python -m scripts.ingestione.registra_avvisi --data 2026-11-19 --data 2026-11-20`
+`python -m scripts.ingestione.registra_avvisi --data 2026-11-19 --data 2026-11-20 --data 2026-12-10`
 (con `--controlla` confronta senza scrivere). Una cartella in più si aggiunge
 come un altro `--data`.
 
@@ -171,6 +171,14 @@ bandi e scansioni siano esportati nei CSV (`aggiorna_csv` in `schema.py`).
 - I contesti per frammento scritti da un modello servono solo a cercare: non
   si citano, non si mostrano e non arrivano al verificatore, che lavora sul
   testo pulito del frammento.
+- Postgres (dal 10/12/2026, giro A2 del carico): schema, utenti e permessi
+  li crea chi mantiene il progetto nell'editor SQL. Unica eccezione:
+  protezione per righe, regola di lettura, GRANT e REVOKE sulle tabelle
+  dell'archivio (`chunk_motore` e le sue copie dello scambio) li fa
+  `scripts/ingestione/archivio_postgres.py` (`--proteggi`, `--scambia`),
+  e ogni comando che li scrive si legge prima con `--mostra-sql`. Il ruolo
+  di sola lettura, la sua parola d'ordine e il SELECT sulla `chunk_motore`
+  in uso prima dello scambio li crea sempre chi mantiene il progetto.
 
 ## Mai
 

@@ -384,7 +384,7 @@ e **`registro_proposto.csv`**, le 14 righe proposte con le colonne di
 
 Prossimo passo secondo V1: F1, poi il carico.
 
-### A.9 Piano operativo del carico (10/12/2026, PROPOSTA da approvare)
+### A.9 Piano operativo del carico (10/12/2026, approvato con le correzioni di A.9.12)
 
 Scritto su consegna di chi mantiene il progetto del 10/12/2026, dopo il
 giro F1. Giro di sola proposta: nessuna chiamata al modello, nessuna rete,
@@ -855,6 +855,155 @@ carico sarebbero già scaduti (decisione V24).
 | V24 | Lotti 1b, 2 e 1c | non scaricare 1b e 2 (scadrebbero prima di un secondo carico: modifica V2); il lotto 1c con il prossimo scarico, dentro un carico al mese (A.9.10, punto 2) |
 | V25 | Soglia di memoria di R5 | 2.700 MB, il limite prudente della consegna; 3.072 MB resta il limite del contenitore |
 | V26 | Posto dei lavori sulla qualità | subito dopo il carico, prima del giro C1, della prima fonte nuova e di B (sezione "Ordine proposto": lettura della consegna da confermare) |
+
+#### A.9.12 Decisioni del via e giro A2 (10/12/2026)
+
+Via di chi mantiene il progetto del 10/12/2026: A.9 approvata con le
+correzioni qui sotto, che prevalgono sul testo delle sezioni precedenti
+(lasciato com'era).
+
+**Decisioni.**
+- V18 sì. V20 sì. V23 sì. V25 sì. V26 confermata.
+- **V19.** Si carica solo se la pagina salvata del bando dice in modo
+  esplicito che quel collegamento è il testo in vigore (testo coordinato, o
+  data successiva all'ultimo decreto di modifica); una deduzione non
+  basta, e nel dubbio il file resta fuori come le righe 6 e 14. Della
+  pagina si legge solo la parte degli allegati, non le FAQ. **Esito**
+  (pagina salvata il 23/11, tagliata alla prima riga con "faq", riga 4131
+  su 6039): il collegamento a `avviso-coord.pdf` ha l'etichetta «vai
+  all'avviso modificato dal decreto 16803/2025»; la stessa sezione dice
+  «Con decreto 12930 del 5 giugno 2026, la dotazione finanziaria del
+  presente avviso […] ammonta a euro 4.935.928,25 e le attività formative
+  […] potranno proseguire fino alla data del 31 dicembre 2027», cioè una
+  modifica successiva senza un testo coordinato. **La riga 35 resta
+  fuori: i file da caricare sono 10.** La riga 35 va con le righe 6 e 14
+  nel lotto 1c (A.9.9). Nella finestra di testo estratta comparivano anche
+  le prime righe del paragrafo "Finalità", dopo gli allegati; non FAQ.
+- **V21** sì, con una correzione: protezione per righe e permessi si
+  mettono sulla tabella nuova **prima** dello scambio
+  (`archivio_postgres --proteggi --tabella chunk_motore_nuova
+  --ruolo-lettura NOME`) e si controllano prima (`--stato --tabella
+  chunk_motore_nuova --ruolo-lettura NOME`); lo scambio li ricontrolla
+  dentro la sua transazione, dopo il blocco. Gli indici della chiave
+  primaria si rinominano nello scambio, senza date nei nomi
+  (`chunk_motore_pkey`, `chunk_motore_prima_pkey`), così il carico dopo può
+  creare di nuovo `chunk_motore_nuova`. La tabella vecchia resta, come
+  `chunk_motore_prima`, finché chi mantiene il progetto non dice di
+  cancellarla.
+- **Scambio all'indietro.** Lo scambio toglie i permessi a
+  `chunk_motore_prima`; con `--scambia --indietro` la tabella che ridiventa
+  `chunk_motore` riceve di nuovo protezione per righe, regola e SELECT per
+  il ruolo di lettura, nella stessa transazione, e il comando ricontrolla
+  prima di confermare.
+- **V22** sì, come passo separato e precedente allo scambio:
+  1. **primo passo**: `archivio_postgres --stato --ruolo-lettura NOME` su
+     `chunk_motore` di oggi dice se il ruolo la vede (regola, permessi),
+     prima di toccare i secrets dell'app di prova;
+  2. l'app di prova passa all'utente di sola lettura e si verifica che
+     funzioni sulla tabella vecchia;
+  3. solo dopo, lo scambio.
+
+  Lettura del codice del giro A2: con il profilo `prova` l'app usa
+  `DATABASE_URL` solo per la lettura di `chunk_motore`
+  (`ArchivioPostgres`, `SELECT id_chroma, testo, metadati,
+  vettore::real[], contesto, impronta_testo`, `src/motore.py`); il
+  registro delle domande scrive con `DATABASE_URL_DOMANDE`;
+  `RecuperoPostgres` (tabella `chunk`) non si usa con il profilo. Al ruolo
+  basta `SELECT` su `chunk_motore`; da verificare in A4 che il cast
+  `::real[]` di pgvector vada anche per il ruolo.
+- **Permessi fatti dallo script.** Eccezione alla regola che schema,
+  utenti e permessi li fa chi mantiene il progetto nell'editor SQL: vale
+  solo per protezione per righe, regola, GRANT e REVOKE sulle tabelle
+  dell'archivio (`--proteggi`, `--scambia`, `--scambia --indietro`). Il
+  ruolo e la sua parola d'ordine li crea sempre chi mantiene il progetto
+  nell'editor, e anche il SELECT sulla `chunk_motore` di oggi per V22
+  (CLAUDE.md, "Principi del progetto").
+- **Testo SQL prima di eseguire.** `--proteggi`, `--scambia` e
+  `--scambia --indietro` hanno `--mostra-sql`: stampa il testo SQL
+  completo, scritture e letture di controllo, senza eseguirlo e senza
+  aprire la connessione. In A4 chi mantiene il progetto lo legge prima di
+  ogni esecuzione.
+- **V24** corretta: i lotti 1b e 2 non si caricano, ma si scaricano come
+  soli file per il corpo di prova, nello stesso scarico del lotto 1c
+  (righe 6, 14 e 35), prima del 31/12. Non nel giro A2.
+- **Carichi successivi**: quando c'è abbastanza materiale, senza
+  calendario fisso (corregge A.9.10, punto 2).
+- **Regola dei numeri** (A.9.3), approvata per la lettura a mano di questo
+  carico: un numero passa se, tolti gli spazi tra le sue cifre nella
+  pagina, la stringa è identica a quella del frammento e il numero fa
+  parte del riferimento a un atto (Regolamento, Delibera, Decisione,
+  Decreto). Va nel codice del controllo al secondo carico (`coda.md`,
+  "Giro A2 del carico (10/12/2026)", voce 1; indice, riga 116).
+
+**Numeri del carico con 10 file** (rapporto di `carica_avvisi --prova
+--solo` del 10/12/2026, `..\dati-grezzi\prova\carico-2026-12\carica_avvisi_prova_2026-12-10.txt`):
+10 file, 289 pagine, **771 frammenti**, 24 con tabella probabile, 670
+oltre 128 token, 11 contatti tolti; **5 numeri non trovati**. L'archivio
+passa da 1.187 a **1.958 righe** (1.642 di avvisi): sono le righe attese
+dello scambio (`--righe-attese 1958`). Registro: **35 righe, 27 con uso
+"frammenti"**. Contesti: 771 chiamate, stima in proporzione circa 0,52 $;
+tetti invariati.
+
+**I 5 numeri non trovati, letti uno per uno** (tutti passano con la
+regola; nessun importo e nessuna percentuale):
+
+| File (riga dello studio) | Frammento, pagina | Nel frammento | Nella pagina |
+|---|---|---|---|
+| Decreto 20652/2026 (10) | 3, p. 3 | «Decisione di Giunta Regionale n. 4 del 07/04/2014» | «07/0 4/2014» |
+| Decreto 12931/2026 (12) | 33, p. 16 | «articolo 17 Regolamento UE 2020/852» | «2 020/852» |
+| Decreto 12931/2026 (12) | 34, p. 16 | stesso passo (sovrapposizione) | «2 020/852» |
+| Decreto 12931/2026 (12) | 50, p. 22 | «art. 22 del Regolamento (UE) 2021/241» | «20 21/241» |
+| Decreto 1246/2026 (27) | 106, p. 40 | «DELIBERA G.R. n. 1003 del 21/07/2025» | «21/07/20 25» |
+
+Il sesto numero del conteggio a secco di A.9.3 («24/03/2025», Delibera
+381, «24/03/20 25») era della riga 35, ora fuori.
+
+**Giro A2 fatto (10/12/2026, giro 2 di 5 della parte A).** Nessuna
+chiamata al modello, nessuna rete, nessun Postgres; il Chroma vero mai
+aperto (impronte uguali prima e dopo); nessun interruttore cambiato.
+- **Registro.** `..\dati-grezzi\avvisi\2026-12-10\elenco.csv` con le sole 10
+  righe, scritto da `scrivi_elenco.py` accanto agli strumenti dello scarico
+  (`..\dati-grezzi\strumenti\scarico-2026-12-10\`, con le funzioni di
+  `pdf_bando` di `elenco_pdf_bandi`). `registra_avvisi --controlla`:
+  "diverso, 35 file; uso frammenti: 27"; scritto; di nuovo `--controlla`:
+  "aggiornato". `documenti_bandi.csv`: 10 righe in più, nessuna riga di
+  prima cambiata; tutte "avviso" e "frammenti" decise dallo script, la riga
+  13 "consolidato".
+- **`carica_avvisi --prova --solo`** per i 10: letto il codice prima (con
+  `--prova` `apri_store` non si chiama; `pdf_ingest` importa la libreria
+  di Chroma senza aprire la cartella); impronte di Chroma e SQLite uguali
+  prima e dopo; rapporto in `..\dati-grezzi\prova\carico-2026-12\`.
+- **Il registro non arriva all'app.** Che un bando abbia l'avviso lo decide
+  `bandi_con_avvisi` sui metadati dei frammenti dell'archivio caricato
+  (`src/recupero_documenti.py`, chiamata dal motore); nessun file di `src/`
+  o `app/` legge il registro. Test di guardia
+  `tests/test_registro_fuori_app.py`.
+- **Codice.** `genera_contesti --carico` (frammenti da una copia del
+  Chroma, solo i file di `SHA_DEL_CARICO`, gemelli fra tutti, cartella
+  `..\dati-grezzi\prova\carico-2026-12\contesto\`; `leggi_documenti` di
+  prima rifatta con `documenti_da`, documenti identici a quelli di `HEAD`,
+  17 e 871); `esporta_contesti --carico` (le 835 righe di oggi prefisso
+  identico byte per byte, verificato a secco: l'esportazione del 19d è
+  uguale al file di oggi, sha256 `fbeef032…`); `archivio_postgres`
+  (`--tabella`, `--copia-motore`, `--proteggi`, `--scambia`,
+  `--scambia --indietro`, `--mostra-sql`, `--stato --ruolo-lettura`).
+- **Test**: 67 nuovi (`test_archivio_postgres_scambio.py`,
+  `test_genera_contesti_carico.py`, `test_registro_fuori_app.py`, e in coda
+  a `test_esporta_contesti.py`); nessun test esistente cambiato.
+  **Mutazioni: 28 su 28 rosse**
+  (`..\dati-grezzi\prova\carico-2026-12\mutazioni_a2.py`, uscita accanto),
+  file rimessi byte per byte; al primo giro una era verde (il rifiuto di
+  `chunk` dentro `--copia-motore`, coperto solo dalla riga di comando): test
+  aggiunto.
+- **Strumento di R1**: `..\dati-grezzi\prova\carico-2026-12\misura_r1.py`,
+  copia di `19e\fermata-1\identita.py` con i frammenti da una copia del
+  Chroma e il file dei contesti, la sola taratura dei fogli, senza vicini.
+  **A secco sull'archivio di oggi: A 76, B 83 su 97 a k=10, il riferimento
+  della taratura** (`r1_a-secco.json`).
+- **M1**: `..\dati-grezzi\prova\carico-2026-12\m1\`, sette esecuzioni,
+  **334 su 334** identiche a `m1-giro-1`, richieste intere e SQLite uguali.
+- pytest 2504 passati, 3 deselezionati, 2 xfail; ruff 11; impronta delle
+  istruzioni `03472bc0`.
 
 ---
 
