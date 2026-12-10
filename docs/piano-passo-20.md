@@ -1,0 +1,673 @@
+# Piano del passo 20 minimo: domande salvate e due tasti sotto la risposta
+
+**Proposta da approvare.** Scritta da Claude Code il 10/12/2026, giro di
+sola proposta: nessun codice, nessun test nuovo, nessuna chiamata al
+modello, nessuna rete, nessun Postgres. Punto 3 dell'ordine di lavoro del
+03/12/2026 (`docs/roadmap.md`, "Ordine dei passi"); righe 13, 14 e 15 di
+`docs/modifiche-in-attesa.md`.
+
+**Stato alla scrittura.** `main` a `3c53494`, pulito. pytest: 2351
+passed, 3 deselected, 2 xfailed. ruff: 11. Impronta istruzioni
+`03472bc0`. Tappa 7 chiusa nel codice, selezione accesa sul ramo
+`prova-fermata-5`.
+
+**Decisione di partenza** (chi mantiene il progetto, 10/12/2026). Lo
+scopo è uno storico di domande e risposte su cui lavorare, non il
+tracciamento degli utenti:
+
+- il testo della domanda e il testo della risposta si salvano;
+- dell'utente non si salva niente: nessun nome, nessun indirizzo IP,
+  nessun dato del browser; solo un identificativo di sessione casuale, per
+  sapere che due domande vengono dalla stessa visita;
+- nella pagina una riga avvisa che le domande vengono salvate, perché la
+  domanda è testo libero e qualcuno può scriverci un nome.
+
+**Fonti lette.** `docs/roadmap.md` ("Ordine dei passi", passo 20 in
+sezione E, "Decisioni prese"); `docs/coda.md` (voce "Tasto di
+segnalazione sulla risposta" con le aggiunte del 28/11, 30/11 e 03/12;
+"Disegno dell'app (22/11/2026)", aggiunta "Segnalazione degli errori";
+voce del 28/11 "imparare dall'uso"; "Domanda vaga e bandi selezionati,
+tappa 7 (30/11/2026)", voci 4 e 5 sulla selezione come segnale);
+`docs/modifiche-in-attesa.md` (punto 3, righe 13-15); `docs/piano-tappa-7.md`
+(decisioni 20-27, sezioni 0 e 2); `docs/piano-fermata-5.md` (sezione 0,
+punto 11, protezione per righe); `docs/piano-docker.md` (sezioni 2, 6, 12
+e 16.7); il codice di `app/app.py` (`chiama_la_catena`,
+`pagina_con_selezione`, `main`, `mostra_esito`, `mostra_verifica`,
+`riga_versione`, chiavi di sessione), `src/chains/rag.py` (`prepara`,
+`con_testo_della_risposta`, `impronta_istruzioni`), `src/pgstore.py`,
+`src/motore.py` (`connetti_postgres`, `ArchivioPostgres`, `Motore`),
+`src/verification/controllo.py` (`Esito`, `giudizio`, `fonti_di`),
+`src/database/modelli.py` (`Risultato`, `VoceBando`), `src/config.py`
+(solo i nomi degli interruttori), `scripts/diagnostica/prova_insieme.py`
+(le funzioni di conversione in JSON, righe 408-438).
+
+---
+
+## 0. Due fatti dal codice che decidono la forma del piano
+
+1. **Sul percorso a selezione spenta la risposta non resta in sessione.**
+   In `main` (`app/app.py`, dopo `if not st.button("Chiedi")`) l'esito si
+   disegna e basta: al clic su qualunque altro tasto Streamlit riesegue la
+   pagina, "Chiedi" non risulta premuto e la risposta sparisce. Un tasto
+   "Sì, ha risposto" lì cancellerebbe la risposta che giudica. Il percorso
+   a selezione accesa (`pagina_con_selezione`) invece tiene l'esito in
+   `st.session_state["ultimo_esito"]` e lo ridisegna senza richiamare la
+   catena: è il posto naturale dei due tasti. Proposta (D1): il passo 20
+   vale **solo con `SELEZIONE_BANDI` acceso**, come il motore vale solo con
+   i suoi tre interruttori (`docs/piano-fermata-5.md`, sezione 0, punto 7).
+   L'app di prova ha la selezione accesa; la demo non cambia.
+2. **L'app oggi si collega a Postgres come proprietaria delle tabelle.**
+   `--stato` lo ha detto il 04/12/2026 (`docs/piano-fermata-5.md`, sezione
+   0, punto 11): la connessione scavalca la protezione per righe. La sola
+   lettura è garantita da `conn.read_only = True` in `connetti_postgres`,
+   cioè dal codice, non dai permessi. Il salvataggio **non** deve passare
+   da quella connessione con `sola_lettura=False`: serve un utente nuovo,
+   con un indirizzo suo (sezione 3).
+
+---
+
+## 1. Che cosa vede l'utente, passo per passo
+
+Tutto quel che segue compare solo con `SALVA_DOMANDE` e `SELEZIONE_BANDI`
+accesi (sezione 5).
+
+**a. La riga di avviso sul salvataggio.** Sempre visibile, subito sotto la
+casella "Domanda" e sopra "Chiedi" (e sopra la riga "Le prossime domande
+valgono per n bandi selezionati", quando c'è), come didascalia
+(`st.caption`), non come riquadro colorato. Testo proposto:
+
+> Le domande e le risposte vengono salvate per migliorare l'assistente.
+> Non salviamo chi sei: niente nome, indirizzo o dati del browser. Non
+> scrivere nella domanda nomi, recapiti o altri dati personali.
+
+Motivo della posizione: è accanto al punto in cui si scrive (voce del
+03/12/2026 in `docs/coda.md`: "da tenere sempre visibile accanto alla
+casella della domanda"). La barra laterale sul telefono è chiusa
+(`docs/piano-tappa-7.md`, decisione 24), quindi non va lì.
+
+**b. I due tasti.** Sotto la risposta, dopo "Bandi citati" e "Bandi che non
+ho potuto valutare", prima di "Verifica" (cioè dentro la colonna di
+sinistra di `mostra_esito`, dove l'occhio arriva finita la lettura). Una
+riga:
+
+> **Ha risposto alla tua domanda?** [Sì] [No]      [Segnala un errore]
+
+- "Sì" e "No" registrano il giudizio con un clic, senza altro.
+- "Segnala un errore" apre sotto un piccolo modulo (`st.form`):
+  - una scelta, facoltativa, tra le voci del 19/11 (`docs/coda.md`, "Tasto
+    di segnalazione sulla risposta") ridotte a sei: "Un dato è sbagliato";
+    "Un bando proposto non c'entra"; "Un bando proposto è scaduto o non più
+    disponibile"; "Manca un bando che conosco"; "Un link o una fonte non si
+    apre"; "La risposta è poco chiara". "Risposta utile" esce dalla lista
+    perché c'è già "Sì"; "non ha trovato niente ma mi aspettavo qualcosa"
+    si raccoglie con "No" (D3);
+  - una **nota facoltativa**, al più 1000 caratteri, con il segnaposto
+    "Facoltativa. Non scrivere nomi o dati personali.";
+  - il tasto "Invia la segnalazione".
+
+**c. Dopo il clic.**
+
+- La risposta, la verifica, le fonti e i tasti "Seleziona" restano come
+  erano: l'esito si ridisegna dalla sessione.
+- Al posto di "Sì" e "No" compare "Grazie: giudizio registrato." Al posto
+  del modulo, "Grazie: segnalazione registrata." Su quella risposta i
+  tasti non ricompaiono (stato in sessione per identificativo di
+  risposta); con una domanda nuova ricompaiono.
+- Se la scrittura del giudizio fallisce: "Non è stato possibile registrare
+  il giudizio. Riprova più tardi." e i tasti restano. La risposta resta.
+
+**d. Che cosa non deve succedere.**
+
+- Nessuna chiamata al modello né al router: i tasti non toccano la catena.
+  Si prova contando le chiamate a `invoke` (sezione 7, T5).
+- Nessun ricalcolo del recupero, della verifica o dei bandi citati.
+- La risposta non sparisce e non si sposta; la proposta del riquadro della
+  scelta non si riapre e non si chiude.
+- Nessun salvataggio a ogni riesecuzione della pagina: la riga della
+  domanda si scrive una volta, quando l'esito nasce (T7).
+
+---
+
+## 2. Che cosa si salva
+
+Due tabelle, entrambe in sola aggiunta (sezione 3): **`domande`**, una
+riga per ogni risposta prodotta; **`segnali`**, una riga per ogni gesto
+dell'utente su una risposta (giudizio, segnalazione, scelta nel riquadro,
+"Seleziona", "Togli"). Il giudizio sta in una tabella a parte perché arriva
+dopo la risposta e l'utente che scrive non può modificare righe (permesso
+di sola aggiunta).
+
+### 2.1 Tabella `domande`, campo per campo
+
+| Campo | Che cosa | Motivo |
+|---|---|---|
+| `id_risposta` | identificativo casuale (uuid4) generato dall'app | lega i segnali alla risposta; generato dall'app così l'inserimento non chiede di rileggere la riga (`RETURNING` vuole il permesso di lettura) |
+| `id_sessione` | uuid4 casuale, creato al primo giro della sessione Streamlit e tenuto in `st.session_state` | sapere che due domande vengono dalla stessa visita; una ricarica della pagina è una visita nuova. Nessun cookie, nessun legame con la persona |
+| `creato_il` | ora in UTC, scritta dall'app | ordine e periodo; UTC per non dipendere dal fuso del server (Europe/Rome nel contenitore, decisione 8 del piano Docker) |
+| `ente` | codice dell'ente del menu | le interrogazioni per ente; codice di un ente pubblico, non un dato personale |
+| `provenienza` | "domanda", "selezionati", "riquadro" (`CHIAVE_PROVENIENZA`) | da dove nasce la chiamata; senza, una risposta dal riquadro sembra una domanda nuova |
+| `id_risposta_origine` | per le chiamate dal riquadro, l'`id_risposta` della risposta che ha proposto i candidati | ricostruire la coppia "domanda ambigua, bando scelto" |
+| `domanda` | testo della domanda, intero | è lo scopo del passo |
+| `risposta` | testo della risposta, intero | è lo scopo del passo |
+| `stop_reason` | `stop_reason_risposta` | riconoscere le risposte troncate |
+| `decisione_router` | la `decisione` del router, in JSON | sapere se un errore nasce dal router (interrogazioni, documenti sì o no) |
+| `bandi_scelti` | ids usati per la risposta (vuoto se nessuno) | coppia ente-bandi coerente (decisione 20 della tappa 7) |
+| `proposti` | ids del riquadro da cui viene la scelta, se c'era | la regola D5 dipende da questi |
+| `candidati` | ids proposti nel riquadro **da questa** risposta | il riquadro mostrato; l'esito della proposta sta in `segnali` |
+| `selezione_ignorata` | vero o falso | la risposta è su un bando nominato, non su quello scelto (D5) |
+| `filtro_bando` | ids del filtro dei frammenti, o vuoto | se i documenti erano ristretti a un bando |
+| `scelti_senza_avviso` | ids tra i `bandi_scelti` che non hanno frammenti di avviso nel motore (`motore.bandi_con_avvisi`); vuoto senza motore | lista di priorità per lo scarico degli avvisi (sezione 2.4) |
+| `frammenti` | per ogni frammento passato al modello, nell'ordine: posizione, `fonte`, `chunk_num`, `id_bando`, pagina, `stato_bando`, impronta del testo (`impronta_testo`), origini (densa, lessicale, vicino), **testo pulito** | rileggere e riverificare la riga anche quando l'archivio sarà cambiato (sezione 2.3); il testo è di documenti pubblici, non dell'utente |
+| `esiti_dati` | gli esiti delle interrogazioni in JSON (`Risultato` con `voci` e `fonti`), con la stessa conversione di `prova_insieme.py` | il verificatore li usa come fonti dei dati `[Dn]`; senza, la riverifica è impossibile |
+| `richiesta` | i tre testi variabili della richiesta al modello: `profilo`, `contesto`, `dati` | ricostruire la richiesta byte per byte con le istruzioni del commit (sezione 2.3) |
+| `bandi_citati` | per ogni bando citato: id, titolo, url (`bandi_citati(risposta, esiti_dati)`) | che cosa l'utente ha visto come proposta |
+| `verifica_livello` | "verde", "arancione", "rosso", "nessuno" | il colore che l'utente ha visto |
+| `verifica_messaggio` | il messaggio del pannello | idem |
+| `verifica_esiti` | tutti gli `Esito` del pannello (tipo, valore, frammenti, stato, dettaglio, contesto), dopo gli stessi passaggi di `mostra_verifica` (date degli intervalli rossi, raggruppamento) | i dati non trovati con il loro contesto; anche i verificati, per contare i falsi rossi |
+| `tempo_totale` | secondi, misurati dall'app intorno a `catena.invoke` | costo in attesa per l'utente; non tocca la catena |
+| `tempo_recupero` | secondi, solo se l'esito lo porta (`DIAGNOSI_ONLINE`) | la misura 3 della fermata 5 nel tempo |
+| `uso` | token in entrata e in uscita della risposta (D7) | costo per domanda, per il passo 21 |
+| `versioni` | `impronta_istruzioni()`, `MODEL_NAME`, commit del codice, revisioni dei modelli di embedding e riordino, valori degli interruttori (`ORDINE_C_LR`, `FILTRO_PER_BANDO`, `SPOSTAMENTI_VICINI`, `MOTORE_SU_POSTGRES`, `SELEZIONE_BANDI`, `K_DEFAULT`), data di riferimento degli stati (`data_di_oggi()`), impronta dell'archivio dei frammenti e del database SQLite | sapere con che cosa è nata la risposta (sezione 2.3) |
+
+**Che cosa non si salva**, e il test T10 lo fissa con un elenco chiuso
+delle chiavi: indirizzo IP, intestazioni HTTP, agente del browser, lingua,
+dimensioni dello schermo, cookie, identificativo della sessione di
+Streamlit (che è suo, non nostro), nome dell'ente scritto come testo
+libero, testo del ragionamento del modello, contesti scritti dal modello
+per i frammenti (servono solo a cercare: CLAUDE.md, "Principi").
+
+**Domande non andate a buon fine** (errore del servizio): D6. Raccomando di
+salvare una riga ridotta (`id_risposta`, sessione, ora, ente, domanda, tipo
+dell'errore, versioni), perché sono domande perse che altrimenti non si
+vedono; il testo dell'errore no, come nel registro di oggi.
+
+### 2.2 Tabella `segnali`, campo per campo
+
+| Campo | Che cosa | Motivo |
+|---|---|---|
+| `id_segnale` | uuid4 dall'app | chiave |
+| `id_risposta` | la risposta su cui è stato fatto il gesto | legame |
+| `id_sessione` | come sopra | i gesti di una visita senza passare dalla risposta |
+| `creato_il` | UTC | ordine |
+| `tipo` | "ha_risposto_si", "ha_risposto_no", "errore", "scelto", "nessuno", "seleziona", "togli", "togli_tutti" | che cosa è successo |
+| `categoria` | per "errore": la voce scelta (o vuoto) | raggruppare le segnalazioni |
+| `nota` | per "errore": il testo libero, al più 1000 caratteri | il dettaglio dell'utente |
+| `id_bando` | per "scelto", "seleziona", "togli": il bando | la selezione come segnale (voce del 30/11) |
+| `senza_avviso` | per "seleziona" e "scelto": vero se il bando non ha frammenti di avviso nel motore; vuoto senza motore | lista di priorità per lo scarico |
+| `ente` | codice dell'ente al momento del gesto | con la decisione 20 la selezione attraversa gli enti |
+
+Un "Sì, ha risposto" non è un'etichetta di correttezza (voce del 28/11,
+"imparare dall'uso"): la tabella lo chiama `ha_risposto_si`, non "giusta".
+
+"Seleziona" e "Togli" si salvano anche quando non sono legati a una
+risposta precisa (il "Togli" della barra laterale): allora `id_risposta` è
+l'ultima risposta a video, o vuoto se non ce n'è.
+
+### 2.3 Che cosa rende una riga rileggibile e rigiocabile tra un mese
+
+Tra un mese l'archivio dei frammenti sarà forse ricaricato (passo 24, tappa
+6b), SQLite rigenerato, il codice cambiato. Tre usi, tre requisiti:
+
+1. **Rileggere** (che cosa ha visto l'utente): domanda, risposta, bandi
+   citati, colore e righe della verifica, frammenti con il testo. Tutto
+   nella riga, senza archivio né codice.
+2. **Riverificare** con il verificatore di oggi (per esempio dopo una
+   correzione dei falsi rossi, righe 36-41 dell'indice): servono risposta,
+   domanda, frammenti con testo e metadati (`stato_bando`, `riferimento_atto`,
+   `titolo`, che `fonti_di` legge) ed `esiti_dati` completi. Per questo i
+   frammenti si salvano con il testo e non solo con gli identificativi:
+   gli `id_chroma` cambiano a ogni ricaricamento e `(fonte, chunk_num)`
+   cambia con il taglio a livelli. L'impronta del testo dice, a parità di
+   chiave, se il frammento di oggi è ancora quello.
+3. **Rigiocare la richiesta** (stessa domanda, stesso contesto, modello o
+   istruzioni nuovi): servono `profilo`, `contesto` e `dati` esattamente
+   come mandati, più il testo delle istruzioni. Le istruzioni non si
+   salvano a ogni riga: si recuperano dal commit con `git show
+   <commit>:src/chains/rag.py`, e l'impronta conferma che sono quelle. Per
+   questo **il commit deve essere su GitHub**: il ramo di prova va spinto
+   prima dell'accensione (sezione 9, rischio R6).
+4. **Rifare la domanda da capo** con il codice di oggi (confronto prima e
+   dopo): bastano domanda, ente, `bandi_scelti`, `proposti` e la data di
+   riferimento; il risultato sarà diverso, ed è lo scopo.
+
+Il commit del codice: l'app lo legge dalla variabile d'ambiente
+`COMMIT_APP`, scritta nell'immagine Docker al momento della costruzione
+(lo strato sottile è già etichettato con il commit, `docs/piano-docker.md`,
+16.7); senza la variabile, da `git rev-parse HEAD` se la cartella `.git`
+c'è; altrimenti vuoto. Non è stabilito se su Streamlit Cloud la cartella
+`.git` ci sia (sezione 9).
+
+Le impronte dell'archivio e di SQLite si calcolano **una volta all'avvio**
+(con la catena in cache), non a ogni domanda: per i frammenti lo sha256
+delle coppie (id, impronta del testo) in ordine di id; per SQLite lo sha256
+del file. Limite dichiarato: un SQLite rigenerato dagli stessi CSV può avere
+un'impronta diversa; dice "è cambiato o no", non "che cosa".
+
+### 2.4 Bandi selezionati senza avviso: la lista di priorità per lo scarico
+
+Due fonti nella stessa tabella: `segnali` con `tipo` in ("seleziona",
+"scelto") e `senza_avviso` vero; `domande.scelti_senza_avviso`. La vista
+`bandi_senza_avviso_richiesti` (sezione 6) conta per bando le sessioni
+distinte che lo hanno selezionato o scelto, in ordine decrescente: è la
+lista di priorità. Si conta per sessione, non per clic, perché una persona
+che seleziona e toglie tre volte non vale tre.
+
+Senza motore (la demo, o un motore che non parte) `senza_avviso` resta
+vuoto, non falso: un dato non verificato resta vuoto (CLAUDE.md,
+"Principi").
+
+---
+
+## 3. Dove si salva
+
+### 3.1 Le due strade
+
+| | **A. Tabelle nuove su Postgres (Supabase)** | **B. File sul server** (JSONL in un volume del contenitore) |
+|---|---|---|
+| Dove gira l'app di prova | vale su Streamlit Cloud (oggi) e sul server Docker (giro 3 del piano Docker, non ancora fatto) | vale **solo** sul server: su Streamlit Cloud il disco si perde a ogni riavvio |
+| Permessi | utente nuovo con il solo permesso di aggiunta | utente del contenitore che scrive in una cartella montata |
+| Copie di sicurezza | quelle di Supabase (politica del piano gratuito non verificata, sezione 9) | da organizzare a mano (copia periodica fuori dal server) |
+| Lettura | editor SQL di Supabase, vista, script di esportazione | SSH sul server e copia del file |
+| Cancellazione di una riga | `DELETE` dall'editor SQL | riscrivere il file a mano, con l'app ferma o un blocco |
+| Più processi o fili | gestito dal database | serve un blocco: Streamlit esegue le sessioni in fili diversi |
+| Vicinanza ai registri con gli IP | separati: gli IP stanno solo nei registri del proxy sul server | stesso server dei registri del proxy, che hanno gli IP |
+| Rete in più per domanda | un inserimento (decine o centinaia di millisecondi, non misurato) | nessuna |
+| Pausa del servizio | Supabase si mette in pausa dopo una settimana senza attività (`docs/coda.md`, "Sezione riservata") | nessuna |
+| Coerenza con le decisioni | roadmap, "Decisioni prese": "ricerche e documenti degli utenti stanno su Supabase"; indice, riga 13 | nessuna decisione la cita |
+
+**Raccomandazione: A.** Vale ovunque giri l'app di prova, oggi e dopo il
+trasloco; è già nelle decisioni; la cancellazione è un'istruzione; i dati
+non stanno sulla stessa macchina dei registri con gli IP. Il costo è un
+segreto in più e un'operazione di rete in più per domanda.
+
+### 3.2 Postgres: lo schema
+
+- **Schema a sé, `registro`**, non `public`. Motivo: su Supabase le
+  tabelle di `public` sono esposte dall'interfaccia REST del progetto alla
+  chiave pubblica; uno schema non elencato tra quelli esposti non lo è.
+  Le tabelle `chunk` e `chunk_motore` non si toccano e il nuovo utente non
+  le vede.
+- **Due tabelle**, `registro.domande` e `registro.segnali`, con i campi
+  della sezione 2. JSON come `jsonb`; testi come `text`; ora come
+  `timestamptz`. Nessuna chiave esterna da `segnali` a `domande`: se la
+  riga della domanda non si è scritta, il segnale si scrive lo stesso
+  (meglio un segnale orfano che un segnale perso); la cancellazione va per
+  `id_risposta` su tutte e due.
+- **Protezione per righe accesa** su tutte e due (indice, riga 13;
+  decisione del 03/12/2026), con una sola regola: `FOR INSERT TO
+  <utente> WITH CHECK (true)`. Nessuna regola di lettura: l'utente
+  dell'app non può rileggere nemmeno le righe che scrive.
+- **Utente nuovo**, con: `USAGE` sullo schema `registro`, `INSERT` sulle
+  due tabelle, niente altro. Niente `SELECT`, `UPDATE`, `DELETE`, niente
+  permessi su `public`. Il nome dell'utente e la password non entrano nel
+  repository (come per `chunk_motore`, `docs/piano-fermata-5.md`,
+  sezione 0, punto 11): nel repository le istruzioni con un segnaposto.
+- **Un secondo utente, di sola lettura** su `registro` (vista compresa),
+  per lo script di esportazione dal PC (sezione 6). Non va mai nell'app.
+- Le istruzioni (`CREATE SCHEMA`, `CREATE TABLE`, `ALTER TABLE ... ENABLE
+  ROW LEVEL SECURITY`, `CREATE ROLE`, `GRANT`, `CREATE POLICY`, la vista)
+  le esegue chi mantiene il progetto dall'editor SQL di Supabase, nel
+  giro 2, come per la protezione di `chunk_motore` il 04/12/2026.
+
+### 3.3 Che cosa cambia rispetto a oggi, in cui l'app legge soltanto
+
+- L'app ha un **secondo indirizzo**, `DATABASE_URL_DOMANDE`, con l'utente
+  di sola aggiunta; `DATABASE_URL` resta quello di oggi e resta in sola
+  lettura. Il salvataggio non passa mai da `connetti_postgres` né
+  dall'utente proprietario. La funzione che apre la connessione nuova
+  segue le regole di `connetti_postgres`: l'indirizzo non si stampa, un
+  errore diventa il solo tipo dell'errore.
+- Nel peggiore dei casi, con il codice dell'app compromesso, quell'utente
+  può solo **aggiungere righe** a `registro`: non leggere le domande degli
+  altri, non cancellare, non toccare l'archivio. Il rischio rimasto è il
+  riempimento (righe inutili); lo limitano il tetto della nota, il passo
+  21 (limite di domande) e la password sul proxy sul server (decisione 4
+  del piano Docker).
+- Resta com'è, ed è un rischio già noto, che l'indirizzo di lettura usi
+  l'utente proprietario: `docs/piano-docker.md`, sezione 2, raccomanda già
+  un utente di sola lettura su `chunk_motore`. Non entra in questo passo:
+  va in coda (sezione 10, "Soluzione migliore").
+- **Il segreto** `DATABASE_URL_DOMANDE` sta dove sta già `DATABASE_URL`:
+  nei secrets dell'app di prova su Streamlit Cloud o nel file di ambiente
+  sul server, mai nel repository, mai in `.env` committato.
+
+### 3.4 Se il salvataggio fallisce
+
+Regola: **la risposta arriva lo stesso, e prima del salvataggio.**
+
+- La riga di `domande` si scrive **dopo** che `mostra_esito` ha disegnato
+  la risposta, nello stesso giro della pagina; Streamlit manda al browser
+  gli elementi man mano, quindi l'utente legge mentre si scrive.
+- Connessione con `connect_timeout=3` (D8) e un tempo massimo sulla
+  scrittura (`statement_timeout`, 3 s). Il caso peggiore aggiunge circa 3 s
+  alla fine del giro, a risposta già visibile.
+- Ogni errore della scrittura (non solo quelli di `ERRORI_SERVIZIO`:
+  qualunque eccezione di psycopg o di conversione in JSON) si intercetta
+  lì; nel registro dell'app il tipo e l'ora, non la domanda né il testo
+  dell'errore, come per `ERRORI_SERVIZIO`. Questo è un nuovo `except`
+  largo (`BLE001`): si scrive con il `noqa` e il motivo, come in
+  `prova_insieme.py`, e il conto di ruff non sale (sezione 7, C1).
+- Per la riga della domanda l'utente non vede niente: la risposta è quel
+  che ha chiesto. Per un giudizio o una segnalazione vede la riga di
+  errore (sezione 1, c), perché ha fatto un gesto e aspetta un riscontro.
+- Senza `DATABASE_URL_DOMANDE`, con l'interruttore acceso: all'avvio una
+  riga di avvertimento nel registro dell'app; i tasti e la riga di avviso
+  si mostrano lo stesso, le scritture falliscono come sopra. Così un
+  segreto dimenticato si vede nel registro e non rompe la pagina.
+- Nessun nuovo tentativo e nessuna coda in memoria: una riga persa è
+  persa. Una coda locale porterebbe dati degli utenti sul disco del
+  contenitore, che è proprio la strada B scartata.
+
+---
+
+## 4. Dati: conservazione, accesso, cancellazione
+
+**Proposta**, da approvare e in parte da far verificare (vedi in fondo):
+
+- **Conservazione: 12 mesi** dalla data della riga, poi cancellazione
+  (D9). Motivo: copre il periodo di prova con il consulente pilota
+  (gennaio-febbraio 2027) e la costruzione dell'insieme di domande nuovo
+  (passo 25); oltre, lo storico di un prototipo non serve. La cancellazione
+  è un'istruzione da lanciare a mano ogni mese (`DELETE ... WHERE
+  creato_il < now() - interval '12 months'`), scritta nel piano dei giri;
+  nessun processo automatico in questo passo.
+- **Chi legge**: solo chi mantiene il progetto, dall'editor SQL di
+  Supabase o con lo script di esportazione e l'utente di sola lettura.
+  Claude Code **non legge le domande salvate senza un via esplicito**, per
+  la stessa ragione delle regole sui lotti: queste domande sono il
+  materiale dell'insieme di controllo del passo 5 e del passo 25
+  (`docs/coda.md`, voce del 19/11: "ogni segnalazione è un caso per
+  l'insieme di controllo"), e leggerle per tarare le contaminerebbe (D10).
+  Il consulente pilota non riceve un accesso con questo passo.
+- **Come si cancella una riga** (per esempio una domanda con un nome):
+  dall'editor SQL, `DELETE FROM registro.domande WHERE id_risposta = ...`
+  e lo stesso su `registro.segnali`. Per trovarla, una ricerca nel testo
+  (`domanda ILIKE '%...%'`). Va cancellata anche ogni copia esportata in
+  `..\dati-grezzi\domande\`: lo script di esportazione scrive un file per
+  esportazione con la data, così si sa quali rifare. Una richiesta di
+  cancellazione da parte di chi ha scritto la domanda non ha una strada
+  per riconoscere la riga (non sappiamo chi è): l'unica chiave è il testo.
+- **Mai nel repository**: niente righe, niente esportazioni, niente
+  estratti nei documenti (anche nei piani e nella coda si citano conteggi e
+  identificativi, mai testi di domande), niente nomi degli utenti del
+  database. Le esportazioni solo sotto `..\dati-grezzi\`; lo script rifiuta
+  un percorso dentro il repository (T13).
+- **Registri del proxy**: sul server il proxy scrive gli IP dei visitatori
+  (`docs/piano-docker.md`, sezione 6). Con l'ora della riga e l'ora del
+  registro si può risalire dalla domanda all'IP finché il registro esiste.
+  Proposta: registri del proxy tenuti al più 7 giorni (D11).
+
+**Che cosa richiede un parere che non posso dare.** La domanda è testo
+libero: anche con l'avviso, una parte delle righe conterrà dati personali
+(nomi, ditte individuali, a volte dati sulla salute o sulla situazione
+economica di chi chiede un contributo). Quindi, con ogni probabilità, il
+registro è un trattamento di dati personali ai sensi del GDPR anche senza
+IP. Non posso stabilire, e serve un parere (consulente privacy, o il
+referente dell'ente se l'app viene usata per conto dell'Unione):
+
+1. chi è il titolare del trattamento (chi mantiene il progetto come
+   persona, l'Unione, altri) e se serve un responsabile esterno per
+   Supabase e Anthropic;
+2. la base giuridica (consenso, legittimo interesse) e se la riga di
+   avviso basta o serve un'informativa completa con un collegamento (la
+   riga proposta è un avviso, non un'informativa);
+3. se l'identificativo di sessione casuale e l'ora rendono le righe dati
+   pseudonimi invece che anonimi (per me sì, finché esistono i registri
+   del proxy);
+4. la regione del progetto Supabase (dentro o fuori dall'Unione europea)
+   e le conseguenze di un trasferimento;
+5. i tempi di conservazione (12 mesi è una proposta, non un dato) e che
+   cosa vale per le copie di sicurezza di Supabase, dove una riga
+   cancellata può restare;
+6. se la stessa domanda mandata ad Anthropic, cosa che succede già oggi,
+   vada dichiarata nell'avviso.
+
+Fino al parere raccomando che l'app di prova con il salvataggio acceso
+resti con la password sul proxy e sia data solo al consulente pilota.
+
+---
+
+## 5. Confini
+
+- **`ISTRUZIONI` e `ISTRUZIONI_ROUTER` non cambiano** (impronta
+  `03472bc0`).
+- **La richiesta al modello resta identica (M1)**: il passo non tocca
+  `prepara` né il prompt. L'unico punto della catena che può cambiare è
+  dopo la risposta (D7: i token d'uso in `con_testo_della_risposta`, solo
+  a interruttore acceso). M1 si rifà comunque (sezione 7, C2).
+- **Un interruttore nuovo, `SALVA_DOMANDE = False`** in `src/config.py`,
+  spento su `main`. Ha effetto solo con `SELEZIONE_BANDI` acceso (sezione
+  0, punto 1); acceso da solo non fa niente, e lo scrive nel registro
+  all'avvio. Si accende solo sul ramo `prova-fermata-5`, con un commit del
+  ramo, come gli altri; il test `test_interruttori_del_ramo_spenti_su_main`
+  va esteso al nuovo interruttore: è una modifica a un test esistente, e
+  ci si ferma a chiedere prima (CLAUDE.md), nel giro 1.
+- **A interruttore spento la pagina è identica a oggi**: stessi elementi,
+  stesso ordine, nessuna connessione nuova, nessun identificativo di
+  sessione creato, nessuna chiamata al registro. I test di pagina esistenti
+  restano verdi senza modifiche (T1).
+- **La demo non cambia**: su `main` l'interruttore è spento, e la demo non
+  ha `SELEZIONE_BANDI`. Accendere il salvataggio sulla demo è una
+  decisione a parte, dopo il parere della sezione 4.
+- Nessun lettore (regola a del 03/12/2026): chiusura meccanica.
+
+---
+
+## 6. Come si leggono i dati salvati
+
+Senza cruscotto. Tre strumenti:
+
+1. **Vista `registro.vista_domande`**, per l'editor SQL di Supabase: una
+   riga per risposta con ora locale (Europe/Rome), ente, provenienza,
+   domanda, prime 300 lettere della risposta, colore della verifica,
+   numero di dati non trovati, ultimo giudizio "ha risposto", numero di
+   segnalazioni e la loro categoria, bandi scelti. Serve a scorrere.
+2. **Vista `registro.bandi_senza_avviso_richiesti`**: id del bando, sessioni
+   distinte che lo hanno selezionato o scelto senza avviso, prima e ultima
+   volta (sezione 2.4).
+3. **Script `scripts/diagnostica/esporta_domande.py`** (nel repository solo
+   il codice; nessun dato): con l'utente di sola lettura
+   (`DATABASE_URL_LETTURA_DOMANDE`, solo sul PC) scrive un file JSONL per
+   esportazione sotto `..\dati-grezzi\domande\<data>.jsonl`, una riga per
+   risposta con i suoi segnali. Rifiuta un percorso dentro il repository e
+   non stampa testi, solo conteggi. Opzioni: `--dal`, `--al`, `--ente`.
+   Un'opzione `--riverifica` rilancia il verificatore di oggi sulle righe
+   esportate e scrive accanto il livello nuovo, con le funzioni di
+   conversione che il passo sposta in `src/` (sezione 7, F2); è la prova
+   pratica che le righe sono rigiocabili. Lo lancia chi mantiene il
+   progetto.
+
+Per lavorarci: il file JSONL si legge con gli stessi strumenti delle
+risposte dell'insieme di prova (stessa forma di `esiti_dati` e
+`documenti`).
+
+---
+
+## 7. File, test, mutazioni, misure di chiusura
+
+### 7.1 File (da approvare nel giro 1, uno per uno)
+
+| File | Nuovo o esistente | Perché |
+|---|---|---|
+| `src/registro_domande.py` | nuovo | costruzione della riga (elenco chiuso dei campi), conversione in JSON, interfaccia `Registro` con `salva_domanda` e `salva_segnale`; `RegistroPostgres` (connessione propria, solo `INSERT`), `RegistroNullo` (interruttore spento o segreto mancante) |
+| `src/serializza.py` (nome da decidere) | nuovo | `esiti_dati_in_json`, `esiti_dati_da_json`, `documenti_in_json`, `documenti_da_json` **spostate** da `scripts/diagnostica/prova_insieme.py` senza cambiarle, perché l'app non importa dagli script (F2) |
+| `scripts/diagnostica/prova_insieme.py` | esistente | importa le quattro funzioni dal posto nuovo; nessun'altra modifica. Prima, ricerca in tutto il progetto di chi le importa |
+| `src/config.py` | esistente | l'interruttore `SALVA_DOMANDE = False` e la lunghezza massima della nota (in questo giro **non** si tocca) |
+| `app/app.py` | esistente | riga di avviso; identificativo di sessione; tasti e modulo sotto la risposta; salvataggio dopo `mostra_esito` in `pagina_con_selezione`; segnali nei richiami esistenti dei tasti della selezione; `mostra_verifica` divisa in una funzione pura che dà esiti e livello (righe spostate senza cambiarle, come `mostra_esito` nel giro 2 della tappa 7) e nel disegno, così si salva lo stesso colore che si vede |
+| `src/chains/rag.py` | esistente, **solo con D7 = sì** | i token d'uso in `con_testo_della_risposta`, solo a interruttore acceso; prima del modello niente cambia |
+| `scripts/diagnostica/esporta_domande.py` | nuovo | sezione 6 |
+| `scripts/diagnostica/stato_registro.py` | nuovo | `--stato` in sola lettura: lo schema esiste, la protezione è accesa, l'utente dell'app ha solo `INSERT` (sezione 7.3, C5) |
+| `docs/registro-domande.sql` | nuovo | le istruzioni della sezione 3.2 con i segnaposto, da eseguire a mano; nessun nome di utente, nessuna password |
+| `tests/test_registro_domande.py`, `tests/test_pagina_passo_20.py` | nuovi | sezione 7.2 |
+| `tests/test_fermata_5.py` | esistente | **da chiedere prima**: aggiungere `SALVA_DOMANDE` all'elenco degli interruttori del ramo |
+| `docs/piano-passo-20.md`, `docs/coda.md`, `docs/modifiche-in-attesa.md`, `docs/roadmap.md` | esistenti | esiti dei giri, voci nuove in coda, stato |
+
+### 7.2 Test
+
+Tutti con il registro finto in memoria (`RegistroInMemoria`) o con una
+connessione finta, mai con Postgres; SQLite di `tests/conftest.py`; la
+catena finta dei test di pagina esistenti (AppTest).
+
+| # | Che cosa prova |
+|---|---|
+| T1 | interruttore spento: nessuna riga di avviso, nessun tasto, nessuna chiamata al registro, nessun identificativo di sessione in `session_state`; gli elementi della pagina sono quelli di oggi |
+| T2 | `SALVA_DOMANDE` acceso e `SELEZIONE_BANDI` spento: come T1 |
+| T3 | acceso: la riga di avviso sta tra la casella e "Chiedi", con il testo esatto |
+| T4 | dopo "Chiedi": una riga in `domande` con tutti e soli i campi della sezione 2.1; `id_sessione` uguale per due domande della stessa sessione, diverso in una sessione nuova |
+| T5 | clic su "Sì", "No", invio di una segnalazione: una riga in `segnali` ciascuno; `invoke` della catena chiamato una volta sola in tutto; la risposta è ancora a video dopo il clic |
+| T6 | il registro solleva un errore (psycopg e un errore qualunque): la risposta è a video, nessuna eccezione, riga nel registro dell'app senza la domanda; per un giudizio, la riga di errore e i tasti restano |
+| T7 | riesecuzioni (clic su "Seleziona", "Togli", cambio di ente): la riga della domanda non si riscrive |
+| T8 | il livello e gli esiti salvati sono quelli del pannello, anche con un intervallo rosso (le date nascoste) |
+| T9 | andata e ritorno: dalla riga salvata, `esiti_dati_da_json` e `documenti_da_json` ridanno al verificatore lo stesso livello |
+| T10 | elenco chiuso delle chiavi della riga e del segnale: una chiave in più o in meno fa fallire |
+| T11 | "Seleziona" e scelta dal riquadro di un bando senza avvisi nel motore: `senza_avviso` vero; senza motore: vuoto |
+| T12 | `RegistroPostgres` con una connessione finta: solo istruzioni `INSERT` nello schema `registro`, parametri al posto dei valori, nessun `RETURNING`, nessuna `SELECT` |
+| T13 | lo script di esportazione rifiuta un percorso dentro il repository |
+| T14 | la nota oltre 1000 caratteri non passa (il modulo la tronca o la rifiuta, da decidere nel giro 1) |
+| T15 | la riga ridotta per una domanda finita in errore del servizio (solo con D6 = sì) |
+
+Ogni test nuovo si verifica rosso senza la modifica che protegge
+(CLAUDE.md).
+
+### 7.3 Mutazioni e misure di chiusura, con la decisione scritta prima
+
+Mutazioni previste (ciascuna deve far fallire almeno un test): togliere il
+blocco che intercetta l'errore della scrittura (T6); salvare a ogni
+riesecuzione (T7); far chiamare la catena da un tasto (T5); salvare a
+interruttore spento (T1); ignorare `SELEZIONE_BANDI` (T2); rigenerare
+l'identificativo di sessione a ogni giro (T4); togliere un campo o
+aggiungerne uno (T10); calcolare il livello senza togliere le date degli
+intervalli rossi (T8); `senza_avviso` falso invece che vuoto senza motore
+(T11); un `RETURNING` nell'inserimento (T12); esportazione dentro il
+repository accettata (T13); riga di avviso sotto "Chiedi" invece che sopra
+(T3).
+
+| # | Misura | Passa se | Se non passa |
+|---|---|---|---|
+| C1 | pytest e ruff su `main` | tutti i test passano, gli `xfail` restano tali; ruff 11, nessuna segnalazione nuova | si corregge nel giro; se non si chiude entro il tetto, ci si ferma |
+| C2 | M1: la richiesta al modello con l'interruttore acceso e spento, sulle stesse domande della tappa 7 | identica, 334 su 334 | ci si ferma: il passo ha toccato la catena prima del modello; si toglie la modifica e si cerca il punto |
+| C3 | mutazioni | tutte rosse | una mutazione verde: si aggiunge il test che manca o si scrive perché è equivalente; senza una delle due, il giro non si chiude |
+| C4 | sull'app di prova, tre domande scritte apposta da chi mantiene il progetto (non dell'insieme di prova), più "Sì", "No", una segnalazione, un "Seleziona" e un "Togli" | sette righe attese tra le due tabelle, ogni campo pieno dove deve, **lette per intero** dall'editor SQL (CLAUDE.md: righe vere, non il conteggio) | campo vuoto o sbagliato: correzione nel giro di margine; righe mancanti: ci si ferma e si guarda il registro dell'app |
+| C5 | permessi, con `stato_registro.py --stato` e una prova a mano con l'utente dell'app: `SELECT`, `UPDATE`, `DELETE` su `registro` e `SELECT` su `chunk` e `chunk_motore` | tutte rifiutate; `INSERT` su `registro` riuscito; protezione per righe accesa | anche una sola concessa: l'interruttore **non** si accende sul ramo finché i permessi non sono corretti |
+| C6 | guasto: l'app di prova (o l'app in locale con un indirizzo finto) con `DATABASE_URL_DOMANDE` sbagliato | la risposta arriva; il tempo in più è al più il tempo massimo di connessione; nessuna riga d'errore per la domanda | la risposta non arriva o la pagina si rompe: si spegne l'interruttore sul ramo e si corregge |
+| C7 | tempo aggiunto dal salvataggio, sulle tre domande di C4 (differenza tra la fine del disegno e la fine del giro, nel registro dell'app) | sotto 1 s per domanda | sopra: la scrittura passa in un filo separato, in un giro in più (dentro il tetto, se c'è posto; altrimenti decide chi mantiene il progetto) |
+| C8 | riverifica: `esporta_domande.py --riverifica` sulle righe di C4 | stesso livello salvato | livello diverso: la riga non è rigiocabile; si cerca il campo che manca prima di chiudere |
+
+---
+
+## 8. Giri previsti e tetto
+
+**Tetto proposto: 4 giri** (3 previsti più 1 di margine), come la tappa 7
+e il piano Docker.
+
+| Giro | Che cosa | Modalità | Scrive su Postgres |
+|---|---|---|---|
+| 0 | questo piano | Auto | no |
+| 1 | codice spento su `main`: file della sezione 7.1, test, mutazioni, C1, C2, C3; prima, la domanda sul test esistente `test_fermata_5.py` | Auto | no |
+| 2 | schema, tabelle, protezione, i due utenti e le viste, eseguiti **da chi mantiene il progetto** dall'editor SQL con `docs/registro-domande.sql`; poi `stato_registro.py --stato` (sola lettura) e C5; un solo inserimento di prova con l'utente dell'app, marcato come prova e cancellato a mano | **Manual**, parte solo con il via | sì |
+| 3 | accensione sul ramo `prova-fermata-5` (commit del ramo con `SALVA_DOMANDE = True`, segreto sull'host dell'app di prova, ramo spinto su GitHub); C4, C6, C7, C8 | **Manual**, parte solo con il via | sì (l'app scrive) |
+| 4 | margine: ritocchi dopo l'accensione, solo a interruttore acceso | Auto per il codice; Manual se serve riaccendere | solo se si riaccende |
+
+Se il piano Docker arriva al giro 3 (server) prima del giro 3 di questo
+passo, l'accensione si fa sul server e non su Streamlit Cloud: la
+decisione è di chi mantiene il progetto (D12).
+
+---
+
+## 9. Che cosa può andare storto e che cosa non ho potuto stabilire
+
+**Rischi.**
+
+- **R1. Dati personali nelle domande** nonostante l'avviso. È il rischio
+  principale e non ha una soluzione tecnica in questo passo (sezione 4).
+  Una pulizia automatica dei nomi è un'idea per la coda, non per ora.
+- **R2. La scrittura rallenta la pagina** su una rete lenta: mitigata dal
+  tempo massimo e dalla scrittura dopo il disegno; misurata da C7.
+- **R3. Il pooler di Supabase e un utente nuovo**: con il pooler l'utente
+  si scrive in una forma propria (utente più identificativo del
+  progetto); se il pooler non accetta utenti creati a mano, serve la
+  connessione diretta, che su Supabase può essere solo IPv6
+  (`docs/piano-docker.md`, 16.7). Non verificato senza rete.
+- **R4. Supabase in pausa** dopo una settimana senza attività: la scrittura
+  fallisce (la risposta arriva lo stesso) e le righe di quella prima
+  domanda si perdono. Già noto per la lettura.
+- **R5. Doppioni**: un doppio clic su "Sì" prima della riesecuzione può
+  scrivere due segnali. Accettato: nella lettura vale l'ultimo.
+- **R6. Commit non rigiocabile**: se il commit del ramo di prova non è
+  su GitHub, `git show` non ritrova le istruzioni. Si spinge il ramo
+  prima dell'accensione.
+- **R7. Il colore salvato non è quello visto** se `mostra_verifica` e il
+  salvataggio calcolano in modo diverso: per questo la funzione pura
+  unica e T8.
+- **R8. Volume**: una riga con frammenti, dati e richiesta pesa decine di
+  kB (dieci frammenti da circa 1500 caratteri, più i DATI, più
+  `contesto` che li ripete). Mille domande stanno in qualche decina di MB:
+  dentro i 500 MB del piano gratuito, se il limite è quello (non
+  verificato).
+- **R9. Contaminazione delle misure**: se le domande salvate si leggono
+  per tarare, non servono più come controllo (sezione 4, D10).
+- **R10. Il segreto dimenticato**: l'interruttore acceso senza
+  `DATABASE_URL_DOMANDE` non salva niente mentre la pagina dice che salva;
+  si vede solo nel registro dell'app. C4 lo scopre.
+
+**Non stabilito** (richiede rete, Postgres o un parere):
+
+1. la regione del progetto Supabase e la politica delle copie di
+   sicurezza del piano gratuito;
+2. se il pooler accetta l'utente nuovo (R3);
+3. il tempo di un inserimento da Streamlit Cloud e dal server;
+4. se su Streamlit Cloud la cartella `.git` c'è (per il commit senza
+   `COMMIT_APP`);
+5. se lo schema `registro` risulta davvero non esposto dall'interfaccia
+   REST del progetto (dipende dalle impostazioni del progetto);
+6. il limite di spazio del piano gratuito oggi;
+7. tutto il punto 4 sul GDPR.
+
+---
+
+## 10. Decisioni che servono
+
+| # | Decisione | Raccomandazione |
+|---|---|---|
+| D1 | Il passo 20 vale solo con `SELEZIONE_BANDI` acceso | **Sì**: sul percorso spento la risposta sparisce al primo clic (sezione 0) |
+| D2 | Dove si salva | **Postgres, schema `registro`**, due tabelle in sola aggiunta (sezione 3) |
+| D3 | Le parole: "Ha risposto alla tua domanda?" Sì / No; "Segnala un errore" con sei categorie e nota facoltativa di 1000 caratteri | **Sì**, come in sezione 1 |
+| D4 | Il testo della riga di avviso e la sua posizione (sotto la casella, sopra "Chiedi") | **Sì**, testo della sezione 1, a; da rivedere dopo il parere |
+| D5 | Frammenti salvati con il testo, non solo con gli identificativi; più `contesto`, `dati`, `profilo` | **Sì**: senza testo la riga non si riverifica dopo un ricaricamento dell'archivio |
+| D6 | Riga ridotta anche per le domande finite in errore del servizio | **Sì**: sono domande perse che altrimenti non si vedono |
+| D7 | Token d'uso nell'esito (tocca `con_testo_della_risposta`, dopo il modello) | **Sì, a interruttore acceso**: serve al passo 21; M1 non cambia |
+| D8 | Tempo massimo di connessione e di scrittura | **3 s ciascuno** |
+| D9 | Conservazione | **12 mesi**, cancellazione mensile a mano; da confermare con il parere |
+| D10 | Claude Code non legge le domande salvate senza un via esplicito | **Sì**, come per la metà di controllo |
+| D11 | Registri del proxy sul server al più 7 giorni | **Sì** |
+| D12 | Dove si accende: Streamlit Cloud o il server | **Dove sta l'app di prova quando arriva il giro 3**; nessuna dipendenza nel codice |
+| D13 | Si registrano come segnali anche "Seleziona", "Togli", "Togli tutti", "Nessuno di questi" | **Sì**: sono i segnali forti della voce del 30/11 e danno la lista dei bandi senza avviso |
+| D14 | Tetto | **4 giri** |
+| D15 | Parere sulla sezione 4 prima di dare l'app con il salvataggio a chiunque oltre al consulente pilota | **Sì**; fino ad allora password sul proxy e solo il consulente pilota |
+
+---
+
+## 11. Soluzione forse migliore
+
+**Scrittura attraverso una funzione del database invece che con
+`INSERT`.** Nello schema `registro` una funzione
+`registro.salva(tipo text, riga jsonb)` definita con i diritti del
+proprietario (`SECURITY DEFINER`), che controlla l'elenco delle chiavi, le
+lunghezze (domanda, risposta, nota) e i tipi, e scrive nella tabella
+giusta. All'utente dell'app si concede solo `EXECUTE` su quella funzione:
+niente `INSERT` diretto, nessuna colonna scritta a mano. Vantaggi: il
+controllo dei campi (T10) vale anche nel database, non solo nel codice
+dell'app, quindi un'app compromessa non può scrivere chiavi arbitrarie o
+testi enormi; un campo nuovo si aggiunge in un posto solo. Svantaggi: una
+funzione in SQL da mantenere e da provare a mano (CLAUDE.md: ogni query
+eseguita almeno una volta), che `ruff` non controlla e i test in memoria
+non coprono; un errore nella funzione si vede solo sul database vero.
+Proposta: partire con `INSERT` (questo piano) e passare alla funzione se
+C4 o l'uso mostrano righe di riempimento.
+
+**Utente di sola lettura per l'archivio.** Il fatto della sezione 0, punto
+2, vale indipendentemente da questo passo: l'app legge `chunk_motore` come
+proprietaria, protetta dal solo `read_only` del codice. Un utente con il
+solo `SELECT` su `chunk_motore` chiuderebbe il rischio. Non entra nel
+passo (un compito alla volta): da mettere in `docs/coda.md` e
+nell'indice, se chi mantiene il progetto è d'accordo.
