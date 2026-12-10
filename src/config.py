@@ -120,7 +120,7 @@ FILTRO_SUI_GEMELLI = False
 # src/chains/rag.py). Spento su main: la catena ignora i bandi scelti e la
 # richiesta al modello è identica byte per byte a quella di prima (confine
 # C4). Si accende solo sul ramo di prova, dove c'è il motore (D11).
-SELEZIONE_BANDI = False
+SELEZIONE_BANDI = True
 # Quanti bandi si possono selezionare insieme (decisione 3 del 07/12/2026).
 # Più bandi vogliono dire più testo al modello (i dati di ciascuno), quindi
 # più costo e più tempo per ogni risposta.
