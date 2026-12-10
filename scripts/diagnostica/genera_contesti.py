@@ -6,6 +6,8 @@ un profilo di `ant auth login`):
         --tetto-dollari 0.10
     python -u -m scripts.diagnostica.genera_contesti --tetto-dollari 1.00
     python -u -m scripts.diagnostica.genera_contesti --controlla [--prova]
+    python -u -m scripts.diagnostica.genera_contesti --carico ... (le stesse
+        opzioni: i 10 file del carico di dicembre 2026, sotto)
 
 Per ogni frammento degli avvisi (871, quelli della misura esatta, letti da
 dati-grezzi/prova/19d/v0/frammenti.json; Chroma non si apre) il modello
@@ -49,6 +51,15 @@ controllo_contesti_<data>_<ora>.txt (o controllo_contesti_prova_<data>_<ora>.txt
 un rapporto non sovrascrive il precedente), con i segni automatici tolti
 dopo la lettura (segni_automatici_tolti.txt, se c'è). Nessuna chiamata.
 
+--carico (giro A2 del 10/12/2026, docs/piano-verso-la-demo.md, A.9.4): i
+frammenti vengono da una copia del Chroma dopo il carico, non da v0; si
+generano i contesti dei soli file di SHA_DEL_CARICO, con le stesse
+istruzioni e la stessa impronta, in CARTELLA_CARICO (mai nella cartella del
+19d); gemelli e altri file del bando si cercano fra tutti i file di avviso.
+Lo script si ferma se i file nuovi non sono quelli attesi con
+FRAMMENTI_DEL_CARICO frammenti, o se i file di prima non sono più i 17 del
+19d con i loro 871 frammenti. La prova (--prova) usa FILE_DELLA_PROVA_CARICO.
+
 L'unica connessione di rete dello script è verso l'API di Anthropic, e solo
 senza --controlla.
 """
@@ -77,6 +88,33 @@ FILE_PROVA = CARTELLA / "contesti_prova.jsonl"
 FILE_DELLA_PROVA = "avviso_pubblico_prot_26286_del_03_11_2026-74a82f09.pdf"
 NUMERO_FILE = 17
 NUMERO_FRAMMENTI = 871
+
+# Carico di dicembre 2026 (giro A2, docs/piano-verso-la-demo.md, A.9.4): i
+# contesti dei 10 file nuovi, con le stesse istruzioni (stessa impronta) dei
+# 17 di prima, in una cartella a parte. I frammenti vengono da una copia del
+# Chroma dopo il carico (archivio_postgres.frammenti_dal_chroma); gemelli e
+# altri file del bando si cercano fra tutti i file, vecchi e nuovi.
+CARTELLA_CARICO = DATI_GREZZI_DIR / "prova" / "carico-2026-12" / "contesto"
+FILE_CARICO = CARTELLA_CARICO / "contesti.jsonl"
+FILE_PROVA_CARICO = CARTELLA_CARICO / "contesti_prova.jsonl"
+# Prova del carico: la riga 16 dello studio, il file più piccolo (45 frammenti)
+FILE_DELLA_PROVA_CARICO = "decreto-n-10265-del-12-05-2026--allegato-a-80da5b25.pdf"
+# Le impronte sha256 dei 10 file del carico (righe dello studio 7, 10, 11,
+# 12, 13, 16, 17, 18, 27, 34; data/processed/documenti_bandi.csv)
+SHA_DEL_CARICO = (
+    "9f956c5afa208185250813bb1f82467be87764152e2e4e9fe2104e53dbbf3368",
+    "c8727bc506b4149bee26dbf3d08e8285c4ecd12eee523e70e034da0af3d991cb",
+    "d09103666a85b739ab8ca5a1668b49e9919822e279a1153423066c7aa7e446f2",
+    "31fa575d7487d6bde9d814c9342e655a22030d7e8e70385271ece407793f6ef7",
+    "0678c1d22eab0d5ad81025a6923bd84e461293b01df2a5e225bf9e9ea7f6d0f3",
+    "2046a1eab5088c7ad9f308f4a29d7e83e04137eb9bff0753f9e7e4cacd6972de",
+    "8495f0a676022c5a3b6aefd4bc32bb4e5bb493a1d2aa6b5427c879c00f3f261f",
+    "d57044b91c4cff5d1b239e34c5817b2d9a156681e57b254d3216fa5758bdbcac",
+    "8921bd3d09767951a2d1e94c68a9c1ce54ca051434409f4d427fbe816131fd3f",
+    "0b47a2cfabe0ddd918a8bdd289e13fd595e071d2bc572de21fc26abfc399d3b4",
+)
+# Dal rapporto di carica_avvisi --prova --solo del 10/12/2026
+FRAMMENTI_DEL_CARICO = 771
 
 # Dollari per milione di token: tabella dei modelli dello SDK al 3/11/2026
 # (Claude Haiku 5.5: ingresso 0,10, uscita 0,50, fino a 100.000 token di
@@ -241,13 +279,24 @@ def contatti_rimasti(testo: str, titolo: str | None) -> list[str]:
     return rimasti
 
 
-def controlla_documenti(documenti: list[Documento]) -> None:
-    """Numero di file e frammenti, frammenti nel testo, nessun contatto rimasto."""
-    if len(documenti) != NUMERO_FILE:
-        raise ArrestoGenerazione(f"{len(documenti)} file invece di {NUMERO_FILE}")
+def controlla_documenti(
+    documenti: list[Documento],
+    numero_file: int | None = None,
+    numero_frammenti: int | None = None,
+) -> None:
+    """Numero di file e frammenti, frammenti nel testo, nessun contatto rimasto.
+
+    I numeri attesi sono quelli del 19d (NUMERO_FILE, NUMERO_FRAMMENTI) se
+    non si danno.
+    """
+    numero_file = NUMERO_FILE if numero_file is None else numero_file
+    if numero_frammenti is None:
+        numero_frammenti = NUMERO_FRAMMENTI
+    if len(documenti) != numero_file:
+        raise ArrestoGenerazione(f"{len(documenti)} file invece di {numero_file}")
     n = sum(len(d.frammenti) for d in documenti)
-    if n != NUMERO_FRAMMENTI:
-        raise ArrestoGenerazione(f"{n} frammenti invece di {NUMERO_FRAMMENTI}")
+    if n != numero_frammenti:
+        raise ArrestoGenerazione(f"{n} frammenti invece di {numero_frammenti}")
     for d in documenti:
         fuori = [f.chunk_num for f in d.frammenti if f.testo.strip() not in d.testo]
         if fuori:
@@ -259,20 +308,40 @@ def controlla_documenti(documenti: list[Documento]) -> None:
             raise ArrestoGenerazione(f"{d.fonte}: contatti rimasti: {rimasti}")
 
 
+def testo_del_file(riga: dict, meta: dict) -> str:
+    """Il testo pulito del file della riga del registro (testo_pulito del 19d)."""
+    from scripts.diagnostica.misura_recupero_avvisi import testo_pulito
+    from scripts.ingestione import carica_avvisi as ca
+
+    return testo_pulito(
+        ca.pagine_del_pdf(ca.percorso_del_file(riga)), meta.get("titolo")
+    )
+
+
 def leggi_documenti() -> list[Documento]:
     """I 17 file degli avvisi con il testo pulito e i loro frammenti, da v0."""
-    from collections import defaultdict
-
-    from scripts.diagnostica.misura_recupero_avvisi import (
-        CARTELLA_19D,
-        leggi_vettori,
-        testo_pulito,
-    )
+    from scripts.diagnostica.misura_recupero_avvisi import CARTELLA_19D, leggi_vettori
     from scripts.ingestione import carica_avvisi as ca
     from scripts.ingestione.registra_avvisi import NOME_FILE
     from src.config import PROCESSED_DIR
 
     ids, testi, metadati, _ = leggi_vettori(CARTELLA_19D / "v0")
+    return documenti_da(
+        ids, testi, metadati, ca.leggi_registro(PROCESSED_DIR / NOME_FILE)
+    )
+
+
+def documenti_da(
+    ids, testi, metadati, righe: list[dict], testo_di=None
+) -> list[Documento]:
+    """I documenti dei frammenti di avviso (quelli con sha256), nell'ordine
+    delle righe del registro; le righe senza frammenti si saltano.
+
+    `testo_di(riga, meta)`: il testo pulito del file (predefinito testo_del_file).
+    """
+    from collections import defaultdict
+
+    testo_di = testo_di or testo_del_file
     per_fonte: dict[str, list[FrammentoDaContestualizzare]] = defaultdict(list)
     meta_di: dict[str, dict] = {}
     for id_, testo, meta in zip(ids, testi, metadati, strict=True):
@@ -282,7 +351,7 @@ def leggi_documenti() -> list[Documento]:
             )
             meta_di[meta["fonte"]] = meta
     documenti = []
-    for riga in ca.leggi_registro(PROCESSED_DIR / NOME_FILE):
+    for riga in righe:
         fonte = riga["nome_file"]
         if fonte not in per_fonte:
             continue
@@ -294,9 +363,7 @@ def leggi_documenti() -> list[Documento]:
                 titolo=meta.get("titolo") or "",
                 atto=meta.get("riferimento_atto") or "",
                 parte=riga.get("parte") or "",
-                testo=testo_pulito(
-                    ca.pagine_del_pdf(ca.percorso_del_file(riga)), meta.get("titolo")
-                ),
+                testo=testo_di(riga, meta),
                 frammenti=sorted(per_fonte[fonte], key=lambda f: f.chunk_num),
             )
         )
@@ -304,6 +371,48 @@ def leggi_documenti() -> list[Documento]:
     if mancanti:
         raise ArrestoGenerazione(f"file dei frammenti non nel registro: {mancanti}")
     return documenti
+
+
+def documenti_del_carico(
+    frammenti, righe: list[dict], testo_di=None
+) -> tuple[list[Documento], list[Documento]]:
+    """(nuovi, tutti): i documenti dei file di SHA_DEL_CARICO e quelli di tutti
+    i file di avviso dell'archivio, dai frammenti di una copia del Chroma.
+
+    Si ferma se manca un file nuovo, se i nuovi non hanno FRAMMENTI_DEL_CARICO
+    frammenti, o se i file di prima non sono i 17 del 19d con i loro 871
+    frammenti (un file vecchio tra i nuovi, o i vecchi riscritti).
+    """
+    tutti = documenti_da(
+        frammenti.ids, frammenti.testi, frammenti.metadati, righe, testo_di
+    )
+    sha_di = {r["nome_file"]: r["sha256"] for r in righe}
+    nuovi = [d for d in tutti if sha_di[d.fonte] in SHA_DEL_CARICO]
+    vecchi = [d for d in tutti if sha_di[d.fonte] not in SHA_DEL_CARICO]
+    mancano = set(SHA_DEL_CARICO) - {sha_di[d.fonte] for d in nuovi}
+    if mancano:
+        raise ArrestoGenerazione(
+            f"file del carico non nell'archivio: {sorted(m[:12] for m in mancano)}"
+        )
+    controlla_documenti(nuovi, len(SHA_DEL_CARICO), FRAMMENTI_DEL_CARICO)
+    try:
+        controlla_documenti(vecchi, NUMERO_FILE, NUMERO_FRAMMENTI)
+    except ArrestoGenerazione as motivo:
+        raise ArrestoGenerazione(f"file di prima: {motivo}") from motivo
+    return nuovi, tutti
+
+
+def leggi_documenti_del_carico() -> tuple[list[Documento], list[Documento]]:
+    """documenti_del_carico dai frammenti di una copia del Chroma (mai quello vero)."""
+    from scripts.ingestione import carica_avvisi as ca
+    from scripts.ingestione.archivio_postgres import frammenti_dal_chroma
+    from scripts.ingestione.registra_avvisi import NOME_FILE
+    from src.config import PROCESSED_DIR
+
+    ca.senza_rete()
+    return documenti_del_carico(
+        frammenti_dal_chroma(), ca.leggi_registro(PROCESSED_DIR / NOME_FILE)
+    )
 
 
 # --- richiesta e costi ---
@@ -1590,32 +1699,41 @@ def documenti_della_prova(documenti: list[Documento], nome: str) -> list[Documen
     return scelti
 
 
-def percorso_del_rapporto(prova: bool, ora: str | None = None) -> Path:
+def percorso_del_rapporto(
+    prova: bool, ora: str | None = None, cartella: Path | None = None
+) -> Path:
     """Il file del rapporto dei controlli, con data e ora: non si sovrascrive
     un rapporto precedente (decisione del 21/11/2026). Se il nome c'è già,
     un numero in coda."""
     base = "controllo_contesti_prova" if prova else "controllo_contesti"
     ora = ora or time.strftime("%Y-%m-%d_%H%M%S")
-    percorso = CARTELLA / f"{base}_{ora}.txt"
+    cartella = cartella or CARTELLA
+    percorso = cartella / f"{base}_{ora}.txt"
     numero = 2
     while percorso.exists():
-        percorso = CARTELLA / f"{base}_{ora}_{numero}.txt"
+        percorso = cartella / f"{base}_{ora}_{numero}.txt"
         numero += 1
     return percorso
 
 
-def esegui_controlli(prova: bool) -> int:
-    documenti = leggi_documenti()
-    percorso = FILE_PROVA if prova else FILE_CONTESTI
+def esegui_controlli(prova: bool, carico: bool = False) -> int:
+    if carico:
+        documenti, tutti = leggi_documenti_del_carico()
+        percorso = FILE_PROVA_CARICO if prova else FILE_CARICO
+        cartella = CARTELLA_CARICO
+    else:
+        documenti = tutti = leggi_documenti()
+        percorso = FILE_PROVA if prova else FILE_CONTESTI
+        cartella = CARTELLA
     salvati = leggi_salvati(percorso, impronta_istruzioni())
     if not salvati:
         print(f"Nessun contesto in {percorso}")
         return 1
-    tutti = documenti
     if prova:
         documenti = [d for d in documenti if any(f.id in salvati for f in d.frammenti)]
-    _, linee = controlla_tutti(documenti, salvati, tutti, leggi_segni_tolti())
-    rapporto = percorso_del_rapporto(prova)
+    tolti = leggi_segni_tolti(cartella / NOME_SEGNI_TOLTI)
+    _, linee = controlla_tutti(documenti, salvati, tutti, tolti)
+    rapporto = percorso_del_rapporto(prova, cartella=cartella)
     testo = "\n".join(linee)
     rapporto.write_text(testo + "\n", encoding="utf-8")
     print(testo)
@@ -1645,6 +1763,12 @@ def leggi_argomenti(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--controlla", action="store_true", help="solo i controlli, nessuna chiamata"
     )
+    parser.add_argument(
+        "--carico",
+        action="store_true",
+        help=f"i {len(SHA_DEL_CARICO)} file del carico di dicembre 2026, da una "
+        f"copia del Chroma, in {CARTELLA_CARICO}",
+    )
     return parser.parse_args(argv)
 
 
@@ -1655,19 +1779,23 @@ def main(argv: list[str] | None = None, client=None) -> int:
             print("--file vale solo con --prova.", file=sys.stderr)
             return 2
         if argomenti.controlla:
-            return esegui_controlli(argomenti.prova)
+            return esegui_controlli(argomenti.prova, argomenti.carico)
         if argomenti.tetto_dollari is None or argomenti.tetto_dollari <= 0:
             print("Serve --tetto-dollari, maggiore di zero.", file=sys.stderr)
             return 2
-        documenti = leggi_documenti()
-        controlla_documenti(documenti)
-        tutti = documenti
-        percorso = FILE_CONTESTI
+        if argomenti.carico:
+            documenti, tutti = leggi_documenti_del_carico()
+            percorso, della_prova = FILE_CARICO, FILE_DELLA_PROVA_CARICO
+            percorso_prova = FILE_PROVA_CARICO
+        else:
+            documenti = leggi_documenti()
+            controlla_documenti(documenti)
+            tutti = documenti
+            percorso, della_prova = FILE_CONTESTI, FILE_DELLA_PROVA
+            percorso_prova = FILE_PROVA
         if argomenti.prova:
-            documenti = documenti_della_prova(
-                documenti, argomenti.file or FILE_DELLA_PROVA
-            )
-            percorso = FILE_PROVA
+            documenti = documenti_della_prova(documenti, argomenti.file or della_prova)
+            percorso = percorso_prova
         print(
             f"Modello {MODELLO}, impronta delle istruzioni "
             f"{impronta_istruzioni()[:12]}, file {percorso}"

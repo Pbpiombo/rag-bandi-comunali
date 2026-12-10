@@ -6299,6 +6299,55 @@ Regola c: non entrano nel giro; non sono fatte. Indice:
    contenitore. Da decidere: un `basicConfig` a livello INFO all'avvio
    dell'app, o le righe utili alzate a WARNING. Nessun difetto misurato.
 
+## Piano del carico (10/12/2026)
+
+Voci nate con il piano operativo del carico degli avvisi
+(`docs/piano-verso-la-demo.md`, sezione A.9, PROPOSTA da approvare).
+Regola c: non entrano nel giro in corso; non sono fatte. Indice:
+`docs/modifiche-in-attesa.md`, righe 114 e 115.
+
+1. (10/12/2026) **Riga "Profilo: prova" nella barra laterale.**
+   Indicazione di chi mantiene il progetto del 10/12/2026: quando l'app
+   gira con un profilo (`PROFILO` di `src/config.py`, scelto da
+   `RAG_PROFILO`), la barra laterale (`app/app.py`, `st.sidebar`) mostra
+   una riga con il nome del profilo, per esempio "Profilo: prova"; senza
+   profilo nessuna riga, così la demo resta com'è. Con il suo test (riga
+   presente con il profilo, assente senza). Da fare al prossimo giro di
+   codice sulla pagina, non in un giro a sé.
+2. (10/12/2026) **Avviso e modifica senza precedenza.** Nell'archivio un
+   avviso e un testo che lo modifica (consolidato o proroga) dello stesso
+   bando sono frammenti alla pari: il motore non preferisce il più
+   recente, la colonna `sostituisce` del registro è vuota in tutte le righe
+   e nessun programma la legge, e il verificatore controlla che il dato
+   stia nella fonte dichiarata, non che la fonte sia in vigore. Oggi lo
+   evita solo la scelta di caricare il testo consolidato e non l'originale
+   (righe 6 e 14 dello studio rimandate per questo: piano, A.9.9). Da
+   decidere con l'aggiornamento periodico dei bandi (voce 2 di "Un'app
+   sola, giro F1"). Nessun difetto misurato.
+
+## Giro A2 del carico (10/12/2026)
+
+Voci nate nel giro A2 del carico degli avvisi
+(`docs/piano-verso-la-demo.md`, A.9.12). Regola c: non entrano nel giro in
+corso; non sono fatte. Indice: `docs/modifiche-in-attesa.md`, riga 116.
+
+1. (10/12/2026) **Regola dei numeri nel codice del controllo, al secondo
+   carico.** Decisione di chi mantiene il progetto del 10/12/2026: la
+   regola approvata per la lettura a mano del carico degli 11 (poi 10)
+   file va portata in `controlla_numeri` di
+   `scripts/ingestione/carica_avvisi.py` al secondo carico. Regola: un
+   numero passa se, tolti gli spazi tra le sue cifre nella pagina, la
+   stringa è identica a quella del frammento e il numero fa parte del
+   riferimento a un atto (Regolamento, Delibera, Decisione, Decreto con il
+   suo "n."). Difetto misurato: nel rapporto di `carica_avvisi --prova
+   --solo` del 10/12/2026 i 5 numeri non trovati dei 10 file sono tutti di
+   questo tipo («07/0 4/2014», «2 020/852» due volte, «20 21/241»,
+   «21/07/20 25»), e 7 date con lo spazio attorno alla barra passano già
+   come "ricuciti alla barra": lo spazio dentro le cifre tornerà a ogni
+   lotto. Con il suo test e una mutazione; un importo, una percentuale o
+   una data che il frammento scrive diversamente continua a fermare il
+   file.
+
 ## Parcheggio
 
 Idee che non interrompono il lavoro in corso (nuova, 21/11/2026). Regola:

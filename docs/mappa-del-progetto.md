@@ -50,6 +50,14 @@ già note).
   accesi con più commit: i sei del commit `570b6fb` rimasti accesi
   (`PROVA_ORDINI` è stato rispento), `SELEZIONE_BANDI` e `SALVA_DOMANDE`
   (appendice C).
+  (10/12/2026, dopo il giro F1) Gli stessi valori sono il profilo `prova`
+  di `src/config.py`. L'app di prova **resta pubblicata dal ramo
+  `prova-fermata-5`**, che oggi è una copia di `main` (nessuna
+  differenza), con `RAG_PROFILO = "prova"` nei secrets: Streamlit non
+  permette di cambiare il ramo di un'app esistente senza cancellarla, e
+  la demo usa già `main` con `app/app.py`. Per aggiornarla dopo un push
+  di `main`: unione di `main` nella cartella `..\abetone-rag-immagine` e
+  push del ramo (`CLAUDE.md`, "Principi del progetto").
 - La **fermata 5** del passo 19e è **chiusa il 07/12/2026, con un
   limite dichiarato**: misure 1, 3 e 4 passate; misura 2 passata per
   quanto misurata, non completa (identici dal PC su 147 domande su 147,
@@ -152,7 +160,7 @@ né nel verificatore (`src/motore.py:674`, `:693-696`;
 | Filtro per bando | no | sì, senza gemelli (`FILTRO_SUI_GEMELLI` resta spento) |
 | Vicini | no | sì, (-1, 1) |
 | Righe in più | nessuna | riga di avviso "prototipo", riga di diagnosi, sezione delle impronte |
-| Interruttori | tutti spenti (`src/config.py:71-148`); (10/12/2026) senza `RAG_PROFILO` | 7 valori cambiati, commit `570b6fb` (`git show prova-fermata-5 --stat`); (10/12/2026) oggi 8 diversi da `main`: `PROVA_ORDINI` rispento, `SELEZIONE_BANDI` e `SALVA_DOMANDE` accesi (appendice C); (10/12/2026) dal giro F1 gli stessi valori sono il profilo `prova` (`src/config.py:211-223`), scelto con `RAG_PROFILO=prova`, e l'app di prova si può pubblicare da `main` |
+| Interruttori | tutti spenti (`src/config.py:71-148`); (10/12/2026) senza `RAG_PROFILO` | 7 valori cambiati, commit `570b6fb` (`git show prova-fermata-5 --stat`); (10/12/2026) oggi 8 diversi da `main`: `PROVA_ORDINI` rispento, `SELEZIONE_BANDI` e `SALVA_DOMANDE` accesi (appendice C); (10/12/2026) dal giro F1 gli stessi valori sono il profilo `prova` (`src/config.py:211-223`), scelto con `RAG_PROFILO=prova`; l'app di prova resta pubblicata dal ramo, copia di `main`, con `RAG_PROFILO = "prova"` nei secrets (Streamlit non cambia il ramo di un'app esistente senza cancellarla; la demo usa già `main`); si aggiorna unendo `main` nel ramo in `..\abetone-rag-immagine` e con il push del ramo |
 | Domande salvate | no | (10/12/2026) sì: domande, risposte e segnali nello schema `registro` di Postgres, riga di avviso e due tasti sotto la risposta (`docs/piano-passo-20.md`) |
 
 In locale con `USA_POSTGRES=0`: senza interruttori `RecuperoIbrido` su

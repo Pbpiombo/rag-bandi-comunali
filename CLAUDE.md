@@ -39,7 +39,7 @@ $env:RAG_PROFILO = "prova"; streamlit run app/app.py   # con un profilo
 
 Il registro dei PDF degli avvisi (`data/processed/documenti_bandi.csv`) si
 genera da tutte le cartelle degli scarichi insieme:
-`python -m scripts.ingestione.registra_avvisi --data 2026-11-19 --data 2026-11-20`
+`python -m scripts.ingestione.registra_avvisi --data 2026-11-19 --data 2026-11-20 --data 2026-12-10`
 (con `--controlla` confronta senza scrivere). Una cartella in più si aggiunge
 come un altro `--data`.
 
@@ -140,6 +140,13 @@ bandi e scansioni siano esportati nei CSV (`aggiorna_csv` in `schema.py`).
   ramo. Un profilo nuovo o cambiato è un commit, con test e M1.
   `RAG_PROFILO` non va mai nei secrets della demo, e un `.env` non la
   legge.
+- App di prova (dal 10/12/2026): resta pubblicata dal ramo
+  `prova-fermata-5`, che è una copia di `main` (nessuna differenza), con
+  `RAG_PROFILO = "prova"` nei suoi secrets. Streamlit non permette di
+  cambiare il ramo di un'app esistente senza cancellarla, e la demo usa
+  già `main` con `app/app.py`. Per aggiornarla dopo un push di `main`:
+  unione di `main` nella cartella `..\abetone-rag-immagine` (ramo
+  `prova-fermata-5`) e push del ramo. Sul ramo non si fanno commit propri.
 - Lettura dei siti (decisione di chi mantiene il progetto del 05/12/2026,
   che conferma e precisa quella del 19/11/2026):
   - I documenti pubblici dei bandi (avvisi, allegati, proroghe) si
@@ -164,6 +171,14 @@ bandi e scansioni siano esportati nei CSV (`aggiorna_csv` in `schema.py`).
 - I contesti per frammento scritti da un modello servono solo a cercare: non
   si citano, non si mostrano e non arrivano al verificatore, che lavora sul
   testo pulito del frammento.
+- Postgres (dal 10/12/2026, giro A2 del carico): schema, utenti e permessi
+  li crea chi mantiene il progetto nell'editor SQL. Unica eccezione:
+  protezione per righe, regola di lettura, GRANT e REVOKE sulle tabelle
+  dell'archivio (`chunk_motore` e le sue copie dello scambio) li fa
+  `scripts/ingestione/archivio_postgres.py` (`--proteggi`, `--scambia`),
+  e ogni comando che li scrive si legge prima con `--mostra-sql`. Il ruolo
+  di sola lettura, la sua parola d'ordine e il SELECT sulla `chunk_motore`
+  in uso prima dello scambio li crea sempre chi mantiene il progetto.
 
 ## Mai
 
