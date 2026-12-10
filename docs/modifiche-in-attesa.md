@@ -80,6 +80,8 @@ codice, spenta su `main`; il giro 3 è la fetta B (piano, sezione 12).
 | 20 | Parola chiave della domanda nel passo copiato | n 13 sì; n 1 probabilmente no | `piano-risposta-a-schema.md` §2; `coda.md`, "Fermata 4", voce 5 | C |
 | 21 | Parola chiave usata anche per cercare: frammenti del bando con le parole della domanda aggiunti al contesto | n 1: la frase del punto 2.2 non era nel contesto (d3) | `piano-risposta-a-schema.md`, "Una soluzione forse migliore", 1 | C |
 | 22 | Seconda lettura nel perimetro: domanda e passo, senza la risposta | n 1, 3, 13 | `coda.md`, "Idee", voce 2; `piano-risposta-a-schema.md`, soluzione 2 | C, I |
+| 95 | Tappa 7: i tasti "Seleziona" dipendono dai bandi che il modello cita; va con l'elenco dei bandi scritto dal codice (legata alla riga 23) | prova a mano del 10/12: la stessa domanda ha dato una volta due bandi citati e due volte tre | `coda.md`, "Tappa 7, giro 4 (10/12/2026)", voce 1 | C, U |
+| 97 | "Scaduto da N giorni rispetto alla data di estrazione dei dati": i giorni sono rispetto a oggi; va con date e conteggi scritti dal codice (legata alla riga 23) | prova a mano del 10/12, una risposta | `coda.md`, "Tappa 7, giro 4 (10/12/2026)", voce 4 | C |
 | 23 | Scadenze e importi degli elenchi scritti dal codice dai DATI | anno sbagliato in 2 risposte su 12 (P18, P08) | `piano-risposta-a-schema.md` §7; `piano-19e.md`, fermata 4, analisi del 03/12, punto 1; `coda.md`, "Voci che stavano solo nei piani", voce 1 (dal 03/12/2026) | C |
 | 24 | Le 24 domande chiuse della fermata 4, una volta sola | controllo del rimedio | `piano-19e.md`, fermata 4; `piano-risposta-a-schema.md` §9 | M |
 | 25 | Misura di quanto cambiano due risposte con le stesse istruzioni | P18 e P08: stesso anno sbagliato in una vecchia e una nuova | `piano-risposta-a-schema.md` §8; `coda.md`, "Fermata 4", voce 15. Regola b: manca la decisione che ne segue | M |
@@ -103,7 +105,7 @@ codice, spenta su `main`; il giro 3 è la fetta B (piano, sezione 12).
 | # | Che cosa | Difetto misurato | Dove | Tipo |
 |---|---|---|---|---|
 | 36 | Falsi rossi del verificatore ("n. 42 del 2004" e "42/2004", "punto 5.7", dato ripetuto dopo un'altra citazione, importo senza citazione) | d2; n 6, n 8 | `coda.md`, "Fermata 4", voci 7 e 11 | C |
-| 37 | Altri falsi allarmi del verificatore ("21/27", "16,00", citazione precedente della stessa voce, codici spezzati, "punto 7"); (09/12/2026) pezzi del titolo di un bando contati come dati ("2023", "0118") | regressione del 16/11: P01, P21; D2; (09/12/2026) osservazione del 07/12, nessuna misura | `coda.md`, "Difetti 14/11", voci 1, 5, 17, 18; "In coda", voce 24; "Verificatore per categoria"; `coda.md`, "Osservazioni sulla qualità, 07/12/2026", voce 3 | C |
+| 37 | Altri falsi allarmi del verificatore ("21/27", "16,00", citazione precedente della stessa voce, codici spezzati, "punto 7"); (09/12/2026) pezzi del titolo di un bando contati come dati ("2023", "0118"); (10/12/2026) un decreto scritto come "(atto: ...)" accanto al titolo attribuito al frammento vicino, mentre sta nella riga del bando | regressione del 16/11: P01, P21; D2; (09/12/2026) osservazione del 07/12, nessuna misura; (10/12/2026) prova a mano sull'app di prova, nessuna misura | `coda.md`, "Difetti 14/11", voci 1, 5, 17, 18; "In coda", voce 24; "Verificatore per categoria"; `coda.md`, "Osservazioni sulla qualità, 07/12/2026", voce 3; "Tappa 7, giro 4 (10/12/2026)", voce 3 | C |
 | 38 | Forme non riconosciute dal verificatore (atti, punti, articoli, orari, codici) | inventario: per esempio 594 atti con la data prima del numero | `coda.md`, "Inventario delle scritture" | C |
 | 39 | Segnale S2: frase che copia un frammento diverso da quello citato | n 3 (d1) | `coda.md`, "Fermata 4", voce 6 | C |
 | 40 | `dalla_domanda` allargato a importi e date con "del", "dal" | "30 mila" rosso (lettura del 25/11, difetto 3) | `coda.md`, "Risposte vere sulla demo"; "Ricerca per nome", voce 16 | C |
@@ -153,6 +155,9 @@ codice, spenta su `main`; il giro 3 è la fetta B (piano, sezione 12).
 | 92 | Tappa 7: filtro sui soli bandi scelti con avvisi più la ricerca generale per gli altri (percorso nuovo, da misurare) | nessuno misurato; con un bando senza avvisi si cerca in tutto l'archivio | `coda.md`, "Tappa 7, giro 3 (09/12/2026)", voce 5; `piano-tappa-7.md`, decisione 9 | C |
 | 93 | Indicazione ricevuta il 09/12/2026: tra le fonti nuove, prima i ministeri (soprattutto i bandi per i comuni, che non stanno su incentivi.gov); il privato (fondazioni, banche, associazioni) dopo, perché ogni soggetto ha sito, accessi e formati propri. Vedi `piano-fonti-burt-ministeri.md`. È un'indicazione sull'ordine, non una condizione (legata alle righe 65 e 68) | nessuno misurato | `coda.md`, "Piano Docker, giro 1 (09/12/2026)", voce 1 | D |
 | 94 | Interruttori letti da variabili d'ambiente invece che dal commit del ramo di prova: da riaprire quando la demo va sul server | nessuno misurato | `coda.md`, "Piano Docker, giro 1 (09/12/2026)", voce 2; `piano-docker.md` §3, strada B | C |
+| 96 | Tappa 7: i bandi che la risposta dichiara non pertinenti compaiono tra i citati con il tasto "Seleziona" (legata alla riga 78) | prova a mano del 10/12, nessuna misura | `coda.md`, "Tappa 7, giro 4 (10/12/2026)", voce 2 | C, U |
+| 98 | Grafica della pagina da rivedere nel suo insieme, forse non su Streamlit; "Dati numerici" richiudibile anche sulla demo quando passerà al motore nuovo | prova a mano del 10/12, nessuna misura | `coda.md`, "Tappa 7, giro 4 (10/12/2026)", voce 5 | U |
+| 99 | Tappa 7: condizione della riga sui documenti non ristretti da dividere in due (bando scelto senza avvisi oppure nessun motore) quando la demo passerà al motore nuovo (legata alla riga 91) | nessuno misurato; sulla demo oggi l'interruttore è spento | `coda.md`, "Tappa 7, giro 4 (10/12/2026)", voce 6 | U, C |
 
 **Conti.** 67 righe: punto 1, 7; punto 2, 5; punto 3, 3; punto 4, 1;
 punto 5, 20; parcheggio, 31 (dal 03/12/2026, con la riga 47 al punto 5;
@@ -175,6 +180,10 @@ osservazioni del 07/12 sono casi aggiunti a righe esistenti, la 37 e la
 (righe 91-92).
 (09/12/2026) Con il giro 1 del piano Docker, righe 93-94: 94 righe;
 parcheggio, 51 (righe 93-94).
+(10/12/2026) Con il giro 4 della tappa 7, righe 95-99: 99 righe; punto
+5, 25 (righe 95 e 97); parcheggio, 54 (righe 96, 98 e 99). Un'altra
+osservazione del 10/12 è un caso aggiunto alla riga 37, non una riga
+nuova.
 
 ## Voci doppie o in contraddizione nella coda (non risolte)
 

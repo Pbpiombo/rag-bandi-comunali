@@ -6115,6 +6115,44 @@ Docker. Regola c: non entrano nel giro; non sono fatte. Indice:
    `.env` che li accende) e sulla M1: `docs/piano-docker.md`, sezione 3,
    strada B.
 
+## Tappa 7, giro 4 (10/12/2026)
+
+Osservazioni di chi mantiene il progetto dalle prove a mano del
+10/12/2026 sull'app di prova, con `SELEZIONE_BANDI` acceso sul ramo
+`prova-fermata-5` (`docs/piano-tappa-7.md`, decisioni 20-27, sezione 12),
+e una voce nata dal giro 4. Solo annotate: nessun lavoro aperto, nessuna
+misura. Regola c: non entrano nel giro; non sono fatte. Indice:
+`docs/modifiche-in-attesa.md`, righe 95-99 e un caso aggiunto alla riga
+37 (voce 3).
+
+1. (10/12/2026) **I tasti "Seleziona" dipendono dai bandi che il modello
+   cita.** La stessa domanda ha dato una volta due bandi citati e due
+   volte tre: i bandi che si possono selezionare cambiano da una
+   risposta all'altra. Va con lo step 5, l'elenco dei bandi scritto dal
+   codice.
+2. (10/12/2026) **I bandi che la risposta dichiara non pertinenti
+   compaiono lo stesso tra i citati, con il tasto "Seleziona".** Va con
+   "non elencare i bandi scartati tra i citati" (riga 78 dell'indice).
+3. (10/12/2026) **Falso allarme del verificatore: un decreto scritto come
+   "(atto: ...)" accanto al titolo** è stato attribuito al frammento
+   vicino, mentre sta nella riga del bando. Caso da aggiungere alla riga
+   dei falsi allarmi (riga 37 dell'indice).
+4. (10/12/2026) **"Scaduto da 10 giorni rispetto alla data di estrazione
+   dei dati".** La risposta ha scritto così, ma i giorni sono contati
+   rispetto a oggi. Va con le date e i conteggi scritti dal codice.
+5. (10/12/2026) **Grafica della pagina da rivedere nel suo insieme**,
+   forse non su Streamlit. Il riquadro "Dati numerici" richiudibile (giro
+   4, solo a interruttore acceso) va anche sulla demo quando la demo
+   passerà al motore nuovo.
+6. (10/12/2026) **Condizione della riga sui documenti non ristretti da
+   dividere in due.** Oggi la riga compare con dei bandi scelti e nessun
+   filtro dei frammenti; il testo del giro 4 dice che di almeno un bando
+   scelto non c'è l'avviso in archivio. Senza il motore (la demo) il
+   filtro non c'è anche quando gli avvisi ci sono, e la frase sarebbe
+   falsa. Quando la demo passerà al motore nuovo: due condizioni, bando
+   scelto senza avvisi oppure nessun motore, ciascuna con la sua riga.
+   Oggi sulla demo `SELEZIONE_BANDI` è spento e la riga non compare.
+
 ## Parcheggio
 
 Idee che non interrompono il lavoro in corso (nuova, 21/11/2026). Regola:

@@ -501,6 +501,8 @@ def mostra_bandi_citati(esito: dict, tasto_del_bando=None) -> None:
         conn.close()
 
     st.markdown("#### Bandi citati")
+    if tasto_del_bando is not None and any(voce.id_bando for voce in citati):
+        st.caption(RIGA_PUOI_SELEZIONARE)
     for voce in citati:
         titolo = testo_per_collegamento(voce.titolo or voce.url)
         stato = f" · {stati[voce.url]}" if stati[voce.url] else ""
@@ -754,8 +756,23 @@ TASTO_TOGLI = "Togli"
 TASTO_TOGLI_TUTTI = "Togli tutti"
 TASTO_SELEZIONA = "Seleziona"
 TASTO_SELEZIONATO = "Selezionato · Togli"
-RIGA_TETTO = "Al massimo tre bandi: togline uno per aggiungerne un altro"
-RIGA_CAMBIO_ENTE = "Hai cambiato ente: la selezione dei bandi è stata tolta"
+# Il numero viene da MASSIMO_BANDI_SELEZIONATI (giro 4)
+RIGA_TETTO = (
+    f"Al massimo {MASSIMO_BANDI_SELEZIONATI} bandi: togline uno per aggiungerne "
+    "un altro"
+)
+RIGA_PUOI_SELEZIONARE = (
+    f"Puoi selezionare fino a {MASSIMO_BANDI_SELEZIONATI} bandi: le domande "
+    "successive varranno solo per quelli."
+)
+# Al cambio di ente la selezione resta (decisione del giro 4, sostituisce D4)
+RIGA_CAMBIO_ENTE = (
+    "Hai cambiato ente: i bandi selezionati restano. Le prossime risposte "
+    "valgono per {nome}."
+)
+# Sotto la casella della domanda: il riquadro sta nella barra laterale (giro 4)
+RIGA_SOTTO_LA_DOMANDA = "Le prossime domande valgono per {n} bandi selezionati"
+RIGA_SOTTO_LA_DOMANDA_UNO = "Le prossime domande valgono per 1 bando selezionato"
 RIGA_BANDI_SELEZIONATI = "Risposta sui bandi selezionati: {titoli}"
 RIGA_ALTRO_BANDO = (
     "Questa domanda nomina un altro bando: la risposta è su quello. "
@@ -764,10 +781,12 @@ RIGA_ALTRO_BANDO = (
 # Con dei bandi scelti e nessun filtro dei frammenti (D7, o nessun motore):
 # decisione 18 del 09/12/2026
 RIGA_NON_RISTRETTI = (
-    "I documenti non sono stati ristretti ai bandi scelti: i frammenti "
-    "vengono da tutto l'archivio e possono riguardare altri bandi. I dati "
-    "dei bandi sono quelli dei bandi scelti."
+    "Di almeno uno dei bandi scelti non abbiamo in archivio il testo "
+    "dell'avviso: la risposta usa i dati della scheda del bando e può citare "
+    "documenti di altri bandi."
 )
+# A interruttore acceso "Dati numerici" è un riquadro richiudibile (giro 4)
+TITOLO_DATI_NUMERICI = "Dati numerici"
 # Le chiavi dello stato di sessione
 CHIAVE_ESITO = "ultimo_esito"
 CHIAVE_SELEZIONE = "selezione_bandi"
@@ -859,10 +878,11 @@ def titolo_con_parole_proprie(titolo: str, parole: tuple[str, ...]) -> str:
 
 
 def mostra_riquadro(candidati: tuple[str, ...]) -> None:
-    """Il riquadro della scelta: per ogni bando titolo, differenze, fonte, pagina, tasto.
+    """Il riquadro della scelta: titolo, stato, differenze, fonte, pagina, tasto.
 
-    Titoli, campi e fonti li scrive il codice da SQLite (differenze); nessuna
-    frase del modello, nessuna indicazione su quale convenga (D10).
+    Per ogni bando. Titoli, stato, campi e fonti li scrive il codice da
+    SQLite (differenze); nessuna frase del modello, nessuna indicazione
+    su quale convenga (D10).
     """
     conn = connetti()
     try:
@@ -873,6 +893,7 @@ def mostra_riquadro(candidati: tuple[str, ...]) -> None:
         st.markdown(f"**{DOMANDA_RIQUADRO}**")
         for voce in voci:
             st.markdown(titolo_con_parole_proprie(voce.titolo, voce.parole_proprie))
+            st.markdown(f"- stato: {testo_letterale(voce.stato)}")
             for nome, valore in voce.campi:
                 st.markdown(f"- {nome}: {testo_letterale(valore)}")
             st.caption(f"fonte: {voce.fonte}")
@@ -941,7 +962,7 @@ def documenti_non_ristretti(esito: dict) -> bool:
 
 
 def mostra_selezionati(selezione: Selezione | None) -> None:
-    """Il riquadro "Bandi selezionati", sotto la casella della domanda (fetta B).
+    """Il riquadro "Bandi selezionati", nella barra laterale (fetta B, giro 4).
 
     Titoli da SQLite, un tasto "Togli" per bando, "Togli tutti" e la riga
     sulle prossime domande; con la selezione piena anche la riga D3.
@@ -974,6 +995,18 @@ def mostra_selezionati(selezione: Selezione | None) -> None:
         st.caption(RIGA_PROSSIME_DOMANDE)
         if piena(selezione):
             st.caption(RIGA_TETTO)
+
+
+def riga_sotto_la_domanda(selezione: Selezione | None) -> str | None:
+    """La riga sotto la casella della domanda: quanti bandi selezionati; None se nessuno.
+
+    Il riquadro sta nella barra laterale, che sul telefono è chiusa (giro 4).
+    """
+    if selezione is None or not selezione.bandi:
+        return None
+    if len(selezione.bandi) == 1:
+        return RIGA_SOTTO_LA_DOMANDA_UNO
+    return RIGA_SOTTO_LA_DOMANDA.format(n=len(selezione.bandi))
 
 
 def tasti_della_selezione(codice_ente: str):
@@ -1049,16 +1082,23 @@ def svuota_la_scelta(stato) -> None:
         stato.pop(CHIAVE_SELEZIONE)
 
 
-def svuota_al_cambio_di_ente(stato, codice_ente: str) -> bool:
-    """D4: al cambio di ente nel menu la selezione si toglie; vero se aveva bandi."""
+def aggiorna_ente(stato, codice_ente: str) -> bool:
+    """Al cambio di ente la selezione resta e prende l'ente nuovo; vero se ha bandi.
+
+    Decisione del giro 4, che sostituisce D4: chi segue più enti vuole
+    sapere se lo stesso bando vale per un altro ente. I bandi e la loro
+    origine restano; la risposta e la proposta, che erano per l'ente di
+    prima, le toglie svuota_la_scelta. Ogni esito porta i suoi bandi_scelti,
+    quindi le coppie ente-bandi restano coerenti.
+    """
     selezione = stato.get(CHIAVE_SELEZIONE)
     if selezione is None or selezione.ente == codice_ente:
         return False
-    stato.pop(CHIAVE_SELEZIONE)
+    stato[CHIAVE_SELEZIONE] = replace(selezione, ente=codice_ente)
     return bool(selezione.bandi)
 
 
-def pagina_con_selezione(domanda: str, codice_ente: str) -> None:
+def pagina_con_selezione(domanda: str, codice_ente: str, nome_ente: str) -> None:
     """Il percorso a SELEZIONE_BANDI acceso, dopo la casella della domanda.
 
     L'ultimo esito sta nella sessione e si ridisegna a ogni riesecuzione
@@ -1066,18 +1106,21 @@ def pagina_con_selezione(domanda: str, codice_ente: str) -> None:
     solo con "Chiedi" o con la scelta di un bando nel riquadro. Il riquadro
     compare solo con una proposta aperta: mai dopo una scelta o "Nessuno di
     questi", anche se l'esito riporta dei candidati. Al cambio di ente
-    l'esito si scarta, come oggi la risposta sparisce, e la selezione si
-    toglie con la riga D4.
+    l'esito e la proposta si scartano, come oggi la risposta sparisce; i
+    selezionati restano, con la riga sull'ente nuovo (giro 4).
 
-    Fetta B: il riquadro dei selezionati sta sotto la casella della
-    domanda; "Chiedi" con dei selezionati li passa alla catena come
+    Fetta B: il riquadro dei selezionati sta nella barra laterale (main),
+    sotto la casella della domanda una riga sola (riga_sotto_la_domanda);
+    "Chiedi" con dei selezionati li passa alla catena come
     bandi_scelti, senza selezionati passa la domanda come prima (confine
     C4); accanto ai bandi citati il tasto della selezione.
     """
     stato = st.session_state
-    if svuota_al_cambio_di_ente(stato, codice_ente):
-        st.info(RIGA_CAMBIO_ENTE)
-    mostra_selezionati(stato.get(CHIAVE_SELEZIONE))
+    if aggiorna_ente(stato, codice_ente):
+        st.info(RIGA_CAMBIO_ENTE.format(nome=nome_ente))
+    riga = riga_sotto_la_domanda(stato.get(CHIAVE_SELEZIONE))
+    if riga:
+        st.caption(riga)
     if st.button("Chiedi", type="primary"):
         if not domanda.strip():
             st.warning("Scrivi una domanda.")
@@ -1165,12 +1208,21 @@ def main() -> None:
             format_func=lambda codice: nomi_enti[codice],
             index=codici.index(ENTE_PREDEFINITO),
         )
+        # Tappa 7, giro 4: i bandi selezionati nella barra, sempre visibili.
+        # La selezione cambia solo nei richiami dei tasti, eseguiti prima
+        # di questo giro: qui è già aggiornata
+        if SELEZIONE_BANDI:
+            mostra_selezionati(st.session_state.get(CHIAVE_SELEZIONE))
 
         st.caption(f"Vector store: {'Postgres' if USA_POSTGRES else 'Chroma'}")
         st.caption(riga_versione())
         st.header("Archivi")
-        st.markdown("**Dati numerici**")
-        st.code(stato_archivio(codice_ente), language=None)
+        if SELEZIONE_BANDI:
+            with st.expander(TITOLO_DATI_NUMERICI, expanded=False):
+                st.code(stato_archivio(codice_ente), language=None)
+        else:
+            st.markdown("**Dati numerici**")
+            st.code(stato_archivio(codice_ente), language=None)
         st.divider()
         st.caption(
             "Il sistema rifiuta di rispondere quando i documenti non "
@@ -1201,7 +1253,7 @@ def main() -> None:
     # Tappa 7, fetta A: solo a SELEZIONE_BANDI acceso; spento, il percorso
     # qui sotto è quello di prima
     if SELEZIONE_BANDI:
-        pagina_con_selezione(domanda, codice_ente)
+        pagina_con_selezione(domanda, codice_ente, nomi_enti[codice_ente])
         return
 
     if not st.button("Chiedi", type="primary"):

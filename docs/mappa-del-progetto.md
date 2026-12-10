@@ -55,6 +55,11 @@ già note).
   è la fetta B (sezione 12 del piano). (09/12/2026) Giro 3 fatto: anche
   la fetta B (selezione da un elenco) è nel codice, spenta su `main`;
   resta il giro 4 di margine e l'accensione sull'app di prova.
+  (10/12/2026) `SELEZIONE_BANDI` acceso sul ramo `prova-fermata-5`
+  (`d2eab70`) e provato a mano sull'app di prova; giro 4 fatto: sette
+  ritocchi più la riga del tetto, solo a interruttore acceso, spenti su
+  `main` (decisioni 20-27 del piano; la 20 sostituisce D4). Tappa chiusa
+  nel codice, 4 giri su 4.
 - L'ordine di lavoro è quello del **03/12/2026** (`docs/roadmap.md:96-116`).
 - Obiettivo: un'app che il consulente pilota possa provare tra gennaio e
   febbraio 2027 (`docs/roadmap.md:46-50`).
@@ -106,6 +111,11 @@ tasto "Seleziona" o "Selezionato · Togli" (`tasti_della_selezione`,
 passato a `mostra_esito` e `mostra_bandi_citati` come parametro
 facoltativo); "Chiedi" con dei selezionati invoca
 `{"domanda", "bandi_scelti"}`, senza selezionati la domanda come prima.
+(10/12/2026, giro 4) Il riquadro "Bandi selezionati" sta nella barra
+laterale, sotto il menu dell'ente; sotto la casella della domanda resta
+una riga sola (`riga_sotto_la_domanda`); al cambio di ente la selezione
+resta (`aggiorna_ente`); nel riquadro della scelta lo stato di ogni
+candidato (`stato_del_candidato`, `src/selezione_bandi.py`).
 I numeri di riga di questo paragrafo e della tabella sopra sono da
 rivedere alla chiusura della tappa (`docs/coda.md`, "Tappa 7, giro 3",
 voce 3).
@@ -223,7 +233,7 @@ Stati: **in vigore**, **storico**, **superato** (da che cosa),
 | `fatto.md` | lavoro chiuso fino alla fermata 3 (30/11), chiusura della fermata 5 (07/12) e testi spostati dalla roadmap | storico; senza fermata 4 e senza i giri 5.0-5.3 uno per uno |
 | `piano-19e.md` | piano del passo 19e: tappe, decisioni del 25/11, correzione a (fermate), diario fino al 03/12 | in vigore, a strati (`:573-574`, `:677-678`) |
 | `piano-fermata-5.md` | fermata 5: decisioni del 03/12, incidente del Chroma, esiti dei giri 5.2 e 5.3, chiusura del 07/12 | chiusa il 07/12 con un limite dichiarato: misure 1, 3 e 4 passate, 2 passata per quanto misurata (ultime 49 del file da 98 non misurate su Streamlit) |
-| `piano-tappa-7.md` | tappa 7, selezione dei bandi (05/12), decisioni del 05/12, 07/12 e 09/12, stato dei giri | approvato (05/12 e 07/12); giri 1, 2 e 3 su 4 fatti, fette A e B spente su `main` |
+| `piano-tappa-7.md` | tappa 7, selezione dei bandi (05/12), decisioni del 05/12, 07/12 e 09/12, stato dei giri | approvato (05/12 e 07/12); giri 1, 2 e 3 su 4 fatti, fette A e B spente su `main`; (10/12) giro 4 fatto, tappa chiusa nel codice, acceso solo sul ramo di prova |
 | `piano-risposta-a-schema.md` | risposta sì o no a schema, rimedio di n 1 (03/12) | proposta; sezione 8 superata dal 03/12 (`docs/piano-19e.md:2909-2913`) |
 | `piano-insieme-prova.md` | metodo dei lotti, regola delle misure, etichette, fatti, taratura e controllo | in vigore per metodo e regole |
 | `prova-memoria.md` | prova di memoria su Streamlit (25/11) | storico; la decisione del 25/11 è in vigore (`:785-808`) |
@@ -484,7 +494,7 @@ Elenco completo della coda, con le righe: `docs/modifiche-in-attesa.md`.
 | Punto | Passo | Che cosa c'è | Rimando |
 |---|---|---|---|
 | 1 | Fermata 5 su app di prova | **chiusa il 07/12 con un limite dichiarato**: misure 1, 3 e 4 passate, 2 passata per quanto misurata (ultime 49 del file da 98 non misurate su Streamlit) | `docs/piano-fermata-5.md` |
-| 2 | Tappa 7, selezione dei bandi | **passo in corso dal 07/12**; piano **approvato** (05/12 e 07/12): interruttore `SELEZIONE_BANDI`, tetto 4 giri, D1-D12 approvate; (09/12) giri 1 e 2 fatti, fetta A spenta su `main`, M1 e M3 passate; giro 3: fetta B; (09/12) giro 3 fatto, fetta B spenta su `main`, M1 rifatta; giro 4: margine | `docs/piano-tappa-7.md`, "Decisioni" e sezione 12 |
+| 2 | Tappa 7, selezione dei bandi | **passo in corso dal 07/12**; piano **approvato** (05/12 e 07/12): interruttore `SELEZIONE_BANDI`, tetto 4 giri, D1-D12 approvate; (09/12) giri 1 e 2 fatti, fetta A spenta su `main`, M1 e M3 passate; giro 3: fetta B; (09/12) giro 3 fatto, fetta B spenta su `main`, M1 rifatta; giro 4: margine; (10/12) acceso sul ramo di prova e provato a mano, giro 4 fatto (ritocchi, D4 sostituita dalla decisione 20), tappa chiusa nel codice | `docs/piano-tappa-7.md`, "Decisioni" e sezione 12 |
 | 3 | Passo 20 minimo (salvare le domande, due tasti) | **idea** con requisiti, niente piano | `docs/roadmap.md:307-312`; `docs/coda.md:2484-2493` |
 | 4 | Una sola lettura dell'insieme, poi consegna | **idea** con una regola di massima | `docs/piano-19e.md:2905-2913` |
 | 5 | Risposta sì o no a schema | **proposta** | `docs/piano-risposta-a-schema.md` |
@@ -802,7 +812,7 @@ direttamente: `migra_beneficiari`, `migra_fonti`.
 | `PROVA_ORDINI` | False | False: acceso da `570b6fb`, spento da `6ec86f6` dopo la misura 2 (corretto il 09/12/2026, `docs/piano-docker.md`) | `:94` |
 | `FILTRO_PER_BANDO` | False | True | `:108` |
 | `FILTRO_SUI_GEMELLI` | False | False | `:116` |
-| `SELEZIONE_BANDI` | False | False: nel codice da `e1be4e6` (tappa 7, giro 1); sul ramo arriva con l'unione di `main` (in locale dal 09/12/2026, `docs/piano-docker.md`, giro 2) e resta spento finché non lo si accende sullo spazio nuovo | `:123` |
+| `SELEZIONE_BANDI` | False | False: nel codice da `e1be4e6` (tappa 7, giro 1); sul ramo arriva con l'unione di `main` (in locale dal 09/12/2026, `docs/piano-docker.md`, giro 2) e resta spento finché non lo si accende sullo spazio nuovo; (10/12/2026) True sul ramo, acceso con `d2eab70` | `:123` |
 | `SOGLIA_GEMELLI` | 7/10 | uguale | `:134` |
 | `ACCORCIA_CITAZIONI` | True | True | `:140` |
 | `RIPIEGO_ANCHE_CON_SCADUTI` | True | True | `:146` |
