@@ -79,6 +79,8 @@ codice, spenta su `main`; il giro 3 è la fetta B (piano, sezione 12).
 
 Righe del piano `docs/piano-verso-la-demo.md`, PROPOSTA da approvare;
 l'ordine proposto è in `docs/roadmap.md`, "Ordine dei passi".
+(10/12/2026) Piano approvato (V1-V17); piano del carico in A.9, da
+approvare (V18-V26).
 
 | # | Che cosa | Difetto misurato | Dove | Tipo |
 |---|---|---|---|---|
@@ -87,9 +89,11 @@ l'ordine proposto è in `docs/roadmap.md`, "Ordine dei passi".
 | 107 | Registro come insieme di prova: riverifica (C8), rigioco delle domande salvate, un terzo delle righe di controllo, lettura settimanale, messaggio a chi prova la demo | nessuno misurato | `piano-verso-la-demo.md`, parte C; `coda.md`, "Verso la demo (10/12/2026)", voce 4 | M, C |
 | 108 | Materiale di un ente esterno, se arriva: formati, cartella fuori dal repository, regole sui dati personali, domande da chiarire prima | nessuno misurato | `piano-verso-la-demo.md`, parte D; `coda.md`, "Verso la demo (10/12/2026)", voce 5 | D |
 | 109 | Prima di dare la demo a più persone: ospitalità, accesso, parere sulla privacy, fonti per i comuni, qualità visibile al primo uso (elenco, non progetto) | nessuno misurato per più persone | `piano-verso-la-demo.md`, parte E | M |
-| 110 | Un'app sola dal server: `main` con gli interruttori ufficiali accesi, fine del ramo di prova, demo su Streamlit congelata e poi pagina di rimando (legata alla riga 94). (10/12/2026) Giro F1 fatto prima del server: profilo unico `RAG_PROFILO` (`prova`, `ufficiale`) in `src/config.py`; l'app di prova si può pubblicare da `main`; la demo resta su `main` senza profilo (V17 rimandata) | otto interruttori diversi tra `main` e il ramo, unioni a mano a ogni giro | `piano-verso-la-demo.md`, parte F e F.7; `coda.md`, "Verso la demo (10/12/2026)", voce 6 | C |
+| 110 | Un'app sola dal server: `main` con gli interruttori ufficiali accesi, fine del ramo di prova, demo su Streamlit congelata e poi pagina di rimando (legata alla riga 94). (10/12/2026) Giro F1 fatto prima del server: profilo unico `RAG_PROFILO` (`prova`, `ufficiale`) in `src/config.py`; l'app di prova resta pubblicata dal ramo `prova-fermata-5`, copia di `main` con `RAG_PROFILO = "prova"` nei secrets, aggiornata unendo `main` nel ramo (Streamlit non cambia il ramo di un'app esistente senza cancellarla); la demo resta su `main` senza profilo (V17 rimandata) | otto interruttori diversi tra `main` e il ramo, unioni a mano a ogni giro | `piano-verso-la-demo.md`, parte F e F.7; `coda.md`, "Verso la demo (10/12/2026)", voce 6 | C |
 | 111 | `registra_avvisi` rifiuta da sé un file di una pagina senza sezioni (segnaposto di un allegato oscurato) | lotto 1 del 10/12: 1 file su 14 (Decreto 25139/2024, Allegato A, 773 byte, 0 sezioni) | `coda.md`, "Un'app sola, giro F1 (10/12/2026)", voce 1; `piano-verso-la-demo.md`, A.8 | C |
 | 112 | Aggiornamento periodico dei bandi: nuovi, cambiati (decreti di modifica, proroghe), documenti spariti o sostituiti; carica da solo i casi sicuri, elenco dei dubbi a chi mantiene il progetto prima del carico | lotto 1 del 10/12: un allegato oscurato; righe 6 e 14 con modifiche posteriori al file | `coda.md`, "Un'app sola, giro F1 (10/12/2026)", voce 2 | C, D |
+| 114 | Riga "Profilo: prova" nella barra laterale quando l'app gira con un profilo, assente senza; con il suo test; al prossimo giro di codice sulla pagina | nessuno misurato; oggi il profilo si vede solo nei log | `coda.md`, "Piano del carico (10/12/2026)", voce 1 | U |
+| 115 | Avviso e modifica senza precedenza: il motore non preferisce il testo più recente, `sostituisce` del registro è vuota e non letta, il verificatore non sa se la fonte è in vigore; con l'aggiornamento periodico (legata alla riga 112) | nessuno misurato; righe 6 e 14 dello studio rimandate per questo | `coda.md`, "Piano del carico (10/12/2026)", voce 2; `piano-verso-la-demo.md`, A.9.9 | C, D |
 
 ## Punto 4. Lettura e consegna
 

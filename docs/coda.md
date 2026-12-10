@@ -6299,6 +6299,32 @@ Regola c: non entrano nel giro; non sono fatte. Indice:
    contenitore. Da decidere: un `basicConfig` a livello INFO all'avvio
    dell'app, o le righe utili alzate a WARNING. Nessun difetto misurato.
 
+## Piano del carico (10/12/2026)
+
+Voci nate con il piano operativo del carico degli avvisi
+(`docs/piano-verso-la-demo.md`, sezione A.9, PROPOSTA da approvare).
+Regola c: non entrano nel giro in corso; non sono fatte. Indice:
+`docs/modifiche-in-attesa.md`, righe 114 e 115.
+
+1. (10/12/2026) **Riga "Profilo: prova" nella barra laterale.**
+   Indicazione di chi mantiene il progetto del 10/12/2026: quando l'app
+   gira con un profilo (`PROFILO` di `src/config.py`, scelto da
+   `RAG_PROFILO`), la barra laterale (`app/app.py`, `st.sidebar`) mostra
+   una riga con il nome del profilo, per esempio "Profilo: prova"; senza
+   profilo nessuna riga, così la demo resta com'è. Con il suo test (riga
+   presente con il profilo, assente senza). Da fare al prossimo giro di
+   codice sulla pagina, non in un giro a sé.
+2. (10/12/2026) **Avviso e modifica senza precedenza.** Nell'archivio un
+   avviso e un testo che lo modifica (consolidato o proroga) dello stesso
+   bando sono frammenti alla pari: il motore non preferisce il più
+   recente, la colonna `sostituisce` del registro è vuota in tutte le righe
+   e nessun programma la legge, e il verificatore controlla che il dato
+   stia nella fonte dichiarata, non che la fonte sia in vigore. Oggi lo
+   evita solo la scelta di caricare il testo consolidato e non l'originale
+   (righe 6 e 14 dello studio rimandate per questo: piano, A.9.9). Da
+   decidere con l'aggiornamento periodico dei bandi (voce 2 di "Un'app
+   sola, giro F1"). Nessun difetto misurato.
+
 ## Parcheggio
 
 Idee che non interrompono il lavoro in corso (nuova, 21/11/2026). Regola:

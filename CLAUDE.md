@@ -140,6 +140,13 @@ bandi e scansioni siano esportati nei CSV (`aggiorna_csv` in `schema.py`).
   ramo. Un profilo nuovo o cambiato è un commit, con test e M1.
   `RAG_PROFILO` non va mai nei secrets della demo, e un `.env` non la
   legge.
+- App di prova (dal 10/12/2026): resta pubblicata dal ramo
+  `prova-fermata-5`, che è una copia di `main` (nessuna differenza), con
+  `RAG_PROFILO = "prova"` nei suoi secrets. Streamlit non permette di
+  cambiare il ramo di un'app esistente senza cancellarla, e la demo usa
+  già `main` con `app/app.py`. Per aggiornarla dopo un push di `main`:
+  unione di `main` nella cartella `..\abetone-rag-immagine` (ramo
+  `prova-fermata-5`) e push del ramo. Sul ramo non si fanno commit propri.
 - Lettura dei siti (decisione di chi mantiene il progetto del 05/12/2026,
   che conferma e precisa quella del 19/11/2026):
   - I documenti pubblici dei bandi (avvisi, allegati, proroghe) si

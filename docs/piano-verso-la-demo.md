@@ -2,7 +2,9 @@
 
 **Approvato il 10/12/2026**, con le decisioni della sezione "Decisioni
 sul piano del 10/12/2026" (V1 con una modifica, V17 rimandata). Primo
-giro della parte A fatto lo stesso giorno: sezione A.8.
+giro della parte A fatto lo stesso giorno: sezione A.8. Giro F1 fatto lo
+stesso giorno: sezione F.7. **Piano operativo del carico: sezione A.9,
+PROPOSTA da approvare** (10/12/2026).
 
 **PROPOSTA da approvare.** Scritta il 10/12/2026 su consegna di chi
 mantiene il progetto; nessun codice, nessuna chiamata al modello, nessuna
@@ -115,6 +117,15 @@ nessuno.
    pagine, e che il titolo del bando (parole distintive, `parole_titolo`)
    compaia nel testo. Un file che non passa resta scaricato ma non si
    registra.
+   **Regola nuova per i lotti dopo il primo** (decisione di chi mantiene
+   il progetto del 10/12/2026, dopo il lotto 1: il numero del decreto non
+   distingue, perché gli allegati non lo riportano, A.8): l'allegato del
+   nome del file ("Allegato A", "Allegato 1") compare in testa alla prima
+   pagina, e il titolo del collegamento sulla pagina del bando si ritrova
+   nella prima pagina. Un file di una pagina senza sezioni di un avviso è
+   un **segnaposto** (come l'allegato oscurato del lotto 1) e non si
+   registra. Il numero e la data del decreto restano un segnale in più,
+   non una condizione.
 3. **A mano, da chi mantiene il progetto**: la prima pagina di ogni file
    (circa un minuto a file, 14-20 minuti), con un foglio che dà per ogni
    file il bando, il collegamento alla pagina ufficiale e l'esito dei
@@ -236,6 +247,9 @@ rimisura è l'identità degli ordini") vale per l'archivio nuovo.
 | A5 | margine | | | |
 
 **Tetto: 5 giri.**
+
+(10/12/2026) Il giro 1 è stato lo scarico del lotto 1 (A.8); i giri del
+carico sono riscritti in A.9.7, con lo stesso tetto.
 
 ### A.8 Primo giro: scarico del lotto 1 (10/12/2026)
 
@@ -369,6 +383,478 @@ e **`registro_proposto.csv`**, le 14 righe proposte con le colonne di
    si caricano solo se non scaduti).
 
 Prossimo passo secondo V1: F1, poi il carico.
+
+### A.9 Piano operativo del carico (10/12/2026, PROPOSTA da approvare)
+
+Scritto su consegna di chi mantiene il progetto del 10/12/2026, dopo il
+giro F1. Giro di sola proposta: nessuna chiamata al modello, nessuna rete,
+nessun Postgres, nessun Chroma aperto, nessun file del repository cambiato
+oltre ai documenti. **Un conteggio a secco, dichiarato qui**: uno script
+nella cartella temporanea della sessione (fuori dal repository e da
+`dati-grezzi`) ha chiamato `frammenti_del_file` di `carica_avvisi` sugli
+11 file, con SQLite aperto in sola lettura e il tokenizzatore dalla copia
+su disco, senza scrivere niente; i numeri di A.9.3 vengono da lì. Letti
+anche i token e i costi di `..\dati-grezzi\prova\19d\contesto\contesti.jsonl`
+e le lunghezze dei 17 documenti del 19d (`genera_contesti.leggi_documenti`),
+per la stima di A.9.4. Stato di partenza: `main` dopo il commit di F1;
+pytest 2437 passati, 3 deselezionati, 2 xfail; ruff 11; impronta delle
+istruzioni `03472bc0`.
+
+#### A.9.1 Decisioni di chi mantiene il progetto sui 14 file (10/12/2026)
+
+- Controllo a mano fatto da chi mantiene il progetto: 13 file sono avvisi
+  veri; il file delle righe 8, 9 e 10 è il segnaposto dell'allegato
+  oscurato.
+- **Si caricano 11 file**: righe dello studio 7, 10 (Decreto 20652/2026),
+  11, 12, 13, 16, 17, 18, 27, 34, 35.
+- Righe 6 e 14: **non si caricano ora**. La scheda cita un decreto di
+  modifica successivo (270 del 25/01/2025; 23818 del 27/10/2026): prima va
+  trovato il testo aggiornato (A.9.9).
+- Righe 8 e 9: restano senza avviso. Per loro non si usa l'avviso del 2026
+  della riga 10, anche se ha lo stesso titolo.
+- Regola nuova del controllo meccanico per i prossimi lotti: A.2, punto 2.
+- Righe proposte del registro: approvate quelle degli 11 file, con l'uso
+  proposto in A.9.2.
+
+#### A.9.2 Registrazione degli 11 file
+
+**Uso proposto: "frammenti" per tutti e 11.** Hanno da 3 a 5 sezioni di
+un avviso, e la regola dello script (`pb.e_avviso`: almeno 3 sezioni per
+un collegamento di classe avviso o consolidato) li decide da sola, con
+`deciso_da` "script". Classe dal collegamento, come nel registro proposto
+del 10/12: "avviso" per 10 file, "consolidato" per la riga 13 (Decreto
+7145/2026, Allegato 1, che modifica il decreto 17582/2025 della scheda).
+Per la riga 35, decisione V19.
+
+**Come si registra.** `registra_avvisi` legge `elenco.csv` e
+`richieste.csv` di ogni cartella. La cartella `..\dati-grezzi\avvisi\2026-12-10\`
+ha `richieste.csv` ma **non `elenco.csv`**, perché lo scarico si è fatto
+con gli strumenti fuori dal repository (A.8). Quindi:
+1. `elenco.csv` nella cartella del 10/12, con le colonne di
+   `elenco_pdf_bandi` e **le sole righe degli 11 file** (decisione V18),
+   scritto da `verifica.py` degli strumenti del 10/12 (fuori dal
+   repository). Lo script del registro controlla per ogni riga il nome del
+   file su disco (`nome_del_file`), l'impronta, le pagine e i byte contro
+   `richieste.csv`;
+2. `python -m scripts.ingestione.registra_avvisi --data 2026-11-19 --data 2026-11-20 --data 2026-12-10 --controlla`:
+   deve dire "diverso" con "36 file; uso frammenti: 28 file" (oggi 25
+   righe, di cui 17 con uso "frammenti", più 11);
+3. lo stesso senza `--controlla`, poi di nuovo con `--controlla`:
+   "aggiornato";
+4. lettura di alcune righe vere del CSV, non solo del riepilogo
+   (CLAUDE.md).
+
+**File del repository che cambiano.**
+- `data/processed/documenti_bandi.csv`: da 25 a 36 righe, rigenerato dallo
+  script, non a mano; dichiarato nel resoconto del giro;
+- `CLAUDE.md`: il comando del registro con il terzo `--data 2026-12-10`;
+- nessun codice, se la riga 35 resta "avviso"; con la decisione V19, una
+  voce in `DECISIONI_A_MANO` di `scripts/ingestione/registra_avvisi.py`,
+  con il suo test.
+
+**Effetto prima del carico.**
+- **App: nessuno.** L'app non legge il registro: legge `chunk_motore` (in
+  locale il Chroma) e SQLite. Il registro dice solo che cosa
+  `carica_avvisi` caricherà.
+- **Test: nessuno.** `tests/test_registra_avvisi.py` lavora su cartelle
+  temporanee; nessun test legge il registro vero (ricerca nei test del
+  10/12/2026).
+- **Script che lo leggono:** `carica_avvisi` (senza opzioni caricherebbe
+  28 file: per questo il carico usa `--solo`, A.9.3);
+  `misura_recupero_avvisi` (le misure che rifanno i frammenti dal
+  registro, `frammenti_avvisi`, vedrebbero 28 file invece di 17: la misura
+  R1 di A.9.6 non usa quella strada); `genera_contesti.leggi_documenti` ed
+  `esporta_contesti` (saltano i file che non stanno nei frammenti fissi
+  del 19d: non si rompono, ma non vedono i nuovi; per questo il codice di
+  A.9.4); `controlla_fatti` (il foglio dei fatti del 19d: non si rilancia
+  dopo la registrazione senza un motivo).
+
+#### A.9.3 Estrazione e taglio con il codice di oggi
+
+Catena di `carica_avvisi` invariata: lettore pypdf, premesse tolte fino
+alla riga "DECRETA" (nessuno degli 11 ce l'ha: sono allegati), pulizia
+(righe ripetute, contatti di persone, parole spezzate), taglio di 1500
+caratteri con 250 di sovrapposizione e ricucitura prudente, controllo dei
+numeri, metadati da `bandi` e dal registro. Si carica **con `--solo` per
+ciascuno degli 11 file** (impronta sha256): i 17 file di oggi non si
+riscrivono, e i loro frammenti, vettori e contesti restano quelli misurati.
+
+**Conteggio a secco del 10/12/2026** (non una stima):
+
+| Riga | Bando | Pagine | Frammenti | Tabella probabile | Pagine saltate | Numeri non trovati | Contatti tolti |
+|---|---|---|---|---|---|---|---|
+| 7 | voucher formativi just in time 2.0 | 17 | 42 | 2 | nessuna | 0 | 2 |
+| 10 | conciliazione, voucher per servizi ai familiari | 21 | 60 | 0 | 2 (indice) | 1 | 3 |
+| 11 | conciliazione, piani di welfare aziendale | 27 | 69 | 2 | 2 (indice) | 0 | 2 |
+| 12 | assegno formazione GOL | 44 | 110 | 1 | 2, 3 (indice) | 3 | 0 |
+| 13 | dopo la laurea, progetti di orientamento | 17 | 50 | 1 | nessuna | 0 | 3 |
+| 16 | aiuti per acquisto di riproduttori | 16 | 45 | 5 | nessuna | 0 | 0 |
+| 17 | percorsi formativi per operatore forestale | 28 | 75 | 0 | nessuna | 0 | 1 |
+| 18 | datori di lavoro, tirocinanti under 35 | 28 | 68 | 7 | 2 (indice) | 0 | 0 |
+| 27 | spese di emissione di obbligazioni | 45 | 124 | 2 | 2, 3 (indice) | 1 | 0 |
+| 34 | turismo, abbattimento degli interessi | 46 | 128 | 4 | 2, 3, 4 (indice) | 0 | 0 |
+| 35 | voucher aziendali per la formazione continua | 47 | 122 | 1 | 2 (indice), 3 (corta) | 1 | 2 |
+| | **Totale** | **336** | **893** | **25** | 12 | **6** | 13 |
+
+- **893 frammenti** (la stima di A.4 per i 14 del lotto 1 era circa 700):
+  da 42 a 128 per file, media 81, perché i file nuovi sono più lunghi (in
+  media 85.000 caratteri di testo pulito, contro 54.000 dei 17 di oggi).
+  L'archivio passa da 1.187 righe a **2.080** (1.764 di avvisi, 316 di
+  documenti di sempre).
+- **Pagine scansionate: nessuna.** Tutte le 336 pagine hanno testo
+  (nessuna sotto 200 caratteri); l'OCR non serve. Le regole di sempre
+  saltano 11 pagine d'indice e una troppo corta.
+- **Tabelle**: 25 frammenti su 893 (2,8%) hanno una "tabella probabile"
+  (righe brevi con cifre), soprattutto nelle righe 18 (7) e 16 (5). Il
+  taglio di oggi le tratta come testo; nessun trattamento nuovo prima del
+  taglio a livelli (passo 24). Il controllo dei numeri le copre: una cella
+  fusa ("B140.000,00" da "B1 40.000,00") non passa.
+- **Numeri non trovati: 6.** Si leggono uno per uno nel rapporto di
+  `--prova` prima di scrivere nel Chroma. Regola scritta prima: un anno,
+  un numero con "/anno" o un riferimento normativo ricucito da righe
+  spezzate si carica; un importo, una percentuale o una data che il
+  frammento scrive diversamente dalla pagina ferma quel file, che non si
+  carica in questo giro e si riporta.
+- **Token**: 780 frammenti su 893 superano i 128 token che il modello di
+  embedding vede. Vale anche per gli avvisi di oggi: è il limite noto che
+  contesti e ricerca per parole compensano e che il taglio a livelli
+  affronta.
+
+#### A.9.4 Contesti scritti dal modello
+
+- **Modello**: Haiku 5.5 (`claude-haiku-5-5`, `MODELLO` di
+  `genera_contesti`), con le stesse istruzioni (stessa impronta) dei
+  contesti del 21/11, perché vecchi e nuovi siano dello stesso tipo;
+  sforzo "low", `max_tokens` 600, documento in cache, un documento alla
+  volta.
+- **Chiamate: 893**, una per frammento, più i rifacimenti dei contesti
+  troncati (una volta sola) e la prova su un file, la riga 16 (45
+  frammenti, il file più piccolo). In tutto circa 950.
+- **Costo stimato: circa 0,60 $**, più circa 0,03 $ per la prova. Calcolo
+  dai token veri del 21/11 (871 frammenti, 0,5675 $: 36,9 milioni di
+  token letti dalla cache, 0,42 scritti in cache, 0,45 in ingresso, 0,20
+  in uscita): circa 2,3 caratteri per token e circa 1.500 token di
+  istruzioni in cache a chiamata. Per gli 11 file la somma di frammenti per
+  lunghezza del documento è 88 milioni di caratteri (contro 83 dei 17):
+  circa 39 milioni di token letti dalla cache (0,39 $), scrittura in cache
+  0,05 $, ingresso 0,05 $, uscita 0,10 $. Prezzi di `PREZZI` (3/11/2026),
+  da ricontrollare prima del giro. **Tetto: 1,50 $** con
+  `--tetto-dollari` (cumulativo, controllato prima di ogni chiamata);
+  **0,10 $ per la prova**.
+- **Tempo**: circa 25-30 minuti (il 21/11, 871 chiamate in 25 minuti).
+- **Codice da cambiare prima (giro A2).** `genera_contesti` legge i 871
+  frammenti fissi di `..\dati-grezzi\prova\19d\v0\` e scrive nella
+  cartella del 19d: serve un ingresso per i frammenti nuovi (da una copia
+  del Chroma, per sha256 degli 11 file) e una cartella nuova,
+  `..\dati-grezzi\prova\carico-2026-12\contesto\`; i controlli dei gemelli
+  e degli altri file del bando devono vedere tutti i 28 file.
+  `esporta_contesti` aggiunge i contesti nuovi e lascia byte per byte le
+  835 righe di oggi. Test: le righe vecchie identiche; l'impronta delle
+  istruzioni uguale a quella del 21/11.
+- **Controlli meccanici**: `--controlla` di sempre (numeri, gemello,
+  forma). Il 21/11 furono scartati 36 contesti su 871 (4,1%). Regola
+  scritta prima: fino al 10% di scartati si va avanti (i frammenti
+  scartati restano senza contesto e si cercano con il solo testo, come
+  oggi); oltre il 10% ci si ferma prima dell'esportazione e si porta il
+  conteggio per tipo.
+- **Campione a mano**: 22 contesti, 2 per file, scelti dal codice prima di
+  guardarli (per ogni file i due id con l'impronta sha256 più bassa), in
+  un foglio con il testo del frammento e le righe del contesto,
+  `..\dati-grezzi\prova\carico-2026-12\contesto\campione.csv`. Chi
+  mantiene il progetto segna per ciascuno "giusto" o "sbagliato" (DOVE o
+  ARGOMENTO che non corrispondono al frammento; un numero o un nome che
+  nel frammento non c'è; un dato personale). Regola scritta prima: 0-2
+  sbagliati, si esporta; 3-5, si esporta senza quelli sbagliati e il tipo
+  di errore va in coda; 6 o più, i contesti nuovi non si esportano, i
+  frammenti nuovi entrano senza contesto e decide chi mantiene il
+  progetto. I contesti servono solo a cercare (CLAUDE.md): un contesto
+  sbagliato sposta un ordine, non entra nella risposta.
+
+#### A.9.5 Scrittura su `chunk_motore`
+
+Proposta: **tabella nuova e scambio dei nomi in una transazione**, invece
+di togliere e rifare la tabella che l'app legge (precisa V6: decisione
+V21).
+1. **Copie prima.** Chroma locale e file dei contesti in
+   `..\dati-grezzi\backup\<data>\` (giro A3, prima del carico nel Chroma);
+   `chunk_motore` di oggi con `--copia-motore` (nuovo, come
+   `--copia-chunk`: righe, vettori, impronte), nella stessa cartella.
+2. **Tabella nuova.** `--scrivi --tabella chunk_motore_nuova`, in una
+   transazione sola, con la conferma del nome scritta da chi mantiene il
+   progetto. `scrivi_tabella` accetta già il nome; manca l'opzione. L'app
+   di prova continua a leggere la tabella di oggi.
+3. **`--controlla --tabella chunk_motore_nuova`**: Chroma nuovo contro la
+   tabella nuova (id, testi, metadati, vettori bit per bit, contesti).
+   Alla prima differenza ci si ferma e la tabella nuova si toglie.
+4. **Scambio in una transazione** (`--scambia`, nuovo): blocco esclusivo
+   su `chunk_motore`; `chunk_motore` diventa `chunk_motore_prima`;
+   `chunk_motore_nuova` diventa `chunk_motore`; protezione per righe
+   accesa; tolti tutti i permessi a `PUBLIC`, `anon` e `authenticated`;
+   `SELECT` e una regola di lettura (`CREATE POLICY ... FOR SELECT TO
+   <ruolo_lettura> USING (true)`) per il solo utente di lettura dell'app;
+   conteggio delle righe dentro la transazione (2.080 attese, altrimenti
+   si annulla). Con la protezione accesa e senza la regola, un utente che
+   non è il proprietario vede **zero righe**: la regola fa parte dello
+   scambio, non è un passo dopo. `chunk_motore_prima` resta con la
+   protezione accesa e senza permessi.
+5. **`--stato`**: righe, protezione su `chunk_motore` e
+   `chunk_motore_prima`, permessi; poi `--controlla` su `chunk_motore`.
+6. **Riavvio dell'app di prova** dal pannello: carica l'archivio
+   all'avvio (catena in cache).
+
+**Chi scrive.** Il proprietario delle tabelle, cioè l'indirizzo
+`DATABASE_URL` del `.env` del PC, usato solo dal PC, solo da
+`archivio_postgres` e solo in Manual. Oggi però l'app di prova usa lo
+stesso proprietario (`docs/modifiche-in-attesa.md`, riga 100: "la
+connessione dell'app è proprietaria e scavalca la protezione per righe").
+Perché chi scrive non sia l'utente dell'app, **prima dello scambio l'app
+di prova passa a un utente di sola lettura** (riga 100 anticipata:
+decisione V22): un ruolo con `CONNECT`, `USAGE` sullo schema e `SELECT`
+solo su `chunk_motore`, creato da chi mantiene il progetto nell'editor
+SQL con istruzioni scritte prima (segnaposti; nessun nome di utente né
+parola d'ordine nel repository); nei secrets dell'app di prova
+`DATABASE_URL` diventa quello del ruolo. Il registro delle domande non
+cambia: scrive con `DATABASE_URL_DOMANDE`, l'utente di sola aggiunta. Da
+verificare nel giro A2, leggendo il codice: tutte le interrogazioni che
+l'app fa con `DATABASE_URL` con il profilo `prova`; se legge anche
+un'altra tabella, il ruolo deve vederla, o l'app non parte. La demo non
+cambia: legge `chunk` con i suoi secrets (parte E, punto 4).
+
+**Come si torna indietro.**
+- Prima dello scambio: si toglie `chunk_motore_nuova` (`--togli --tabella`);
+  l'app non se ne accorge.
+- Dopo lo scambio: `--scambia --indietro`, una transazione che rimette i
+  nomi (`chunk_motore` torna `chunk_motore_nuova`, `chunk_motore_prima`
+  torna `chunk_motore`) con gli stessi permessi; poi il riavvio. Circa un
+  minuto. Provato nei test del giro A2.
+- Se il database perdesse la tabella: la copia di `--copia-motore` e
+  quella del Chroma.
+- Il Chroma locale si rimette dalla copia di sicurezza. Chroma e
+  `chunk_motore` devono restare uguali (`--controlla`): si tornano
+  indietro insieme.
+- `chunk_motore_prima` si toglie solo con il via, dopo le misure di A.9.6
+  e una settimana d'uso. Spazio: circa 5 kB a riga, 2.080 più 1.187 righe
+  sono circa 16 MB su 500 (33 MB usati prima del passo 20: indice, riga
+  102).
+
+**Codice da cambiare prima (giro A2).** `archivio_postgres.py`:
+`--tabella` per `--scrivi`, `--controlla`, `--togli` e `--stato`, sempre
+attraverso `tabella_sicura`, che rifiuta `chunk`; `--copia-motore`;
+`--scambia` con `--indietro`. Test con la connessione finta come oggi, e
+mutazioni.
+
+#### A.9.6 Dopo il carico: che cosa si rimisura
+
+Il motore non cambia; cambia l'archivio. Regole scritte prima, con la
+decisione per ogni esito.
+
+| Misura | Dove e quando | Regola | Se passa | Se non passa |
+|---|---|---|---|---|
+| R1. Recupero sulla **taratura** del 19d (97 fatti), senza modello, k=10, motore di oggi (c-LR, contesti, vicini) | PC, giro A3, prima e dopo il carico nel Chroma, stesso codice e stessa macchina | condizione B (filtro sul bando del fatto): al più 1 trovato in meno; condizione A (nessun filtro): al più 2 in meno | si va a Postgres (giro A4) | ci si ferma prima di Postgres; si elencano i fatti persi e i frammenti nuovi che li hanno spinti fuori; decide chi mantiene il progetto; il Chroma si può rimettere dalla copia |
+| R2. Identità degli ordini sulle **21 domande** delle misure 3 e 4 della fermata 5 (le domande di lavoro, scritte fuori dagli insiemi) | PC, giro A4: `impronte_ordini --archivio chroma` contro `--archivio postgres`, dopo lo scambio | primi 10 frammenti nello stesso ordine, 21 domande su 21 | si riavvia l'app | scambio all'indietro, `--controlla`, si cerca la differenza |
+| R3. L'app ha caricato l'archivio nuovo | app di prova, dopo il riavvio, prima domanda | l'impronta dell'archivio nella riga del registro (`versioni`, `impronta_archivio`) uguale a quella calcolata sul PC dal Chroma nuovo; la legge chi mantiene il progetto (D10) | R4, R5 e la verifica a mano | riavvio; se resta diversa, scambio all'indietro |
+| R4. Tempi (misura 3 della fermata 5) | app di prova, 21 domande di fila, fatte da chi mantiene il progetto | mediana di `tempo_recupero` sulle domande 2-11 sotto 10 s (oggi 3,76 s) | carico chiuso per i tempi | scambio all'indietro; voce in coda |
+| R5. Memoria e riavvii (misura 4) | stessa serie | nessun riavvio nelle 21 (ora di avvio uguale, contatore senza salti); `VmHWM` massimo sotto **2.700 MB**, limite prudente (oggi circa 1.810 MB) | carico chiuso per la memoria | scambio all'indietro; nessun avviso nuovo prima di una decisione sul motore (A.4, "Limite già scritto") |
+
+- **Memoria attesa**: circa 1.830-1.870 MB (A.4: da 20 a 60 MB per mille
+  frammenti; qui 893). "2,7 GB" è letto come 2.700 MB (kB di `VmHWM`
+  divisi per 1024); con 2.765 MB (2,7 × 1024) la decisione non cambia sui
+  valori attesi. Il limite del contenitore resta 3.072 MB (V4).
+- **R2 e la regola di CLAUDE.md** ("sulle serie del 19d"): V5 l'ha portata
+  sulle 21 domande della fermata 5. Online (Streamlit) non si rifà: motore
+  e ambiente non cambiano, la tabella è controllata bit per bit
+  (`--controlla`) e R3 dice che l'app l'ha caricata. Per rifarla online
+  servirebbe un profilo con `PROVA_ORDINI`, cioè un commit (F.7):
+  decisione V23.
+- **Accanto, senza peso**: quante delle 21 domande cambiano i primi 10 tra
+  prima e dopo il carico (attese: quelle che nominano bandi vicini ai
+  nuovi).
+- **Lo strumento di R1.** La misura c-LR del 19d (`--contesto`) lavora sui
+  871 frammenti fissi di `v0` e non vede l'archivio nuovo; `--misura`
+  legge una copia del Chroma, ma nella configurazione v0. Nel giro A2 si
+  verifica se una delle due strade misura il motore di oggi su una copia
+  del Chroma con il file dei contesti; se nessuna, uno script fuori dal
+  repository, in `..\dati-grezzi\prova\carico-2026-12\`, con il criterio
+  di "trovato" del 19d e il motore di `src/motore.py`. Prima di usarlo, a
+  secco sull'archivio di oggi, deve ridare il riferimento della taratura
+  (83 su 97 in B, c-LR tutte, k=10); se non lo ridà, ci si ferma: non è lo
+  strumento del 19d.
+
+**Verifica a mano sull'app di prova** (chi mantiene il progetto, dopo
+R3-R5; circa 20 minuti, 4 domande, circa 0,20 $). Bandi e domande fissati
+ora:
+1. riga 16, aiuti per acquisto di riproduttori: "Qual è il contributo
+   massimo e quali spese sono ammissibili?";
+2. riga 17, percorsi formativi per operatore forestale: "Chi può
+   presentare domanda ed entro quando?";
+3. riga 11, conciliazione, piani di welfare aziendale: "Quali requisiti
+   devono avere i beneficiari?";
+4. una domanda **senza selezione** che nomina uno dei tre bandi con
+   parole che non stanno nel titolo: solo descrittiva (è il caso della
+   tappa 6b).
+
+Le prime tre con il bando selezionato. Per ciascuna, la risposta deve
+citare almeno un frammento dell'avviso nuovo (nella riga della fonte il
+nome del file nuovo, "avviso · pag. N"); chi mantiene il progetto apre il
+PDF a quella pagina e controlla il dato. Esiti: tutte e tre citano
+l'avviso con il dato giusto, il carico è chiuso. Una risponde dalla sola
+scheda, senza l'avviso: si guarda se il filtro ha ristretto al bando e se
+i suoi frammenti sono in `chunk_motore`; se mancano è un errore di carico
+(scambio all'indietro). Cita l'avviso ma con un dato o una pagina
+sbagliati: non è un errore di carico; voce in coda con l'`id_risposta`, il
+carico resta. Le quattro domande finiscono nel registro del passo 20
+(salvataggio acceso): si annota l'ora, per riconoscerle come prove.
+
+#### A.9.7 Giri, modalità e approvazioni
+
+Tetto della parte A: 5 giri (V14). Il giro 1 è stato lo scarico (A.8); il
+carico prende i giri 2-4; il 5 è il margine.
+
+| Giro | Che cosa | Modalità | Rete | Modello | Postgres in scrittura | Che cosa approvi prima |
+|---|---|---|---|---|---|---|
+| A2 | registrazione degli 11 (A.9.2); codice di `genera_contesti`, `esporta_contesti`, `archivio_postgres` con test e mutazioni; strumento di R1 provato a secco; lettura delle interrogazioni dell'app su `DATABASE_URL`; `carica_avvisi --prova --solo` per gli 11 (solo rapporto) | Auto | no | no | no | questo piano e le decisioni V18-V26; poi, a inizio giro, la proposta file per file (CLAUDE.md) |
+| A3 | copie di sicurezza; R1 "prima"; carico nel Chroma (`--solo` per gli 11); contesti: prova (≤ 0,10 $), poi tutti (≤ 1,50 $); `--controlla`; campione a mano; `esporta_contesti --scrivi`; R1 "dopo" | **Manual** | solo verso l'API del modello | **sì**, circa 0,63 $ | no | prezzi di Haiku 5.5 ricontrollati; il rapporto di `--prova` con i 6 numeri non trovati letti; i due tetti; ogni comando che scrive. Il campione lo giudichi tu |
+| A4 | istruzioni SQL del ruolo di sola lettura (le esegui tu); secrets dell'app di prova; `--copia-motore`; tabella nuova, `--controlla`, scambio, `--stato`; R2; riavvio; R3; R4 e R5 (21 domande, circa 1,05 $, le fai tu); verifica a mano (circa 0,20 $) | **Manual** | sì: Postgres, pannello di Streamlit | sì, solo le domande sull'app | **sì** | il testo SQL del ruolo e dello scambio, prima; ogni comando che scrive, con la conferma del nome della tabella scritta da te; il momento dello scambio |
+| A5 | margine: correzioni; oppure il lotto 1c (A.9.9) | | | | | |
+
+Costi del carico: circa 1,90 $ (contesti 0,63 $, misure 1,05 $, verifica
+0,20 $); tetti 1,60 $ per A3 e 1,50 $ per A4. Tempi: A3 circa un'ora di
+macchina più mezz'ora per il campione; A4 circa un'ora e mezza di chi
+mantiene il progetto. Claude Code non legge le domande salvate né le
+righe di diagnosi e non si collega a Streamlit.
+
+#### A.9.8 Che cosa può andare storto
+
+- **Il registro non si costruisce**: senza `elenco.csv`, o con un nome,
+  un'impronta, un byte o un indirizzo che non torna con `richieste.csv`,
+  lo script si ferma senza scrivere. Si corregge l'elenco, non il
+  registro.
+- **`carica_avvisi` senza `--solo` riscrive i 17 file di oggi**: stessi
+  id, vettori ricalcolati; un vettore diverso anche di un bit cambierebbe
+  `--controlla` e gli ordini senza motivo. Il comando con `--solo` si
+  scrive nel giro e si approva.
+- **Un numero sbagliato in un frammento**: i 6 non trovati si leggono
+  prima (A.9.3).
+- **Contesti costosi, lenti o di tipo diverso**: tetto per lancio e
+  cumulativo; la cache che non funziona ferma lo script dopo la seconda
+  chiamata; un'istruzione cambiata per sbaglio darebbe un'impronta diversa
+  (test di A2).
+- **I frammenti nuovi tolgono posti ai bandi di prima**: R1, prima di
+  Postgres.
+- **L'app non vede righe dopo lo scambio**: protezione accesa senza la
+  regola di lettura per il ruolo nuovo, o indirizzo sbagliato nei secrets;
+  l'app parte senza archivio o non parte. R3 lo vede subito; si torna
+  indietro in un minuto.
+- **L'app si avvia durante lo scambio**: lo scambio dura meno di un
+  secondo sotto blocco esclusivo; una lettura in quel momento aspetta e
+  poi vede la tabella nuova intera. Il riavvio si fa comunque dopo.
+- **Memoria**: stima, non misura; R5.
+- **Righe del registro**: le domande di R4, R5 e della verifica a mano
+  finiscono nel registro; sono prove di chi mantiene il progetto,
+  riconoscibili dall'ora.
+- **Il ramo dell'app di prova resta indietro**: il giro A2 cambia script,
+  test, documenti e il registro, che l'app non usa; si unisce comunque
+  `main` nel ramo dopo il push, perché `versioni.commit` dica il commit
+  giusto.
+- **Un bando cambia dopo il carico** (come le righe 6 e 14): l'archivio
+  non ha una regola che faccia prevalere il testo nuovo (A.9.9) e nessun
+  controllo lo scopre da solo; è la voce dell'aggiornamento periodico
+  (indice, riga 112).
+- **Prezzi di Haiku 5.5 cambiati**: il tetto è in dollari, non in
+  chiamate.
+
+#### A.9.9 Righe 6 e 14: trovare il testo aggiornato
+
+**Come l'archivio tratta oggi un avviso con la sua modifica.** Nel
+registro ci sono due casi:
+- solo il **testo consolidato**, classe "consolidato", uso "frammenti":
+  bando PMI fino a 50 mila euro (Decreto 13512/2026, Allegato 1), punti
+  digitale (Decreto 25205/2026, Allegato A), risorse genetiche (testo
+  coordinato SRA16-ACA16.B); il testo originale non è caricato;
+- **avviso più proroga**, tutti e due come frammenti: Cultura e Sport
+  Missione Comune 2026 (la proroga è di una pagina).
+
+Il motore non dà precedenza a nessuno: sono frammenti dello stesso bando;
+il tipo ("avviso", "consolidato", "proroga") sta solo nell'intestazione
+che il modello legge e nella riga della citazione. La colonna
+`sostituisce` del registro c'è, ma è vuota in tutte le righe e nessun
+programma la legge. Il verificatore controlla che il dato stia nella fonte
+dichiarata, non che la fonte sia in vigore: un valore superato, citato
+dall'avviso originale, passerebbe. Per questo le righe 6 e 14 non si
+caricano finché non c'è il testo aggiornato.
+
+**Come cercarlo.**
+1. **Senza rete**: nella pagina del bando salvata il 23/11 in
+   `..\dati-grezzi\scansioni\`, tagliata prima delle FAQ come nello studio,
+   i collegamenti con il numero della modifica (riga 6: decreto 270 del
+   25/01/2025; riga 14: decreto 23818 del 27/10/2026) o con "testo
+   coordinato", "consolidato", "modificato".
+2. Se c'è: **lotto 1c**, 1 o 2 file da `www301.regione.toscana.it`
+   (`/bancadati/atti/`, robots.txt assente come per il lotto 1), con lo
+   stesso strumento e le stesse regole di A.8 e la regola nuova di A.2.
+3. Se la pagina salvata non lo ha: una sola richiesta della pagina del
+   bando su `www.regione.toscana.it` (pagine consentite, robots.txt letto
+   il 10/12), per vedere se è cambiata dopo il 23/11; poi come al punto 2.
+4. Se esiste solo il decreto di modifica (che cambia alcuni articoli) e
+   nessun testo coordinato, l'originale da solo non si carica. Due strade,
+   da decidere allora: avviso e decreto di modifica insieme (come avviso
+   più proroga oggi, con il rischio detto sopra), o il bando senza avviso
+   fino al testo coordinato. Raccomando la seconda per la riga 14 (modifica
+   di ottobre 2026: un testo coordinato è probabile); per la riga 6 prima
+   si guarda che cosa cambia (la scheda dice: testo del bando e allegato 2,
+   per la dismissione di un portale).
+5. Registro: il testo aggiornato con classe "consolidato" e uso
+   "frammenti"; il file del 10/12 non si registra, o va "solo_registro"
+   con la sua impronta in `sostituisce` della riga nuova (da decidere
+   allora).
+
+Il lotto 1c va con il prossimo scarico (la prima fonte nuova o il secondo
+carico), non in un giro a sé: due file non valgono un rifacimento di
+`chunk_motore` con le sue misure (decisione V24).
+
+**Lotti 1b e 2.** Per V2 si scaricano e si caricano se non scaduti alla
+data del carico. Il carico degli 11 cade dopo il giro A4, nella seconda
+metà di dicembre; i 6 file scadono tra il 15 e il 31/12: con un secondo
+carico sarebbero già scaduti (decisione V24).
+
+#### A.9.10 Una soluzione forse migliore, per il carico
+
+1. **Lo scambio dei nomi come modo normale di aggiornare `chunk_motore`**
+   (qui già strada principale, V21): ogni carico scrive una tabella nuova,
+   la controlla e scambia; la vecchia resta finché non si dà il via. Non
+   serve fermare l'app e il ritorno indietro dura un minuto. Se si
+   preferisce V6 alla lettera (togli e rifai in una transazione), questa
+   resta l'alternativa.
+2. **Un carico al mese invece di un carico per lotto.** Ogni carico costa
+   circa 1,25 $ di misure e un'ora e mezza di chi mantiene il progetto,
+   quasi indipendenti dal numero di file. Accumulare i file nuovi (righe 6
+   e 14, la prima fonte nuova, l'aggiornamento periodico) e caricarli una
+   volta al mese, con le stesse misure.
+3. **L'impronta dell'archivio come controllo di ogni carico** (R3): è già
+   nel registro delle domande, non costa nulla e dice che l'app ha
+   caricato proprio la tabella controllata, senza la sezione delle
+   impronte. Scriverla anche all'avvio, accanto alla riga del profilo,
+   la renderebbe leggibile nei log senza aprire il registro (voce in coda
+   se serve).
+4. **L'elenco scritto dallo scarico stesso.** Lo scarico del 10/12 ha
+   usato strumenti a parte, e ora serve un `elenco.csv` scritto dopo.
+   Generalizzare `elenco_pdf_bandi` (la lista dei bandi da un file, A.3)
+   farebbe scrivere l'elenco allo scarico; prima del lotto 1c o della
+   prima fonte nuova, non ora.
+
+#### A.9.11 Decisioni che servono
+
+| # | Decisione | Raccomandazione |
+|---|---|---|
+| V18 | I tre file non caricati (righe 6, 14 e il segnaposto) nel registro | non registrarli ora: fuori da `elenco.csv`; il motivo resta in A.8 e A.9.1. Si registra ciò che si carica, e i testi aggiornati quando ci saranno |
+| V19 | Riga 35, "avviso coordinato" (`avviso-coord.pdf`): la scheda cita tre modifiche (27724/2024, 16803/2025, 12930/2026) e il testo non ne nomina nessuna (cercate nel file il 10/12: nessuna delle tre, nessun "coordinato") | caricarla se nel giro A2 la pagina salvata conferma che il collegamento è il testo coordinato in vigore (etichetta o data dopo il 05/06/2026), con classe "consolidato" e una voce in `DECISIONI_A_MANO`; altrimenti trattarla come le righe 6 e 14 e caricare 10 file |
+| V20 | Uso e classe degli 11 | "frammenti" per tutti; classe dal collegamento (10 "avviso", riga 13 "consolidato"), salvo V19 |
+| V21 | `chunk_motore`: tabella nuova e scambio dei nomi in una transazione | sì; precisa V6 (una transazione, copia prima, protezione e permessi nella stessa transazione) senza fermare l'app |
+| V22 | Chi scrive; utente dell'app | scrive il proprietario, solo dal PC, solo `archivio_postgres`, in Manual; prima, l'app di prova passa a un utente di sola lettura (riga 100 anticipata) |
+| V23 | Identità degli ordini anche online | no: R2 dal PC, `--controlla` bit per bit e R3; nessun profilo nuovo con `PROVA_ORDINI` |
+| V24 | Lotti 1b, 2 e 1c | non scaricare 1b e 2 (scadrebbero prima di un secondo carico: modifica V2); il lotto 1c con il prossimo scarico, dentro un carico al mese (A.9.10, punto 2) |
+| V25 | Soglia di memoria di R5 | 2.700 MB, il limite prudente della consegna; 3.072 MB resta il limite del contenitore |
+| V26 | Posto dei lavori sulla qualità | subito dopo il carico, prima del giro C1, della prima fonte nuova e di B (sezione "Ordine proposto": lettura della consegna da confermare) |
 
 ---
 
@@ -835,6 +1321,13 @@ nella demo la accenderebbe. Con la demo su un ramo congelato (F0) e la
 lettura stretta, il rischio è basso, ma resta un errore di pannello
 possibile. Decisione V17.
 
+(10/12/2026) **Superato per la parte "pubblicare da `main`"**: Streamlit
+non permette di cambiare il ramo di un'app esistente senza cancellarla, e
+la demo usa già `main` con `app/app.py`. L'app di prova resta sul ramo
+`prova-fermata-5`, copia di `main` con `RAG_PROFILO = "prova"` nei
+secrets; le unioni non finiscono, ma diventano un'unione senza conflitti
+seguita dal push (F.7, "Passi per chi mantiene il progetto", punto 2).
+
 ### F.7 Giro F1 (10/12/2026): profilo unico
 
 **Anticipato** per decisione di chi mantiene il progetto del 10/12/2026
@@ -939,14 +1432,16 @@ già oggi).
 1. **Secrets dell'app di prova**: aggiungere la riga TOML
    `RAG_PROFILO = "prova"` (con le virgolette: in TOML è una stringa). Gli
    altri secrets restano.
-2. **Ramo pubblicato**: nelle impostazioni dell'app di prova su
-   Streamlit, se il ramo si può cambiare, da `prova-fermata-5` a `main`.
-   Se non si può (non verificato: Streamlit potrebbe non permetterlo su
-   un'app esistente): copiare prima tutti i secrets dell'app di prova,
-   annotare indirizzo e versione di Python; cancellare l'app; pubblicarla
-   di nuovo dallo stesso repository, ramo `main`, file `app/app.py`, con
-   la stessa versione di Python e lo stesso indirizzo; incollare i secrets
-   con la riga del punto 1. Il ramo `prova-fermata-5` non si cancella.
+2. **Ramo pubblicato** (sostituito il 10/12/2026, dopo il giro, con
+   quanto verificato da chi mantiene il progetto): l'app di prova **resta
+   pubblicata dal ramo `prova-fermata-5`**. Streamlit non permette di
+   cambiare il ramo di un'app esistente senza cancellarla, e la demo usa
+   già `main` con `app/app.py`. Il ramo da oggi è una copia di `main`
+   (nessuna differenza) e l'app si accende con la riga del punto 1. Per
+   aggiornarla dopo un push di `main` bastano l'unione di `main` nella
+   cartella `..\abetone-rag-immagine` (ramo `prova-fermata-5`) e il push
+   del ramo; sul ramo non si fanno commit propri. Stessa regola in
+   `CLAUDE.md` ("Principi del progetto") e nella mappa.
 3. **Verifica dell'app di prova**: nei log dell'app la riga
    `RAG_PROFILO=prova: ORDINE_C_LR=True, MOTORE_SU_POSTGRES=True, ...`
    con i nove valori, e nessuna riga "profilo non riconosciuto"; nella
@@ -963,6 +1458,27 @@ già oggi).
 ---
 
 ## Ordine proposto, giri, costi
+
+**(10/12/2026) Ordine aggiornato, PROPOSTA da approvare** (decisione
+V26). L'ordine di V1 resta, con F1 già fatto e i lavori sulla qualità
+dopo il carico:
+1. **A**: giro 1 fatto (scarico, A.8); il carico secondo A.9 (giri 2-4);
+2. **tappa 6b**, strada C: ricerca per radice delle parole dentro gli
+   avvisi, per trovare il bando quando la parola della domanda non sta nei
+   titoli (`docs/piano-19e.md`, "Tappa 6b"). È il primo lavoro sulla
+   qualità perché con più avvisi rende di più: dopo il carico i bandi con
+   l'avviso passano da 17 file a 28;
+3. **date e importi scritti dal codice** (indice, riga 23; con le righe
+   59 e 97);
+4. **i bandi scartati fuori dai citati** (indice, righe 78 e 96);
+5. poi, come in V1: **C1**, la **prima fonte nuova** (MIT, V9), **B**;
+   **F** quando ci sarà il server (F0 non si fa: V17).
+
+Lettura della consegna: "dopo il carico, il primo lavoro sulla qualità è
+la tappa 6b" mette i punti 2-4 prima di C1, della fonte nuova e di B; se
+invece vanno dopo, l'ordine è A, C1, fonte nuova, B, poi 2-4.
+
+Testo di prima, come era scritto:
 
 **Ordine: A, poi C1, poi la prima fonte nuova, poi B; F quando ci sarà il server (il ramo congelato della demo, F0, subito).**
 - **A prima**: è la decisione 4 e la cosa che chi prova la demo vede

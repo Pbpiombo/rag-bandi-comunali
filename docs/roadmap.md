@@ -57,7 +57,12 @@ originale, in `docs/coda.md`.
   (10/12/2026) Decisioni di chi mantiene il progetto sulla strada verso
   la demo ("Decisioni prese", voce del 10/12/2026) e piano
   `docs/piano-verso-la-demo.md` (PROPOSTA da approvare); il passo delle
-  tre voci è rimandato (`docs/piano-tre-voci.md`).
+  tre voci è rimandato (`docs/piano-tre-voci.md`). (10/12/2026) Piano
+  approvato (V1-V17); fatti il primo giro della parte A (scarico del
+  lotto 1: 14 file, 11 da caricare) e il giro F1 (profilo unico
+  `RAG_PROFILO`); l'app di prova resta sul ramo `prova-fermata-5`, copia
+  di `main`. Proposto il piano operativo del carico (sezione A.9,
+  decisioni V18-V26).
   Obiettivo: un'app che il consulente pilota possa
   provare tra gennaio e febbraio 2027, con buone fonti e buona qualità di
   risposta. La chiamata della prima settimana di dicembre serve a
@@ -145,6 +150,16 @@ Portale); (B) corpo di prova piccolo con i bandi scaduti; (F) un'app sola
 da `main` quando ci sarà il server. La lettura settimanale delle
 segnalazioni parte subito. Finché non è approvato vale l'ordine qui
 sopra; se lo è, i punti 4 e 5 si ricollocano dopo.
+(10/12/2026) **Approvato** con V1: dopo lo scarico del lotto 1, il giro
+F1 (fatto), poi il carico. **Aggiornamento proposto lo stesso giorno**
+(`docs/piano-verso-la-demo.md`, "Ordine proposto", decisione V26, da
+approvare): (A) carico degli avvisi secondo la sezione A.9 del piano;
+poi, primo lavoro sulla qualità, la **tappa 6b** (strada C: ricerca per
+radice delle parole dentro gli avvisi, per trovare il bando quando la
+parola non sta nei titoli; con più avvisi rende di più); poi **date e
+importi scritti dal codice** (indice, riga 23); poi **i bandi scartati
+fuori dai citati** (righe 78 e 96); poi C1, la prima fonte nuova (MIT,
+V9) e B; F con il server.
 
 Dopo, nell'ordine relativo di prima: 25 (insieme di domande
 nuovo); 24 (taglio a livelli); le altre fonti (C, in sequenza, non in
@@ -514,3 +529,5 @@ Ordine previsto: PDF, valutazione, fascicolo.
     binario finisce; fino ad allora app di prova e demo restano come
     sono.
   Piano: `docs/piano-verso-la-demo.md` (PROPOSTA da approvare).
+  (10/12/2026) Approvato con le decisioni V1-V17 (sezione "Decisioni sul
+  piano del 10/12/2026"); piano del carico in A.9, da approvare.
