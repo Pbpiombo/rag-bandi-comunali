@@ -2254,6 +2254,19 @@ per qualche settimana): le app su Streamlit non restano come servizio.
    - il punto sulla privacy già scritto nel piano (parte E, punto 3;
      piano del passo 20, sezione 4, D15);
    - una prova da una rete esterna.
+
+   (11/12/2026) **Decisioni E-9 ed E-10 del piano Docker**
+   (`docs/piano-docker.md`, 18.16), che sciolgono il conflitto con la
+   roadmap (passo 21 "prima di dare il link della demo a chiunque oltre
+   al consulente pilota"): per pochissimi valutatori dietro la parola
+   d'ordine basta il limite di spesa sulla chiave, e il passo 21 resta la
+   condizione prima di ogni allargamento. Il punto sulla privacy già
+   scritto basta per loro, se il messaggio con il collegamento dice che
+   le domande vengono salvate, che passano da un servizio esterno e che
+   non vanno scritti dati personali; il parere vero resta la condizione
+   prima di allargare. In più, prima della settimana a server fermo, la
+   spesa vera controllata e il tetto mensile della chiave alzato
+   (`docs/piano-docker.md`, 18.18).
 4. **Prima dello spegnimento di Streamlit** servono anche:
    - l'app unica con il profilo ufficiale (F2);
    - i collegamenti aggiornati: il README e la pagina della demo che

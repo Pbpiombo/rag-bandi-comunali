@@ -14,9 +14,11 @@ inoltro SSH, senza porte aperte. Passi P1-P5 sul PC fatti l'11/12/2026
 server l'11/12/2026** (17.16): S0-S6 passano (ordini identici al PC,
 mediana del recupero 6,96 s contro la soglia di 8 s, memoria 1.952.748
 kB); il giro resta aperto per S7, i guasti, con i comandi pronti.
-**Accesso dall'esterno: PROPOSTA dell'11/12/2026, da approvare**
-(sezione 18): nginx e certbot sul server, nome di prova con certificato,
-porte 80 e 443, parola d'ordine comune al proxy; l'app non cambia.
+**Accesso dall'esterno: approvato l'11/12/2026** (sezione 18, decisioni
+in 18.16; passo 27 della roadmap, tetto 2 giri): nginx e certbot sul
+server, nome di prova con certificato, porte 80 e 443, parola d'ordine
+comune al proxy; l'app non cambia. Due sere (18.17); prima del
+collegamento, l'elenco di 18.18.
 
 Sezioni 0-11: la proposta come scritta nel giro di sola proposta del
 09/12/2026, con le correzioni rese necessarie dalle decisioni (indicate
@@ -2265,7 +2267,12 @@ domanda l'ora di avvio sarà quella nuova.
 
 ## 18. Accesso dall'esterno all'app sul server (proposta dell'11/12/2026)
 
-**PROPOSTA da approvare.** Scritta da Claude Code l'11/12/2026, giro di
+**Approvata l'11/12/2026** da chi mantiene il progetto, con le
+decisioni e le aggiunte di 18.16 (due sere e punti di fermata in 18.17;
+prima del collegamento, 18.18). Il testo qui sotto è quello della
+proposta; le correzioni portano "Corretto dopo l'approvazione".
+
+**PROPOSTA da approvare** (testo della proposta). Scritta da Claude Code l'11/12/2026, giro di
 sola proposta: nessun codice, nessuna rete, nessun Postgres, nessun
 collegamento al server, nessuna chiamata al modello, nessun commit.
 Stato: `main` a `0a5e415`, pulito; pytest 2504 passed, 3 deselected, 2
@@ -2631,7 +2638,7 @@ Nell'ordine. Le domande con il modello le fai tu, dal browser.
 | E8 | Limite: dal server, 150 richieste di fila senza parola d'ordine verso il nome di prova (comando in N9; dal PC, in PowerShell, le richieste una dopo l'altra sono troppo lente per superare la scorta); la pagina del telefono di E5 | nel conto almeno qualche 429; nessun 429 nel caricamento della pagina | 429 nel caricamento: scorta a 150 in T3, `reload`, si rifà; nessun 429 nelle 150: si controlla `limit_req` in T3 |
 | E9 | Registri dopo E5-E8 (comandi in N9) | in `accessi.log` indirizzi con l'ultimo numero a 0, nessun `?`; in `errori.log` la riga della parola sbagliata di E5 | un indirizzo intero in `accessi.log`: si corregge la `map` di T1 **prima** di dare il collegamento |
 | E10 | Rinnovo (18.2) | prova a vuoto del rinnovo passata, timer attivo, file di rinnovo con `webroot` e `renew_hook` | si corregge prima di lunedì; il certificato vale comunque circa 90 giorni |
-| E11 | **S7** (se E-7 è sì), per ultimo: `kill 1` e poi il riavvio del server (17.16) | dopo il riavvio: app `running healthy`, `systemctl is-active nginx` → `active`, `ufw` uguale a dopo N7, la pagina dal telefono con la parola d'ordine | come in 17.16; nginx fermo dopo il riavvio: `sudo systemctl enable --now nginx` e si rifà |
+| E11 | **S7** (se E-7 è sì), per ultimo: `kill 1` e poi il riavvio del server (17.16). **Corretto dopo l'approvazione** (aggiunta 2): dopo il riavvio, **nessun comando di avvio a mano** prima del controllo di N10 | dopo il riavvio, da soli: Docker, nginx e `certbot.timer` `active`; nginx partito dopo l'ora di avvio del sistema; app `running healthy` con un'ora di partenza nuova, `OOMKilled false`; `ss` come 18.4; `ufw` uguale a dopo N7; 401 da dentro; la pagina dal telefono con la parola d'ordine | app ferma: come in 17.16 (`sudo systemctl enable docker`); nginx fermo: `sudo systemctl enable nginx`; poi un secondo riavvio e di nuovo il controllo. Se anche il secondo non passa: `sudo ufw delete allow 443/tcp` prima della settimana a server fermo, e il collegamento non si dà |
 
 **Nota a E5, la parola d'ordine cambiata**: se vuoi provare il cambio
 (18.5) prima di lunedì, dopo E9: cambio, `restart`, la parola vecchia
@@ -2642,7 +2649,8 @@ fermata 5, 0,05 $ a domanda). Le 5 domande finiscono nel registro con
 `+server`, come quelle di S4 (`COMMIT_APP` non cambia).
 
 **Dopo E0-E10 passate**: il collegamento si può dare, con le decisioni
-E-9 ed E-10.
+E-9 ed E-10. **Corretto dopo l'approvazione**: dopo E0-E11 e l'elenco
+di 18.18.
 
 ### 18.10 I comandi, in ordine, e come si torna indietro
 
@@ -2651,6 +2659,8 @@ E-9 ed E-10.
 Sul server bash, sul PC PowerShell. Tempo stimato: N0 10 minuti più
 l'attesa del DNS; N1-N8 60-75 minuti; prove 45 minuti; S7 15 minuti.
 **In tutto 2-2,5 ore**, più una riserva per una correzione domenica.
+**Corretto dopo l'approvazione**: in due sere, con i punti di fermata
+di 18.17.
 
 **N0. Pannello del dominio**: la riga A di 18.3. Poi E0 dal PC.
 *Indietro*: si cancella la riga.
@@ -2763,10 +2773,13 @@ righe di `robots.txt`. **Solo se esce 401**:
 ```sh
 sudo ufw allow 443/tcp
 sudo ufw status verbose | diff ~/abetone/misure/ufw-prima-g4.txt -
+sudo ufw status verbose > ~/abetone/misure/ufw-dopo-g4.txt
 sudo ss -ltnp
 ```
 
-Atteso: 18.4. *Indietro*: `sudo ufw delete allow 443/tcp`; `sudo rm
+Atteso: 18.4. Il file `ufw-dopo-g4.txt` (**corretto dopo
+l'approvazione**) è lo stato con 80 e 443 aperte, per il confronto dopo
+il riavvio (N10). *Indietro*: `sudo ufw delete allow 443/tcp`; `sudo rm
 /etc/nginx/sites-enabled/abetone-prova-https`; `sudo systemctl reload
 nginx`.
 
@@ -2810,12 +2823,46 @@ conta per indirizzo, qui `127.0.0.1`, con la stessa configurazione che
 vale da fuori); poi i registri e i comandi del rinnovo di 18.2 (E9,
 E10).
 
-**N10. S7** (E11), con i comandi di 17.16, più dopo il riavvio:
+**N10. S7** (E11), per ultimo nella seconda sera. **Corretto dopo
+l'approvazione** (aggiunta 2): il controllo esplicito che app e nginx
+tornino su da soli.
+
+(a) Le connessioni del contenitore e `kill 1`, con i comandi di 17.16.
+Prima di andare avanti il contenitore deve essere di nuovo `running
+healthy`.
+
+(b) Prima del riavvio:
 
 ```sh
-systemctl is-active nginx
-sudo ufw status verbose | diff ~/abetone/misure/ufw-prima-g4.txt -
+systemctl is-enabled docker nginx certbot.timer
+sudo docker inspect -f '{{.HostConfig.RestartPolicy.Name}}' abetone-prova
+uptime -s
+sudo reboot
 ```
+
+Atteso: `enabled` tre volte; `unless-stopped`; l'ora di avvio del
+sistema, da annotare. La connessione SSH cade.
+
+(c) Dopo qualche minuto, di nuovo `ssh <utente>@<server>`. **Nessun
+comando di avvio prima di questi** (niente `$C up`, niente `systemctl
+start`): devono tornare su da soli.
+
+```sh
+uptime -s
+systemctl is-active docker nginx certbot.timer
+systemctl show nginx -p ActiveEnterTimestamp
+sudo docker inspect -f '{{.State.Status}} {{.State.Health.Status}} {{.State.StartedAt}} {{.State.OOMKilled}}' abetone-prova
+sudo ss -ltnp
+sudo ufw status verbose | diff ~/abetone/misure/ufw-dopo-g4.txt - && echo "ufw invariato"
+curl -s -o /dev/null -w '%{http_code}\n' --resolve <prova.dominio>:443:127.0.0.1 https://<prova.dominio>/
+```
+
+Atteso: un'ora di avvio del sistema nuova, dopo quella di (b); `active`
+tre volte; nginx partito dopo l'ora di avvio del sistema; `running
+healthy`, un'ora di partenza (in UTC) dopo l'avvio del sistema, `false`
+(se dice `starting`, si rilancia la riga dopo 30 s); `ss` come in 18.4;
+`ufw invariato`; `401`. Poi dal telefono, rete mobile: la pagina con la
+parola d'ordine, senza domande. Regola: E11 in 18.9.
 
 **T1. `/etc/nginx/conf.d/abetone-prova.conf`**
 
@@ -3035,8 +3082,85 @@ Oltre al ritorno di ogni passo (18.10):
 | App unica (F2 del piano verso la demo) | `RAG_PROFILO=ufficiale` nel file di avvio, nessuna ricostruzione | come in 17.7: questo giro fatto; la base nuova della M1 nella configurazione ufficiale (F.1); S6 passato (fatto); il parere sulla privacy prima di aprire il salvataggio a più persone |
 | Spegnimento di Streamlit (F3, con F.8) | le due app su Streamlit si abbandonano | l'app unica; i collegamenti aggiornati (README, pagina della demo); copie di sicurezza e riavvio automatico provati (F.8, punto 4) |
 | Copie di sicurezza | che cosa: `/etc/abetone-prova/`, `/opt/abetone-prova/`, i file di nginx di 18.8, `/etc/letsencrypt/`; il file dell'immagine resta sul PC; Postgres ha le sue | dove tenerle (fuori dal server, cifrate perché contengono segreti), e una prova di ripristino su una macchina vuota |
-| Passo 21 | limite di domande per sessione e tetto giornaliero, nell'app | decisione E-9 |
+| Passo 21 | limite di domande per sessione e tetto giornaliero, nell'app | decisione E-9: prima di ogni allargamento oltre i pochissimi valutatori (18.16) |
 | Protezioni in più | blocco automatico dopo parole sbagliate, `Content-Security-Policy`, HSTS lungo, `server.allowedHosts` di Streamlit con il nome pubblico | questo giro chiuso; ognuna con la sua prova (coda) |
+
+### 18.16 Decisioni dell'11/12/2026
+
+Prese da chi mantiene il progetto sulla tabella di 18.13; il commit
+della proposta (`83d35f3`) l'ha fatto chi mantiene il progetto.
+
+| # | Decisione |
+|---|---|
+| E-1, E-2, E-3, E-4, E-5, E-6, E-7, E-8, E-11, E-12 | **Sì**, come raccomandato. Il passo è il **27**, tetto 2 giri |
+| E-9 | **Per pochissime persone dietro la parola d'ordine basta il limite di spesa sulla chiave**; il passo 21 resta la condizione prima di ogni allargamento. Il conflitto tra la roadmap (passo 21 "prima di dare il link della demo a chiunque oltre al consulente pilota") e F.8 è sciolto in questo senso: annotato nella roadmap, nel passo 21 e nell'ordine, e in F.8 del piano verso la demo |
+| E-10 | **Quanto è scritto basta** per mostrare l'app e darla a pochissimi valutatori, **a condizione che il messaggio con il collegamento dica** che le domande vengono salvate, che passano da un servizio esterno e che non vanno scritti dati personali (18.18). Il parere vero resta la condizione prima di allargare |
+| — | Aggiunta 1: il lavoro in **due sere**, con i punti dove ci si può fermare senza lasciare il server a metà (18.17) |
+| — | Aggiunta 2: dopo il riavvio di S7 devono tornare su **da soli** sia l'app sia nginx, con un controllo esplicito (N10, E11) |
+| — | Aggiunta 3: prima della settimana a server fermo, chi mantiene il progetto controlla la spesa vera e alza il tetto mensile della chiave (18.18) |
+
+### 18.17 Due sere, e dove ci si può fermare
+
+**Prima sera** (circa 75-90 minuti, più l'attesa del DNS: la riga A
+conviene crearla nel pomeriggio): N0, E0, N1-N8, E1-E4. Finisce con il
+certificato, la 443 aperta e, dal PC, `https://<prova.dominio>/` che
+risponde **401**.
+
+**Seconda sera** (circa 60-75 minuti): E5-E10 dal telefono e dal PC, la
+misura dei tempi (E7), la prova facoltativa del cambio di parola
+d'ordine, poi N10: S7 con `kill 1` e **il riavvio per ultimo** (E11).
+
+**Punti di fermata** (stati in cui il server può restare, anche per
+giorni):
+
+| Dopo | Stato del server | Da fuori si vede |
+|---|---|---|
+| N3 | nginx installato senza siti; file della parola d'ordine; `ufw` invariato | niente |
+| N5 ed E1 | porta 80 aperta, solo rinvio a HTTPS e cartella della verifica; file di prova **tolto** | per il nome di prova, un rinvio verso una 443 chiusa; per l'IP, niente |
+| N6 | come sopra, più il certificato; 443 chiusa | come sopra |
+| N7, N8 ed E3-E4 (**fine della prima sera**) | 443 aperta con parola d'ordine, 401 provato da dentro e da fuori; rotazione dei registri a posto | la finestra della parola d'ordine |
+| E5-E10 | come sopra | come sopra |
+| E11 (**fine della seconda sera**) | come sopra, dopo un riavvio | come sopra |
+
+**Mai fermarsi**:
+- con un collegamento in `sites-enabled` per cui `sudo nginx -t` dà
+  errore: nginx gira con la configurazione vecchia, ma al prossimo
+  riavvio non parte. Prima di staccare, `sudo nginx -t` deve dire
+  `syntax is ok`; altrimenti si toglie il collegamento e si ricarica;
+- con la 443 aperta senza aver visto **401** da dentro (N7): in quel
+  caso `sudo ufw delete allow 443/tcp` prima di staccare;
+- con il file di prova di E1 ancora nella cartella della verifica;
+- tra `kill 1` e il riavvio di E11 senza aver visto il contenitore di
+  nuovo `running healthy`.
+
+Se la prima sera si ferma a metà, la seconda riparte dal punto di
+fermata raggiunto; le prove della seconda sera richiedono la prima
+finita.
+
+### 18.18 Prima di dare il collegamento
+
+Tutte vere, in quest'ordine:
+
+1. E0-E11 passate (18.9), con il riavvio di E11 superato senza comandi
+   a mano.
+2. **Spesa della chiave** (aggiunta 3): nella console, la spesa vera
+   della chiave dedicata al server fino a oggi (le misure di S4-S5 e
+   E6-E7) e il **tetto mensile alzato** a quanto serve per la settimana
+   14-18/12, prima della settimana a server fermo. Il tetto resta il
+   limite vero delle domande (E-9).
+3. **Il messaggio con il collegamento** (E-10) dice, con parole tue:
+   - che l'app è un prototipo in prova e le risposte possono contenere
+     errori;
+   - che **le domande e le risposte vengono salvate** per migliorare
+     l'assistente;
+   - che **le domande passano da un servizio esterno** (il modello che
+     scrive le risposte);
+   - che **non vanno scritti dati personali** (nomi, codici fiscali,
+     recapiti, dati di imprese o persone riconoscibili).
+4. **La parola d'ordine per un canale diverso** dal messaggio con il
+   collegamento (E-3).
+5. Il collegamento solo a pochissimi valutatori. **Prima di ogni
+   allargamento**: il passo 21 (E-9) e il parere sulla privacy (E-10).
 
 ---
 
