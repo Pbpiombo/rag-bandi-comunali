@@ -10,7 +10,10 @@ locale; C0, C1a, C1b, SQLite, C5 passano; due correzioni ai file in
 server (sezione 16.7). **Giro 3: piano approvato l'11/12/2026**
 (sezione 17, decisioni in 17.13): l'app sul server, provata dal PC con un
 inoltro SSH, senza porte aperte. Passi P1-P5 sul PC fatti l'11/12/2026
-(17.14); prossimo: la copia e i comandi sul server (17.15).
+(17.14); prossimo: la copia e i comandi sul server (17.15). **Sul
+server l'11/12/2026** (17.16): S0-S6 passano (ordini identici al PC,
+mediana del recupero 6,96 s contro la soglia di 8 s, memoria 1.952.748
+kB); il giro resta aperto per S7, i guasti, con i comandi pronti.
 
 Sezioni 0-11: la proposta come scritta nel giro di sola proposta del
 09/12/2026, con le correzioni rese necessarie dalle decisioni (indicate
@@ -2159,6 +2162,94 @@ Il primo comando non deve stampare niente. La finestra del secondo resta
 aperta; il browser su `http://localhost:8501`; `Ctrl+C` chiude. In
 un'altra finestra: `Test-NetConnection <indirizzo> -Port 8501` →
 `TcpTestSucceeded : False`.
+
+### 17.16 Giro 3: esiti sul server (11/12/2026)
+
+Comandi lanciati a mano da chi mantiene il progetto, che ha riportato i
+numeri. Claude Code non si è collegato al server né al registro e non ha
+chiamato il modello. Le 20 domande di S4 e S5 le ha fatte chi mantiene il
+progetto dal browser, attraverso l'inoltro SSH (circa 1 $, stima; il
+costo vero è nella console). Immagine `abetone-prova:7957ce0`, profilo
+`prova`.
+
+| # | Atteso | Ottenuto | Esito |
+|---|---|---|---|
+| S0 | file, Id, elenco e impronte uguali al PC (17.14) | file di 1.214.794.752 byte, sha256 `205894ac…1147c243`; Docker con `overlayfs` (archivio di containerd), Id `e48f89f6…` e `65ce8b2e…`; elenco `01d4b255…e81e8c7f`; modelli `43950684…5d046` ed `eaa086f0…917b`; `comune.sqlite` `4db53eeb…bb83`; SQLite ricreato `cdeed3bf…850f` | **passa** |
+| S1 | R2: 21 righe identiche al PC, complessiva `2860cde2c1cbf49c` | 22 righe (21 domande e la complessiva), complessiva `2860cde2c1cbf49c`; `Compare-Object` con `r2_postgres.txt` del PC senza uscita. Tempo 5 min 23 s (sul PC circa 6 minuti, giro A4, fermata 3) | **passa** |
+| S2 | (i) sotto 60 s; (ii) sotto 120 s | (i) `up -d` alle 14:15:47, `healthy` alle 14:15:54: **7 s**; (ii) **13,5 s**, "1958 frammenti, 1564 contesti", 4 thread di torch (in locale, giro 2: 17,3 s con 1.187 righe). Processore: Intel Core Processor (Broadwell, IBRS), 4 CPU, 7,8 GiB | **passa** |
+| S3 | 8501 solo su `127.0.0.1`, `ufw` invariato, porta chiusa da fuori, pagina | `ss`: solo `127.0.0.1:8501` (`docker-proxy`); `ufw invariato`; `compose ps`: `Up (healthy)`, `127.0.0.1:8501->8501/tcp`; da una rete esterna `TcpTestSucceeded False`. Pagina: "Prototipo in prova", archivio su Postgres, impronta `03472bc0`; le caselle di selezione usate nelle domande (osservazioni 3 e 5 in coda) | **passa** |
+| S4 | mediana del tempo di recupero sulle 10 domande fino a 8 s, almeno 7 valori (17.13) | tempi in s, per numero di domanda: 1 "-", 2 6,96, 3 7,04, 4 "-", 5 6,86, 6 6,95, 7 6,89, 8 7,08, 9 8,10, 10 non copiata; 11 "-", 12 "-", 13 6,77, 14 "-", 15 7,10, 16 non copiata, 17 6,50, 18 6,92, 19 "-", 20 7,52. **Sulle prime 10: 7 valori, mediana 6,96 s**; su tutte e 20: 12 valori, mediana 6,96 s (6,955); massimo 8,10 s | **passa con poco margine** |
+| S5 | `VmHWM` sotto 2.700 MB, nessun riavvio | **1.952.748 kB** (circa 1.907 MB) alla domanda 20, fermo dalla domanda 3; stessa ora di avvio in tutte le righe; contenitore `running healthy`, 0 riavvii, `OOMKilled false`; a riposo 1,047 GiB su 4 GiB (`docker stats`) | **passa** |
+| S6 | righe distinguibili, profilo, impronte | 20 righe con `commit` che finisce per `+server`, una per domanda; una sola combinazione: profilo `prova`, `impronta_archivio` `9b9867f9…bbd2ec61`, `impronta_sqlite` `4db53eeb…bb83` | **passa** |
+| S7 | guasti | non fatto: lo farà chi mantiene il progetto in un secondo momento (comandi sotto) | aperto |
+
+**Il tempo, a confronto.** Mediana del tempo di recupero: **Streamlit
+4,24 s** (R4 del giro A4), **server 6,96 s**, **soglia 8 s**: passa,
+con 1,04 s di margine. Il server è circa il 64% più lento di Streamlit e
+vicino al PC (riordino di 30 coppie in 7,0-7,2 s, 16.5): conta la
+velocità del singolo processore, come previsto in 16.5. Una domanda è
+già sopra la soglia (la 9, 8,10 s). `vmstat` non è stato raccolto: la
+regola lo chiedeva per spiegare un tempo oltre 8 s. La leva principale
+sul tempo, da misurare, è **meno candidati da riordinare**
+(`docs/coda.md`, "Giro 3 del piano Docker, esiti", voce 1): un cambio
+del motore, con rimisura e regola scritta prima; non in questo piano.
+
+**La memoria, a confronto.** Server: 1.952.748 kB, fermo dalla terza
+domanda. Streamlit, giro A4: 2.031.040 kB nella serie, 2.223.416 kB dopo
+circa 20 domande, salito a scatti. Sul server, con 20 domande, la salita
+a scatti non si è vista. È un dato per la riga 131 dell'indice, non una
+spiegazione.
+
+**L'ora di avvio della diagnosi.** Nelle righe 13:20:18 UTC, il
+contenitore è partito alle 13:15:48 UTC: la diagnosi segna la prima
+apertura della pagina (`stato_del_processo` in `st.cache_resource`,
+`app/app.py`), non la partenza del processo. Con 0 riavvii non è un
+riavvio.
+
+**Stato del giro 3**: S0-S6 passano; il giro resta aperto per S7. Sono
+3 giri su 4 del tetto; la riserva non è stata usata.
+
+#### S7: i comandi, pronti e non lanciati
+
+Sul server, con l'app accesa. Prima le connessioni, poi `kill 1`, per
+ultimo il riavvio del server.
+
+```sh
+sudo nsenter -t "$(sudo docker inspect -f '{{.State.Pid}}' abetone-prova)" -n ss -tn
+```
+Le connessioni aperte dal contenitore, lanciate mentre l'app risponde a
+una domanda. Atteso: indirizzi remoti solo sulla porta 443 (il modello)
+e sulla porta di Postgres (5432 o 6543). Un'altra porta: stop, si
+riporta. Costa una domanda; si può saltare.
+
+```sh
+sudo docker exec abetone-prova sh -c 'kill 1'
+sleep 30; sudo docker inspect -f '{{.RestartCount}} {{.State.Status}} {{.State.Health.Status}} {{.State.StartedAt}}' abetone-prova
+```
+Uccide il processo dell'app e controlla che riparta da solo. Atteso: `1
+running healthy` e un'ora di partenza nuova; se dice `starting`, si
+rilancia la seconda riga dopo qualche secondo. Se il contenitore resta
+fermo: la politica di riavvio non è quella del compose; stop.
+
+```sh
+systemctl is-enabled docker
+sudo reboot
+```
+Controlla che Docker parta con il sistema (atteso `enabled`), poi
+riavvia il server. La connessione SSH cade.
+
+Dopo qualche minuto, di nuovo `ssh <server>`:
+
+```sh
+sudo docker inspect -f '{{.State.Status}} {{.State.Health.Status}} {{.State.StartedAt}} {{.State.OOMKilled}}' abetone-prova
+sudo ss -ltnp | grep ':8501'
+sudo ufw status verbose | diff ~/abetone/misure/ufw-prima.txt - && echo "ufw invariato"
+```
+Atteso: `running healthy`, l'ora di partenza dopo il riavvio, `false`;
+solo `127.0.0.1:8501`; `ufw invariato`. Contenitore fermo: `sudo
+systemctl enable docker`, poi si rifà. Poi l'inoltro dal PC (17.15, C8)
+e una pagina aperta, senza domande: nella diagnosi della prossima
+domanda l'ora di avvio sarà quella nuova.
 
 ---
 

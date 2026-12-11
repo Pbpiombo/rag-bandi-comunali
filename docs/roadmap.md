@@ -175,6 +175,11 @@ spesa sulla chiave, avviso di prototipo e di salvataggio, punto sulla
 privacy e una prova da rete esterna; lo spegnimento di Streamlit
 aspetta anche l'app unica con il profilo ufficiale, i collegamenti
 aggiornati e copie di sicurezza e riavvio automatico provati.
+(11/12/2026) **Giro 3 sul server**: S0-S6 passano (ordini identici al
+PC; mediana del recupero 6,96 s contro 4,24 su Streamlit, soglia 8 s,
+poco margine; memoria 1.952.748 kB); resta S7, i guasti
+(`docs/piano-docker.md`, 17.16). Leva principale sul tempo, da misurare:
+meno candidati da riordinare (indice, riga 139).
 
 Dopo, nell'ordine relativo di prima: 25 (insieme di domande
 nuovo); 24 (taglio a livelli); le altre fonti (C, in sequenza, non in
