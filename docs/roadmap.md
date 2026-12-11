@@ -180,6 +180,13 @@ PC; mediana del recupero 6,96 s contro 4,24 su Streamlit, soglia 8 s,
 poco margine; memoria 1.952.748 kB); resta S7, i guasti
 (`docs/piano-docker.md`, 17.16). Leva principale sul tempo, da misurare:
 meno candidati da riordinare (indice, riga 139).
+(11/12/2026) **Accesso dall'esterno**, proposto come passo 27:
+PROPOSTA da approvare (`docs/piano-docker.md`, sezione 18). nginx e
+certbot sul server, nome di prova con certificato, porte 80 e 443,
+parola d'ordine comune al proxy, l'app invariata su `127.0.0.1:8501`;
+tutto provato entro il 13/12, server fermo dal 14 al 18/12. Da
+decidere: il passo 21 prima del collegamento a pochissime persone o
+dopo (decisione E-9).
 
 Dopo, nell'ordine relativo di prima: 25 (insieme di domande
 nuovo); 24 (taglio a livelli); le altre fonti (C, in sequenza, non in

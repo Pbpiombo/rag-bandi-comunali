@@ -14,13 +14,17 @@ inoltro SSH, senza porte aperte. Passi P1-P5 sul PC fatti l'11/12/2026
 server l'11/12/2026** (17.16): S0-S6 passano (ordini identici al PC,
 mediana del recupero 6,96 s contro la soglia di 8 s, memoria 1.952.748
 kB); il giro resta aperto per S7, i guasti, con i comandi pronti.
+**Accesso dall'esterno: PROPOSTA dell'11/12/2026, da approvare**
+(sezione 18): nginx e certbot sul server, nome di prova con certificato,
+porte 80 e 443, parola d'ordine comune al proxy; l'app non cambia.
 
 Sezioni 0-11: la proposta come scritta nel giro di sola proposta del
 09/12/2026, con le correzioni rese necessarie dalle decisioni (indicate
 come "Corretto dopo l'approvazione"). Sezioni 12-15: decisioni, giro 1,
 proposta su uv, comandi del giro 2. Sezione 16: esiti del giro 2.
-Sezione 17: piano operativo del giro 3. In fondo, due sezioni "Soluzione
-migliore": quella del giro 1 e quella del giro 3.
+Sezione 17: piano operativo del giro 3. Sezione 18: proposta per
+l'accesso dall'esterno. In fondo, tre sezioni "Soluzione migliore":
+quella del giro 1, quella del giro 3 e quella dell'accesso dall'esterno.
 
 **Proposta da approvare** (testo del giro di sola proposta). Scritta da
 Claude Code il 09/12/2026, giro di sola proposta: nessun codice, nessun
@@ -1278,6 +1282,9 @@ costruisce da `main` (giro F1), non dal ramo; il giro 3 non apre porte
 metà di controllo è sostituita da R2 sulle 21 domande della taratura
 (17.6); `STREAMLIT_BROWSER_SERVER_ADDRESS` resta `localhost`, giusto con
 l'inoltro SSH (17.4).
+(11/12/2026) Resta `localhost` anche con il nome pubblico: in Streamlit
+1.63.0 il WebSocket con `Origin` uguale all'`Host` inoltrato si accetta
+prima della lista degli indirizzi (18.5).
 
 ---
 
@@ -1565,6 +1572,9 @@ Costo del modello: S4 e S5, 20 domande, circa 1 $ (stima della fermata
 | Accesso dall'esterno | nome pubblico, HTTPS, password al proxy (decisioni 4 e 5), C6 della sezione 8 | S0-S7 passate; la scelta del nome (dominio proprio, sottodominio gratuito, o certificato su un indirizzo IP: da verificare sulle fonti ufficiali); firewall con 80 e 443; il proxy con l'autenticazione di base; `STREAMLIT_BROWSER_SERVER_ADDRESS` con il nome pubblico nel file d'ambiente; registri del proxy tenuti pochi giorni; prima di dare l'indirizzo a chiunque oltre al consulente pilota, il limite di domande per sessione e il tetto giornaliero (passo 21) |
 | App unica (F2 del piano verso la demo) | `RAG_PROFILO=ufficiale` nel file di avvio, nessuna ricostruzione | l'accesso dall'esterno fatto; la base nuova della M1 nella configurazione ufficiale (F.1); con `DIAGNOSI_ONLINE` spento i tempi si leggono dal registro, quindi S6 deve passare; il parere sulla privacy prima di aprire il salvataggio a più persone (parte E, punto 3) |
 | Spegnimento di Streamlit (F3) | la demo diventa una pagina di rimando, poi si spegne | l'app ufficiale sul server in uso da qualche settimana; il consulente pilota avvisato; la tabella `chunk` si toglie solo con il via; il tieni-sveglio di Supabase resta finché il piano è gratuito |
+
+(11/12/2026) La prima riga, accesso dall'esterno, è proposta nella
+sezione 18.
 
 Restano fuori anche il secondo carico degli avvisi (decisione dell'11/12:
 si fa con il server in uso, quindi dopo questo giro) e la serie lunga
@@ -2253,6 +2263,783 @@ domanda l'ora di avvio sarà quella nuova.
 
 ---
 
+## 18. Accesso dall'esterno all'app sul server (proposta dell'11/12/2026)
+
+**PROPOSTA da approvare.** Scritta da Claude Code l'11/12/2026, giro di
+sola proposta: nessun codice, nessuna rete, nessun Postgres, nessun
+collegamento al server, nessuna chiamata al modello, nessun commit.
+Stato: `main` a `0a5e415`, pulito; pytest 2504 passed, 3 deselected, 2
+xfailed; ruff 11.
+
+Letti: questo piano (sezioni 6, 8 per C6, 11, 12, 16.3, 16.7, 17 e
+17.16), `docs/piano-verso-la-demo.md` (F.8), `docker/compose.yaml`,
+`docker/Dockerfile`, `docker/prova.env.esempio`, `.streamlit/config.toml`,
+`app/app.py` (solo la ricerca di `AVVISO_PROTOTIPO` e
+`RIGA_SALVATAGGIO`), la roadmap (ordine dei passi, passo 21), la coda e
+l'indice (righe 134-146). Letto anche il codice di Streamlit 1.63.0
+installato nel `.venv`, la stessa versione fissata in `requirements.txt`
+e quindi nell'immagine: `web/server/starlette/starlette_websocket.py`
+(`_is_origin_allowed`, `_is_host_allowed`) e
+`web/server/server_util.py` (`is_url_from_allowed_origins`). Nessuna
+pagina web letta: quello che scrivo su nginx, certbot, Let's Encrypt e
+Caddy viene da conoscenza generale, non verificata su fonti in questo
+giro; i punti in dubbio sono in 18.14.
+
+**Segnaposti.** `<dominio>` il dominio comprato; `<prova.dominio>` il
+sottodominio di prova, `<prova>` la sua prima parte; `<indirizzo>`
+l'indirizzo IPv4 del server; `<utente>` l'utente SSH; `<utente_web>` il
+nome comune che la finestra della parola d'ordine chiede;
+`<porta_ssh>` la porta SSH aperta oggi. I valori veri stanno solo sul
+server, nel pannello del dominio e nei tuoi comandi, mai in un file del
+repository.
+
+**Calendario.** Oggi venerdì 11/12. Tutto fatto e provato entro domenica
+13 sera; da lunedì 14 sera a venerdì 18 il server non si tocca (18.12
+dice che cosa gira da solo e come si chiude l'accesso senza toccarlo).
+
+### 18.0 Da dove si parte
+
+- **C'è**: l'app `abetone-prova:7957ce0`, profilo `prova`, pubblicata
+  solo su `127.0.0.1:8501` (S3); `ufw` con la sola porta SSH; accesso SSH
+  solo con chiave; la riga "Prototipo in prova" e la riga del
+  salvataggio delle domande visibili nella pagina (S3; `AVVISO_PROTOTIPO`
+  e `RIGA_SALVATAGGIO` in `app/app.py`); la chiave del modello dedicata
+  al server con limite di spesa (G3-4).
+- **Manca**: il nome, il certificato, il programma davanti all'app, le
+  porte 80 e 443, la parola d'ordine. S7 (i guasti) è ancora aperto
+  (17.16).
+- **Non cambia**: l'app, l'immagine, `compose.yaml`, `avvio.env`,
+  `app.env`. Il proxy parla con l'app su `127.0.0.1:8501`, come oggi
+  l'inoltro SSH, che resta utilizzabile.
+
+### 18.1 Il programma davanti all'app: tre strade
+
+| | A. nginx e certbot installati sul server (pacchetti di Ubuntu) | B. Caddy installato sul server (deposito di Caddy) | C. Caddy in un contenitore accanto all'app |
+|---|---|---|---|
+| Certificato e rinnovo | certbot, verifica sulla porta 80 con una cartella dedicata (webroot); rinnovo con il timer di systemd `certbot.timer`; nginx si ricarica dopo il rinnovo con un comando registrato al primo certificato | dentro il programma, senza timer né comandi | come B |
+| Connessione sempre aperta di Streamlit (WebSocket) | righe esplicite (`proxy_http_version 1.1`, `Upgrade`, `Connection`, tempo di lettura lungo): se mancano, la pagina resta su "Connecting" o cade dopo 60 s senza traffico | senza righe in più | come B |
+| Parola d'ordine al proxy | `auth_basic`, file con l'impronta bcrypt scritto da `htpasswd`, che chiede la parola senza mostrarla | `basic_auth`, impronta da `caddy hash-password` | come B |
+| Limite di richieste | nel programma (`limit_req`, `limit_conn`) | **non nel programma standard**: un modulo esterno e una costruzione propria di Caddy | come B, con un'immagine costruita da te |
+| Registro con indirizzi ridotti | `log_format` con una `map` | filtro degli indirizzi nel programma | come B |
+| Aggiornamenti di sicurezza | nginx è nel deposito principale di Ubuntu: arrivano con gli aggiornamenti automatici del sistema (sezione 6); certbot è nel deposito `universe` | deposito esterno, non compreso negli aggiornamenti automatici predefiniti, che prendono solo i depositi di Ubuntu | a mano, cambiando l'immagine |
+| Firewall | `ufw` decide su 80 e 443 come per ogni programma del sistema | come A | **Docker scavalca `ufw`** per le porte pubblicate (sezione 6): 80 e 443 sarebbero aperte comunque, e `ufw status` non lo direbbe |
+| Fonti nuove sul server | nessuna: il deposito di Ubuntu è già in uso | un deposito e la sua chiave | Docker Hub, e un secondo file compose o una modifica di `compose.yaml` |
+| Lavoro a mano | circa 90 righe di configurazione, tutte scritte in 18.10; certbot non tocca i file di nginx | circa 30 righe | circa 30 righe più il file compose |
+| Ritorno indietro | togliere un collegamento in `sites-enabled` o fermare nginx; l'app non cambia | come A | `compose down` del proxy |
+
+nginx e certbot in due contenitori: le difficoltà di C, più il rinnovo da
+coordinare fra i due; scartata.
+
+**Raccomando A.** Tutto quello che il compito chiede (certificato con
+rinnovo, WebSocket, parola d'ordine con impronta, limite di richieste,
+intestazioni, registro con indirizzi ridotti) sta nei pacchetti di
+Ubuntu, senza moduli né depositi nuovi; gli aggiornamenti di sicurezza
+arrivano da soli, e conta con una settimana a server fermo; `ufw` resta
+la verità sulle porte; certbot con la cartella dedicata non modifica la
+configurazione di nginx, che è tutta scritta qui e leggibile. Il prezzo:
+più righe da incollare, e la configurazione del WebSocket esplicita (se
+è sbagliata, la prova E5 lo mostra subito). B è più corta, ma lascerebbe
+fuori il limite di richieste o chiederebbe una costruzione propria.
+
+**L'app resta non raggiungibile direttamente**: `compose.yaml` la
+pubblica solo su `127.0.0.1`; nginx la raggiunge da lì; la 8501 non entra
+mai in `ufw`.
+
+### 18.2 Il certificato
+
+**Che cosa serve.** Il nome che punta al server (18.3); la porta 80
+aperta, perché Let's Encrypt verifica il nome chiedendo un file sotto
+`/.well-known/acme-challenge/`, che certbot scrive in `/var/www/acme`;
+certbot; l'accettazione delle condizioni di Let's Encrypt, che dai tu
+con `--agree-tos` (decisione E-12). **Nessuna email**:
+`--register-unsafely-without-email`, così presso il servizio non resta
+un dato personale; si perdono solo gli avvisi per email, che il rinnovo
+automatico rende superflui.
+
+**Prima una prova a vuoto, poi quello vero.** `--dry-run` usa l'ambiente
+di prova di Let's Encrypt, con limiti larghi; il servizio vero limita i
+tentativi falliti per nome in un'ora. Un errore di DNS o di porta si
+scopre così senza consumare quei tentativi.
+
+**Rinnovo.** `certbot.timer` gira due volte al giorno e rinnova quando
+al certificato resta circa un terzo della durata. Il comando
+`systemctl reload nginx`, registrato con `--deploy-hook` al primo
+certificato, fa leggere a nginx il certificato nuovo. La porta 80 resta
+aperta per sempre: serve al rinnovo. Durata del certificato: 90 giorni
+nella configurazione che conosco; Let's Encrypt ha annunciato durate più
+brevi negli anni prossimi (non verificato, 18.14): non cambia niente,
+perché conta solo che il rinnovo automatico funzioni.
+
+**Come si controlla che il rinnovo funzioni** (E10):
+
+```sh
+systemctl list-timers certbot.timer
+sudo certbot renew --dry-run
+sudo certbot certificates
+sudo grep -E '^(authenticator|webroot_path|renew_hook)' /etc/letsencrypt/renewal/<prova.dominio>.conf
+```
+
+Atteso: il timer con la prossima esecuzione entro 12 ore; "all simulated
+renewals succeeded" (o la frase equivalente); la data di scadenza;
+`authenticator = webroot`, la cartella `/var/www/acme`, `renew_hook =
+systemctl reload nginx`. In più, una data in calendario: `sudo certbot
+certificates` una settimana dopo il primo rinnovo previsto (circa 60
+giorni dopo il rilascio), per vedere la scadenza spostata.
+
+La chiave privata del certificato sta solo in
+`/etc/letsencrypt/live/<prova.dominio>/`, leggibile da `root`; non si
+copia altrove.
+
+### 18.3 DNS
+
+**La riga che crei nel pannello del dominio**:
+
+| Tipo | Nome | Valore | TTL |
+|---|---|---|---|
+| A | `<prova>` | `<indirizzo>` | 300 s |
+
+- **Nessuna riga AAAA** (decisione E-2): se ce n'è una sbagliata, Let's
+  Encrypt prova prima IPv6 e il certificato fallisce. Se il server ha
+  IPv6 e lo vorrai usare, si aggiunge dopo, con la sua prova.
+- **Prima di crearla**: nel pannello, nessun'altra riga con lo stesso
+  nome (un CNAME impedisce la riga A) e nessuna riga `*` di una pagina di
+  parcheggio del registrar che risponda al posto del server.
+- **TTL 300 s**: se il valore è sbagliato, la correzione arriva in pochi
+  minuti; lo stesso se lo cancelli per chiudere l'accesso (18.12).
+
+**Il controllo dal PC, prima di chiedere il certificato** (E0):
+
+```powershell
+Resolve-DnsName <prova.dominio> -Type A -Server 1.1.1.1 -DnsOnly
+Resolve-DnsName <prova.dominio> -Type A -Server 8.8.8.8 -DnsOnly
+Resolve-DnsName <prova.dominio> -Type AAAA -Server 1.1.1.1 -DnsOnly
+```
+
+Atteso: dai due servizi di risoluzione pubblici una sola riga A con
+`<indirizzo>`; per AAAA nessuna risposta con un indirizzo (al più la riga
+SOA del dominio). L'indirizzo del server lo confronti con il pannello del
+fornitore o con `ip -4 -brief addr show scope global` sul server (se il
+fornitore usa un indirizzo privato sull'interfaccia, vale il pannello).
+
+Il secondo controllo, dopo N4-N5 (E1), è la strada che userà Let's
+Encrypt: un file di prova nella cartella della verifica, letto dal PC
+con il nome.
+
+### 18.4 Firewall
+
+| Porta | Stato | Perché |
+|---|---|---|
+| `<porta_ssh>`/tcp | aperta, come oggi | accesso tuo e inoltro SSH |
+| 80/tcp | **si apre** | verifica e rinnovo del certificato; rinvio a HTTPS |
+| 443/tcp | **si apre** | l'app, con la parola d'ordine |
+| 8501 | **chiusa**, solo su `127.0.0.1` | la garanzia vera è `127.0.0.1:8501` in `compose.yaml`: Docker scavalca `ufw` per le porte pubblicate, quindi `ufw` da solo non basterebbe; si controlla con `ss` e da fuori |
+| tutte le altre, 443/udp compresa | chiuse | nessun HTTP/3 |
+
+Se il fornitore ha anche un firewall nel suo pannello, oltre a `ufw`, le
+porte 80 e 443 vanno aperte anche lì (non so se c'è: 18.14).
+
+**Controlli** (N1, N5, N7 e E3):
+
+```sh
+sudo ufw status verbose | diff ~/abetone/misure/ufw-prima-g4.txt -
+sudo ss -ltnp
+```
+
+Atteso dopo N7: in `diff` solo le righe nuove di 80/tcp e 443/tcp (per
+IPv4 e, se `ufw` gestisce IPv6, per IPv6); in `ss`, su tutte le
+interfacce (`0.0.0.0`, `[::]` o `*`) solo `<porta_ssh>` (sshd), 80 e 443
+(nginx); la 8501 solo con `127.0.0.1:8501` (docker-proxy); altre righe
+solo su `127.0.0.x` (per esempio il risolutore DNS del sistema). Ogni
+altra porta su tutte le interfacce: si riporta, anche se `ufw` la blocca.
+
+### 18.5 La parola d'ordine comune
+
+**Dove**: nel proxy, `auth_basic` di nginx; l'app non la vede. nginx
+toglie le credenziali prima di inoltrare la richiesta
+(`proxy_set_header Authorization ""`).
+
+**Come si imposta senza scriverla in chiaro.**
+`sudo htpasswd -c -B /etc/nginx/abetone-prova.htpasswd <utente_web>`
+chiede la parola due volte al prompt, senza mostrarla: non finisce nella
+storia della shell né in un file. Nel file resta solo
+`<utente_web>:$2y$…`, l'impronta bcrypt. Il file è `root:www-data`,
+permessi `640`: lo leggono solo `root` e i processi di nginx. La parola:
+lunga e casuale (almeno 20 caratteri), generata e tenuta nel tuo gestore
+di parole d'ordine; la mandi a chi valuta **per un canale diverso** da
+quello del collegamento.
+
+**Come si cambia.**
+
+```sh
+sudo htpasswd -B /etc/nginx/abetone-prova.htpasswd <utente_web>
+sudo systemctl restart nginx
+```
+
+Senza `-c`, che ricreerebbe il file. nginx rilegge il file a ogni
+richiesta, quindi la parola nuova vale subito per chi entra (da
+confermare con la prova di 18.9, nota a E5). Il `restart` (non `reload`,
+che lascia vivere le connessioni aperte) chiude i WebSocket già aperti:
+al ricollegamento la pagina chiede di nuovo la parola.
+
+**Funziona con la connessione sempre aperta di Streamlit?** Sì, per come
+funzionano le due cose; non è ancora provato con un telefono.
+- La pagina e i suoi file sono richieste normali: il browser chiede la
+  parola alla prima e poi la manda da solo a ogni richiesta verso lo
+  stesso nome.
+- Il WebSocket si apre con una richiesta HTTP (`GET /_stcore/stream` con
+  `Upgrade`): il browser ci allega le stesse credenziali, nginx le
+  controlla lì, e la connessione aperta non si ricontrolla più. Per
+  questo un cambio di parola non chiude le pagine aperte senza il
+  `restart`.
+- **Dal lato di Streamlit non serve nessun cambio.** Nel codice di
+  Streamlit 1.63.0 (`_is_origin_allowed`) il WebSocket si accetta se
+  l'`Origin` del browser è uguale all'`Host` della richiesta; con
+  `proxy_set_header Host $host` lo è, e il controllo con la lista degli
+  indirizzi ammessi (quello che chiedeva l'indirizzo pubblico a un
+  servizio esterno, 16.3) non si raggiunge. `server.allowedHosts` è vuoto
+  di predefinito, quindi ogni `Host` è accettato. Questo corregge 16.7:
+  `STREAMLIT_BROWSER_SERVER_ADDRESS` può restare `localhost`, l'app non
+  si ricrea e la misura del tempo resta quella di S4.
+- **Non verificato**: Safari su iPhone. In passato ci sono state
+  differenze tra browser nell'invio delle credenziali al WebSocket; non
+  ho potuto controllare lo stato di oggi (18.14). La prova E5 col
+  telefono lo dice. Se fallisce, **non si toglie la parola d'ordine dal
+  WebSocket**: è il canale delle domande, e senza parola chiunque potrebbe
+  farne. Ci si ferma e si decide (Soluzione migliore per l'accesso
+  dall'esterno, in fondo).
+
+**Che cosa non fa.** Una parola comune non distingue le persone: chi la
+ha può farla circolare. Il tetto della spesa resta il limite sulla chiave
+del modello (G3-4), non la parola.
+
+### 18.6 Protezioni minime
+
+**Limite di richieste.**
+- `limit_req`: 5 richieste al secondo per indirizzo, con una scorta di 80
+  servite subito (`nodelay`); oltre, risposta 429. `limit_conn`: 20
+  connessioni contemporanee per indirizzo, oltre 429.
+- Perché questi numeri: la pagina di Streamlit al caricamento chiede
+  qualche decina di file insieme (stima, non contata: E8 la misura), e
+  più persone sulla rete mobile possono uscire dallo stesso indirizzo.
+- `limit_req` agisce prima del controllo della parola d'ordine (ordine
+  delle fasi di nginx): rallenta anche chi prova parole a caso; con una
+  parola casuale di 20 caratteri provare è comunque inutile.
+- **Che cosa non fa: non conta le domande.** Le domande viaggiano dentro
+  il WebSocket, una connessione sola, e il proxy non le vede come
+  richieste. Il limite di domande per sessione e per giorno è il passo 21,
+  nell'app (decisione E-9); oggi il tetto vero è il limite di spesa della
+  chiave.
+
+**Niente indicizzazione dai motori di ricerca.**
+- Tutto è dietro la parola d'ordine: un programma che indicizza riceve
+  solo 401.
+- `X-Robots-Tag: noindex, nofollow, noarchive` su ogni risposta, 401
+  comprese, anche sul rinvio della porta 80.
+- `/robots.txt` senza parola d'ordine, con `Disallow: /`.
+- Chi arriva dall'indirizzo IP o con un altro nome non riceve niente:
+  sulla 80 nginx chiude la connessione (444), sulla 443 rifiuta il
+  negoziato TLS (`ssl_reject_handshake`).
+- **Il nome diventa pubblico comunque** appena il certificato è emesso: i
+  certificati finiscono nei registri pubblici della trasparenza dei
+  certificati, che i programmi di scansione leggono. Per questo la porta
+  443 si apre **solo dopo** che la parola d'ordine è attiva e provata da
+  dentro il server (N7).
+
+**Intestazioni di sicurezza**, su ogni risposta del nome di prova:
+
+| Intestazione | Valore | Perché |
+|---|---|---|
+| `Strict-Transport-Security` | `max-age=86400` | il browser usa solo HTTPS per un giorno; corto durante la prova, così si può tornare indietro (decisione E-5); niente `includeSubDomains`, che toccherebbe gli altri nomi del dominio |
+| `X-Content-Type-Options` | `nosniff` | il browser non indovina il tipo dei file |
+| `X-Frame-Options` | `SAMEORIGIN` | nessun altro sito mette l'app in una cornice; non `DENY`, perché Streamlit può usare cornici dello stesso sito per alcuni componenti (non controllato se l'app ne usa) |
+| `Referrer-Policy` | `no-referrer` | i collegamenti in uscita non portano l'indirizzo dell'app |
+| `Permissions-Policy` | `camera=(), microphone=(), geolocation=()` | l'app non li usa |
+| `X-Robots-Tag` | `noindex, nofollow, noarchive` | sopra |
+
+In più `server_tokens off` (nginx non scrive la sua versione) e solo TLS
+1.2 e 1.3. Una `Content-Security-Policy` **non** in questo giro: la pagina
+di Streamlit usa stili e codice in linea, e una regola sbagliata la rompe;
+va provata a parte (coda).
+
+### 18.7 Log
+
+| Registro | Dove | Che cosa contiene di chi visita | Per quanto |
+|---|---|---|---|
+| Accessi del nome di prova | `/var/log/abetone-prova/accessi.log` | ora, metodo, percorso **senza** la parte dopo `?`, esito, byte, durata, **indirizzo ridotto** (IPv4 con l'ultimo numero a 0; IPv6 solo i primi tre gruppi). Niente browser, niente pagina di provenienza, niente nome utente. Le domande non ci sono mai: viaggiano dentro il WebSocket | 7 file giornalieri più quello del giorno, poi cancellati (`logrotate`) |
+| Errori del nome di prova | `/var/log/abetone-prova/errori.log` | parole d'ordine sbagliate, richieste respinte dal limite, errori verso l'app, con l'**indirizzo intero**: nginx lo scrive nelle righe di errore e lì non si può ridurre | come sopra |
+| Chi arriva dall'IP o con altri nomi | niente | registro degli accessi spento | — |
+| Limiti di richieste | solo in memoria | indirizzi in forma binaria, per contare | fino al riavvio di nginx |
+| Log dell'app | `docker logs` | niente indirizzi: l'app vede solo la connessione locale di Docker (nginx non manda `X-Forwarded-For`) | invariato: 3 file da 10 MB |
+| Registro delle domande | Postgres | niente indirizzi, come oggi; le domande sì (passo 20) | invariato; punto sulla privacy in E-10 |
+| `ufw` | `/var/log/ufw.log` | pacchetti bloccati, con l'indirizzo di chi li manda (programmi di scansione, non visitatori dell'app) | rotazione del sistema, non cambiata (18.14) |
+| certbot | `/var/log/letsencrypt/` | niente su chi visita | rotazione di certbot |
+
+**Perché l'indirizzo intero negli errori, e per 7 giorni**: è il minimo
+che serve per vedere chi prova parole d'ordine a caso o colpisce il
+limite, e per bloccarlo se serve. Il resto resta ridotto (decisione E-6).
+
+**Perché file e rotazione propri**, invece di cambiare la rotazione dei
+registri di nginx in `/etc/logrotate.d/nginx`: quel file è del pacchetto,
+e un file del pacchetto cambiato a mano può fermare gli aggiornamenti
+automatici di nginx sulla domanda "tenere o sostituire". I file nuovi
+stanno fuori da `/var/log/nginx/`, così le due rotazioni non si
+sovrappongono.
+
+### 18.8 Che cosa cambia nei file
+
+**Sul server** (nuovi, salvo dove detto):
+
+| File | Proprietario, permessi | Contenuto |
+|---|---|---|
+| `/etc/nginx/conf.d/abetone-prova.conf` | `root`, `644` | T1 (18.10): mappe, formato del registro, zone dei limiti |
+| `/etc/nginx/sites-available/abetone-prova-http` | `root`, `644` | T2: porta 80 |
+| `/etc/nginx/sites-available/abetone-prova-https` | `root`, `644` | T3: porta 443, parola d'ordine, intestazioni, inoltro |
+| `/etc/nginx/sites-enabled/abetone-prova-http` e `-https` | collegamenti | si accendono uno alla volta |
+| `/etc/nginx/sites-enabled/default` | **tolto** | la pagina di benvenuto di nginx |
+| `/etc/nginx/abetone-prova.htpasswd` | `root:www-data`, `640` | una riga con l'impronta bcrypt |
+| `/var/www/acme/` | `root`, `755` | cartella della verifica del certificato |
+| `/var/log/abetone-prova/` | `root:adm`, `750` | i due registri |
+| `/etc/logrotate.d/abetone-prova` | `root`, `644` | T4: rotazione giornaliera, 7 file |
+| `/etc/letsencrypt/` | di certbot | certificato, chiave privata, configurazione del rinnovo |
+| regole di `ufw` | — | 80/tcp e 443/tcp |
+
+**Non cambiano**: `/opt/abetone-prova/compose.yaml` (resta la copia di
+`docker/compose.yaml` del commit, con `127.0.0.1:8501`),
+`/opt/abetone-prova/avvio.env`, `/etc/abetone-prova/app.env`, l'immagine,
+il contenitore (che non si ricrea).
+
+**Nel repository**: solo documenti. Nessun segreto: la parola d'ordine
+esiste solo come impronta sul server e nel tuo gestore; la chiave del
+certificato solo sul server; il nome solo sul server e nel pannello. I
+testi T1-T4 qui sotto hanno i segnaposti; una copia della configurazione
+di nginx nel repository, con i segnaposti, è una voce in coda.
+
+### 18.9 Prove, con la regola scritta prima
+
+Nell'ordine. Le domande con il modello le fai tu, dal browser.
+
+| # | Prova | Passa | Non passa |
+|---|---|---|---|
+| E0 | DNS dal PC (18.3) | una riga A con `<indirizzo>` da tutti e due i servizi; nessun AAAA: avanti | si aspetta il TTL (al più un'ora, se c'era un valore vecchio), poi si corregge la riga; **nessun certbot** finché non passa |
+| E1 | Strada della verifica: `curl.exe http://<prova.dominio>/.well-known/acme-challenge/prova.txt` dal PC | stampa `abetone-prova`: avanti | si guardano `ufw`, il firewall del fornitore e `sudo nginx -t`; nessun certbot |
+| E2 | Certificato (N6) | la prova a vuoto passa, poi quello vero | al più **due** tentativi veri; al secondo fallito ci si ferma: la 80 resta aperta con il solo rinvio, la 443 non si apre, si riporta |
+| E3 | Porte: `ss` e `ufw` (18.4); dal PC `Test-NetConnection` su `<prova.dominio>` alle porte 80, 443 e 8501, e su `<indirizzo>` alla 8501 | 80 e 443 `True`, 8501 `False` in tutti e due i casi; `ufw` con le sole righe nuove | 8501 raggiungibile: `$C down` subito (17.8), ci si ferma; un'altra porta aperta: si riporta |
+| E4 | Risposte senza parola d'ordine, dal PC (comandi in N9) | `http://` → 301 verso `https://<prova.dominio>/`; `https://` → 401 con `WWW-Authenticate` e le sei intestazioni di 18.6; `/robots.txt` → 200 con `Disallow: /`; per indirizzo IP: sulla 80 nessuna risposta, sulla 443 negoziato rifiutato | **una risposta 200 dell'app senza parola d'ordine**: `sudo ufw delete allow 443/tcp` subito, ci si ferma; un'intestazione mancante: si corregge T3 e si rifà |
+| E5 | Telefono con la rete mobile, **Wi-Fi spento**: lucchetto, parola d'ordine, pagina | lucchetto valido senza avvisi (certificato per `<prova.dominio>`); la richiesta della parola; una parola sbagliata respinta; con quella giusta la pagina con "Prototipo in prova", la riga del salvataggio, il menu degli enti | lucchetto con avviso: certificato o catena, si guarda `certbot certificates`; pagina ferma su "Connecting": WebSocket (T3 o 18.5), ci si ferma, la parola d'ordine non si toglie |
+| E6 | Una domanda dal telefono; poi la pagina aperta senza toccarla per **10 minuti** e una seconda domanda senza ricaricare | due risposte con la riga di diagnosi | la seconda non parte o la pagina si ricollega: tempo di lettura del proxy (T3), si corregge e si rifà |
+| E7 | **Tempo di recupero** dal PC, attraverso il nome pubblico: le domande 2, 3 e 5 di R4 (sul server in S4: 6,96, 7,04 e 6,86 s), dopo E6, con il motore già caricato | ogni "recupero" al più 8,10 s (il massimo visto in S4) e la mediana delle tre al più 8 s (la soglia di S4): non peggiore di quello misurato | il proxy non entra nel recupero, che si calcola nel contenitore prima di mandare la risposta: un valore peggiore vuol dire altro (processore sottratto). Si ripetono le tre con `vmstat 5` in una seconda finestra; nessuna correzione in questo giro; voce in coda; l'accesso può restare, con la decisione tua |
+| E8 | Limite: dal server, 150 richieste di fila senza parola d'ordine verso il nome di prova (comando in N9; dal PC, in PowerShell, le richieste una dopo l'altra sono troppo lente per superare la scorta); la pagina del telefono di E5 | nel conto almeno qualche 429; nessun 429 nel caricamento della pagina | 429 nel caricamento: scorta a 150 in T3, `reload`, si rifà; nessun 429 nelle 150: si controlla `limit_req` in T3 |
+| E9 | Registri dopo E5-E8 (comandi in N9) | in `accessi.log` indirizzi con l'ultimo numero a 0, nessun `?`; in `errori.log` la riga della parola sbagliata di E5 | un indirizzo intero in `accessi.log`: si corregge la `map` di T1 **prima** di dare il collegamento |
+| E10 | Rinnovo (18.2) | prova a vuoto del rinnovo passata, timer attivo, file di rinnovo con `webroot` e `renew_hook` | si corregge prima di lunedì; il certificato vale comunque circa 90 giorni |
+| E11 | **S7** (se E-7 è sì), per ultimo: `kill 1` e poi il riavvio del server (17.16) | dopo il riavvio: app `running healthy`, `systemctl is-active nginx` → `active`, `ufw` uguale a dopo N7, la pagina dal telefono con la parola d'ordine | come in 17.16; nginx fermo dopo il riavvio: `sudo systemctl enable --now nginx` e si rifà |
+
+**Nota a E5, la parola d'ordine cambiata**: se vuoi provare il cambio
+(18.5) prima di lunedì, dopo E9: cambio, `restart`, la parola vecchia
+deve essere respinta e la nuova accettata. Facoltativa.
+
+**Costo**: E6 2 domande, E7 3, E11 nessuna; circa 0,25 $ (stima della
+fermata 5, 0,05 $ a domanda). Le 5 domande finiscono nel registro con
+`+server`, come quelle di S4 (`COMMIT_APP` non cambia).
+
+**Dopo E0-E10 passate**: il collegamento si può dare, con le decisioni
+E-9 ed E-10.
+
+### 18.10 I comandi, in ordine, e come si torna indietro
+
+`$C` è quello di 17.8:
+`C="sudo docker compose --env-file /opt/abetone-prova/avvio.env -f /opt/abetone-prova/compose.yaml"`.
+Sul server bash, sul PC PowerShell. Tempo stimato: N0 10 minuti più
+l'attesa del DNS; N1-N8 60-75 minuti; prove 45 minuti; S7 15 minuti.
+**In tutto 2-2,5 ore**, più una riserva per una correzione domenica.
+
+**N0. Pannello del dominio**: la riga A di 18.3. Poi E0 dal PC.
+*Indietro*: si cancella la riga.
+
+**N1. Server, stato di partenza**
+
+```sh
+sudo ufw status verbose | tee ~/abetone/misure/ufw-prima-g4.txt
+sudo ss -ltnp | tee ~/abetone/misure/ss-prima-g4.txt
+ip -4 -brief addr show scope global
+lsb_release -ds; systemctl is-active unattended-upgrades
+grep -rh 'Automatic-Reboot' /etc/apt/apt.conf.d/ 2>/dev/null
+sudo docker inspect -f '{{.State.Status}} {{.State.Health.Status}}' abetone-prova
+```
+
+Atteso: la sola porta SSH; nessuno in ascolto su 80 e 443; l'indirizzo
+(o un indirizzo privato: vale il pannello, 18.3); Ubuntu 24.04,
+`active`; la riga `Automatic-Reboot` dice se il sistema si riavvia da
+solo dopo gli aggiornamenti (serve a 18.12); `running healthy`.
+*Indietro*: niente da togliere.
+
+**N2. Server, i pacchetti**
+
+```sh
+sudo apt-get update
+sudo apt-get install nginx certbot apache2-utils
+nginx -v; certbot --version
+sudo rm /etc/nginx/sites-enabled/default
+sudo nginx -t && sudo systemctl reload nginx
+```
+
+nginx parte subito in ascolto sulla 80, ma `ufw` la tiene chiusa da
+fuori. Atteso: nginx 1.24 (quella di Ubuntu 24.04, 18.14), `syntax is
+ok`. *Indietro*: `sudo apt-get purge nginx nginx-common certbot
+apache2-utils`, poi `sudo apt-get autoremove`.
+
+**N3. Server, la parola d'ordine**
+
+```sh
+sudo htpasswd -c -B /etc/nginx/abetone-prova.htpasswd <utente_web>
+sudo chown root:www-data /etc/nginx/abetone-prova.htpasswd
+sudo chmod 640 /etc/nginx/abetone-prova.htpasswd
+sudo stat -c '%a %U:%G %n' /etc/nginx/abetone-prova.htpasswd
+sudo grep -c '^<utente_web>:\$2y\$' /etc/nginx/abetone-prova.htpasswd
+```
+
+Atteso: `640 root:www-data`; `1`. *Indietro*: `sudo rm
+/etc/nginx/abetone-prova.htpasswd`.
+
+**N4. Server, cartelle, configurazione comune, porta 80**
+
+```sh
+sudo install -d -m 755 /var/www/acme/.well-known/acme-challenge
+sudo install -d -m 750 -o root -g adm /var/log/abetone-prova
+sudoedit /etc/nginx/conf.d/abetone-prova.conf
+sudoedit /etc/nginx/sites-available/abetone-prova-http
+sudo ln -s /etc/nginx/sites-available/abetone-prova-http /etc/nginx/sites-enabled/
+sudo grep -rln '<prova' /etc/nginx/
+sudo nginx -t && sudo systemctl reload nginx
+echo abetone-prova | sudo tee /var/www/acme/.well-known/acme-challenge/prova.txt
+```
+
+Nel primo `sudoedit` il testo T1, nel secondo T2, con `<prova.dominio>`
+sostituito dal nome vero. Atteso: `grep` non stampa niente (nessun
+segnaposto rimasto); `syntax is ok`. Se `nginx -t` segnala una direttiva
+o una variabile doppia, è già definita in `/etc/nginx/nginx.conf`: si
+toglie da T1 e si rifà (18.14). *Indietro*: `sudo rm
+/etc/nginx/sites-enabled/abetone-prova-http
+/etc/nginx/conf.d/abetone-prova.conf`, `sudo systemctl reload nginx`.
+
+**N5. Server, porta 80**
+
+```sh
+sudo ufw allow 80/tcp
+sudo ufw status verbose
+```
+
+Poi E1 dal PC, e sul server `sudo rm
+/var/www/acme/.well-known/acme-challenge/prova.txt`. *Indietro*: `sudo
+ufw delete allow 80/tcp`.
+
+**N6. Server, il certificato**
+
+```sh
+sudo certbot certonly --webroot -w /var/www/acme -d <prova.dominio> --agree-tos --register-unsafely-without-email --dry-run
+sudo certbot certonly --webroot -w /var/www/acme -d <prova.dominio> --agree-tos --register-unsafely-without-email --deploy-hook 'systemctl reload nginx'
+sudo certbot certificates
+```
+
+Atteso: la prova a vuoto riuscita; poi il certificato in
+`/etc/letsencrypt/live/<prova.dominio>/`; la data di scadenza (E2).
+*Indietro*: `sudo certbot delete --cert-name <prova.dominio>` (se la
+chiave privata fosse uscita dal server, prima `sudo certbot revoke
+--cert-name <prova.dominio>`).
+
+**N7. Server, porta 443: prima la prova da dentro, poi l'apertura**
+
+```sh
+sudoedit /etc/nginx/sites-available/abetone-prova-https
+sudo ln -s /etc/nginx/sites-available/abetone-prova-https /etc/nginx/sites-enabled/
+sudo grep -rln '<prova' /etc/nginx/
+sudo nginx -t && sudo systemctl reload nginx
+curl -s -o /dev/null -w '%{http_code}\n' --resolve <prova.dominio>:443:127.0.0.1 https://<prova.dominio>/
+curl -s --resolve <prova.dominio>:443:127.0.0.1 https://<prova.dominio>/robots.txt
+```
+
+Nel `sudoedit` il testo T3. Atteso: `syntax is ok`; **`401`**; le due
+righe di `robots.txt`. **Solo se esce 401**:
+
+```sh
+sudo ufw allow 443/tcp
+sudo ufw status verbose | diff ~/abetone/misure/ufw-prima-g4.txt -
+sudo ss -ltnp
+```
+
+Atteso: 18.4. *Indietro*: `sudo ufw delete allow 443/tcp`; `sudo rm
+/etc/nginx/sites-enabled/abetone-prova-https`; `sudo systemctl reload
+nginx`.
+
+**N8. Server, la rotazione dei registri**
+
+```sh
+sudoedit /etc/logrotate.d/abetone-prova
+sudo logrotate -d /etc/logrotate.d/abetone-prova
+```
+
+Nel `sudoedit` il testo T4. `-d` mostra che cosa farebbe, senza farlo.
+Atteso: nessun errore, i due file di `/var/log/abetone-prova/`.
+*Indietro*: `sudo rm /etc/logrotate.d/abetone-prova`.
+
+**N9. Le prove E3-E10.** Dal PC:
+
+```powershell
+Test-NetConnection <prova.dominio> -Port 80
+Test-NetConnection <prova.dominio> -Port 443
+Test-NetConnection <prova.dominio> -Port 8501
+Test-NetConnection <indirizzo> -Port 8501
+curl.exe -sI http://<prova.dominio>/
+curl.exe -sI https://<prova.dominio>/
+curl.exe -s https://<prova.dominio>/robots.txt
+curl.exe -sI http://<indirizzo>/
+curl.exe -sI -k https://<indirizzo>/
+```
+
+Atteso: E3 ed E4 come in 18.9 (le due righe per indirizzo IP finiscono
+con un errore di `curl`: nessuna risposta, negoziato rifiutato). Poi E5,
+E6, E7 col telefono e col browser del PC. Sul server, dopo:
+
+```sh
+for i in $(seq 150); do curl -s -o /dev/null -w '%{http_code}\n' --resolve <prova.dominio>:443:127.0.0.1 https://<prova.dominio>/; done | sort | uniq -c
+sudo tail -n 20 /var/log/abetone-prova/accessi.log
+sudo tail -n 20 /var/log/abetone-prova/errori.log
+```
+
+Il primo comando dà un conto di `401` e uno di `429` (E8: il limite
+conta per indirizzo, qui `127.0.0.1`, con la stessa configurazione che
+vale da fuori); poi i registri e i comandi del rinnovo di 18.2 (E9,
+E10).
+
+**N10. S7** (E11), con i comandi di 17.16, più dopo il riavvio:
+
+```sh
+systemctl is-active nginx
+sudo ufw status verbose | diff ~/abetone/misure/ufw-prima-g4.txt -
+```
+
+**T1. `/etc/nginx/conf.d/abetone-prova.conf`**
+
+```nginx
+# Accesso dall'esterno all'app di prova (piano Docker del progetto,
+# sezione 18). Valori comuni ai file abetone-prova-http e -https.
+server_tokens off;
+
+# WebSocket di Streamlit: la richiesta di apertura passa l'Upgrade all'app.
+map $http_upgrade $connection_upgrade {
+    default upgrade;
+    ''      close;
+}
+
+# Indirizzo di chi visita, ridotto, solo per il registro degli accessi:
+# IPv4 con l'ultimo numero a 0, IPv6 con i primi tre gruppi.
+map $remote_addr $indirizzo_ridotto {
+    ~^(?<ip4>\d+\.\d+\.\d+)\.\d+$                       $ip4.0;
+    ~^(?<ip6>[0-9a-fA-F]*:[0-9a-fA-F]*:[0-9a-fA-F]*):   $ip6::;
+    default                                             -;
+}
+
+# Niente browser, niente provenienza, niente nome utente, niente "?…".
+log_format abetone_ridotto '$indirizzo_ridotto [$time_local] "$request_method $uri" $status $body_bytes_sent $request_time';
+
+# Limiti per indirizzo, tenuti solo in memoria.
+limit_req_zone  $binary_remote_addr zone=abetone_richieste:10m rate=5r/s;
+limit_conn_zone $binary_remote_addr zone=abetone_connessioni:10m;
+```
+
+**T2. `/etc/nginx/sites-available/abetone-prova-http`**
+
+```nginx
+# Porta 80 (piano Docker, sezione 18). Chi arriva dall'indirizzo IP o con
+# un altro nome: connessione chiusa senza risposta.
+server {
+    listen 80 default_server;
+    listen [::]:80 default_server;
+    server_name _;
+    access_log off;
+    return 444;
+}
+
+# Il nome di prova: verifica del certificato e rinvio a HTTPS.
+server {
+    listen 80;
+    listen [::]:80;
+    server_name <prova.dominio>;
+    access_log /var/log/abetone-prova/accessi.log abetone_ridotto;
+    error_log  /var/log/abetone-prova/errori.log error;
+    add_header X-Robots-Tag "noindex, nofollow, noarchive" always;
+
+    location ^~ /.well-known/acme-challenge/ {
+        root /var/www/acme;
+        default_type text/plain;
+    }
+
+    location / {
+        return 301 https://$host$request_uri;
+    }
+}
+```
+
+**T3. `/etc/nginx/sites-available/abetone-prova-https`**
+
+```nginx
+# Porta 443 (piano Docker, sezione 18). Chi arriva dall'indirizzo IP o con
+# un altro nome: negoziato TLS rifiutato, nessun certificato mostrato.
+server {
+    listen 443 ssl default_server;
+    listen [::]:443 ssl default_server;
+    server_name _;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_reject_handshake on;
+    access_log off;
+}
+
+# Il nome di prova: parola d'ordine, limiti, intestazioni, inoltro all'app
+# su 127.0.0.1:8501 (l'app non è pubblicata altrove).
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    server_name <prova.dominio>;
+
+    ssl_certificate     /etc/letsencrypt/live/<prova.dominio>/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/<prova.dominio>/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+
+    access_log /var/log/abetone-prova/accessi.log abetone_ridotto;
+    error_log  /var/log/abetone-prova/errori.log error;
+
+    limit_req zone=abetone_richieste burst=80 nodelay;
+    limit_req_status 429;
+    limit_conn abetone_connessioni 20;
+    limit_conn_status 429;
+
+    auth_basic "Prototipo in prova";
+    auth_basic_user_file /etc/nginx/abetone-prova.htpasswd;
+
+    add_header Strict-Transport-Security "max-age=86400" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-Frame-Options "SAMEORIGIN" always;
+    add_header Referrer-Policy "no-referrer" always;
+    add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
+    add_header X-Robots-Tag "noindex, nofollow, noarchive" always;
+
+    location = /robots.txt {
+        auth_basic off;
+        default_type text/plain;
+        return 200 "User-agent: *\nDisallow: /\n";
+    }
+
+    location / {
+        proxy_pass http://127.0.0.1:8501;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection $connection_upgrade;
+        proxy_set_header Authorization "";
+        # La connessione di Streamlit resta aperta anche senza traffico.
+        proxy_read_timeout 3600s;
+        proxy_send_timeout 3600s;
+    }
+}
+```
+
+**T4. `/etc/logrotate.d/abetone-prova`**
+
+```
+/var/log/abetone-prova/*.log {
+    daily
+    rotate 7
+    missingok
+    notifempty
+    compress
+    delaycompress
+    create 0640 www-data adm
+    sharedscripts
+    postrotate
+        [ -s /run/nginx.pid ] && kill -USR1 "$(cat /run/nginx.pid)"
+    endscript
+}
+```
+
+### 18.11 Come si torna indietro, in breve
+
+Oltre al ritorno di ogni passo (18.10):
+- **Chiudere subito l'accesso, dal server**: `sudo ufw delete allow
+  443/tcp` (e `80/tcp`), oppure `sudo systemctl stop nginx`. L'app non
+  cambia e l'inoltro SSH funziona ancora.
+- **Togliere tutto**: i due collegamenti in `sites-enabled` e
+  `conf.d/abetone-prova.conf`; `sudo certbot delete --cert-name
+  <prova.dominio>`; `sudo ufw delete allow 80/tcp` e `443/tcp`; la riga
+  DNS; poi, se vuoi, `apt-get purge` di N2. Il file della parola d'ordine
+  e i registri si cancellano a mano.
+- **HSTS**: chi ha aperto la pagina userà solo HTTPS per un giorno anche
+  dopo il ritorno indietro; con `max-age=86400` non pesa.
+
+### 18.12 La settimana a server fermo (14-18/12)
+
+- **Gira da solo**: nginx (riavviato dagli aggiornamenti di sicurezza, se
+  arrivano); `certbot.timer` (nessun rinnovo dovuto in quella settimana);
+  la politica di riavvio dell'app; se `Automatic-Reboot` è acceso (N1),
+  anche un riavvio del server, per cui S7 (E11) conta.
+- **Si guarda senza toccare il server**: la pagina dal telefono una volta
+  al giorno; la spesa nella console della chiave; le righe del registro
+  dal PC, in sola lettura.
+- **Si chiude senza toccare il server**: cancellando la riga DNS (in
+  pochi minuti, TTL 300 s; chi conosce l'indirizzo IP non riceve niente,
+  18.6); revocando la chiave del modello nella console (la pagina si apre
+  ma le domande falliscono). Cambiare la parola d'ordine invece chiede il
+  server: in quella settimana non si fa.
+
+### 18.13 Decisioni che servono
+
+| # | Decisione | Raccomandazione |
+|---|---|---|
+| E-1 | Programma davanti all'app (18.1) | **A**: nginx e certbot dai pacchetti di Ubuntu, sul server |
+| E-2 | DNS | una riga A, TTL 300 s, **nessuna AAAA** |
+| E-3 | Parola d'ordine | **una comune**, `<utente_web>` più una parola casuale di almeno 20 caratteri, mandata per un canale diverso dal collegamento; credenziali per persona nella soluzione migliore in fondo |
+| E-4 | Limiti | 5 richieste al secondo con scorta 80, 20 connessioni per indirizzo; si ritoccano solo se E8 lo chiede |
+| E-5 | HSTS | **un giorno** durante la prova; più lungo in un giro successivo |
+| E-6 | Registri | accessi con indirizzo ridotto, errori con indirizzo intero, **7 giorni** per tutti e due |
+| E-7 | S7 in questo giro | **Sì, per ultimo**: il riavvio prova insieme app e nginx (E11) |
+| E-8 | Tempo di recupero (E7) | le domande 2, 3 e 5 di R4, con la regola di 18.9; circa 0,25 $ in tutto con E6 |
+| E-9 | **Passo 21 e collegamento**. La roadmap dice che il passo 21 (limite di domande per sessione e tetto giornaliero) si fa "prima di dare il link della demo a chiunque oltre al consulente pilota"; F.8 elenca per il server il limite di spesa sulla chiave, non il passo 21 | per **pochissime persone** con la parola d'ordine: il limite di spesa sulla chiave basta, e il passo 21 resta la condizione prima di allargare oltre; decisione tua, da scrivere nella roadmap |
+| E-10 | Punto sulla privacy (F.8, punto 3; parte E, punto 3; piano del passo 20, D15) | è una condizione di F.8 prima del collegamento, fuori da questo giro; da confermare che quello già scritto basta per queste persone |
+| E-11 | Numero e tetto | **passo 27** nella roadmap (il 26 è proposto in `docs/piano-tre-voci.md`), dettaglio in questa sezione; **tetto 2 giri** dopo questa proposta: l'esecuzione e una riserva per una correzione |
+| E-12 | Condizioni di Let's Encrypt | le accetti tu, con `--agree-tos` in N6 |
+
+### 18.14 Che cosa non ho potuto stabilire
+
+1. La versione di nginx sul server (attesa 1.24, quella di Ubuntu
+   24.04) e che cosa definisce già `/etc/nginx/nginx.conf`: una
+   direttiva o una mappa doppia la segnala `nginx -t` in N4.
+2. Se il server ha IPv6: con IPv6 spento nel sistema, le righe `listen
+   [::]` fanno fallire `nginx -t`; si tolgono.
+3. Se il fornitore ha un firewall nel pannello oltre a `ufw`.
+4. Se Safari su iPhone manda la parola d'ordine al WebSocket (18.5).
+5. Che nginx rilegga il file della parola d'ordine a ogni richiesta (lo
+   do per atteso; la prova facoltativa dopo E9 lo conferma).
+6. Durata attuale dei certificati di Let's Encrypt e limiti esatti dei
+   tentativi (nessuna rete).
+7. Se il pannello del dominio ha righe di parcheggio o una riga `*`.
+8. Se gli aggiornamenti automatici riavviano il server (N1 lo legge).
+9. Se l'app usa componenti in cornici (scelto `SAMEORIGIN` per
+   prudenza).
+10. Quante richieste fa la pagina al caricamento (scorta 80 stimata; E8
+    lo misura).
+11. Rotazione e contenuto di `/var/log/ufw.log` sul server.
+12. Se l'indirizzo sull'interfaccia del server è quello pubblico.
+
+### 18.15 Che cosa NON fa questo giro
+
+| Giro successivo | Che cosa | Che cosa serve prima |
+|---|---|---|
+| App unica (F2 del piano verso la demo) | `RAG_PROFILO=ufficiale` nel file di avvio, nessuna ricostruzione | come in 17.7: questo giro fatto; la base nuova della M1 nella configurazione ufficiale (F.1); S6 passato (fatto); il parere sulla privacy prima di aprire il salvataggio a più persone |
+| Spegnimento di Streamlit (F3, con F.8) | le due app su Streamlit si abbandonano | l'app unica; i collegamenti aggiornati (README, pagina della demo); copie di sicurezza e riavvio automatico provati (F.8, punto 4) |
+| Copie di sicurezza | che cosa: `/etc/abetone-prova/`, `/opt/abetone-prova/`, i file di nginx di 18.8, `/etc/letsencrypt/`; il file dell'immagine resta sul PC; Postgres ha le sue | dove tenerle (fuori dal server, cifrate perché contengono segreti), e una prova di ripristino su una macchina vuota |
+| Passo 21 | limite di domande per sessione e tetto giornaliero, nell'app | decisione E-9 |
+| Protezioni in più | blocco automatico dopo parole sbagliate, `Content-Security-Policy`, HSTS lungo, `server.allowedHosts` di Streamlit con il nome pubblico | questo giro chiuso; ognuna con la sua prova (coda) |
+
+---
+
 ## Soluzione migliore, da valutare a parte
 
 **Approvata il 09/12/2026** e applicata nel giro 1 con due Dockerfile
@@ -2324,3 +3111,34 @@ pesante resta com'è (ha già la sua attestazione, e rifarlo vorrebbe dire
 rifare le misure). Da decidere alla prossima costruzione dello strato
 sottile; fino ad allora il confronto si fa sulla configurazione (17.14).
 Voce in coda: `docs/coda.md`, "Piano Docker, giro 3", voce 5.
+
+---
+
+## Soluzione migliore per l'accesso dall'esterno, da valutare a parte
+
+Scritta l'11/12/2026 con la proposta della sezione 18; non fa parte di
+quel giro.
+
+**Una parola d'ordine per persona invece di una comune.** Stesso nginx,
+stesso file: una riga per chi valuta, con un nome di ruolo
+(`valutatore-1`, `valutatore-2`, …) e una parola sua, scritta con
+`htpasswd -B` come in 18.5 (senza `-c` dalla seconda). Che cosa cambia:
+- si toglie l'accesso a una persona sola (`htpasswd -D … valutatore-2`
+  e `restart` di nginx) senza ridistribuire niente agli altri;
+- una parola girata a terzi si riconosce e si chiude da sola;
+- il costo: una parola da mandare a ogni persona invece di una.
+
+Il registro degli accessi resta senza nome utente (T1), così le visite
+non si legano alla persona; se un giorno servisse sapere chi usa l'app,
+è un dato personale e va col punto sulla privacy (E-10). Si può fare
+anche subito, al posto di E-3, con gli stessi comandi; lo propongo a
+parte perché il compito chiede una parola comune.
+
+**Considerata e non raccomandata ora**: un servizio di accesso con
+identità davanti al server (collegamento in uscita dal server, nessuna
+porta aperta, accesso con un codice mandato per email a ogni persona).
+Toglie le porte 80 e 443 e la parola d'ordine, ma il servizio esterno
+termina la cifratura e vede le domande, il nome deve passare sotto la
+sua gestione DNS, e ogni persona lascia un indirizzo email presso un
+terzo: un punto in più per la privacy e una dipendenza nuova, troppo per
+questo fine settimana.
