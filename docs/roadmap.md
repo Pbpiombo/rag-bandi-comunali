@@ -180,12 +180,29 @@ PC; mediana del recupero 6,96 s contro 4,24 su Streamlit, soglia 8 s,
 poco margine; memoria 1.952.748 kB); resta S7, i guasti
 (`docs/piano-docker.md`, 17.16). Leva principale sul tempo, da misurare:
 meno candidati da riordinare (indice, riga 139).
+(11/12/2026) **Accesso dall'esterno**, proposto come passo 27:
+PROPOSTA da approvare (`docs/piano-docker.md`, sezione 18). nginx e
+certbot sul server, nome di prova con certificato, porte 80 e 443,
+parola d'ordine comune al proxy, l'app invariata su `127.0.0.1:8501`;
+tutto provato entro il 13/12, server fermo dal 14 al 18/12. Da
+decidere: il passo 21 prima del collegamento a pochissime persone o
+dopo (decisione E-9).
+(11/12/2026) **Passo 27 approvato** (`docs/piano-docker.md`, 18.16),
+tetto 2 giri, in due sere (18.17). **E-9**: per pochissimi valutatori
+dietro la parola d'ordine basta il limite di spesa sulla chiave; il
+passo 21 resta la condizione prima di ogni allargamento. **E-10**: il
+messaggio con il collegamento dice che le domande vengono salvate, che
+passano da un servizio esterno e che non vanno scritti dati personali;
+il parere sulla privacy resta la condizione prima di allargare (18.18).
 
 Dopo, nell'ordine relativo di prima: 25 (insieme di domande
 nuovo); 24 (taglio a livelli); le altre fonti (C, in sequenza, non in
 parallelo, con la scansione regolare e il passo 23); 22; 21. Il passo 21
 si fa comunque prima di dare il link della demo a chiunque oltre al
-consulente pilota. Restano da collocare, nell'ordine relativo di prima:
+consulente pilota. (11/12/2026, decisione E-9 del piano Docker, 18.16:
+fanno eccezione i pochissimi valutatori dell'app sul server, dietro la
+parola d'ordine e con il limite di spesa sulla chiave; il passo 21 resta
+prima di ogni allargamento oltre loro.) Restano da collocare, nell'ordine relativo di prima:
 1 (resto: "chi atteso", domande A, attese con polarità), 2b, 4, 3, nuova
 baseline, 5, 18, 8, 9; la loro posizione si decide dopo la chiamata con
 il consulente pilota. Perché la nuova baseline viene dopo il passo 19:
@@ -379,7 +396,10 @@ Ordine previsto: PDF, valutazione, fascicolo.
 21. **Limite di 3 domande per sessione e tetto giornaliero
     complessivo** (`coda.md`, "Sezione riservata", parte sul limite).
     Prima di dare il link della demo a chiunque oltre al consulente
-    pilota.
+    pilota. (11/12/2026) Eccezione: i pochissimi valutatori dell'app sul
+    server, dietro la parola d'ordine e con il limite di spesa sulla
+    chiave; prima di ogni allargamento oltre loro il passo 21 resta
+    obbligatorio (`docs/piano-docker.md`, 18.16, E-9).
 22. **Scheda per bando** (nuovo, 22/11/2026; era nel "Parcheggio" di
     `coda.md`): in parole semplici, a chi è rivolto, come si accede, cosa
     si ottiene. Generata al caricamento, una fonte per ogni riga, numeri

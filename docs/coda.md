@@ -6589,6 +6589,28 @@ entrano nel giro in corso; non sono fatte. Indice:
    previsto nel passo delle date scritte dal codice (riga 23 dell'indice).
    Osservato; nessuna misura.
 
+## Accesso dall'esterno, proposta (11/12/2026)
+
+Voci nate scrivendo la proposta per l'accesso dall'esterno
+(`docs/piano-docker.md`, sezione 18). Regola c: non entrano nel giro;
+non sono fatte. Indice: `docs/modifiche-in-attesa.md`, righe 147-151.
+
+1. (11/12/2026) **La configurazione di nginx nel repository**, con i
+   segnaposti al posto del nome (per esempio in `docker/`), invece che
+   solo nel testo del piano (T1-T4 di 18.10). Nessun difetto misurato.
+2. (11/12/2026) **Una parola d'ordine per persona** invece di una
+   comune: `docs/piano-docker.md`, "Soluzione migliore per l'accesso
+   dall'esterno". Nessun difetto misurato.
+3. (11/12/2026) **Blocco automatico dopo parole d'ordine sbagliate**,
+   letto da `errori.log` (18.7). Nessun difetto misurato.
+4. (11/12/2026) **`Content-Security-Policy` e HSTS lungo**, provati con
+   la pagina di Streamlit (18.6). Nessun difetto misurato.
+5. (11/12/2026) **`server.allowedHosts` di Streamlit** con il nome
+   pubblico e `localhost`, contro il DNS rebinding: oggi è vuoto e ogni
+   `Host` è accettato (18.5, letto nel codice di Streamlit 1.63.0). Un
+   cambio di configurazione dell'app, con la sua prova. Nessun difetto
+   misurato.
+
 ## Parcheggio
 
 Idee che non interrompono il lavoro in corso (nuova, 21/11/2026). Regola:

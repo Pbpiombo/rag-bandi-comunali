@@ -125,6 +125,11 @@ approvare (V18-V26).
 | 144 | Con due bandi selezionati la risposta parla al plurale ma cita un solo avviso | 20 domande sul server (11/12), un caso | `coda.md`, "Giro 3 del piano Docker, esiti (11/12/2026)", voce 6 | C, I |
 | 145 | Riferimenti di legge citati come nella fonte (il modello scrive "662/1996" per "662/96"; il verificatore li segna); chiude la riga 130; tocca `ISTRUZIONI`, solo con regressione | 20 domande sul server (11/12), due esempi | `coda.md`, "Giro 3 del piano Docker, esiti (11/12/2026)", voce 7 | I |
 | 146 | Date nel formato 2027-04-15 nelle risposte (legata alla riga 23) | 20 domande sul server (11/12), osservato | `coda.md`, "Giro 3 del piano Docker, esiti (11/12/2026)", voce 8 | C |
+| 147 | Configurazione di nginx nel repository, con i segnaposti al posto del nome | nessuno misurato; oggi solo nel testo del piano | `coda.md`, "Accesso dall'esterno, proposta (11/12/2026)", voce 1; `piano-docker.md`, 18.10 | C |
+| 148 | Una parola d'ordine per persona invece di una comune | nessuno misurato | `coda.md`, "Accesso dall'esterno, proposta (11/12/2026)", voce 2; `piano-docker.md`, "Soluzione migliore per l'accesso dall'esterno" | C |
+| 149 | Blocco automatico dopo parole d'ordine sbagliate | nessuno misurato | `coda.md`, "Accesso dall'esterno, proposta (11/12/2026)", voce 3; `piano-docker.md`, 18.7 | C |
+| 150 | `Content-Security-Policy` e HSTS lungo, provati con la pagina di Streamlit | nessuno misurato | `coda.md`, "Accesso dall'esterno, proposta (11/12/2026)", voce 4; `piano-docker.md`, 18.6 | C |
+| 151 | `server.allowedHosts` di Streamlit con il nome pubblico | nessuno misurato; oggi ogni `Host` è accettato | `coda.md`, "Accesso dall'esterno, proposta (11/12/2026)", voce 5; `piano-docker.md`, 18.5 | C |
 
 ## Punto 4. Lettura e consegna
 
