@@ -6468,6 +6468,9 @@ corso; non sono fatte. Indice: `docs/modifiche-in-attesa.md`, righe
    "L. 68/99") o se il modello l'ha aggiunto. Difetto osservato da chi
    mantiene il progetto nella verifica a mano della fermata 4 del giro A4,
    una risposta; nessuna misura.
+   (11/12/2026) Secondo chi mantiene il progetto la causa è la stessa
+   della voce 7 di "Giro 3 del piano Docker, esiti": il modello riscrive
+   i riferimenti di legge. Si chiude con quella regola.
 5. (11/12/2026) **Memoria dell'app di prova più alta dell'attesa, a
    scatti.** Dopo il carico, `VmHWM` 2.031.040 kB nella serie e 2.223.416
    kB dopo circa 20 domande (salita in tre domande, dalla 15 alla 20),
@@ -6490,6 +6493,101 @@ corso; non sono fatte. Indice: `docs/modifiche-in-attesa.md`, righe
    nel PDF. Osservazione di chi mantiene il progetto nella verifica a
    mano; legata alla riga 60 dell'indice (interfaccia delle citazioni).
    Nessuna misura.
+
+## Piano Docker, giro 3 (11/12/2026)
+
+Voci nate scrivendo la proposta del giro 3 (`docs/piano-docker.md`,
+sezione 17). Regola c: non entrano nel giro; non sono fatte. Indice:
+`docs/modifiche-in-attesa.md`, righe 134-136; voci 4 e 5, righe 137 e
+138.
+
+1. (11/12/2026) **`COMMIT_APP` scritta nell'immagine alla costruzione**
+   (un argomento di costruzione che diventa variabile d'ambiente in
+   `docker/Dockerfile`), invece che a mano nel file dei segreti del
+   server a ogni versione. Nel contenitore non c'è `.git`: senza la
+   variabile il commit delle righe del registro è vuoto
+   (`src/registro_domande.py`, `commit_del_codice`). Nessun difetto
+   misurato; per il giro 3 la variabile si scrive a mano (decisione
+   G3-5 proposta). (11/12/2026) **Confermata in coda** da chi mantiene
+   il progetto con la decisione G3-5 (`docs/piano-docker.md`, 17.13).
+2. (11/12/2026) **`docker/prova.env.esempio` senza i nomi del passo
+   20**: mancano `DATABASE_URL_DOMANDE` e `COMMIT_APP`. Osservato
+   leggendo il file; solo nomi, nessun valore.
+3. (11/12/2026) **Strato sottile costruito sul server dal repository
+   pubblico**, sopra lo strato pesante caricato una volta, invece di
+   mandare 1,2 GB a ogni cambio di codice: `docs/piano-docker.md`,
+   "Soluzione migliore per il giro 3 e dopo". Da decidere dopo il giro 3;
+   attenzione ai fine riga (CRLF nella copia di lavoro del PC, LF in un
+   clone su Linux). Nessun difetto misurato.
+4. (11/12/2026) **Un campo delle versioni che dice dove gira l'app.**
+   Decisione G3-3 di chi mantiene il progetto: le righe del registro
+   scritte dal server devono distinguersi da quelle di Streamlit, e oggi
+   nessun campo di `versioni` lo dice (stesso profilo, stesso archivio,
+   stesso SQLite, e il commit può coincidere: `docs/piano-docker.md`,
+   17.13). Per il giro 3, senza codice, `COMMIT_APP=<commit>+server`. Qui
+   il resto: un campo proprio (letto da una variabile d'ambiente,
+   assente = vuoto), con il suo test e la M1; il suffisso `+server` del
+   commit da togliere quando un programma userà il commit per estrarre il
+   codice. Nessun difetto misurato.
+5. (11/12/2026) **Strato sottile costruito con `--provenance=false`**,
+   così l'Id dell'immagine si riproduce tra due costruzioni dello stesso
+   commit e il confronto tra PC e server è una riga sola. Osservato nei
+   passi P1-P5 del giro 3: due costruzioni con configurazione e manifest
+   identici hanno Id diversi per l'attestazione con l'ora
+   (`docs/piano-docker.md`, 17.14 e "Soluzione migliore per il giro 3 e
+   dopo").
+
+## Giro 3 del piano Docker, esiti (11/12/2026)
+
+Voci nate dalle misure sul server (`docs/piano-docker.md`, 17.16) e
+dalle 20 domande che chi mantiene il progetto ha fatto sull'app del
+server (profilo `prova`), fuori da ogni insieme di prova. Regola c: non
+entrano nel giro in corso; non sono fatte. Indice:
+`docs/modifiche-in-attesa.md`, righe 139-146.
+
+1. (11/12/2026) **Meno candidati da riordinare, come leva principale sul
+   tempo**, da misurare. Decisione di chi mantiene il progetto
+   dell'11/12/2026. Sul server la mediana del tempo di recupero è 6,96 s
+   contro 4,24 s su Streamlit e la soglia di 8 s: passa con poco margine,
+   e una domanda su 12 è già a 8,10 s. Quasi tutto il tempo è il riordino
+   di 30 coppie (16.5 del piano Docker). `CANDIDATI_RIORDINO` cambia il
+   motore: rimisura degli ordini e di R1, regola scritta prima. Difetto
+   misurato: S4 del giro 3.
+2. (11/12/2026) **Domande generiche che non trovano bandi presenti.**
+   «bandi per il post laurea» (c'è l'orientamento dopo la laurea),
+   «aziende agricole e forestali» (risponde che non ci sono bandi per
+   imprese forestali, ma c'è quello per gli operatori forestali),
+   «assumere neolaureati» (c'è quello dei tirocinanti under 35). Casi
+   per la tappa 6b, insieme a "Chianina" e "apicoltore" ("Giro A4 del
+   carico", voce 6). Osservati da chi mantiene il progetto; nessuna
+   misura.
+3. (11/12/2026) **L'app non tiene conto della domanda precedente.** Dopo
+   «privato senza partita IVA», la domanda «a quali contributi posso
+   accedere?» riparte da zero. Legato al principio della roadmap "il
+   settore di chi chiede … si conserva come dato della sessione, non
+   come memoria della chat" e al passo 18 (chi chiede). Osservato; nessuna
+   misura.
+4. (11/12/2026) **Con un bando selezionato, una domanda generica ha
+   risposto anche su bandi fuori dalla selezione.** Tappa 7; legata alla
+   riga 92 dell'indice (filtro sui soli bandi scelti). Osservato; nessuna
+   misura.
+5. (11/12/2026) **"Se a chiedere è il Comune, questo bando non lo
+   ammette"** compare anche quando chi chiede dice di essere un'impresa.
+   Legata al passo 18 e alla riga 86 dell'indice (pertinenza per chi
+   chiede decisa nel codice). Osservato; nessuna misura.
+6. (11/12/2026) **Con due bandi selezionati la risposta parla dei bandi
+   al plurale ma cita un solo avviso.** Tappa 7. Osservato; nessuna
+   misura.
+7. (11/12/2026) **Il modello riscrive i riferimenti di legge**
+   («662/1996» dove la fonte ha «662/96», «12/03/99»), e il verificatore
+   li segna. Regola da scrivere: i riferimenti si citano come nella
+   fonte. Tocca `ISTRUZIONI`: solo con una regressione contro la
+   baseline (CLAUDE.md). Per chi mantiene il progetto chiude anche la
+   voce su «68/1999» ("Giro A4 del carico", voce 4). Osservato; nessuna
+   misura.
+8. (11/12/2026) **Date nel formato 2027-04-15 nelle risposte.** Già
+   previsto nel passo delle date scritte dal codice (riga 23 dell'indice).
+   Osservato; nessuna misura.
 
 ## Parcheggio
 

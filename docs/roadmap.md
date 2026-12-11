@@ -160,6 +160,26 @@ parola non sta nei titoli; con più avvisi rende di più); poi **date e
 importi scritti dal codice** (indice, riga 23); poi **i bandi scartati
 fuori dai citati** (righe 78 e 96); poi C1, la prima fonte nuova (MIT,
 V9) e B; F con il server.
+(11/12/2026) **Server**: giro 3 del piano Docker, l'app di prova sul
+server provata dal PC con un inoltro SSH, senza porte aperte; PROPOSTA
+da approvare (`docs/piano-docker.md`, sezione 17). Indirizzo pubblico,
+app unica e spegnimento di Streamlit sono giri successivi (17.7).
+(11/12/2026) **Giro 3 approvato** (17.13); passi sul PC fatti, immagine
+pronta per la copia (17.14). **Direzione** (decisione di chi mantiene il
+progetto, `docs/piano-verso-la-demo.md`, F.8): quando il server è in
+uso, le due app su Streamlit si abbandonano (al massimo restano per
+controlli finché l'archivio ci sta); il collegamento del server va a
+pochissime persone che valutano l'app, solo dopo indirizzo pubblico con
+dominio (da comprare) e certificato, parola d'ordine comune, limite di
+spesa sulla chiave, avviso di prototipo e di salvataggio, punto sulla
+privacy e una prova da rete esterna; lo spegnimento di Streamlit
+aspetta anche l'app unica con il profilo ufficiale, i collegamenti
+aggiornati e copie di sicurezza e riavvio automatico provati.
+(11/12/2026) **Giro 3 sul server**: S0-S6 passano (ordini identici al
+PC; mediana del recupero 6,96 s contro 4,24 su Streamlit, soglia 8 s,
+poco margine; memoria 1.952.748 kB); resta S7, i guasti
+(`docs/piano-docker.md`, 17.16). Leva principale sul tempo, da misurare:
+meno candidati da riordinare (indice, riga 139).
 
 Dopo, nell'ordine relativo di prima: 25 (insieme di domande
 nuovo); 24 (taglio a livelli); le altre fonti (C, in sequenza, non in
