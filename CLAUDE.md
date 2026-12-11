@@ -79,8 +79,8 @@ bandi e scansioni siano esportati nei CSV (`aggiorna_csv` in `schema.py`).
   dei prompt non si applicano direttamente.
 - Una tabella nuova in SQLite va aggiunta a `TABELLE_DA_CSV` ed esportata,
   altrimenti si perde alla prima ricreazione del database.
-- - Quando proponi un comando di commit, aggiungi sempre in fondo
-  -m "Co-Authored-By: <il tuo modello> <noreply@anthropic.com>".
+- I commit li fa chi mantiene il progetto (decisione dell'11/12/2026).
+  I messaggi di commit proposti non hanno righe Co-Authored-By.
 - A fine giornata si propone il push, anche a passo aperto, perché il
   lavoro del giorno non resti solo in locale. Il push si fa solo con
   l'approvazione esplicita (vedi "Mai").
@@ -145,8 +145,9 @@ bandi e scansioni siano esportati nei CSV (`aggiorna_csv` in `schema.py`).
   `RAG_PROFILO = "prova"` nei suoi secrets. Streamlit non permette di
   cambiare il ramo di un'app esistente senza cancellarla, e la demo usa
   già `main` con `app/app.py`. Per aggiornarla dopo un push di `main`:
-  unione di `main` nella cartella `..\abetone-rag-immagine` (ramo
-  `prova-fermata-5`) e push del ramo. Sul ramo non si fanno commit propri.
+  `git -C ..\abetone-rag-immagine merge main --no-edit` (ramo
+  `prova-fermata-5`), poi il push del ramo. Sul ramo non si fanno commit
+  propri.
 - Lettura dei siti (decisione di chi mantiene il progetto del 05/12/2026,
   che conferma e precisa quella del 19/11/2026):
   - I documenti pubblici dei bandi (avvisi, allegati, proroghe) si

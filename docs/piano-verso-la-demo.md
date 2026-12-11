@@ -1005,6 +1005,339 @@ aperto (impronte uguali prima e dopo); nessun interruttore cambiato.
 - pytest 2504 passati, 3 deselezionati, 2 xfail; ruff 11; impronta delle
   istruzioni `03472bc0`.
 
+#### A.9.13 Giro A3: contesti dei 10 avvisi (10/12/2026)
+
+**Giro 3 di 5 della parte A.** Modalità Manual: questo giro chiama il
+modello. Fermate con il via di chi mantiene il progetto a ognuna. Nessun
+Postgres, D10, nessun commit; la chiave del modello si legge da `.env` e
+non si stampa; `src/config.py` non si cambia nella copia di lavoro. Non si
+aprono il lotto 4, le 24 domande chiuse della fermata 4, le 20 domande
+sulle spese, la metà di controllo e i file che la contengono, i file
+`faq_*.txt` e le sezioni FAQ delle pagine salvate. Ci si ferma se un
+conteggio non torna, se R1 esce dalla regola, se un test cambia esito.
+
+**Stato (si aggiorna alla fine di ogni fermata):** fermata 0 approvata il
+10/12/2026; **fermata 1 fatta il 10/12/2026** (esito sotto, "Fermata 1:
+esito"); **fermata 2 fatta il 10/12/2026** (esito sotto, "Fermata 2:
+esito"); **fermata 3 fatta il 10/12/2026** (esito sotto, "Fermata 3:
+esito"); **fermata 4 fatta l'11/12/2026** (esito sotto, "Fermata 4:
+esito"); **fermata 5, primo tempo, fatto l'11/12/2026** (esito sotto,
+"Fermata 5: primo tempo"); **secondo tempo fatto l'11/12/2026**: Chroma
+vero promosso, giro A3 chiuso (esito sotto, "Fermata 5: secondo tempo").
+
+**Fermata 1: esito (10/12/2026).** Uscite in
+`..\dati-grezzi\prova\carico-2026-12\` (`copie_uscita.txt`,
+`carica_avvisi_copia.txt`, `controlla_copia_uscita.txt`).
+- Copie: `..\dati-grezzi\backup\carico-a3-2026-12-10\` e
+  `..\dati-grezzi\prova\carico-2026-12\db\`, identiche al vero file per
+  file (6 file del Chroma e il file dei contesti; impronte in
+  `impronte_vero.txt` accanto a ciascuna).
+- Carico nella copia (`nella_copia.py -m scripts.ingestione.carica_avvisi`
+  con `--solo` per i 10): 10 file, 289 pagine, 771 frammenti scritti, 0
+  tolti; 5 numeri non trovati, gli stessi del giro A2.
+- Controllo della copia: le 1.187 righe di prima tutte presenti e
+  identiche (id, testo, metadati, vettore bit per bit); 771 righe nuove,
+  tutte dei 10 file, con i frammenti attesi per file; 1.958 righe, 1.642 di
+  avvisi; 835 contesti validi, come nel vero; i 17 file di prima ancora 17
+  con 871 frammenti. `impronta_archivio`: vero `17513ae32eff…`, copia
+  `9b9867f9ea7e…` (per R3 in A4).
+- Richiesta più grande con 2,0 caratteri per token: 72.074 token (riga
+  34), sotto 90.000; le altre da 22.912 a 66.023.
+- Chroma vero: impronta complessiva `5a859123…` e file dei contesti
+  `fbeef032…` uguali prima e dopo; ogni lancio di `nella_copia.py` lo ha
+  ricontrollato file per file.
+
+**Fermata 2: esito (10/12/2026).** Prova sulla riga 16 (Decreto
+10265/2026, 45 frammenti), `nella_copia.py -m
+scripts.diagnostica.genera_contesti --carico --prova --tetto-dollari 0.10`;
+contesti in `..\dati-grezzi\prova\carico-2026-12\contesto\contesti_prova.jsonl`,
+uscite `genera_prova_uscita.txt`, `controlla_prova_uscita.txt`,
+`rapporto_prova_uscita.txt` (script `rapporto_prova.py`).
+- 45 chiamate su 45, tutte `end_turn`, nessuna troncata; 88 s.
+- **Costo vero: 0,0176 $** (stima: circa 0,02 $).
+- Token: letti dalla cache 837.276, scritti in cache 19.029 (una volta,
+  alla prima chiamata), ingresso fuori cache 20.183, uscita 9.621. Token
+  veri per richiesta da 19.167 a 19.912 (mediana 19.444).
+- **Veri contro stimati** (caratteri della richiesta diviso 2,29): minimo
+  0,982, mediana 0,984, massimo 0,995; nessuna chiamata oltre il 15% di
+  errore, quindi il conto per la riga 34 non si rifà (stima della sua
+  richiesta più grande circa 62.400 token). Contro la stima prudente (2,0
+  caratteri per token): da 0,858 a 0,869.
+- **Controlli** (`--carico --prova --controlla`): 0 violazioni su 45, 0
+  scartati; 11 contesti con ARGOMENTO e SERVE A sotto 30 parole (non è una
+  violazione).
+- Impronta delle istruzioni `a758adc6d26c`, quella del 21/11. Chroma
+  vero: impronte uguali prima e dopo a ogni lancio.
+
+**Fermata 3: esito (10/12/2026).** `nella_copia.py -m
+scripts.diagnostica.genera_contesti --carico --tetto-dollari 1.50`;
+contesti in `..\dati-grezzi\prova\carico-2026-12\contesto\contesti.jsonl`,
+uscite `genera_tutti_uscita.txt` e `controlla_tutti_uscita.txt`.
+- 771 chiamate su 771, 771 righe con id diversi, tutte `end_turn`, nessuna
+  troncata; 1.640 s.
+- **Costo vero: 0,4926 $** (stima circa 0,50 $; tetto 1,50 $). Con la
+  prova, il giro A3 ha speso finora 0,5102 $.
+- Token: letti dalla cache 32.047.917, scritti in cache 345.354 (9
+  chiamate: la riga 16 ha letto la cache già scritta dalla prova),
+  ingresso fuori cache 407.744, uscita 176.347. Nessuna chiamata con la
+  cache a zero dopo la prima di un file.
+- **Richiesta più grande: 62.763 token veri** (riga 34, Decreto 4598/2025,
+  frammento 106); nessuna sopra 100.000.
+- **Controlli** (`--carico --controlla`): 45 contesti con violazioni su
+  771; **41 da scartare (5,3%)**, tutti per numeri; 4 di sola forma, che
+  non si scartano (correzione dell'11/12/2026: ne restano 3; il quarto,
+  frammento 32 della riga 11, è "fuori formato" e non ha righe, quindi
+  resta senza contesto: vedi "Fermata 5: primo tempo"). Sotto il 10% di A.9.4 (la riga "soglia di arresto 5%" del
+  rapporto è quella di `genera_contesti` per il 19d: qui decide il 10% di
+  `esporta_contesti --carico`). Scartati per file: riga 16 0; riga 12 3;
+  riga 11 2; riga 27 3; riga 18 8; riga 13 2; riga 17 4; riga 34 9; riga
+  10 4; riga 7 6. Motivi: 30 con un numero non di struttura nella riga
+  DOVE (anni e numeri di regolamenti o del decreto: "2016", "679",
+  "4598", "12/06/2026"); 8 della riga 18 con "35" non nel frammento (il
+  bando è per under 35: il numero sta nel titolo, non nel frammento); 4
+  della riga 7 con il riferimento "2.0" non nel documento (il titolo del
+  bando è "just in time 2.0"); 2 della riga 10 con un numero non nel
+  frammento ("1", "2"). I frammenti scartati restano senza contesto e si
+  cercano con il solo testo.
+
+**Fermata 4: esito (11/12/2026).** Campione di 25 contesti
+(`..\dati-grezzi\prova\carico-2026-12\contesto\campione.html`), giudicato
+da chi mantiene il progetto con la regola del punto 2 delle correzioni:
+**0 sbagliati su 25, si procede.** Giudizi e note scritti nelle colonne
+`giudizio` e `nota` di `campione.csv` (la copia senza giudizi è
+`campione_prima_del_giudizio.csv`).
+- Verificati sul PDF da chi mantiene il progetto: numeri 17 e 18
+  ("lavoratori autonomi", confermato dall'art. 4.1), numero 4 (Sezione 16
+  confermata), numero 9 (revoca e distacco confermati).
+- Imprecisi, non sbagliati: 7 e 24 (generici, DOVE non indicato); 13 e 21
+  (argomenti che nel frammento non ci sono); 15 ("dopo la realizzazione
+  dell'investimento" è una deduzione); 22 ("rimborsato" dove il testo dice
+  spesa massima ammessa).
+- Osservazioni da misurare dopo il carico, in coda (`coda.md`, "Giro A3
+  del carico (10/12/2026)", voci 4-6; indice, righe 120-122): etichette
+  dell'ARGOMENTO assegnate con troppa generosità ("percentuali di
+  contributo" nei numeri 6, 21 e 22 senza percentuali nel frammento);
+  numeri di articolo e sezione della riga DOVE non verificati dal codice;
+  molti contesti non nominano il bando.
+
+**Fermata 5: primo tempo (11/12/2026).** `esporta_contesti --carico` a
+secco (uscita `esporta_secco_uscita.txt`): righe di prima 835 (sha256
+`fbeef032…`), frammenti nuovi 771, con contesto 729, scartati 41; file
+intero 1.564 righe. **Il conteggio non tornava** (771 − 41 = 730): ci si è
+fermati prima di `--scrivi`. Causa: il frammento 32 della riga 11
+(`d09103666a85b739::32`, Decreto 23619/2026), uno dei 4 "di sola forma"
+della fermata 3 ("fuori formato"): il modello si è corretto dentro la
+risposta ("Correzione alla riga precedente, versione definitiva", due
+righe DOVE), la lettura non ha ricavato nessuna riga, il controllo non
+lo scarta e `esporta_contesti` lo salta in silenzio perché il testo di
+ricerca è vuoto. **Decisione di chi mantiene il progetto dell'11/12/2026
+(opzione A):** si accettano 729 contesti e 42 frammenti senza contesto
+(41 scartati e 1 fuori formato), che si cercano con il solo testo. Le due
+correzioni del codice sono in coda (`coda.md`, "Giro A3 del carico
+(10/12/2026)", voci 7 e 8; indice, righe 123 e 124), al secondo carico.
+- `--scrivi` (uscita `esporta_scrivi_uscita.txt`): file dei contesti della
+  copia di 1.564 righe, sha256 `3520839b…`; le prime 835 identiche byte
+  per byte al file di prima (copia in `contesti_avvisi_prima_di_scrivi.jsonl`);
+  729 righe nuove, 10 file, impronta delle istruzioni `a758adc6d26c`,
+  nessun contesto vuoto.
+- **R1 "dopo"** (`misura_r1.py --nome dopo --confronta a-secco`, uscita
+  `r1_dopo_uscita.txt` e `r1_dopo.json`, 1.456 s): archivio della copia
+  1.958 righe, 1.642 di avvisi, 1.564 contesti. A da 76 a 74 su 97 (persi
+  i fatti 45 e 72; al più 2 in meno: passa); B da 83 a 85 (nessuno perso;
+  al più 1 in meno: passa). **R1 passa.**
+- Chroma vero e file dei contesti vero: impronte uguali prima e dopo a ogni
+  lancio. Ci si ferma: il secondo tempo (promozione) aspetta il via.
+
+**In breve: quando il bando è noto la ricerca migliora (B da 83 a 85 su
+97); sulle domande generiche peggiora di poco (A da 76 a 74).** Con il
+profilo `prova` l'app usa la ricerca di B quando il bando è trovato per
+nome o scelto con "Seleziona" (`cerca_nei_bandi` sulla domanda ripulita,
+`src/chains/rag.py`), quella di A per le altre domande; R1 non conta i
+vicini (`SPOSTAMENTI_VICINI`), che il profilo accende.
+
+**Fermata 5: secondo tempo (11/12/2026), con il via di chi mantiene il
+progetto.** Script `..\dati-grezzi\prova\carico-2026-12\promuovi.py`,
+mostrato prima del lancio; uscita `promuovi_uscita.txt`.
+- `promuovi.py --controlla`: i sei controlli passano (lanciato dalla
+  cartella del progetto; nessun processo con streamlit; Chroma vero con le
+  impronte della fermata 1, 7 file; copia di sicurezza intatta; copia di
+  lavoro con il file dei contesti `3520839b…` e 1.564 righe, stessi nomi di
+  file; cartelle di appoggio assenti).
+- `promuovi.py`: copia di appoggio identica alla copia di lavoro; vero di
+  prima spostato in `..\dati-grezzi\prova\carico-2026-12\vero-sostituito\`
+  (seconda copia, oltre a quella di sicurezza); **il Chroma vero ora è
+  identico alla copia di lavoro, file per file** (impronte in
+  `impronte_promosso.txt`; `chroma.sqlite3` `ac163686…`, file dei contesti
+  `3520839b…`); copia di lavoro non cambiata.
+- `python -m scripts.ingestione.esporta_contesti --carico` senza lo script
+  della copia (uscita `esporta_vero_uscita.txt`): "contesti_avvisi.jsonl
+  ha già l'aggiunta", 1.564 righe. Con `-I` non parte (il modulo non si
+  trova senza la cartella del progetto nel percorso): si lancia senza.
+- `python -m pytest`: 2504 passati, 3 deselezionati, 2 xfail (come prima).
+- `ruff check`: 11 segnalazioni, le stesse note (6 DTZ011, 3 ISC004, 2
+  BLE001).
+- `git grep` del nome della cartella dell'utente (percorsi assoluti):
+  nessuna riga.
+- Cambiano ora, come previsto, l'app in locale e ogni misura che legge il
+  Chroma vero; `chunk_motore` su Postgres e l'app di prova no (giro A4).
+- **Giro A3 chiuso l'11/12/2026.** Spesa del modello 0,5102 $ (prova e
+  lancio completo). Nessun Postgres, nessuna modifica a `src/` o `app/`.
+
+**Prezzi** (confermati da chi mantiene il progetto sulla pagina ufficiale
+il 10/12/2026): Haiku 5.5, 0,10 $ in ingresso e 0,50 $ in uscita per
+milione di token fino a 100.000 token di richiesta; sopra, 0,50 $ e 2,50 $
+su tutta la richiesta, cache compresa. `PREZZI` di `genera_contesti` ha
+gli stessi valori sotto la soglia (scrittura in cache 0,125 $, lettura
+0,01 $) e non conosce la tariffa sopra la soglia.
+
+**Token per richiesta, file per file** (stima a secco del 10/12/2026:
+caratteri della richiesta più grande del file, cioè istruzioni, documento
+intero e frammento più lungo, divisi per i caratteri per token delle 871
+chiamate vere del 21/11: mediana 2,29, minimo 2,10, massimo 2,45; la
+richiesta più grande del 21/11 era di 73.972 token):
+
+| File (riga dello studio) | Frammenti | Documento (caratteri) | Richiesta più grande, stima (token) | Con 2,10 car/token |
+|---|---|---|---|---|
+| Decreto 10265/2026 (16, prova) | 45 | 41.626 | ~19.900 | 21.800 |
+| Decreto 22299/2025 (7) | 42 | 43.975 | ~20.900 | 22.900 |
+| Decreto 7145/2026 (13) | 50 | 58.150 | ~27.000 | 29.700 |
+| Decreto 20652/2026 (10) | 60 | 67.407 | ~31.000 | 34.100 |
+| Decreto 23619/2026 (11) | 69 | 70.950 | ~32.600 | 35.800 |
+| Decreto 329, tirocinanti (18) | 68 | 71.232 | ~32.700 | 35.900 |
+| Decreto 22694/2026 (17) | 75 | 80.811 | ~36.800 | 40.500 |
+| Decreto 12931/2026 (12) | 110 | 110.567 | ~49.700 | 54.700 |
+| Decreto 1246/2026 (27) | 124 | 127.848 | ~57.200 | 62.900 |
+| Decreto 4598/2025 (34) | 128 | 139.950 | ~62.400 | 68.700 |
+
+Nessuna richiesta sopra i 100.000 token. **Controllo prima del lancio**
+(approvato): sui documenti costruiti dalla copia del Chroma, con 2,0
+caratteri per token; se una richiesta supera 90.000 token ci si ferma.
+**Dopo**: i token veri di ogni riga salvata (ingresso, letti e scritti in
+cache); una sopra 100.000 ferma il giro. `costo_massimo` usa 2,5 caratteri
+per token, meno prudente del minimo vero (2,10): sottostima di circa il 19%
+il costo della sola chiamata successiva, non la spesa già fatta.
+
+**Costo stimato: circa 0,53 $.** Richieste per circa 32,8 milioni di token
+in tutto: scrittura in cache circa 0,37 milioni (0,05 $), lettura circa 32
+milioni (0,32 $), ingresso fuori cache circa 0,40 milioni (0,04 $, circa
+520 token a chiamata), uscita circa 0,18 milioni (0,09 $, circa 230 token
+a chiamata); prova sulla riga 16, 45 chiamate, circa 0,02 $ (la prova
+scrive in un file suo: il lancio completo rifà anche quei 45). Tetti: 0,10
+$ per la prova, 1,50 $ per il resto (`--tetto-dollari`, cumulativo sui
+lanci dello stesso file).
+
+**Il carico su una copia del Chroma: `nella_copia.py`.** Il carico non
+tocca il Chroma vero; la copia diventa quella vera solo alla fermata 5, con
+il via. Lo script, fuori dal repository
+(`..\dati-grezzi\prova\carico-2026-12\nella_copia.py`), come la M1 che
+cambia `src.config.CHROMA_DIR` dentro il processo:
+1. calcola le impronte, file per file, del Chroma vero
+   (`data\db\chroma`) e del file dei contesti vero;
+2. imposta `src.config.CHROMA_DIR` sulla copia
+   `..\dati-grezzi\prova\carico-2026-12\db\chroma`, prima di importare
+   altro del progetto;
+3. importa `src.vectorstore` e `src.motore` e controlla, **prima di
+   lanciare qualsiasi cosa**, che puntino alla copia: così anche
+   `FILE_CONTESTI` diventa `...\db\contesti_avvisi.jsonl` della copia, e
+   `archivio_postgres.frammenti_dal_chroma` legge la copia;
+4. lancia il modulo (`-m`) o lo script indicato, con i suoi argomenti;
+5. alla fine ricalcola le impronte del vero e si ferma con un errore se
+   sono cambiate.
+
+**M1 e test dopo il carico: non cambiano.** M1 vieta il Chroma
+(`carica_motore`, `ArchivioChroma` e il recupero ibrido bloccati) e lavora
+su una copia di SQLite: la base `..\dati-grezzi\prova\19e\tappa-7\m1-giro-1`
+resta, non si rifà. I test: `tests/conftest.py` sposta `CHROMA_DIR` e
+`FILE_CONTESTI` in una cartella vuota e `tests/test_chroma_isolato.py` lo
+controlla; atteso 2504 anche dopo la promozione. Cambiano, come previsto,
+l'app in locale, `esporta_contesti` senza `--carico` ("diverso") e ogni
+misura che legge il Chroma vero.
+
+**R1 "prima": la misura a secco del giro A2.** L'archivio è lo stesso:
+impronta complessiva dei file del Chroma vero (sha256 della lista ordinata
+degli sha256 dei file) `5a859123de4e5c93dd2107c5ba12377cdd1aa73c38bbf7ab27112914e8210990`,
+la stessa calcolata nel giro A2 prima della misura a secco, che a sua volta
+ha controllato che non cambiasse; file dei contesti `fbeef032…`; script di
+misura `216d67cc`; il commit del giro A2 non tocca `src/` né `app/`; stessa
+macchina. Quindi `..\dati-grezzi\prova\carico-2026-12\r1_a-secco.json` (A
+76, B 83 su 97 a k=10) è il "prima", senza rilanciarla. Alla fermata 1 si
+annota anche `impronta_archivio` (quella di R3,
+`src/registro_domande.py`) dell'archivio prima e dopo il carico.
+
+**Correzioni di chi mantiene il progetto del 10/12/2026 (prevalgono su
+A.9.4).**
+1. **Campione: 25 contesti**, non 22: i 20 scelti dal codice (per ogni
+   file i 2 frammenti con l'impronta sha256 dell'id più bassa) più 5 tra
+   i frammenti con una tabella probabile, con la stessa regola
+   dell'impronta più bassa, da 5 file diversi (non già presi tra i 20).
+2. **Regola del campione**, scritta prima di guardarlo. Sbagliato è un
+   contesto che attribuisce il frammento a un altro bando o a un altro
+   ente, oppure che aggiunge un dato (data, importo, percentuale,
+   requisito) che nel documento non c'è. Vago o poco utile non conta come
+   sbagliato, ma si annota. **Con 0 o 1 sbagliati si procede; da 2 in su
+   ci si ferma e si decide.** (Sostituisce la regola 0-2 / 3-5 / 6 di
+   A.9.4.)
+3. **Fermata 2**: oltre al costo vero e a tre contesti, per le 45
+   chiamate il rapporto tra token veri e token stimati. Se la stima sbaglia
+   di più del 15%, si rifà il conto per il file più lungo (riga 34) prima
+   della fermata 3.
+4. Controllo prima del lancio con 2,0 caratteri per token e arresto a
+   90.000: approvato.
+5. `--chroma` esplicito negli script e arresto nel codice sopra i 100.000
+   token: in coda (`coda.md`, "Giro A3 del carico (10/12/2026)", voci 1 e
+   2; indice, righe 117 e 118), non in questo giro.
+
+**Comandi, fermata per fermata.** Dalla cartella del progetto, con
+`.venv\Scripts\python.exe -I -X utf8`; `C` sta per
+`..\dati-grezzi\prova\carico-2026-12`.
+
+*Fermata 1: copie e carico nella copia.*
+1. `C\copie.py`: impronte file per file del Chroma vero e del file dei
+   contesti; copia in `..\dati-grezzi\backup\carico-a3-2026-12-10\` (una
+   cartella a parte: `--copia-chunk` rifiuta se esiste la cartella del
+   giorno) e in `C\db\`; controlla che le due copie siano identiche al vero
+   file per file; rifiuta se le cartelle esistono.
+2. `C\nella_copia.py -m scripts.ingestione.carica_avvisi --solo <sha>` per
+   i 10 file (senza `--prova`), rapporto in `C\carica_avvisi_copia.txt`.
+3. `C\nella_copia.py C\controlla_copia.py`: le 1.187 righe di prima
+   identiche tra il vero e la copia (id, testo, metadati, vettori bit per
+   bit); 771 righe nuove, tutte con uno dei 10 sha; 1.958 in tutto, 1.642
+   di avvisi; `impronta_archivio` prima e dopo; token della richiesta più
+   grande per file con 2,0 caratteri per token (arresto a 90.000);
+   impronte del Chroma vero prima e dopo.
+
+*Fermata 2: prova dei contesti.*
+4. `C\nella_copia.py -m scripts.diagnostica.genera_contesti --carico --prova --tetto-dollari 0.10`
+   (riga 16, 45 frammenti).
+5. `C\nella_copia.py -m scripts.diagnostica.genera_contesti --carico --prova --controlla`.
+6. Costo vero, token veri e stimati per le 45 chiamate (rapporto; oltre il
+   15% di errore si rifà il conto per la riga 34), tre contesti. Fermata.
+
+*Fermata 3: tutti i contesti.*
+7. `C\nella_copia.py -m scripts.diagnostica.genera_contesti --carico --tetto-dollari 1.50`.
+8. `C\nella_copia.py -m scripts.diagnostica.genera_contesti --carico --controlla`;
+   conteggio degli scartati (oltre il 10% ci si ferma) e token veri di ogni
+   riga (sopra 100.000 ci si ferma).
+
+*Fermata 4: campione.*
+9. `C\campione.py`: `C\contesto\campione.html` e `campione.csv`, 25
+   contesti (punto 1 delle correzioni), frammento e contesto affiancati,
+   esito dei controlli solo come informazione. Lo giudica chi mantiene il
+   progetto con la regola del punto 2.
+
+*Fermata 5, dopo il giudizio.*
+10. `C\nella_copia.py -m scripts.ingestione.esporta_contesti --carico`,
+    poi lo stesso con `--scrivi` (file dei contesti della copia).
+11. `C\nella_copia.py C\misura_r1.py --nome dopo --confronta a-secco`
+    (regola: al più 1 trovato in meno in B, 2 in A).
+12. `C\promuovi.py` (Streamlit in locale chiuso): il Chroma vero ha ancora
+    le impronte della fermata 1 e la copia di sicurezza è intatta;
+    `data\db\chroma` e `data\db\contesti_avvisi.jsonl` sostituiti con quelli
+    della copia; il vero ora identico alla copia, file per file.
+13. `python -m scripts.ingestione.esporta_contesti --carico` senza lo
+    script della copia (atteso: "ha già l'aggiunta"); `python -m pytest`;
+    `ruff check`; resoconto qui.
+
 ---
 
 ## Parte B. Corpo di prova con i bandi vecchi, piccolo
