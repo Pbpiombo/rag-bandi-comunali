@@ -1338,6 +1338,295 @@ A.9.4).**
     script della copia (atteso: "ha già l'aggiunta"); `python -m pytest`;
     `ruff check`; resoconto qui.
 
+#### A.9.14 Giro A4: gli avvisi nell'archivio dell'app di prova (11/12/2026)
+
+**Giro 4 di 5 della parte A.** Modalità Manual: questo giro scrive su
+Postgres. Fermate con il via di chi mantiene il progetto a ognuna. Nessuna
+chiamata al modello da parte di Claude Code, nessun commit, D10; indirizzi
+e parole d'ordine del database non si stampano e non entrano in nessun
+file; il proprietario si usa solo dal PC e solo per i comandi di scrittura
+approvati; la tabella `chunk` non si tocca e nessuna tabella si cancella
+senza il via; `src/config.py` non si cambia nella copia di lavoro. Non si
+aprono il lotto 4, le 24 domande chiuse della fermata 4, le 20 domande
+sulle spese, la metà di controllo e i file che la contengono, i file
+`faq_*.txt` e le sezioni FAQ delle pagine salvate, e nessun file della
+cartella `..\dati-grezzi\prova\19e\fermata-5\`. Ci si ferma se un
+conteggio o un'impronta non torna, se `--stato` mostra un permesso
+inatteso, se l'app non risponde dopo un cambio. Nei documenti il ruolo di
+sola lettura si scrive `<ruolo_lettura>`; il nome vero sta solo nei
+comandi.
+
+**Stato:** fermata 0 approvata l'11/12/2026 con le decisioni sotto;
+fermate 1-5 fatte l'11/12/2026 (esiti sotto); **giro A4 chiuso
+l'11/12/2026**.
+
+**Fermata 1: esito (11/12/2026).** SQL del ruolo eseguito da chi mantiene
+il progetto nell'editor; sulla `chunk_motore` di oggi il ruolo ha il solo
+`SELECT`, `anon` e `authenticated` non compaiono (letto da chi mantiene il
+progetto). `--stato --ruolo-lettura <ruolo_lettura>`, con il proprietario
+dal PC:
+- Chroma (copia): 1.958 righe, 1.642 con sha256, 1.564 contesti validi;
+- `chunk`: 316 righe; `chunk_motore`: 1.187 righe;
+- protezione per righe accesa su `chunk` e `chunk_motore`, non forzata;
+  la connessione è proprietaria e scavalca la protezione (atteso: è il
+  proprietario del PC, riga 100 dell'indice);
+- `chunk_motore`, ruolo di lettura: **protezione, regola e permessi a
+  posto**.
+Poi chi mantiene il progetto ha cambiato il secret dell'app di prova:
+l'app è ripartita alle 10:49 e risponde con `<ruolo_lettura>` sulla
+tabella vecchia. **Fermata 1 chiusa.**
+
+**Fermata 2: esito, primo tempo (11/12/2026).**
+- `--copia-motore`: 1.187 righe in `..\dati-grezzi\backup\2026-12-11\`
+  (`chunk_motore.jsonl` sha256 `8cb8f5cd…`, `chunk_motore_vettori.npy`
+  `15cce8ab…`, 1.823.360 byte).
+- `--scrivi --tabella chunk_motore_nuova`: il primo lancio, con la
+  conferma passata da PowerShell, non ha scritto niente («conferma non
+  data»: il testo arriva con il BOM in testa; `coda.md`, "Giro A4 del
+  carico (11/12/2026)", voce 3). Il secondo, con la conferma passata da
+  Bash: **1.958 righe scritte, 1.564 con contesto**. Il messaggio finale
+  indica `--controlla`, testo superato (stessa sezione, voce 2).
+- `--proteggi --tabella chunk_motore_nuova --ruolo-lettura <ruolo_lettura>`:
+  testo SQL letto prima con `--mostra-sql`, uguale a quello della fermata
+  0; «Protetta chunk_motore_nuova».
+- `--stato --tabella chunk_motore_nuova --ruolo-lettura <ruolo_lettura>`:
+  1.958 righe; protezione accesa, non forzata; **protezione, regola e
+  permessi a posto**.
+- `--controlla --tabella chunk_motore_nuova`: Chroma 1.958 righe e 1.564
+  contesti, tabella uguale; **allineamento sì**.
+- Impronta: script `..\dati-grezzi\prova\carico-2026-12\a4\impronta.py`,
+  mostrato prima del lancio. Dal Chroma (copia) e da `chunk_motore_nuova`,
+  1.958 righe ciascuno: `9b9867f9ea7e507cf9da04262c321534896c22a4bc4d0d7a00c367b8bbd2ec61`,
+  **uguali tra loro e all'attesa**. È il valore che R3 cerca nella riga
+  `versioni` del registro.
+
+**Fermata 3: scambio e R2 (11/12/2026).**
+- `--scambia --righe-attese 1958 --ruolo-lettura <ruolo_lettura>
+  --mostra-sql`: 27 righe, **identiche** a quelle della fermata 0 con il
+  nome del ruolo al posto del segnaposto (confronto byte per byte, tolti
+  i ritorni a capo di Windows). Lanciato con la conferma `chunk_motore`
+  passata da Bash: «Scambio fatto».
+- `--stato --ruolo-lettura`: `chunk_motore` 1.958 righe, protezione,
+  regola e permessi a posto. `--stato --tabella chunk_motore_prima`: 1.187
+  righe, protezione accesa, «il ruolo non ha SELECT» (lo stato voluto).
+  `chunk` 316 righe, non toccata.
+- `--controlla` su `chunk_motore`: Chroma e tabella 1.958 righe e 1.564
+  contesti; **allineamento sì**.
+- **R2** (`impronte_ordini --domande ..\a4\domande_r2.jsonl`, uscite
+  `a4\r2_chroma.txt` e `a4\r2_postgres.txt`; Chroma 11:07-11:13, Postgres
+  11:13-11:19): 21 righe, ordini A e B, **identiche**; impronta
+  complessiva `2860cde2c1cbf49c` per tutti e due. Sugli errori solo le
+  barre di caricamento dei due modelli. **R2 passa: via al riavvio.**
+
+**Fermata 4: esiti sull'app di prova (11/12/2026), riportati da chi
+mantiene il progetto** (Claude Code non si è collegato a Streamlit e non
+ha letto il registro). App riavviata alle 11:37.
+- **R3: passa.** `impronta_archivio` della prima riga dopo il riavvio
+  uguale all'attesa (`9b9867f9…`), letta con la query su
+  `registro.domande` (`versioni ->> 'impronta_archivio'`).
+- **R4: passa.** Tempi di recupero, in ordine di domanda: 4,70 - 4,11 -
+  4,44 - 4,05 - 4,21 - 4,27 - 4,05 - 4,30 - 4,47 - 4,01 s; due domande con
+  «recupero -», fuori dalla mediana. Dieci valori, più dei 7 richiesti;
+  mediana 4,24 s sui dieci (4,21 s senza il primo), massimo 4,70 s, contro
+  la soglia di 10 s (prima del carico 3,76 s).
+- **R5: passa.** Stessa ora di avvio in tutte le righe, nessun riavvio.
+  Memoria massima 2.031.040 kB (circa 1.983 MB) nella serie, salita a
+  2.223.416 kB (circa 2.171 MB) in tre domande successive, dalla 15 alla
+  20; sotto la soglia di 2.764.800 kB (2.700 MB), ma sopra l'attesa di
+  1.830-1.870 MB, e sale a scatti (`coda.md`, "Giro A4 del carico
+  (11/12/2026)", voce 5).
+- **Verifica a mano: passa.** Riproduttori, operatore forestale e welfare
+  aziendale citano l'avviso nuovo con la pagina; i dati controllati sul
+  PDF sono giusti. Osservazioni in coda (stessa sezione, voci 4, 6 e 7).
+  Un'osservazione sulla selezione (per selezionare un bando bisogna
+  prima farselo citare) è stata ritirata da chi mantiene il progetto lo
+  stesso giorno: non è un limite, chi conosce il bando lo nomina nella
+  domanda e l'app risponde su quello; la selezione serve quando il bando
+  si scopre da una risposta.
+- **Carico chiuso** per la regola scritta (A.9.6, con le correzioni di
+  questa sezione).
+
+**Decisione di chi mantiene il progetto dell'11/12/2026:** nessun secondo
+carico su Streamlit; il prossimo carico si fa con il server in uso
+(`coda.md`, stessa sezione, voce 5).
+
+**Fermata 5: chiusura (11/12/2026).** `python -m pytest`: 2504 passati,
+3 deselezionati, 2 xfail (come prima del giro). `ruff check`: 11
+segnalazioni, le stesse note. `git grep` del nome della cartella
+dell'utente e del nome del ruolo: nessuna riga. Cambiano solo documenti
+(`piano-verso-la-demo.md`, `coda.md`, `modifiche-in-attesa.md`); nessun
+file di `src/`, `app/`, `scripts/` o `tests/`, nessun CSV.
+
+**Giro A4 chiuso l'11/12/2026. Carico degli avvisi chiuso.**
+- Su Postgres `chunk_motore` ha **1.958 righe** (1.642 di avvisi, 1.564
+  contesti), `impronta_archivio` `9b9867f9ea7e…`, uguale al Chroma vero;
+  protetta, letta dall'app di prova con `<ruolo_lettura>` (riga 100
+  dell'indice fatta per l'app di prova; la demo legge ancora `chunk` con
+  i suoi secrets). R2, R3, R4, R5 e la verifica a mano passano.
+- Nessuna chiamata al modello da parte di Claude Code in questo giro; le
+  domande sull'app le ha fatte chi mantiene il progetto.
+- Strumenti fuori dal repository, in `..\dati-grezzi\prova\carico-2026-12\a4\`:
+  `domande_r2.py` (con `domande_r2.jsonl` e `domande_r2_scelta.txt`),
+  `impronta.py`, le uscite di R2.
+
+**Che cosa resta da cancellare, e quando lo propongo.** Niente si
+cancella senza il via di chi mantiene il progetto.
+- `chunk_motore_prima` su Postgres (1.187 righe, l'archivio di prima,
+  senza permessi per il ruolo): è il ritorno indietro in un minuto
+  (`--scambia --indietro`). Come in A.9.5, si toglie dopo le misure e una
+  settimana d'uso: **lo propongo il 18/12/2026**, con `--togli --tabella
+  chunk_motore_prima` (da verificare prima che lo script lo accetti) e
+  una riga di `--stato` prima e dopo.
+- Sul PC, copie dell'archivio di prima: `..\dati-grezzi\backup\2026-12-11\`
+  (`--copia-motore` della `chunk_motore` di prima) e
+  `..\dati-grezzi\backup\carico-a3-2026-12-10\` (Chroma e contesti di
+  prima). Propongo di **tenerle** fino al prossimo carico: sono le sole
+  copie dello stato di prima quando `chunk_motore_prima` non ci sarà più.
+- Sul PC, copie in più: `..\dati-grezzi\prova\carico-2026-12\vero-sostituito\`
+  (seconda copia del Chroma di prima, uguale alla copia di sicurezza) e
+  `..\dati-grezzi\prova\carico-2026-12\db\` (la copia di lavoro, uguale al
+  Chroma vero di oggi). **Le propongo il 18/12/2026**, insieme a
+  `chunk_motore_prima`, dopo aver ricontrollato le impronte contro la
+  copia di sicurezza e contro il Chroma vero.
+- Nessuna tabella in più su Postgres: il nome `chunk_motore_nuova` è
+  libero per il prossimo carico.
+
+**Decisioni di chi mantiene il progetto dell'11/12/2026 (fermata 0).**
+1. **R2 sulle 21 domande della taratura**, non su quelle della fermata 5:
+   nessun file della cartella `fermata-5` si apre. Dalla taratura del 19d
+   già usata da R1 (97 fatti, i due fogli, senza domande a mano), le 21 con
+   lo sha256 più basso dell'id del fatto (il numero di riga della misura
+   come testo, scostamento del secondo foglio compreso), nell'ordine delle
+   impronte. Script `..\dati-grezzi\prova\carico-2026-12\a4\domande_r2.py`;
+   file `domande_r2.jsonl` (21 righe, 8 bandi, sha256 `31cfbe27387a…`) e
+   l'elenco delle righe scelte `domande_r2_scelta.txt`, accanto; nessun
+   testo stampato. Righe: 2:39, 2:47, 55, 51, 2:86, 2:85, 2:38, 2:49, 2:68,
+   2:63, 2:111, 65, 2:12, 50, 91, 2:93, 2:42, 53, 2:13, 2:30, 2:69. Tutte
+   con `id_bando`: ogni domanda dà l'ordine A e l'ordine B. Corregge la
+   riga R2 di A.9.6 (le 21 domande della fermata 5).
+2. **Nome del ruolo**: lo scrive chi mantiene il progetto in chat alla
+   fermata 1; resta nei comandi, mai in un file.
+3. **R2 prima del riavvio** dell'app (come la riga R2 di A.9.6): se non
+   passa, si torna indietro senza che l'app abbia mai letto la tabella
+   nuova.
+4. **`--proteggi` subito dopo `--scrivi`, prima di `--controlla`**: le
+   fermate 2 e 3 della consegna diventano una, con una pausa dopo
+   `--scrivi` per mostrare l'esito. Motivo: su Supabase una tabella nuova
+   in `public` riceve per impostazione i permessi di `anon` e
+   `authenticated`; così resta esposta il meno possibile.
+5. **Nessun controllo dal terminale con l'indirizzo del ruolo.** Bastano
+   la fermata 1 (una domanda sull'app con il ruolo), `--stato` e R3.
+6. **`--tabella` in `impronte_ordini`**, per fare R2 sulla tabella nuova
+   prima dello scambio: in coda (`coda.md`, "Giro A4 del carico
+   (11/12/2026)", voce 1; indice, riga 127).
+7. **R4 e R5 con 10 domande fatte a mano** sull'app di prova, distanziate,
+   comprese le 4 della verifica a mano (A.9.6): mediana del tempo di
+   recupero sulle domande 2-10 sotto 10 s; memoria massima sotto 2.700 MB;
+   nessun riavvio. Corregge le 21 domande di fila di A.9.6.
+8. **`CONNECTION LIMIT 10`** per il ruolo, non 5: l'app di prova apre una
+   connessione all'avvio (e a ogni riavvio), Docker in locale un'altra
+   quando userà lo stesso ruolo, e il pooler può tenere aperte per un po'
+   connessioni già chiuse dal programma. 10 lascia margine.
+
+**SQL del ruolo, eseguito da chi mantiene il progetto nell'editor di
+Supabase** (segnaposti; parola d'ordine di sole lettere e cifre, almeno 32
+caratteri, così l'indirizzo non va codificato):
+```sql
+CREATE ROLE <ruolo_lettura> WITH LOGIN PASSWORD '<parola_d_ordine>'
+  NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS
+  CONNECTION LIMIT 10;
+ALTER ROLE <ruolo_lettura> SET default_transaction_read_only = on;
+GRANT CONNECT ON DATABASE postgres TO <ruolo_lettura>;
+GRANT USAGE ON SCHEMA public TO <ruolo_lettura>;
+GRANT SELECT ON TABLE public.chunk_motore TO <ruolo_lettura>;
+BEGIN;
+ALTER TABLE public.chunk_motore ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON TABLE public.chunk_motore FROM PUBLIC, anon, authenticated;
+DROP POLICY IF EXISTS lettura_archivio ON public.chunk_motore;
+CREATE POLICY lettura_archivio ON public.chunk_motore
+  AS PERMISSIVE FOR SELECT TO <ruolo_lettura> USING (true);
+COMMIT;
+```
+La regola di lettura serve: la protezione per righe su `chunk_motore` è
+accesa dal 04/12/2026 senza regole (piano della fermata 5, 0.3), e senza
+regola il ruolo vedrebbe zero righe. Il proprietario non è soggetto alla
+protezione (non forzata): l'app, finché usa il proprietario, non se ne
+accorge. Solo se la lettura del ruolo fallisse sul tipo `vector`:
+`GRANT USAGE ON SCHEMA extensions TO <ruolo_lettura>;`.
+
+**Secrets dell'app di prova.** Cambia solo `DATABASE_URL`: stesso host,
+porta e parametri di oggi, con utente e parola d'ordine del ruolo; con il
+pooler l'utente è `<ruolo_lettura>.<rif_progetto>`, con l'indirizzo
+diretto solo `<ruolo_lettura>`. `DATABASE_URL_DOMANDE`, la chiave del
+modello e `RAG_PROFILO` non cambiano; la demo non cambia. Il `.env` del PC
+non cambia (resta il proprietario, per scrivere e per R2). Docker in
+locale: niente di obbligatorio; il suo file d'ambiente può passare al
+ruolo dopo il giro.
+
+**Fermate.** `ap` sta per `.venv\Scripts\python.exe -m scripts.ingestione.archivio_postgres`.
+1. SQL del ruolo (chi mantiene il progetto); `ap --stato --ruolo-lettura NOME`
+   (atteso su `chunk_motore`: 1.187 righe, "protezione, regola e permessi
+   a posto"); cambio del secret, riavvio, una domanda sulla tabella
+   vecchia. Si prosegue solo se risponde.
+2. `ap --copia-motore` (la `chunk_motore` di oggi in
+   `..\dati-grezzi\backup\<data>\`); `ap --scrivi --tabella chunk_motore_nuova`
+   (atteso: 1.958 righe, 1.564 con contesto). **Pausa: esito a chi mantiene
+   il progetto.** Poi `ap --proteggi --tabella chunk_motore_nuova
+   --ruolo-lettura NOME` (prima con `--mostra-sql`); `ap --controlla
+   --tabella chunk_motore_nuova` (allineamento sì); `impronta_archivio`
+   dal Chroma e dalla tabella, uguale a `9b9867f9ea7e…` (A.9.13, fermata
+   1: l'impronta dipende solo da id e testi, i contesti non la cambiano);
+   `ap --stato --tabella chunk_motore_nuova --ruolo-lettura NOME`.
+   **Fermata: stato mostrato prima dello scambio.**
+3. `ap --scambia --righe-attese 1958 --ruolo-lettura NOME` (prima con
+   `--mostra-sql`); `ap --stato --ruolo-lettura NOME` (atteso "a posto");
+   `ap --stato --tabella chunk_motore_prima --ruolo-lettura NOME` (atteso:
+   solo "il ruolo non ha SELECT"); `ap --controlla`; R2.
+4. Riavvio dell'app (chi mantiene il progetto); R3; le 10 domande di R4,
+   R5 e della verifica a mano.
+5. pytest, ruff, `git grep`, resoconto qui, comandi git.
+
+**R4 e R5, come si fanno.** Le domande sull'app online le fa a mano chi
+mantiene il progetto: Claude Code non si collega a Streamlit e
+`PROVA_ORDINI` è spento. Ordine proposto, con le domande scritte prima di
+cominciare e fuori da ogni insieme di prova:
+- 1: la prima dopo il riavvio, di riscaldamento; la sua riga del registro
+  serve a R3; il suo tempo non conta;
+- 2-4: le tre della verifica a mano, con il bando scelto con "Seleziona";
+- 5: la domanda senza selezione della verifica a mano;
+- 6-10: cinque domande che nominano un bando con avviso (meglio se tra i
+  dieci nuovi), così il recupero nei documenti parte.
+
+Dove si leggono: sotto ogni risposta, la riga «diagnosi · avvio … ·
+domande dall'avvio N · recupero X s · memoria massima Y kB» (accesa nel
+profilo `prova`, `DIAGNOSI_ONLINE`). `tempo_recupero` è anche nella riga
+del registro. La memoria è in kB: la soglia di 2.700 MB è 2.764.800 kB.
+Mediana sulle domande 2-10: 9 valori, il quinto in ordine crescente.
+Riavvio: l'ora di avvio deve essere la stessa in tutte e 10 le righe.
+
+**Confermate da chi mantiene il progetto l'11/12/2026** (erano proposte):
+- una domanda con «recupero -» (nessuna ricerca nei documenti) non entra
+  nella mediana; se tra la 2 e la 10 restano meno di 7 valori, R4 non è
+  chiusa e si aggiungono domande che nominano un bando con avviso fino a
+  7 valori;
+- con le domande distanziate, il contatore può saltare per le domande di
+  altri visitatori: un salto con la stessa ora di avvio non è un riavvio.
+
+**Come si torna indietro.**
+- Fermata 1: si rimette il secret di prima e si riavvia; nell'editor, se
+  si vuole, si tolgono regola, `SELECT` e ruolo. Protezione accesa e
+  revoca ad `anon` e `authenticated` possono restare.
+- Fermata 2: `ap --togli --tabella chunk_motore_nuova`, solo con il via
+  (cancella una tabella); l'app non se ne accorge; la copia resta.
+- Fermate 3 e 4: `ap --scambia --indietro --ruolo-lettura NOME`, poi
+  riavvio. Dopo, `--controlla` contro il Chroma non torna allineato,
+  perché il Chroma vero è già quello nuovo: Chroma e `chunk_motore` si
+  tornano indietro insieme (il Chroma di prima è in
+  `..\dati-grezzi\prova\carico-2026-12\vero-sostituito\` e nella copia
+  `..\dati-grezzi\backup\carico-a3-2026-12-10\`), con un passo proposto a
+  parte.
+- Fermata 5: niente sul database.
+
 ---
 
 ## Parte B. Corpo di prova con i bandi vecchi, piccolo

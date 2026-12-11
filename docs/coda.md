@@ -6425,6 +6425,72 @@ e 124; voci 9 e 10, righe 125 e 126.
     Decisione di chi mantiene il progetto dell'11/12/2026. Nessun difetto
     misurato oltre a questo conto.
 
+## Giro A4 del carico (11/12/2026)
+
+Voci nate nel giro A4 del carico degli avvisi
+(`docs/piano-verso-la-demo.md`, A.9.14). Regola c: non entrano nel giro in
+corso; non sono fatte. Indice: `docs/modifiche-in-attesa.md`, righe
+127, 128 e 129; voci 4-7, righe 130-133.
+
+1. (11/12/2026) **`--tabella` in `impronte_ordini`**, per fare R2 sulla
+   tabella nuova (`chunk_motore_nuova`) prima dello scambio dei nomi,
+   invece che dopo. Decisione di chi mantiene il progetto dell'11/12/2026:
+   in coda, per il prossimo carico. Oggi R2 si fa dopo lo scambio e prima
+   del riavvio dell'app. Con test e una mutazione; il nome passa da
+   `tabella_sicura`. Nessun difetto misurato.
+2. (11/12/2026) **Messaggio finale di `--scrivi` di `archivio_postgres`
+   superato.** Dopo la scrittura dice «Protezione per righe non accesa:
+   passo da decidere al 5.2 (piano della fermata 5, sezione 0, punto 11).
+   Ora --controlla.», il testo della fermata 5 del 19e: indica il passo
+   sbagliato. Con lo scambio dei nomi (A.9.12, A.9.14) il passo dopo
+   `--scrivi --tabella chunk_motore_nuova` è `--proteggi`. Decisione di chi
+   mantiene il progetto dell'11/12/2026: per il secondo carico. Difetto
+   osservato: fermata 2 del giro A4. Con il suo test.
+3. (11/12/2026) **La conferma passata da PowerShell non funziona.**
+   Decisione di chi mantiene il progetto dell'11/12/2026: capire perché e
+   scrivere in CLAUDE.md come si lanciano i comandi con la conferma; per il
+   secondo carico. Difetto misurato: fermata 2 del giro A4,
+   `"chunk_motore_nuova" | python -m scripts.ingestione.archivio_postgres --scrivi ...`
+   da Windows PowerShell 5.1 → «Nessuna scrittura: conferma non data».
+   Causa trovata lo stesso giorno: PowerShell passa al programma i byte
+   `EF BB BF chunk_motore_nuova \r\n`, cioè il testo con il segno BOM in
+   testa (anche se `$OutputEncoding` dice preambolo 0 byte); `input()` lo
+   legge come `\ufeffchunk_motore_nuova` e `strip()` non toglie il BOM.
+   Da Bash (`printf 'chunk_motore_nuova\n' | ...`) la conferma passa.
+   Due strade da decidere: la riga di CLAUDE.md (conferma scritta a mano
+   nel terminale, o passata da Bash, mai da PowerShell), oppure
+   `chiedi_conferma` che toglie anche `\ufeff`; nessuna delle due allenta
+   il controllo, che vuole il nome esatto.
+4. (11/12/2026) **Welfare aziendale: il verificatore non trova
+   "68/1999"** (la legge sul collocamento dei disabili) nei frammenti
+   citati. Da capire se l'avviso (Decreto 23619/2026, riga 11 dello
+   studio) lo scrive in un'altra forma (per esempio "n. 68 del 1999",
+   "L. 68/99") o se il modello l'ha aggiunto. Difetto osservato da chi
+   mantiene il progetto nella verifica a mano della fermata 4 del giro A4,
+   una risposta; nessuna misura.
+5. (11/12/2026) **Memoria dell'app di prova più alta dell'attesa, a
+   scatti.** Dopo il carico, `VmHWM` 2.031.040 kB nella serie e 2.223.416
+   kB dopo circa 20 domande (salita in tre domande, dalla 15 alla 20),
+   contro 1.830-1.870 MB attesi (A.9.6) e circa 1.810 MB prima del carico.
+   Sotto la soglia di R5 (2.700 MB), ma la crescita non è spiegata.
+   Decisione di chi mantiene il progetto dell'11/12/2026: **nessun secondo
+   carico su Streamlit; il prossimo carico con il server in uso**. Da
+   misurare su una serie lunga dove sale e perché (quali domande, quali
+   parti: motore, riordino, catena, sessioni). Difetto misurato: R5 del
+   giro A4.
+6. (11/12/2026) **Due casi veri per la tappa 6b.** «aiuti per comprare
+   bovini di razza Chianina» e «apicoltore che deve comprare arnie» non
+   cercano nei documenti (recupero «-», solo `bandi_per_beneficiario`);
+   "Chianina" sta nell'avviso dei riproduttori (Decreto 10265/2026, riga
+   16 dello studio). Domande di prova di chi mantiene il progetto, fuori
+   dagli insiemi di prova. Serve alla tappa 6b (indice, riga 47) e alla
+   riga 79 (domande generali senza ricerca nei documenti).
+7. (11/12/2026) **Citazioni con intervalli di pagine larghi** (per
+   esempio «pag. 5-11»): la pagina indicata non aiuta a trovare il dato
+   nel PDF. Osservazione di chi mantiene il progetto nella verifica a
+   mano; legata alla riga 60 dell'indice (interfaccia delle citazioni).
+   Nessuna misura.
+
 ## Parcheggio
 
 Idee che non interrompono il lavoro in corso (nuova, 21/11/2026). Regola:

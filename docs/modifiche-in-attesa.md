@@ -105,6 +105,13 @@ approvare (V18-V26).
 | 124 | `genera_contesti` segna come scartata una risposta da cui non si ricava nessuna riga (oggi "fuori formato", di sola forma); al secondo carico, tra le prime, con la riga 123 | lo stesso frammento: il modello si è corretto dentro la risposta, due righe DOVE | `coda.md`, "Giro A3 del carico (10/12/2026)", voce 8; `piano-verso-la-demo.md`, A.9.13 | C |
 | 125 | Aprire i fatti 45 e 72 della taratura, persi in A dopo il carico, per capire quali frammenti nuovi li hanno spinti fuori; serve alla tappa 6b (legata alla riga 47) | R1 "dopo" (11/12): A da 76 a 74 su 97, persi 45 e 72; B da 83 a 85 | `coda.md`, "Giro A3 del carico (10/12/2026)", voce 9; `piano-verso-la-demo.md`, A.9.13 | M |
 | 126 | Regola di R1 da ridiscutere prima del prossimo carico: A parte da 74, senza margine sulla regola di oggi (al più 2 in meno) | R1 "dopo" (11/12): A 74, margine usato tutto | `coda.md`, "Giro A3 del carico (10/12/2026)", voce 10; `piano-verso-la-demo.md`, A.9.13 | M |
+| 127 | `--tabella` in `impronte_ordini`, per R2 sulla tabella nuova prima dello scambio; al prossimo carico | nessuno misurato; oggi R2 si fa dopo lo scambio, prima del riavvio | `coda.md`, "Giro A4 del carico (11/12/2026)", voce 1; `piano-verso-la-demo.md`, A.9.14 | M |
+| 128 | Messaggio finale di `--scrivi` di `archivio_postgres` superato: dice «Ora --controlla» e cita la fermata 5 del 19e; con lo scambio il passo dopo è `--proteggi`; al secondo carico | fermata 2 del giro A4 (11/12), osservato | `coda.md`, "Giro A4 del carico (11/12/2026)", voce 2; `piano-verso-la-demo.md`, A.9.14 | C |
+| 129 | Conferma passata da PowerShell rifiutata (BOM in testa al testo); scrivere in CLAUDE.md come si lanciano i comandi con la conferma, o togliere `\ufeff` in `chiedi_conferma`; al secondo carico | fermata 2 del giro A4 (11/12): `--scrivi` rifiutato una volta, nessuna scrittura | `coda.md`, "Giro A4 del carico (11/12/2026)", voce 3; `piano-verso-la-demo.md`, A.9.14 | C, documenti |
+| 130 | Welfare aziendale: "68/1999" non trovato dal verificatore nei frammenti; l'avviso lo scrive in altra forma o l'ha aggiunto il modello? | verifica a mano del giro A4 (11/12), una risposta | `coda.md`, "Giro A4 del carico (11/12/2026)", voce 4 | C, I |
+| 131 | Memoria dell'app di prova sopra l'attesa e a scatti: misurarla su una serie lunga (dove sale e perché); nessun secondo carico su Streamlit, il prossimo con il server in uso | R5 del giro A4 (11/12): 2.223.416 kB dopo circa 20 domande, contro 1.830-1.870 MB attesi | `coda.md`, "Giro A4 del carico (11/12/2026)", voce 5; `piano-verso-la-demo.md`, A.9.14 | M |
+| 132 | Due casi veri per la tappa 6b: "bovini di razza Chianina" e "apicoltore che deve comprare arnie" senza ricerca nei documenti (legata alle righe 47 e 79) | prova sull'app (11/12): recupero "-", solo `bandi_per_beneficiario`; "Chianina" nell'avviso dei riproduttori | `coda.md`, "Giro A4 del carico (11/12/2026)", voce 6 | C |
+| 133 | Citazioni con intervalli di pagine larghi ("pag. 5-11") (legata alla riga 60) | verifica a mano del giro A4 (11/12), nessuna misura | `coda.md`, "Giro A4 del carico (11/12/2026)", voce 7 | U, C |
 
 ## Punto 4. Lettura e consegna
 
@@ -251,6 +258,10 @@ nella sezione "Verso la demo": 126 righe; "Verso la demo", 21 (righe
 116 dal giro A2, 117-119 dalla preparazione del giro A3, 120-122 dal
 campione della fermata 4, 123-126 dalla fermata 5. Le righe 114-119 erano
 state aggiunte il 10/12 senza una riga qui.
+(11/12/2026) Con la fermata 0 del giro A4, riga 127, nella sezione "Verso
+la demo": 127 righe; "Verso la demo", 22. Con la fermata 2, righe 128 e
+129: 129 righe; "Verso la demo", 24. Con la fermata 4, righe 130-133:
+133 righe; "Verso la demo", 28.
 
 ## Voci doppie o in contraddizione nella coda (non risolte)
 
