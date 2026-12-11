@@ -164,6 +164,17 @@ V9) e B; F con il server.
 server provata dal PC con un inoltro SSH, senza porte aperte; PROPOSTA
 da approvare (`docs/piano-docker.md`, sezione 17). Indirizzo pubblico,
 app unica e spegnimento di Streamlit sono giri successivi (17.7).
+(11/12/2026) **Giro 3 approvato** (17.13); passi sul PC fatti, immagine
+pronta per la copia (17.14). **Direzione** (decisione di chi mantiene il
+progetto, `docs/piano-verso-la-demo.md`, F.8): quando il server è in
+uso, le due app su Streamlit si abbandonano (al massimo restano per
+controlli finché l'archivio ci sta); il collegamento del server va a
+pochissime persone che valutano l'app, solo dopo indirizzo pubblico con
+dominio (da comprare) e certificato, parola d'ordine comune, limite di
+spesa sulla chiave, avviso di prototipo e di salvataggio, punto sulla
+privacy e una prova da rete esterna; lo spegnimento di Streamlit
+aspetta anche l'app unica con il profilo ufficiale, i collegamenti
+aggiornati e copie di sicurezza e riavvio automatico provati.
 
 Dopo, nell'ordine relativo di prima: 25 (insieme di domande
 nuovo); 24 (taglio a livelli); le altre fonti (C, in sequenza, non in

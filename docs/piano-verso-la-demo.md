@@ -2031,6 +2031,11 @@ stesso ramo; (3) dopo qualche settimana, se nessuno la usa, si spegne. La
 tabella `chunk` resta finché la demo risponde; si toglie solo con il tuo
 via.
 
+(11/12/2026) **Superata in parte da F.8**: quando il server è in uso le
+due app su Streamlit si abbandonano, al massimo restano per controlli; la
+pagina della demo che rimanda al server resta tra le condizioni dello
+spegnimento.
+
 ### F.4 Ordine e giri
 
 Ordine: **la parte A prima, sull'app di prova di oggi**; poi il server
@@ -2225,6 +2230,40 @@ già oggi).
 4. **Verifica della demo**: nei log nessuna riga che cominci con
    `RAG_PROFILO`; nella pagina nessuna riga "Prototipo in prova", nessuna
    casella di selezione; nei secrets nessun `RAG_PROFILO`.
+
+### F.8 Direzione dopo il server (decisione dell'11/12/2026)
+
+**Decisione di chi mantiene il progetto dell'11/12/2026**, presa con
+l'approvazione del giro 3 del piano Docker (`docs/piano-docker.md`,
+sezione 17). Cambia la strada di F.3 (la demo come pagina di rimando
+per qualche settimana): le app su Streamlit non restano come servizio.
+
+1. **Quando il server è in uso, le due app su Streamlit si
+   abbandonano.** Al massimo restano per controlli, finché l'archivio ci
+   sta (memoria di Streamlit: `docs/coda.md`, "Giro A4 del carico",
+   voce 5).
+2. **Il collegamento del server andrà a pochissime persone**, che
+   guardano l'app e la valutano.
+3. **Prima di dare il collegamento** servono:
+   - indirizzo pubblico con dominio e certificato. **Il dominio non c'è
+     ancora: va comprato a parte**;
+   - una parola d'ordine comune per entrare;
+   - il limite di spesa sulla chiave del modello (la chiave dedicata al
+     server: decisione G3-4 del piano Docker);
+   - l'avviso di prototipo e di salvataggio delle domande nella pagina;
+   - il punto sulla privacy già scritto nel piano (parte E, punto 3;
+     piano del passo 20, sezione 4, D15);
+   - una prova da una rete esterna.
+4. **Prima dello spegnimento di Streamlit** servono anche:
+   - l'app unica con il profilo ufficiale (F2);
+   - i collegamenti aggiornati: il README e la pagina della demo che
+     rimanda al server;
+   - le copie di sicurezza e il riavvio automatico, provati.
+
+Le misure del giro 3 si fanno con il profilo `prova` (decisione dello
+stesso giorno): confrontabili con l'app di prova e con tutte le aggiunte
+della pagina. L'ordine dei giri dopo il giro 3 è in
+`docs/piano-docker.md`, 17.7.
 
 ---
 

@@ -6495,7 +6495,8 @@ corso; non sono fatte. Indice: `docs/modifiche-in-attesa.md`, righe
 
 Voci nate scrivendo la proposta del giro 3 (`docs/piano-docker.md`,
 sezione 17). Regola c: non entrano nel giro; non sono fatte. Indice:
-`docs/modifiche-in-attesa.md`, righe 134-136.
+`docs/modifiche-in-attesa.md`, righe 134-136; voci 4 e 5, righe 137 e
+138.
 
 1. (11/12/2026) **`COMMIT_APP` scritta nell'immagine alla costruzione**
    (un argomento di costruzione che diventa variabile d'ambiente in
@@ -6504,7 +6505,8 @@ sezione 17). Regola c: non entrano nel giro; non sono fatte. Indice:
    variabile il commit delle righe del registro è vuoto
    (`src/registro_domande.py`, `commit_del_codice`). Nessun difetto
    misurato; per il giro 3 la variabile si scrive a mano (decisione
-   G3-5 proposta).
+   G3-5 proposta). (11/12/2026) **Confermata in coda** da chi mantiene
+   il progetto con la decisione G3-5 (`docs/piano-docker.md`, 17.13).
 2. (11/12/2026) **`docker/prova.env.esempio` senza i nomi del passo
    20**: mancano `DATABASE_URL_DOMANDE` e `COMMIT_APP`. Osservato
    leggendo il file; solo nomi, nessun valore.
@@ -6514,6 +6516,23 @@ sezione 17). Regola c: non entrano nel giro; non sono fatte. Indice:
    "Soluzione migliore per il giro 3 e dopo". Da decidere dopo il giro 3;
    attenzione ai fine riga (CRLF nella copia di lavoro del PC, LF in un
    clone su Linux). Nessun difetto misurato.
+4. (11/12/2026) **Un campo delle versioni che dice dove gira l'app.**
+   Decisione G3-3 di chi mantiene il progetto: le righe del registro
+   scritte dal server devono distinguersi da quelle di Streamlit, e oggi
+   nessun campo di `versioni` lo dice (stesso profilo, stesso archivio,
+   stesso SQLite, e il commit può coincidere: `docs/piano-docker.md`,
+   17.13). Per il giro 3, senza codice, `COMMIT_APP=<commit>+server`. Qui
+   il resto: un campo proprio (letto da una variabile d'ambiente,
+   assente = vuoto), con il suo test e la M1; il suffisso `+server` del
+   commit da togliere quando un programma userà il commit per estrarre il
+   codice. Nessun difetto misurato.
+5. (11/12/2026) **Strato sottile costruito con `--provenance=false`**,
+   così l'Id dell'immagine si riproduce tra due costruzioni dello stesso
+   commit e il confronto tra PC e server è una riga sola. Osservato nei
+   passi P1-P5 del giro 3: due costruzioni con configurazione e manifest
+   identici hanno Id diversi per l'attestazione con l'ora
+   (`docs/piano-docker.md`, 17.14 e "Soluzione migliore per il giro 3 e
+   dopo").
 
 ## Parcheggio
 

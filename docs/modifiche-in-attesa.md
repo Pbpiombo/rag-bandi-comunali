@@ -115,6 +115,8 @@ approvare (V18-V26).
 | 134 | `COMMIT_APP` scritta nell'immagine alla costruzione invece che a mano nel file dei segreti del server | nessuno misurato; senza, il commit delle righe del registro dal contenitore è vuoto | `coda.md`, "Piano Docker, giro 3 (11/12/2026)", voce 1; `piano-docker.md`, 17.3 | C |
 | 135 | `docker/prova.env.esempio` senza i nomi `DATABASE_URL_DOMANDE` e `COMMIT_APP` | osservato leggendo il file (11/12) | `coda.md`, "Piano Docker, giro 3 (11/12/2026)", voce 2 | C |
 | 136 | Strato sottile costruito sul server dal repository pubblico, sopra lo strato pesante caricato una volta (fine riga CRLF/LF da considerare) | nessuno misurato; con la strada B ogni cambio di codice rimanda 1,2 GB | `coda.md`, "Piano Docker, giro 3 (11/12/2026)", voce 3; `piano-docker.md`, "Soluzione migliore per il giro 3 e dopo" | C |
+| 137 | Un campo delle versioni del registro che dice dove gira l'app (server o Streamlit); per il giro 3 il suffisso `+server` in `COMMIT_APP`, senza codice | nessuno misurato; oggi nessun campo distingue le righe del server (decisione G3-3) | `coda.md`, "Piano Docker, giro 3 (11/12/2026)", voce 4; `piano-docker.md`, 17.13 | C |
+| 138 | Strato sottile costruito con `--provenance=false`, per un Id che si riproduce | P1-P5 del giro 3 (11/12): due costruzioni identiche, Id diversi | `coda.md`, "Piano Docker, giro 3 (11/12/2026)", voce 5; `piano-docker.md`, 17.14 | C |
 
 ## Punto 4. Lettura e consegna
 
