@@ -95,6 +95,16 @@ approvare (V18-V26).
 | 114 | Riga "Profilo: prova" nella barra laterale quando l'app gira con un profilo, assente senza; con il suo test; al prossimo giro di codice sulla pagina | nessuno misurato; oggi il profilo si vede solo nei log | `coda.md`, "Piano del carico (10/12/2026)", voce 1 | U |
 | 115 | Avviso e modifica senza precedenza: il motore non preferisce il testo più recente, `sostituisce` del registro è vuota e non letta, il verificatore non sa se la fonte è in vigore; con l'aggiornamento periodico (legata alla riga 112) | nessuno misurato; righe 6 e 14 dello studio rimandate per questo | `coda.md`, "Piano del carico (10/12/2026)", voce 2; `piano-verso-la-demo.md`, A.9.9 | C, D |
 | 116 | Regola dei numeri nel codice del controllo (`controlla_numeri` di `carica_avvisi`), al secondo carico: passa un numero con le stesse cifre e spazi in mezzo nella pagina, dentro il riferimento a un atto | carico del 10/12: 5 numeri non trovati su 771 frammenti, tutti di questo tipo | `coda.md`, "Giro A2 del carico (10/12/2026)", voce 1; `piano-verso-la-demo.md`, A.9.12 | C |
+| 117 | `--chroma CARTELLA` esplicito in `carica_avvisi`, `genera_contesti`, `esporta_contesti` e nello strumento di R1, al posto di `CHROMA_DIR` cambiato nel processo da uno script esterno | nessuno misurato; il carico del giro A3 usa `nella_copia.py` fuori dal repository | `coda.md`, "Giro A3 del carico (10/12/2026)", voce 1; `piano-verso-la-demo.md`, A.9.13 | C |
+| 118 | Arresto nel codice di `genera_contesti` per una richiesta sopra 100.000 token (tariffa più alta), e `costo_massimo` con un rapporto caratteri per token prudente vero | nessuno misurato; richiesta più grande del carico circa 68.700 token | `coda.md`, "Giro A3 del carico (10/12/2026)", voce 2; `piano-verso-la-demo.md`, A.9.13 | C |
+| 119 | Nel controllo dei contesti (`genera_contesti`), un numero che compare nel titolo del bando è ammesso; al secondo carico | fermata 3 del giro A3: 12 scartati su 41 per un numero del titolo ("35" della riga 18, "2.0" della riga 7) | `coda.md`, "Giro A3 del carico (10/12/2026)", voce 3; `piano-verso-la-demo.md`, A.9.13 | C |
+| 120 | Etichette dell'ARGOMENTO dei contesti assegnate con troppa generosità; da misurare dopo il carico | campione della fermata 4 del giro A3 (11/12): "percentuali di contributo" in 3 contesti su 25 senza percentuali nel frammento | `coda.md`, "Giro A3 del carico (10/12/2026)", voce 4; `piano-verso-la-demo.md`, A.9.13 | C |
+| 121 | Numeri di articolo e sezione della riga DOVE dei contesti non verificati dal codice; da misurare dopo il carico | nessuno misurato; nel campione della fermata 4 verificati solo a mano | `coda.md`, "Giro A3 del carico (10/12/2026)", voce 5; `piano-verso-la-demo.md`, A.9.13 | C |
+| 122 | Molti contesti non nominano il bando; da misurare dopo il carico | nessuno misurato; osservazione sul campione della fermata 4 (11/12) | `coda.md`, "Giro A3 del carico (10/12/2026)", voce 6; `piano-verso-la-demo.md`, A.9.13 | C |
+| 123 | `esporta_contesti` conta e nomina i contesti vuoti invece di saltarli in silenzio; al secondo carico, tra le prime | fermata 5 del giro A3 (11/12): 771 frammenti, 729 con contesto, 41 scartati; il frammento 32 della riga 11 mancava dal conto senza avviso | `coda.md`, "Giro A3 del carico (10/12/2026)", voce 7; `piano-verso-la-demo.md`, A.9.13 | C |
+| 124 | `genera_contesti` segna come scartata una risposta da cui non si ricava nessuna riga (oggi "fuori formato", di sola forma); al secondo carico, tra le prime, con la riga 123 | lo stesso frammento: il modello si è corretto dentro la risposta, due righe DOVE | `coda.md`, "Giro A3 del carico (10/12/2026)", voce 8; `piano-verso-la-demo.md`, A.9.13 | C |
+| 125 | Aprire i fatti 45 e 72 della taratura, persi in A dopo il carico, per capire quali frammenti nuovi li hanno spinti fuori; serve alla tappa 6b (legata alla riga 47) | R1 "dopo" (11/12): A da 76 a 74 su 97, persi 45 e 72; B da 83 a 85 | `coda.md`, "Giro A3 del carico (10/12/2026)", voce 9; `piano-verso-la-demo.md`, A.9.13 | M |
+| 126 | Regola di R1 da ridiscutere prima del prossimo carico: A parte da 74, senza margine sulla regola di oggi (al più 2 in meno) | R1 "dopo" (11/12): A 74, margine usato tutto | `coda.md`, "Giro A3 del carico (10/12/2026)", voce 10; `piano-verso-la-demo.md`, A.9.13 | M |
 
 ## Punto 4. Lettura e consegna
 
@@ -235,6 +245,12 @@ non è approvato: 110 righe. Righe 9 e 26 annotate, non spostate.
 113 righe; "Verso la demo", 8 (righe 105-112; il piano è approvato, il
 titolo della sezione resta com'era); parcheggio, 56 (riga 113). Righe 94
 e 110 annotate: la 94 è fatta nel giro F1.
+(11/12/2026) Con il piano del carico e i giri A2 e A3, righe 114-126, tutte
+nella sezione "Verso la demo": 126 righe; "Verso la demo", 21 (righe
+105-112 e 114-126); parcheggio, 56. Righe 114-115 dal piano del carico,
+116 dal giro A2, 117-119 dalla preparazione del giro A3, 120-122 dal
+campione della fermata 4, 123-126 dalla fermata 5. Le righe 114-119 erano
+state aggiunte il 10/12 senza una riga qui.
 
 ## Voci doppie o in contraddizione nella coda (non risolte)
 

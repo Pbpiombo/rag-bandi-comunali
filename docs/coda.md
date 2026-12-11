@@ -6348,6 +6348,83 @@ corso; non sono fatte. Indice: `docs/modifiche-in-attesa.md`, riga 116.
    una data che il frammento scrive diversamente continua a fermare il
    file.
 
+## Giro A3 del carico (10/12/2026)
+
+Voci nate nel giro A3 del carico degli avvisi
+(`docs/piano-verso-la-demo.md`, A.9.13). Regola c: non entrano nel giro in
+corso; non sono fatte. Indice: `docs/modifiche-in-attesa.md`, righe 117,
+118 e 119; (11/12/2026) voci 4-6, righe 120-122; voci 7 e 8, righe 123
+e 124; voci 9 e 10, righe 125 e 126.
+
+1. (10/12/2026) **`--chroma CARTELLA` esplicito** in `carica_avvisi`,
+   `genera_contesti` ed `esporta_contesti` (e nello strumento di R1), al
+   posto di `CHROMA_DIR` cambiato dentro il processo da uno script fuori dal
+   repository (`nella_copia.py` del giro A3). Più chiaro e provabile con
+   un test: il carico su una copia diventa un'opzione del programma. Con
+   test e mutazioni, al prossimo giro di codice su quegli script. Nessun
+   difetto misurato.
+2. (10/12/2026) **Arresto nel codice per una richiesta sopra i 100.000
+   token** in `genera_contesti`: sopra la soglia Haiku 5.5 costa 0,50 $ e
+   2,50 $ per milione su tutta la richiesta, cache compresa, e `PREZZI` non
+   lo sa. Oggi lo evita il controllo prima del lancio (2,0 caratteri per
+   token, arresto a 90.000; la richiesta più grande del carico è circa
+   68.700 token con il rapporto più prudente). Insieme: `costo_massimo`
+   con un rapporto prudente vero (2,10 osservato, contro 2,5 di oggi). Con
+   test e mutazioni. Nessun difetto misurato.
+3. (10/12/2026) **Numero del titolo del bando ammesso nel controllo dei
+   contesti.** Decisione di chi mantiene il progetto del 10/12/2026: nei
+   controlli di `genera_contesti` (`controlla_contesto`), un numero che
+   compare nel titolo del bando è ammesso nel contesto anche se non è nel
+   frammento né tra i riferimenti del documento. Da fare al secondo
+   carico, non ora. Difetto misurato: nella fermata 3 del giro A3
+   (10/12/2026) 12 dei 41 contesti scartati lo sono per un numero del
+   titolo: 8 della riga 18 con "35" (bando per gli under 35) e 4 della riga
+   7 con "2.0" (voucher "just in time 2.0"). Con il suo test e una
+   mutazione; gli altri numeri non nel frammento continuano a scartare il
+   contesto.
+4. (11/12/2026) **Etichette dell'ARGOMENTO assegnate con troppa
+   generosità.** Osservazione di chi mantiene il progetto sul campione
+   della fermata 4 del giro A3: "percentuali di contributo" nei numeri 6,
+   21 e 22 del campione, senza percentuali nel frammento. Da misurare dopo
+   il carico, non ora. Difetto osservato: 3 contesti su 25 del campione,
+   nessuno giudicato sbagliato.
+5. (11/12/2026) **Numeri di articolo e sezione della riga DOVE non
+   verificati dal codice.** Osservazione di chi mantiene il progetto sul
+   campione della fermata 4: i controlli di `genera_contesti` non
+   confrontano l'articolo o la sezione indicati nella riga DOVE con il
+   documento (nel campione i numeri 4 e 17-18 sono stati verificati a mano
+   sul PDF). Da misurare dopo il carico, non ora. Nessun difetto misurato.
+6. (11/12/2026) **Molti contesti non nominano il bando.** Osservazione di
+   chi mantiene il progetto sul campione della fermata 4. Da misurare dopo
+   il carico, non ora. Nessuna misura: quanti contesti su 771 lo nominano
+   non è contato.
+7. (11/12/2026) **`esporta_contesti` conta e nomina i contesti vuoti**
+   invece di saltarli in silenzio (oggi `contesti_del_carico` tiene un
+   contesto solo se il testo di ricerca non è vuoto, e il conteggio
+   stampato non lo dice). Decisione di chi mantiene il progetto
+   dell'11/12/2026: da fare al secondo carico, **tra le prime**. Difetto
+   misurato: fermata 5 del giro A3, 771 frammenti, 729 con contesto e 41
+   scartati; il frammento 32 della riga 11 (Decreto 23619/2026) mancava
+   dal conto senza che lo script lo dicesse. Con il suo test e una
+   mutazione.
+8. (11/12/2026) **`genera_contesti` segna come scartata una risposta da
+   cui non si ricava nessuna riga** (oggi è una violazione di sola forma,
+   "fuori formato", e il contesto non si scarta). Decisione di chi
+   mantiene il progetto dell'11/12/2026: da fare al secondo carico, **tra
+   le prime**, insieme alla voce 7. Difetto misurato: lo stesso frammento
+   32 della riga 11, in cui il modello si è corretto dentro la risposta
+   con due righe DOVE. Con il suo test e una mutazione.
+9. (11/12/2026) **Aprire i fatti 45 e 72 della taratura, persi in A**,
+   per capire quali frammenti nuovi li hanno spinti fuori dai primi 10.
+   Decisione di chi mantiene il progetto dell'11/12/2026: dopo il carico;
+   serve alla tappa 6b. Difetto misurato: R1 "dopo" della fermata 5 del
+   giro A3, A da 76 a 74 su 97 (persi 45 e 72), B da 83 a 85.
+10. (11/12/2026) **La regola di R1 va ridiscussa prima del prossimo
+    carico.** Al prossimo carico A parte da 74: con la regola di oggi (al
+    più 2 in meno in A) il carico di oggi ha già usato tutto il margine.
+    Decisione di chi mantiene il progetto dell'11/12/2026. Nessun difetto
+    misurato oltre a questo conto.
+
 ## Parcheggio
 
 Idee che non interrompono il lavoro in corso (nuova, 21/11/2026). Regola:

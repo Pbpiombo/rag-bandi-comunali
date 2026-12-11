@@ -56,8 +56,9 @@ già note).
   differenza), con `RAG_PROFILO = "prova"` nei secrets: Streamlit non
   permette di cambiare il ramo di un'app esistente senza cancellarla, e
   la demo usa già `main` con `app/app.py`. Per aggiornarla dopo un push
-  di `main`: unione di `main` nella cartella `..\abetone-rag-immagine` e
-  push del ramo (`CLAUDE.md`, "Principi del progetto").
+  di `main`: `git -C ..\abetone-rag-immagine merge main --no-edit`, poi
+  il push del ramo (`CLAUDE.md`, "Principi del progetto"; comando scritto
+  l'11/12/2026).
 - La **fermata 5** del passo 19e è **chiusa il 07/12/2026, con un
   limite dichiarato**: misure 1, 3 e 4 passate; misura 2 passata per
   quanto misurata, non completa (identici dal PC su 147 domande su 147,
