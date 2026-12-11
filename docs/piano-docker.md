@@ -7,12 +7,16 @@ cartella `docker/`, non nella radice. **Giro 1 di 4 fatto il
 fatto il 09/12/2026** (sezione 16): immagine costruita e provata in
 locale; C0, C1a, C1b, SQLite, C5 passano; due correzioni ai file in
 `docker/` e una al metodo delle ruote, approvate. Prossimo: giro 3, sul
-server (sezione 16.7).
+server (sezione 16.7). **Giro 3: PROPOSTA dell'11/12/2026, da
+approvare** (sezione 17): l'app sul server, provata dal PC con un
+inoltro SSH, senza porte aperte.
 
 Sezioni 0-11: la proposta come scritta nel giro di sola proposta del
 09/12/2026, con le correzioni rese necessarie dalle decisioni (indicate
 come "Corretto dopo l'approvazione"). Sezioni 12-15: decisioni, giro 1,
 proposta su uv, comandi del giro 2. Sezione 16: esiti del giro 2.
+Sezione 17: piano operativo del giro 3. In fondo, due sezioni "Soluzione
+migliore": quella del giro 1 e quella del giro 3.
 
 **Proposta da approvare** (testo del giro di sola proposta). Scritta da
 Claude Code il 09/12/2026, giro di sola proposta: nessun codice, nessun
@@ -1264,6 +1268,614 @@ prova), sulla copia del Chroma; mediane per domanda, secondo giro:
 - La cartella delle ruote e quella dei modelli in `..\dati-grezzi\docker\`
   si conservano: con quelle lo strato pesante si rifà senza rete.
 
+(11/12/2026) **Superata in parte dalla sezione 17**: l'immagine si
+costruisce da `main` (giro F1), non dal ramo; il giro 3 non apre porte
+(niente proxy, password, dominio né C6: 17.7); C1c sulle 49 e 98 della
+metà di controllo è sostituita da R2 sulle 21 domande della taratura
+(17.6); `STREAMLIT_BROWSER_SERVER_ADDRESS` resta `localhost`, giusto con
+l'inoltro SSH (17.4).
+
+---
+
+## 17. Giro 3: l'app sul server (proposta dell'11/12/2026)
+
+**PROPOSTA da approvare.** Scritta da Claude Code l'11/12/2026, giro di
+sola proposta: nessun codice, nessuna rete, nessun Postgres, nessun
+collegamento al server, nessun comando docker, nessuna chiamata al
+modello. Stato: `main` a `627c3cc`, pulito; pytest 2504 passed, 3
+deselected, 2 xfailed; ruff 11.
+
+Letti: questo piano (sezioni 0-16), `docs/piano-verso-la-demo.md`
+(decisioni del 10/12, parti E e F con F.7, A.9.14), i file di `docker/`,
+`src/config.py` (variabili lette), `src/motore.py` (`connetti_postgres`),
+`src/registro_domande.py` (`commit_del_codice`, `connetti_registro`,
+`configurazione`), `app/app.py` (`versioni_all_avvio`),
+`scripts/diagnostica/impronte_ordini.py` (solo il codice), `docs/coda.md`
+("Piano Docker, giro 1", "Giro A4 del carico"), l'indice (righe 85, 110,
+113, 127-133), `docs/piano-passo-20.md` (`COMMIT_APP`). Calcolato sul PC
+lo sha256 di `data/db/comune.sqlite` (lettura di un file, 17.2).
+
+**Segnaposti.** `<server>`: l'indirizzo del server, o il nome che gli dai
+nel file `~/.ssh/config` del PC; `<utente>`: l'utente non root;
+`<commit>`: il commit corto di `main` da cui si costruisce lo strato
+sottile, `<commit-lungo>` il suo commit intero; `<ruolo_lettura>` come in
+A.9.14 del piano verso la demo. I valori veri stanno solo nei comandi e
+nei file del server, mai in un file del repository.
+
+### 17.0 Che cosa è cambiato dal giro 2
+
+1. **Giro F1** (10/12): l'immagine si costruisce da `main`; gli
+   interruttori li sceglie `RAG_PROFILO`, che passa `docker/compose.yaml`
+   (predefinito `prova`). L'immagine `abetone-prova:1335d5e-locale` del
+   giro 2 è del ramo prima di F1: non va al server. Lo strato pesante
+   `abetone-ambiente:1` resta lo stesso.
+2. **Archivio** (giro A4, 11/12): `chunk_motore` ha 1.958 righe,
+   `impronta_archivio` `9b9867f9…`; l'app di prova la legge con
+   `<ruolo_lettura>`.
+3. **Misura degli ordini**: R2 sulle 21 domande della taratura del 19d
+   (`..\dati-grezzi\prova\carico-2026-12\a4\domande_r2.jsonl`), impronta
+   complessiva `2860cde2c1cbf49c` sul PC, uguale con Chroma e con
+   Postgres. **C1c (le 49 e le 98 della metà di controllo) non si fa**:
+   R2 la sostituisce, come nella decisione 1 del giro A4; nessun file
+   della cartella `fermata-5` si apre.
+4. **Il server c'è**: in Italia, 4 vCPU, 8 GB, 80 GB, Ubuntu 24.04
+   aggiornato, x86_64; accesso solo con chiave, come utente non root con
+   sudo; firewall con la sola porta SSH; Docker 29.10.2 e Compose 5.8.1
+   dal deposito ufficiale, con sudo. I comandi sul server li lancia chi
+   mantiene il progetto.
+5. **Nessuna porta si apre**: l'app si prova dal PC con un inoltro SSH
+   (17.4). Proxy, HTTPS, password, nome pubblico e C6 vanno a un giro
+   successivo (17.7).
+6. **Passo 20**: il profilo `prova` ha `SALVA_DOMANDE` acceso, quindi
+   l'app sul server scrive nel registro se trova `DATABASE_URL_DOMANDE`.
+   Nel contenitore non c'è `.git`: il commit delle righe del registro
+   viene solo da `COMMIT_APP` (`commit_del_codice`), altrimenti resta
+   vuoto.
+7. **Le righe INFO dell'app non compaiono nei log** (indice, riga 113):
+   "motore c-LR: … caricato in N s" si legge solo con il comando a parte
+   del giro 2 (17.8, V5). La riga del profilo è un WARNING e si vede.
+
+### 17.1 Come l'immagine arriva sul server
+
+Tre strade. Dimensioni dal giro 2 (16.1): le due immagini insieme 1,21 GB
+compressi, 2,84 GB scompattati; ruote 465 MB, modelli 586 MB.
+
+| | A. Costruita sul server dal repository pubblico | B. Portata come file dal PC | C. Registro privato |
+|---|---|---|---|
+| Che cosa si fa | `git clone` sul server; ruote scaricate sul server dentro un contenitore Python 3.14.10 con le opzioni di 16.2; modelli scaricati da Hugging Face alle revisioni fissate; le due costruzioni di 16.2 | sul PC, strato sottile costruito da `main` senza rete; `docker save` delle due immagini in un file (gli strati in comune una volta); `scp` al server; `docker load` | un account presso un registro (per esempio GitHub o Docker Hub), immagine privata; `docker push` dal PC, `docker pull` dal server con un token di sola lettura |
+| Tempo | 15-30 minuti di comandi sul server (scarichi di pochi minuti su una rete di centro dati, strato pesante circa 4 minuti come sul PC), più la scrittura a mano di comandi lunghi | `save` 1-3 minuti; la copia dipende dalla banda in uscita del PC, che non conosco: 1,2 GB sono circa 8 minuti a 20 Mbit/s, 16 a 10, 32 a 5; `load` 1-2 minuti. Totale 15-45 minuti, quasi tutto copia senza nessuno a guardare | primo `push` come la copia di B (stessa banda in uscita); poi solo gli strati cambiati, pochi MB |
+| Spazio | sul server ruote e modelli (1,05 GB), il clone, l'immagine (circa 4 GB con la copia compressa che tiene containerd): 5-6 GB | sul PC il file, 1,2-2,9 GB (17.12, punto 3), in `..\dati-grezzi\docker\g3\`; sul server il file più l'immagine, 5-7 GB su 80; il file resta come ritorno indietro | sul server come B; presso il registro 1,2 GB (i piani gratuiti hanno limiti per le immagini private: da verificare sulle pagine ufficiali, non lette) |
+| Che cosa passa dalla rete | dal server: GitHub, Docker Hub (base per impronta e frontend di BuildKit), PyPI, l'indirizzo di torch, Hugging Face. Dal PC: niente | solo SSH dal PC al server (1,2 GB). Sul server niente: `load` non usa la rete, e compose non scarica un'immagine già presente | dal PC al registro in HTTPS, attraverso l'ispezione dell'antivirus (nel giro 2 i `pull` di Docker Desktop sono riusciti; un `push` mai provato); dal server al registro |
+| Identità con le misure | ruote e base hanno le stesse impronte (`--require-hashes`, digest); i modelli si controllano file per file. Ma **l'immagine è un'altra**, con un Id diverso: non è quella misurata da C1a e C1b | **l'Id delle due immagini sul server è quello del PC**: l'Id è l'impronta della configurazione, che contiene le impronte di tutti gli strati scompattati, quindi stessi byte in ogni file, modelli e SQLite compresi. Più l'impronta del file prima e dopo la copia | come B: `push` e `pull` conservano l'Id |
+| Rischi | contraddice la decisione 6 del 09/12/2026 (costruita sul PC e trasferita); molti comandi a mano sul server; il server esce verso cinque servizi in più; ogni file dei modelli, non solo i pesi, da controllare | copia lunga e non riprendibile con `scp` (se cade, si ricomincia); l'antivirus del PC ispeziona HTTPS, non SSH: non dovrebbe toccare `scp`, ma non è provato; ogni cambio di codice futuro rimanda tutto il file (soluzione migliore in fondo) | un servizio esterno in più, con un account e due credenziali (PC e server); una visibilità sbagliata rende pubblica l'immagine (contenuto pubblico, ma con gli obblighi delle licenze dei modelli, sezione 6); per un server e pochi aggiornamenti è sproporzionato |
+
+**Raccomando B.** È l'immagine misurata, e lo si controlla con un
+comando (Id uguale); la sola rete è SSH; nessun servizio e nessuna
+credenziale nuovi; è la decisione 6. Il costo è la copia, una volta. Se
+`scp` non passa, o la prima stima della copia supera un'ora (`scp`
+mostra la velocità nei primi secondi), ci si ferma e si decide se fare
+lo strato pesante con la strada A.
+
+Sul PC la costruzione dello strato sottile non va in rete: copia solo
+file dal contesto, sopra `abetone-ambiente:1` già presente. L'unica cosa
+che BuildKit potrebbe chiedere alla rete è il frontend
+`docker/dockerfile:1`, già nella cache dal giro 2 (16.2); se non c'è,
+la costruzione lo dice e ci si ferma.
+
+### 17.2 Modelli e SQLite: come arrivano e come si controlla
+
+Arrivano **dentro l'immagine** (decisioni 1 e 2): i modelli in
+`/opt/hf/hub` nello strato pesante `abetone-ambiente:1` (lo stesso del
+giro 2, Id `sha256:e48f89f66fab5835c7b94b3ebc0b2ad918a7eb83656d78f9783202fb77f21ba2`),
+SQLite in `/app/data/db/comune.sqlite` nello strato sottile. Nessuna
+copia a parte, nessuno scarico sul server, `HF_HUB_OFFLINE=1`.
+
+Tre controlli, dal più forte:
+
+1. **Id delle due immagini** uguali sul PC e sul server (`docker image
+   inspect --format "{{.Id}}"`). Da solo basta: Id uguale vuol dire
+   strati uguali byte per byte.
+2. **Impronta dell'elenco**: in un contenitore senza rete, lo sha256 di
+   ogni file sotto `/opt/hf/hub` e `/app`, in ordine, e lo sha256 di
+   quell'elenco. Una riga sul PC, una sul server, uguali. Stesso comando
+   nella stessa immagine: niente fine riga o BOM di mezzo.
+3. **Tre impronte leggibili**: i due `model.safetensors`,
+   `eaa086f0ffee582aeb45b36e34cdd1fe2d6de2bef61f8a559a1bbc9bd955917b` e
+   `43950684fd61d98667399ba3d3148a2baa92fb3c1c6978e65637ac15a42d5046`
+   (i nomi dei blob della cache del PC, 15, passo 2), e `comune.sqlite`,
+   `4db53eeb66f378b6b9ca3ada87d47ade582d5c912a102e4328b86fb95d18bb83`
+   (sha256 del file tracciato a `627c3cc`, calcolato sul PC
+   l'11/12/2026). Il file non cambia dal 24/11/2026; il CSV cambiato nel
+   giro A2, `documenti_bandi.csv`, sta fuori dal database
+   (`CSV_FUORI_DATABASE`), quindi vale ancora il confronto del giro 2
+   con il SQLite ricreato dai CSV (16.1, passo 8).
+
+Dopo l'avvio, una conferma in più: la prima riga del registro scritta
+dal server ha `impronta_sqlite` `4db53eeb…` e `impronta_archivio`
+`9b9867f9…` (S6, 17.6).
+
+**Regola**: uno dei tre controlli diverso, stop: il file si ricopia,
+nessun contenitore dell'app parte.
+
+### 17.3 Segreti
+
+**Il file che crei a mano**: `/etc/abetone-prova/app.env`, proprietario
+`root`, gruppo `root`, permessi `600`, dentro la cartella
+`/etc/abetone-prova` con permessi `700`. Perché `root` e non il tuo
+utente: Docker si usa con sudo, e `docker compose` legge il file come
+`root`; senza sudo il file non si legge. Si scrive con `sudoedit`, mai
+con `echo` (il valore resterebbe nella storia della shell). Formato di
+Docker: `NOME=valore`, senza virgolette e senza spazi intorno a `=`.
+
+| Variabile | Valore | Nota |
+|---|---|---|
+| `ANTHROPIC_API_KEY` | la chiave del modello | raccomando una chiave **dedicata al server**, con un limite di spesa nella console: si revoca da sola, senza toccare Streamlit (decisione G3-4) |
+| `DATABASE_URL` | l'indirizzo con `<ruolo_lettura>` (con il pooler l'utente è `<ruolo_lettura>.<rif_progetto>`) e `connect_timeout=10` | lo stesso indirizzo dei secrets dell'app di prova, che funziona già da un servizio nel cloud; se lì manca `connect_timeout=10`, qui si aggiunge (`docker/prova.env.esempio`). **Mai il proprietario** |
+| `DATABASE_URL_DOMANDE` | l'indirizzo dell'utente del registro (sola aggiunta), come nei secrets dell'app di prova | se manca, l'app non salva e lo scrive nel log (decisione G3-3) |
+| `COMMIT_APP` | `<commit-lungo>`, il commit da cui è costruito lo strato sottile | non è un segreto: sta qui perché oggi `compose.yaml` passa solo `RAG_PROFILO`. Senza, il commit delle righe del registro è vuoto (decisione G3-5) |
+
+**Non si scrivono**: `RAG_PROFILO` (lo passa compose, dal file di avvio
+qui sotto, e il valore di compose prevale), `USA_POSTGRES` e
+`MODEL_NAME` (i predefiniti vanno bene), `HF_TOKEN` (modelli
+nell'immagine, nessuno scarico), `DATABASE_URL_LETTURA` (solo sul PC),
+`STREAMLIT_BROWSER_SERVER_ADDRESS` (con l'inoltro SSH il browser arriva
+da `localhost`, il valore dell'immagine è giusto).
+
+**Il file di avvio, non segreto**: `/opt/abetone-prova/avvio.env`,
+`root`, permessi `644`, con tre righe:
+
+```
+IMMAGINE=abetone-prova:<commit>
+FILE_AMBIENTE=/etc/abetone-prova/app.env
+RAG_PROFILO=prova
+```
+
+Si passa a compose con `--env-file`: riempie solo `${IMMAGINE}`,
+`${FILE_AMBIENTE}` e `${RAG_PROFILO}` di `compose.yaml`, e non entra nel
+contenitore. Serve perché con sudo le variabili della shell non arrivano
+a compose. Accanto, `/opt/abetone-prova/compose.yaml`: la copia di
+`docker/compose.yaml` del commit, senza modifiche.
+
+**Che cosa vede chi**: `docker inspect` mostra le variabili del
+contenitore a chi usa sudo, cioè solo a chi mantiene il progetto
+(sezione 2). Nel repository nessun valore; `docker/prova.env.esempio`
+non ha ancora i nomi `DATABASE_URL_DOMANDE` e `COMMIT_APP` (voce in coda,
+non in questo giro).
+
+### 17.4 Provare l'app dal PC senza aprire porte
+
+Il contenitore pubblica 8501 solo su `127.0.0.1` del server
+(`compose.yaml`), e il firewall ha aperta solo la porta SSH. Dal PC si
+apre un inoltro dentro la connessione SSH, in una finestra di PowerShell
+che resta aperta:
+
+```powershell
+ssh -N -L 8501:127.0.0.1:8501 -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 <utente>@<server>
+```
+
+- `-N`: nessun comando sul server, solo l'inoltro; `-L
+  8501:127.0.0.1:8501`: la porta 8501 del PC porta alla 8501
+  dell'interfaccia locale del server; `ExitOnForwardFailure`: se la porta
+  del PC è occupata, `ssh` si ferma invece di restare aperto senza
+  inoltro; `ServerAliveInterval`: tiene viva la connessione.
+- Se la chiave non è nel percorso predefinito: `-i` con il percorso del
+  file della chiave.
+- Poi `http://localhost:8501` nel browser; `Ctrl+C` nella finestra
+  chiude l'inoltro.
+- **Prima**: la porta 8501 del PC deve essere libera (niente Streamlit
+  locale, niente contenitore del giro 2):
+  `Get-NetTCPConnection -LocalPort 8501 -State Listen -ErrorAction SilentlyContinue`
+  non deve stampare niente.
+- **Stessa porta sui due lati**: il browser vede `localhost:8501` come
+  nel giro 2, e `STREAMLIT_BROWSER_SERVER_ADDRESS=localhost`
+  dell'immagine resta giusto. Una porta del PC diversa (per esempio
+  `-L 18501:127.0.0.1:8501`) dovrebbe funzionare, ma non è provata con
+  il controllo dell'origine dei WebSocket.
+- **Se `ssh` risponde "administratively prohibited"**: il server SSH ha
+  gli inoltri spenti (`AllowTcpForwarding no`). Decisione a parte:
+  riaccenderli per il solo tuo utente e solo in uscita
+  (`AllowTcpForwarding local` in un blocco `Match User`), poi riavvio di
+  `ssh`. Nient'altro cambia.
+- **Controllo che la porta resti chiusa** (S3): dal PC
+  `Test-NetConnection <server> -Port 8501` dà `TcpTestSucceeded : False`;
+  sul server `sudo ss -tlnp | grep 8501` mostra solo `127.0.0.1:8501`.
+
+### 17.5 Memoria, riavvio, log
+
+- **Limite di memoria: resta 4 GB** (decisione 7; `compose.yaml`:
+  `mem_limit` e `memswap_limit` a 4g, quindi niente memoria di scambio
+  per il contenitore). Conti su 8 GB: sistema, Docker e SSH circa 0,5-1
+  GB; l'app fino a 4; restano circa 3 GB per i contenitori delle misure
+  (lo script delle impronte carica un motore suo, circa 1,5-2 GB) e per
+  la cache dei file. Su Streamlit 2.223 MB dopo 20 domande: 1,8 GB di
+  margine. **Regola**: lo script delle impronte non gira mentre si
+  misurano tempo e memoria dell'app (17.6, S4 e S5). Si alza a 5 o 6 GB
+  solo se S5 lo chiede.
+- **Riavvio automatico**: `restart: unless-stopped` (`compose.yaml`):
+  riparte se il processo muore, anche per memoria, e al riavvio del
+  server, se il servizio Docker parte da solo (`systemctl is-enabled
+  docker` → `enabled`; con il pacchetto ufficiale lo è). `docker compose
+  down` o `stop` lo fermano davvero. Docker non riavvia un contenitore
+  `unhealthy` (sezione 5).
+- **Uccisione per memoria**: `sudo docker inspect -f '{{.State.OOMKilled}}
+  {{.RestartCount}} {{.State.StartedAt}}' abetone-prova`; nel registro del
+  kernel `sudo journalctl -k --since today | grep -i -E 'oom|killed process'`.
+- **Log dell'app**: `sudo docker logs --since 2h abetone-prova` (oppure
+  `--tail 200`, o `-f` per seguirli); su disco in
+  `/var/lib/docker/containers/<id>/<id>-json.log`, con rotazione a 10 MB
+  per 3 file (`compose.yaml`). Log di Docker: `sudo journalctl -u docker
+  --since today`. All'avvio la riga `RAG_PROFILO=prova: …` con i nove
+  valori e nessuna riga "profilo non riconosciuto". Le righe INFO non ci
+  sono (riga 113); domande e testi degli errori non entrano nei log
+  (`app/app.py`, `ERRORI_SERVIZIO`).
+- **Memoria a vista**: `sudo docker stats --no-stream abetone-prova`.
+  Quella che conta è `VmHWM` della riga di diagnosi (accesa nel profilo
+  `prova`), la stessa misura di Streamlit.
+
+### 17.6 Misure, con la regola scritta prima
+
+Ordine: S0, S1, S2, S3; poi S4 e S5 con il modello, solo se S0-S3
+passano; poi S6 e S7. Le domande con il modello le fa a mano chi mantiene
+il progetto, dal browser, come R4 nel giro A4.
+
+| # | Misura | Modello | Rete, Postgres | Passa | Non passa |
+|---|---|---|---|---|---|
+| S0 | Identità (17.2): impronta del file uguale prima e dopo la copia; Id di `abetone-ambiente:1` e `abetone-prova:<commit>` uguali al PC; impronta dell'elenco e tre impronte | no | no | avanti | stop: il file si ricopia; nessun contenitore parte |
+| S1 | Ordini, **R2 sul server**: `impronte_ordini` sulle 21 domande di R2, `--archivio postgres`, chiave finta, senza profilo, app ferma; uscita confrontata riga per riga con `..\dati-grezzi\prova\carico-2026-12\a4\r2_postgres.txt`; complessiva `2860cde2c1cbf49c`. Si annota anche il tempo totale | no | sì, legge `chunk_motore` con `<ruolo_lettura>` | 21 righe identiche: avanti | **stop prima del modello**: l'app sul server non si usa per le misure, Streamlit resta l'app di prova. Diagnosi senza correzioni: thread di torch e processore del server (S2); lo stesso comando nel contenitore sul PC con Postgres, per separare l'ambiente dal processore. Nessuna correzione senza una regola nuova scritta prima (CLAUDE.md, "Mai") |
+| S2 | Avvio: (i) secondi da `compose up` a `healthy`; (ii) "1958 frammenti, 1564 contesti, caricato in N s" dal comando a parte; thread di torch, `nproc`, modello del processore. Riferimenti del giro 2 in locale: 8-20 s per (i); 17,3 s per (ii) con 1.187 righe | no | (ii) sì | (i) sotto 60 s e (ii) sotto 120 s: si annota | (i) oltre 60 s: si guardano i log; (ii) oltre 120 s: voce in coda per il caricamento all'avvio (sezione 8, C2); l'app si usa lo stesso, con il primo utente che aspetta |
+| S3 | Porta e pagina: 8501 solo su `127.0.0.1` del server e chiusa dal PC (17.4); firewall invariato; dall'inoltro, la pagina con la riga "Prototipo in prova", la barra laterale con Postgres, il modello e l'impronta `03472bc0`, le caselle di selezione. Senza "Chiedi" | no | no | avanti | porta raggiungibile dall'esterno: `compose down` subito, si corregge prima di tutto; pagina diversa: stop, si riporta |
+| S4 | **Tempo di una domanda**: le stesse 10 domande di R4 del giro A4, nello stesso ordine (le ha chi mantiene il progetto), la prima di riscaldamento; "recupero X s" della riga di diagnosi; mediana delle domande 2-10, senza quelle con "recupero -", almeno 7 valori (regola confermata nel giro A4). Durante le domande, `vmstat 5` in una seconda finestra SSH (colonna `st`, processore sottratto da altri clienti). Riferimenti: 4,24 s di mediana su Streamlit con le stesse domande; 7-8 s di riordino sul PC (16.5) | sì | sì | mediana fino a 8 s: passa | **oltre 8 s: non passa** (sotto). Oltre 10 s non passa nemmeno la soglia della fermata 5 |
+| S5 | **Memoria dopo 20 domande**: dopo le 10 di S4, altre 10 scritte prima da chi mantiene il progetto, fuori da ogni insieme di prova, che nominano un bando con avviso; di fila, senza riavvio; `VmHWM` della riga di diagnosi alla ventesima; stessa ora di avvio in tutte. Riferimento: 2.223 MB su Streamlit | sì | sì | sotto 2.700 MB (soglia di R5) e nessun riavvio | 2.700-3.500 MB senza riavvio: passa per il limite di 4 GB, ma la serie lunga della memoria (indice, riga 131) diventa il primo lavoro dopo il giro. Oltre 3.500 MB, `OOMKilled` o un riavvio: non passa; si decide tra limite a 5-6 GB e riordino in lotti (`docs/prova-memoria.md`, promemoria 3); nessuno usa l'app sul server prima |
+| S6 | Registro (se G3-3 è sì): chi mantiene il progetto legge le righe scritte dal server nella finestra oraria annotata: `versioni.profilo` `prova`, `versioni.commit` = `<commit-lungo>`, `impronta_archivio` `9b9867f9…`, `impronta_sqlite` `4db53eeb…`, `tempo_recupero` presente | no | sì (lettura del registro dal PC) | si annota | commit vuoto: manca `COMMIT_APP`; impronte diverse: stop, archivio o SQLite non sono quelli attesi |
+| S7 | Guasti: (a) `kill 1` nel contenitore: riparte da solo, poi `healthy`; (b) riavvio del server: il contenitore torna su senza comandi. Connessioni del contenitore durante una domanda: solo Postgres e la porta 443 | no | no | si annota | (a) si corregge la politica di riavvio; (b) `sudo systemctl enable docker` e si rifà; una connessione inattesa: stop, si riporta |
+
+**Se il tempo supera 8 s (S4).** L'app di prova per chi la usa resta su
+Streamlit; il giro si chiude con il numero misurato, e chi mantiene il
+progetto sceglie una di queste leve, nell'ordine in cui le raccomando:
+
+1. **Processore sottratto**: se la colonna `st` di `vmstat` è in media
+   sopra il 10% durante le domande, il tempo lo perde il fornitore, non
+   l'app: piano con processori dedicati o altro fornitore. Costa solo
+   la lettura già fatta.
+2. **Thread di torch fissati** con una variabile d'ambiente nel file di
+   avvio (nessun codice): poi **S1 si rifà**, perché il numero di thread
+   può cambiare le ultime cifre dei voti e quindi gli ordini (sezione 4).
+3. **Server con processori più veloci**: il tempo dipende dalla velocità
+   del singolo processore, non dal numero (16.5).
+4. **Meno candidati da riordinare** (`CANDIDATI_RIORDINO`, oggi 30): è
+   un cambio del motore, un passo a sé con rimisura e regola nuova; non
+   in questo piano.
+
+Costo del modello: S4 e S5, 20 domande, circa 1 $ (stima della fermata
+5: 21 domande 1,05 $). S0-S3, S6 e S7 senza modello.
+
+### 17.7 Che cosa NON fa questo giro
+
+| Giro successivo | Che cosa | Che cosa serve prima |
+|---|---|---|
+| Accesso dall'esterno | nome pubblico, HTTPS, password al proxy (decisioni 4 e 5), C6 della sezione 8 | S0-S7 passate; la scelta del nome (dominio proprio, sottodominio gratuito, o certificato su un indirizzo IP: da verificare sulle fonti ufficiali); firewall con 80 e 443; il proxy con l'autenticazione di base; `STREAMLIT_BROWSER_SERVER_ADDRESS` con il nome pubblico nel file d'ambiente; registri del proxy tenuti pochi giorni; prima di dare l'indirizzo a chiunque oltre al consulente pilota, il limite di domande per sessione e il tetto giornaliero (passo 21) |
+| App unica (F2 del piano verso la demo) | `RAG_PROFILO=ufficiale` nel file di avvio, nessuna ricostruzione | l'accesso dall'esterno fatto; la base nuova della M1 nella configurazione ufficiale (F.1); con `DIAGNOSI_ONLINE` spento i tempi si leggono dal registro, quindi S6 deve passare; il parere sulla privacy prima di aprire il salvataggio a più persone (parte E, punto 3) |
+| Spegnimento di Streamlit (F3) | la demo diventa una pagina di rimando, poi si spegne | l'app ufficiale sul server in uso da qualche settimana; il consulente pilota avvisato; la tabella `chunk` si toglie solo con il via; il tieni-sveglio di Supabase resta finché il piano è gratuito |
+
+Restano fuori anche il secondo carico degli avvisi (decisione dell'11/12:
+si fa con il server in uso, quindi dopo questo giro) e la serie lunga
+della memoria (riga 131), che sul server si può fare senza i limiti di
+Streamlit.
+
+**Tetto.** Il giro 3 è il terzo dei 4 del piano; resta la riserva per
+una correzione. I giri della tabella non stanno nel tetto: propongo che
+l'accesso dall'esterno sia un passo nuovo con un suo tetto, e che F2 e
+F3 restino nella parte F (tetto 4) (decisione G3-9).
+
+### 17.8 I comandi, in ordine
+
+**P: sul PC**, dalla radice di `main` pulito, Docker Desktop acceso.
+P1-P5 non usano la rete; P6 è la copia, con la tua chiave.
+
+P1. Stato di partenza:
+
+```powershell
+git status --short
+$commit = git rev-parse --short HEAD
+$lungo = git rev-parse HEAD
+docker ps --filter publish=8501
+docker image inspect abetone-ambiente:1 --format "{{.Id}}"
+```
+
+Atteso: `git status` vuoto; nessun contenitore sulla 8501; Id
+`sha256:e48f89f66fab5835c7b94b3ebc0b2ad918a7eb83656d78f9783202fb77f21ba2`.
+Id diverso: stop, lo strato pesante non è quello misurato.
+
+P2. Strato sottile da `main`:
+
+```powershell
+docker build --network none -f docker/Dockerfile --build-arg AMBIENTE=abetone-ambiente:1 -t "abetone-prova:$commit" .
+```
+
+Atteso: pochi secondi, contesto di pochi MB (16.1, passo 6).
+
+P3. C0, contenuto dell'immagine (i comandi del passo 7 della sezione 15,
+con le uscite in `g3`):
+
+```powershell
+New-Item -ItemType Directory -Force ..\dati-grezzi\docker\g3
+docker run --rm "abetone-prova:$commit" find /app -type f | Sort-Object | Out-File -Encoding ascii ..\dati-grezzi\docker\g3\c0-immagine.txt
+git ls-files app src scripts data/processed data/db/comune.sqlite .streamlit/config.toml | ForEach-Object { "/app/$_" } | Sort-Object | Out-File -Encoding ascii ..\dati-grezzi\docker\g3\c0-attesi.txt
+Compare-Object (Get-Content ..\dati-grezzi\docker\g3\c0-immagine.txt) (Get-Content ..\dati-grezzi\docker\g3\c0-attesi.txt)
+docker run --rm "abetone-prova:$commit" sh -c "find / -xdev \( -name .env -o -name secrets.toml -o -name chroma.sqlite3 -o -name prove.py -o -name supabase_conn.py -o -name .git -o -name contesti_avvisi.jsonl \) 2>/dev/null"
+```
+
+Atteso: i due ultimi comandi non stampano niente. Altrimenti: stop,
+l'immagine non esce dal PC.
+
+P4. Impronte di riferimento (17.2):
+
+```powershell
+docker run --rm --network none "abetone-prova:$commit" sh -c "find /opt/hf/hub /app -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum"
+docker run --rm --network none "abetone-prova:$commit" sh -c "sha256sum /opt/hf/hub/models--*/snapshots/*/model.safetensors /app/data/db/comune.sqlite"
+```
+
+Atteso: una riga (l'impronta dell'elenco, da annotare) e le tre impronte
+di 17.2.
+
+P5. Il file:
+
+```powershell
+$file = "..\dati-grezzi\docker\g3\abetone-g3-$commit.tar"
+docker save -o $file abetone-ambiente:1 "abetone-prova:$commit"
+(Get-Item $file).Length
+(Get-FileHash $file).Hash
+docker image inspect abetone-ambiente:1 "abetone-prova:$commit" --format "{{.Id}}"
+```
+
+Si annotano dimensione, impronta del file e i due Id. Se il file supera
+2 GB (strati salvati non compressi), lo si comprime con `gzip -k` da Git
+Bash e si copia il `.tar.gz` (`docker load` lo legge così com'è),
+annotando l'impronta del file compresso.
+
+**V: sul server**, in una sessione `ssh <utente>@<server>`.
+
+V1. Controllo della macchina:
+
+```sh
+uname -m; nproc; free -h; df -h /; swapon --show
+lscpu | grep -E 'Model name|Thread|Core|Socket|Hypervisor'
+sudo docker version --format '{{.Server.Version}}'; sudo docker compose version
+sudo ufw status verbose
+systemctl is-enabled docker
+```
+
+Atteso: `x86_64`, 4, circa 7,7 GiB, più di 70 GB liberi, `29.10.2`,
+Compose `5.8.1`, solo la porta SSH aperta in entrata, `enabled`.
+
+V2. Cartelle:
+
+```sh
+mkdir -p ~/abetone/immagini ~/abetone/misure
+sudo install -d -m 755 -o root -g root /opt/abetone-prova
+sudo install -d -m 700 -o root -g root /etc/abetone-prova
+```
+
+P6. Dal PC, la copia (tre file; il primo è quello lungo):
+
+```powershell
+scp $file <utente>@<server>:abetone/immagini/
+scp docker\compose.yaml <utente>@<server>:abetone/
+scp ..\dati-grezzi\prova\carico-2026-12\a4\domande_r2.jsonl <utente>@<server>:abetone/misure/
+```
+
+Il file delle domande è della taratura, non della metà di controllo; sul
+server sta nella cartella del tuo utente.
+
+V3. Identità e caricamento (S0):
+
+```sh
+sha256sum ~/abetone/immagini/abetone-g3-<commit>.tar
+sudo docker load -i ~/abetone/immagini/abetone-g3-<commit>.tar
+sudo docker image inspect abetone-ambiente:1 abetone-prova:<commit> --format '{{.Id}}'
+sudo docker run --rm --network none abetone-prova:<commit> sh -c 'find /opt/hf/hub /app -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum'
+sudo docker run --rm --network none abetone-prova:<commit> sh -c 'sha256sum /opt/hf/hub/models--*/snapshots/*/model.safetensors /app/data/db/comune.sqlite'
+```
+
+Atteso: l'impronta del file uguale a P5 (`sha256sum` scrive in minuscolo,
+`Get-FileHash` in maiuscolo); i due Id, l'impronta dell'elenco e le tre
+impronte uguali a P1, P4 e P5.
+
+V4. File di avvio e segreti (17.3):
+
+```sh
+sudo install -m 644 -o root -g root ~/abetone/compose.yaml /opt/abetone-prova/compose.yaml
+sudo install -m 644 -o root -g root /dev/null /opt/abetone-prova/avvio.env
+sudoedit /opt/abetone-prova/avvio.env
+sudo install -m 600 -o root -g root /dev/null /etc/abetone-prova/app.env
+sudoedit /etc/abetone-prova/app.env
+sudo stat -c '%a %U:%G %n' /etc/abetone-prova /etc/abetone-prova/app.env /opt/abetone-prova/avvio.env /opt/abetone-prova/compose.yaml
+sudo grep -c -E '^(ANTHROPIC_API_KEY|DATABASE_URL|DATABASE_URL_DOMANDE|COMMIT_APP)=.' /etc/abetone-prova/app.env
+sudo grep -c '^RAG_PROFILO' /etc/abetone-prova/app.env
+```
+
+Atteso: `700 root:root`, `600 root:root`, `644 root:root` due volte;
+`4`; `0`. Che `DATABASE_URL` usi `<ruolo_lettura>` e non il proprietario
+lo controlli a vista dentro `sudoedit`.
+
+V5. R2 e caricamento del motore, con l'app ferma (S1, S2-ii):
+
+```sh
+time sudo docker run --rm --env-file /etc/abetone-prova/app.env -e ANTHROPIC_API_KEY=non-usata \
+  -v ~/abetone/misure:/misure:ro abetone-prova:<commit> \
+  python -m scripts.diagnostica.impronte_ordini --domande /misure/domande_r2.jsonl --archivio postgres \
+  > ~/abetone/misure/r2_server.txt
+sudo docker run --rm --env-file /etc/abetone-prova/app.env -e ANTHROPIC_API_KEY=non-usata abetone-prova:<commit> \
+  python -c "import logging, torch; logging.basicConfig(level=logging.INFO); print('thread', torch.get_num_threads()); from src.motore import ArchivioPostgres, carica_motore; carica_motore(archivio=ArchivioPostgres(), solo_locale=True)"
+```
+
+La chiave finta (`-e` prevale sul file) rende impossibile una chiamata
+al modello. Atteso: 21 righe più la complessiva in `r2_server.txt`, sul
+terminale solo le barre di caricamento dei modelli e il tempo; poi
+`thread N` e la riga "1958 frammenti, 1564 contesti, caricato in N s".
+Un errore di connessione entro circa 10 s: l'indirizzo non è
+raggiungibile dal server (IPv6 o pooler, sezione 5); stop, si riporta.
+
+Dal PC, il confronto:
+
+```powershell
+scp <utente>@<server>:abetone/misure/r2_server.txt ..\dati-grezzi\docker\g3\
+Compare-Object (Get-Content ..\dati-grezzi\docker\g3\r2_server.txt) (Get-Content ..\dati-grezzi\prova\carico-2026-12\a4\r2_postgres.txt)
+```
+
+Atteso: nessuna riga stampata. Altrimenti: S1 non passa, stop.
+
+V6. L'app (S2-i, S3):
+
+```sh
+C="sudo docker compose --env-file /opt/abetone-prova/avvio.env -f /opt/abetone-prova/compose.yaml"
+date +%T; $C up -d
+until [ "$(sudo docker inspect -f '{{.State.Health.Status}}' abetone-prova)" = healthy ]; do sleep 2; done; date +%T
+$C ps
+sudo docker logs abetone-prova 2>&1 | grep -E 'RAG_PROFILO|non riconosciuto'
+sudo ss -tlnp | grep 8501
+sudo docker stats --no-stream abetone-prova
+```
+
+Atteso: le due ore a distanza di meno di 60 s; la riga del profilo
+`prova` con i nove valori; solo `127.0.0.1:8501`; limite `4GiB`. Poi dal
+PC l'inoltro (17.4), `Test-NetConnection` e il controllo della pagina,
+senza "Chiedi".
+
+V7. Le 20 domande (S4, S5; solo dopo S0-S3). In una seconda finestra
+SSH, prima della prima domanda:
+
+```sh
+vmstat 5 | tee ~/abetone/misure/vmstat-s4.txt
+```
+
+(`Ctrl+C` dopo l'ultima domanda). Annota l'ora della prima e
+dell'ultima domanda (la finestra di S6) e, per ogni domanda, la riga di
+diagnosi. Durante una domanda, in una terza finestra o nella seconda
+fermata:
+
+```sh
+sudo nsenter -t "$(sudo docker inspect -f '{{.State.Pid}}' abetone-prova)" -n ss -tn
+```
+
+Dopo la ventesima:
+
+```sh
+sudo docker inspect -f '{{.State.OOMKilled}} {{.RestartCount}} {{.State.StartedAt}}' abetone-prova
+```
+
+Atteso: `false 0` e l'ora di avvio di V6.
+
+V8. Registro (S6): la query di R3 del giro A4 sulle righe della
+finestra, con in più `versioni ->> 'commit'`, `versioni ->> 'profilo'` e
+`versioni ->> 'impronta_sqlite'`; dal PC, con l'utente di sola lettura
+del registro.
+
+V9. Guasti (S7), per ultimi:
+
+```sh
+sudo docker exec abetone-prova sh -c 'kill 1'
+sleep 30; sudo docker inspect -f '{{.RestartCount}} {{.State.Status}} {{.State.Health.Status}}' abetone-prova
+sudo reboot
+```
+
+Dopo qualche minuto, ricollegato:
+
+```sh
+sudo docker inspect -f '{{.State.Status}} {{.State.Health.Status}} {{.State.StartedAt}}' abetone-prova
+```
+
+Atteso: `1 running healthy`; dopo il riavvio `running healthy` con
+un'ora di avvio nuova.
+
+**Che cosa usa la rete in questo giro**: P6 e gli `scp` di ritorno (SSH
+tra PC e server); V5 e le domande (Postgres); S4 e S5 (il modello, circa
+1 $). Il server non scarica niente da Docker Hub, GitHub, PyPI o Hugging
+Face. **Che cosa legge Postgres**: `chunk_motore` con `<ruolo_lettura>`
+(V5, e l'app alla prima domanda); il registro riceve righe nuove dalle 20
+domande, se G3-3 è sì. Nessuna scrittura altrove, nessun permesso
+cambiato.
+
+### 17.9 Come si torna indietro
+
+Questo giro non cambia Streamlit, Postgres (oltre alle righe nuove del
+registro) né il repository: tornare indietro riguarda solo il server.
+
+- **Fermare l'app**: `$C down`. Il contenitore sparisce; immagini e file
+  restano, e `$C up -d` la riaccende.
+- **Una versione precedente**, nei giri futuri: l'etichetta di prima in
+  `IMMAGINE` di `avvio.env`, poi `$C up -d`. Per questo il file `.tar`
+  dell'ultima immagine buona resta sul server finché non arriva il
+  successivo.
+- **Togliere tutto dal server**: `$C down`; `sudo docker image rm
+  abetone-prova:<commit> abetone-ambiente:1`; `rm
+  ~/abetone/immagini/*.tar`; `sudo rm /etc/abetone-prova/app.env`. Il
+  ritorno indietro vero di un segreto è **revocarlo**, non cancellare il
+  file: la chiave del modello dedicata si revoca nella console senza
+  toccare Streamlit (G3-4); `<ruolo_lettura>` e l'utente del registro
+  sono gli stessi dell'app di prova su Streamlit, quindi cambiarne le
+  parole d'ordine vuol dire aggiornare anche i suoi secrets.
+- **Righe del registro scritte dal server**: restano (sola aggiunta);
+  si riconoscono da `versioni.commit` e dalla finestra oraria;
+  cancellarle solo con il via.
+- **Inoltri SSH**, se riaccesi per il giro (17.4): si rimette il valore
+  di prima e si riavvia `ssh`.
+- **Copia interrotta**: si cancella il file parziale sul server e si
+  rilancia `scp`.
+
+### 17.10 Che cosa può andare storto
+
+1. **Banda in uscita del PC bassa**: la copia dura più di un'ora.
+2. **`scp` disturbato dall'antivirus**: non provato (17.1).
+3. **IPv6 e pooler** (sezione 5): con lo stesso indirizzo dei secrets di
+   Streamlit il rischio è basso; se fallisce, V5 lo mostra entro 10 s.
+4. **Ordini diversi** per processore o thread del server: S1 lo dice
+   prima di spendere per il modello.
+5. **Processore condiviso**: S4 su una serie sola può essere fortunata o
+   sfortunata; `vmstat` dice quanto.
+6. **Due motori in memoria** se lo script delle impronte gira con l'app
+   accesa: regola in 17.5.
+7. **Righe del registro mescolate** con quelle di Streamlit: le separano
+   `COMMIT_APP` e la finestra oraria, non il profilo (è `prova` in tutte
+   e due).
+8. **Connessioni del ruolo**: `CONNECTION LIMIT 10` (decisione 8 del
+   giro A4); Streamlit, l'app sul server e uno script insieme stanno
+   sotto.
+9. **Credenziali del database condivise** con Streamlit: un problema sul
+   server si chiude solo cambiandole anche lì (17.9).
+10. **Riavvii del server** per gli aggiornamenti automatici: il
+    contenitore riparte (S7); il motore si ricarica alla prima domanda.
+
+### 17.11 Decisioni che servono
+
+| # | Decisione | Raccomandazione |
+|---|---|---|
+| G3-1 | Come arriva l'immagine: A, B o C (17.1) | **B**, file dal PC con `docker save`, `scp`, `docker load` |
+| G3-2 | Chi lancia P1-P5 sul PC | Claude Code, con il via, senza rete; `scp` e i comandi sul server chi mantiene il progetto |
+| G3-3 | L'app sul server scrive nel registro (`DATABASE_URL_DOMANDE`) | **Sì**, con `COMMIT_APP` e la finestra oraria annotata: S6 controlla le versioni, e si misura il tempo di un inserimento dal server (punto aperto 3 del piano del passo 20) |
+| G3-4 | Chiave del modello e utenti del database sul server | **Chiave dedicata** con limite di spesa; `<ruolo_lettura>` e utente del registro **gli stessi** dell'app di prova, per questo giro |
+| G3-5 | `COMMIT_APP` | a mano nel file del server ora; voce in coda per scriverla nell'immagine alla costruzione |
+| G3-6 | Domande di S4 e S5 | le 10 di R4 nello stesso ordine, più 10 nuove scritte prima; circa 1 $ |
+| G3-7 | Soglie | S2: 60 s e 120 s; S4: 8 s; S5: 2.700 MB e 3.500 MB |
+| G3-8 | Dopo il giro | l'app resta accesa sul server, raggiungibile solo con l'inoltro |
+| G3-9 | Tetto | il giro 3 più la riserva chiudono questo piano; l'accesso dall'esterno è un passo nuovo con un suo tetto; F2 e F3 nella parte F |
+
+### 17.12 Che cosa non ho potuto stabilire
+
+1. La banda in uscita del PC, quindi la durata della copia.
+2. Se l'antivirus del PC tocca `scp`.
+3. La dimensione del file di `docker save`: con l'archivio di immagini
+   di containerd (Docker Desktop recente) gli strati possono uscire
+   compressi (circa 1,2 GB) o no (circa 2,9 GB).
+4. Se il frontend `docker/dockerfile:1` è ancora nella cache di Docker
+   Desktop sul PC.
+5. Se il server ha IPv6, e quale indirizzo (diretto o pooler) sta nei
+   secrets dell'app di prova.
+6. Se il server SSH ha gli inoltri accesi.
+7. Il modello del processore del server e quanti thread userà torch.
+8. I limiti dei registri privati e le regole sui certificati per un
+   indirizzo IP (nessuna rete).
+
 ---
 
 ## Soluzione migliore, da valutare a parte
@@ -1287,3 +1899,39 @@ recupero. È lo stesso Docker di questo piano organizzato in due
 **Più avanti (coda, non ora):** un file di vincoli con tutte le versioni
 transitive, generato dall'immagine misurata; e un controllo "motore
 pronto" che carichi il motore all'avvio invece che alla prima domanda.
+
+---
+
+## Soluzione migliore per il giro 3 e dopo, da valutare a parte
+
+Scritta l'11/12/2026 con la proposta della sezione 17; non fa parte del
+giro 3.
+
+**Lo strato pesante una volta come file, lo strato sottile costruito sul
+server dal repository pubblico.** La strada B (17.1) manda al server 1,2
+GB a ogni cambio di codice, perché `docker save` salva l'immagine intera.
+Dopo il giro 3 il server ha già `abetone-ambiente:1`, con l'Id del PC. Per
+ogni commit nuovo basterebbe, sul server: `git clone` del repository
+pubblico la prima volta e `git fetch` le altre, `git checkout <commit>`,
+poi `sudo docker build --network none -f docker/Dockerfile --build-arg
+AMBIENTE=abetone-ambiente:1 -t abetone-prova:<commit> .`. Pochi secondi,
+nessun file da copiare, e il server gira esattamente il commit pubblico.
+
+Che cosa cambia rispetto a B:
+- l'Id dello strato sottile non è più quello del PC: il controllo
+  d'identità diventa l'impronta dell'elenco sotto `/app` (17.2), e lo
+  strato pesante resta quello misurato;
+- **fine riga**: sul PC la copia di lavoro ha `core.autocrlf=true`, quindi
+  i file di testo dell'immagine costruita sul PC hanno CRLF (16.6, punto
+  7); quelli di un clone su Linux hanno LF. Python e i CSV letti dal
+  codice non ne risentono (da confermare con R2 e con il SQLite, che è un
+  file binario e non cambia), ma l'impronta dell'elenco di `/app` sarà
+  diversa da quella del PC: la si confronta con un'immagine costruita sul
+  PC da un'estrazione con LF, oppure si accetta R2 come controllo;
+- il server esce verso GitHub e, se il frontend di BuildKit non è nella
+  sua cache, verso Docker Hub;
+- `COMMIT_APP` si può scrivere nell'immagine alla costruzione (voce in
+  coda), e il file dei segreti non cambia più a ogni versione.
+
+Da decidere dopo il giro 3, se B si rivela scomoda alla prima modifica
+del codice.

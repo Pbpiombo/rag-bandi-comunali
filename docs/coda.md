@@ -6491,6 +6491,30 @@ corso; non sono fatte. Indice: `docs/modifiche-in-attesa.md`, righe
    mano; legata alla riga 60 dell'indice (interfaccia delle citazioni).
    Nessuna misura.
 
+## Piano Docker, giro 3 (11/12/2026)
+
+Voci nate scrivendo la proposta del giro 3 (`docs/piano-docker.md`,
+sezione 17). Regola c: non entrano nel giro; non sono fatte. Indice:
+`docs/modifiche-in-attesa.md`, righe 134-136.
+
+1. (11/12/2026) **`COMMIT_APP` scritta nell'immagine alla costruzione**
+   (un argomento di costruzione che diventa variabile d'ambiente in
+   `docker/Dockerfile`), invece che a mano nel file dei segreti del
+   server a ogni versione. Nel contenitore non c'è `.git`: senza la
+   variabile il commit delle righe del registro è vuoto
+   (`src/registro_domande.py`, `commit_del_codice`). Nessun difetto
+   misurato; per il giro 3 la variabile si scrive a mano (decisione
+   G3-5 proposta).
+2. (11/12/2026) **`docker/prova.env.esempio` senza i nomi del passo
+   20**: mancano `DATABASE_URL_DOMANDE` e `COMMIT_APP`. Osservato
+   leggendo il file; solo nomi, nessun valore.
+3. (11/12/2026) **Strato sottile costruito sul server dal repository
+   pubblico**, sopra lo strato pesante caricato una volta, invece di
+   mandare 1,2 GB a ogni cambio di codice: `docs/piano-docker.md`,
+   "Soluzione migliore per il giro 3 e dopo". Da decidere dopo il giro 3;
+   attenzione ai fine riga (CRLF nella copia di lavoro del PC, LF in un
+   clone su Linux). Nessun difetto misurato.
+
 ## Parcheggio
 
 Idee che non interrompono il lavoro in corso (nuova, 21/11/2026). Regola:

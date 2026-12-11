@@ -112,6 +112,9 @@ approvare (V18-V26).
 | 131 | Memoria dell'app di prova sopra l'attesa e a scatti: misurarla su una serie lunga (dove sale e perché); nessun secondo carico su Streamlit, il prossimo con il server in uso | R5 del giro A4 (11/12): 2.223.416 kB dopo circa 20 domande, contro 1.830-1.870 MB attesi | `coda.md`, "Giro A4 del carico (11/12/2026)", voce 5; `piano-verso-la-demo.md`, A.9.14 | M |
 | 132 | Due casi veri per la tappa 6b: "bovini di razza Chianina" e "apicoltore che deve comprare arnie" senza ricerca nei documenti (legata alle righe 47 e 79) | prova sull'app (11/12): recupero "-", solo `bandi_per_beneficiario`; "Chianina" nell'avviso dei riproduttori | `coda.md`, "Giro A4 del carico (11/12/2026)", voce 6 | C |
 | 133 | Citazioni con intervalli di pagine larghi ("pag. 5-11") (legata alla riga 60) | verifica a mano del giro A4 (11/12), nessuna misura | `coda.md`, "Giro A4 del carico (11/12/2026)", voce 7 | U, C |
+| 134 | `COMMIT_APP` scritta nell'immagine alla costruzione invece che a mano nel file dei segreti del server | nessuno misurato; senza, il commit delle righe del registro dal contenitore è vuoto | `coda.md`, "Piano Docker, giro 3 (11/12/2026)", voce 1; `piano-docker.md`, 17.3 | C |
+| 135 | `docker/prova.env.esempio` senza i nomi `DATABASE_URL_DOMANDE` e `COMMIT_APP` | osservato leggendo il file (11/12) | `coda.md`, "Piano Docker, giro 3 (11/12/2026)", voce 2 | C |
+| 136 | Strato sottile costruito sul server dal repository pubblico, sopra lo strato pesante caricato una volta (fine riga CRLF/LF da considerare) | nessuno misurato; con la strada B ogni cambio di codice rimanda 1,2 GB | `coda.md`, "Piano Docker, giro 3 (11/12/2026)", voce 3; `piano-docker.md`, "Soluzione migliore per il giro 3 e dopo" | C |
 
 ## Punto 4. Lettura e consegna
 

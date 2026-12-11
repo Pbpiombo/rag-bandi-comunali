@@ -160,6 +160,10 @@ parola non sta nei titoli; con più avvisi rende di più); poi **date e
 importi scritti dal codice** (indice, riga 23); poi **i bandi scartati
 fuori dai citati** (righe 78 e 96); poi C1, la prima fonte nuova (MIT,
 V9) e B; F con il server.
+(11/12/2026) **Server**: giro 3 del piano Docker, l'app di prova sul
+server provata dal PC con un inoltro SSH, senza porte aperte; PROPOSTA
+da approvare (`docs/piano-docker.md`, sezione 17). Indirizzo pubblico,
+app unica e spegnimento di Streamlit sono giri successivi (17.7).
 
 Dopo, nell'ordine relativo di prima: 25 (insieme di domande
 nuovo); 24 (taglio a livelli); le altre fonti (C, in sequenza, non in
