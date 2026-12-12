@@ -4,7 +4,7 @@ Per orientarsi (stato di oggi, dove sta ogni cosa, glossario): `docs/mappa-del-p
 
 I documenti scritti prima del 18/11/2026 citano sezioni di questa roadmap che oggi stanno in docs/coda.md con il loro numero originale (Difetti del 14/11, Dopo la demo, Prossimi passi, In coda, priorità del consulente pilota, indicazioni del revisore tecnico) e in docs/fatto.md.
 
-Stato al 10 dicembre 2026. Da aggiornare alla fine di ogni passo.
+Stato al 12 dicembre 2026. Da aggiornare alla fine di ogni passo.
 
 Qui stanno solo stato, principi, ordine dei passi e decisioni prese. Il
 lavoro chiuso è in `docs/fatto.md`; le voci in attesa, con il loro numero
@@ -68,6 +68,12 @@ originale, in `docs/coda.md`.
   risposta. La chiamata della prima settimana di dicembre serve a
   raccogliere informazioni (cosa chiede, da quali fonti), non a mostrare
   una demo finita.
+- **App di prova sul server, raggiungibile dall'esterno** (12/12/2026):
+  passo 27 fatto, giro 3 del piano Docker chiuso
+  (`docs/piano-docker.md`, 18.19.5). Nome di prova con certificato,
+  ingresso da un collegamento con cookie o con la parola d'ordine; il
+  collegamento non è ancora stato dato (18.18, punti 2-5). Server fermo
+  dal 14 al 18/12.
 - Baseline: la regressione finale del 16/11/2026 (commit `715b411`), 55
   domande in 4 lotti. La baseline del 16/11/2026 non corrisponde più
   all'archivio dopo il passo 2a (18/11/2026). Resta l'unico riferimento
@@ -160,10 +166,8 @@ parola non sta nei titoli; con più avvisi rende di più); poi **date e
 importi scritti dal codice** (indice, riga 23); poi **i bandi scartati
 fuori dai citati** (righe 78 e 96); poi C1, la prima fonte nuova (MIT,
 V9) e B; F con il server.
-(11/12/2026) **Server**: giro 3 del piano Docker, l'app di prova sul
-server provata dal PC con un inoltro SSH, senza porte aperte; PROPOSTA
-da approvare (`docs/piano-docker.md`, sezione 17). Indirizzo pubblico,
-app unica e spegnimento di Streamlit sono giri successivi (17.7).
+(11/12/2026) **Server**, proposta del giro 3: testo in `docs/fatto.md`,
+"Spostato dalla roadmap il 12 dicembre 2026".
 (11/12/2026) **Giro 3 approvato** (17.13); passi sul PC fatti, immagine
 pronta per la copia (17.14). **Direzione** (decisione di chi mantiene il
 progetto, `docs/piano-verso-la-demo.md`, F.8): quando il server è in
@@ -175,18 +179,9 @@ spesa sulla chiave, avviso di prototipo e di salvataggio, punto sulla
 privacy e una prova da rete esterna; lo spegnimento di Streamlit
 aspetta anche l'app unica con il profilo ufficiale, i collegamenti
 aggiornati e copie di sicurezza e riavvio automatico provati.
-(11/12/2026) **Giro 3 sul server**: S0-S6 passano (ordini identici al
-PC; mediana del recupero 6,96 s contro 4,24 su Streamlit, soglia 8 s,
-poco margine; memoria 1.952.748 kB); resta S7, i guasti
-(`docs/piano-docker.md`, 17.16). Leva principale sul tempo, da misurare:
-meno candidati da riordinare (indice, riga 139).
-(11/12/2026) **Accesso dall'esterno**, proposto come passo 27:
-PROPOSTA da approvare (`docs/piano-docker.md`, sezione 18). nginx e
-certbot sul server, nome di prova con certificato, porte 80 e 443,
-parola d'ordine comune al proxy, l'app invariata su `127.0.0.1:8501`;
-tutto provato entro il 13/12, server fermo dal 14 al 18/12. Da
-decidere: il passo 21 prima del collegamento a pochissime persone o
-dopo (decisione E-9).
+(11/12/2026) **Giro 3 sul server** e **accesso dall'esterno** proposto
+come passo 27: testo in `docs/fatto.md`, "Spostato dalla roadmap il 12
+dicembre 2026".
 (11/12/2026) **Passo 27 approvato** (`docs/piano-docker.md`, 18.16),
 tetto 2 giri, in due sere (18.17). **E-9**: per pochissimi valutatori
 dietro la parola d'ordine basta il limite di spesa sulla chiave; il
@@ -194,6 +189,17 @@ passo 21 resta la condizione prima di ogni allargamento. **E-10**: il
 messaggio con il collegamento dice che le domande vengono salvate, che
 passano da un servizio esterno e che non vanno scritti dati personali;
 il parere sulla privacy resta la condizione prima di allargare (18.18).
+(12/12/2026) **Passo 27 fatto** e **giro 3 del piano Docker chiuso**
+(`docs/piano-docker.md`, 18.19.5 e 17.16): E0-E11 e S7 passano, il
+riavvio del server rimette su da soli app e nginx. **Correzione
+approvata il 12/12** (18.19, secondo giro su due): su iPhone la parola
+d'ordine era richiesta a ogni rientro, quindi si entra da un
+collegamento con un codice che lascia un cookie di 30 giorni, e la
+parola d'ordine resta per chi non ha il cookie (E-13, E-14); limiti con
+una zona propria per i file statici e 60 connessioni per indirizzo
+(E-15). Il collegamento ora è il segreto. Prima di darlo: i punti 2-5 di
+18.18 (spesa e tetto della chiave, messaggio con le avvertenze,
+pochissimi valutatori).
 
 Dopo, nell'ordine relativo di prima: 25 (insieme di domande
 nuovo); 24 (taglio a livelli); le altre fonti (C, in sequenza, non in

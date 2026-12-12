@@ -130,6 +130,12 @@ approvare (V18-V26).
 | 149 | Blocco automatico dopo parole d'ordine sbagliate | nessuno misurato | `coda.md`, "Accesso dall'esterno, proposta (11/12/2026)", voce 3; `piano-docker.md`, 18.7 | C |
 | 150 | `Content-Security-Policy` e HSTS lungo, provati con la pagina di Streamlit | nessuno misurato | `coda.md`, "Accesso dall'esterno, proposta (11/12/2026)", voce 4; `piano-docker.md`, 18.6 | C |
 | 151 | `server.allowedHosts` di Streamlit con il nome pubblico | nessuno misurato; oggi ogni `Host` è accettato | `coda.md`, "Accesso dall'esterno, proposta (11/12/2026)", voce 5; `piano-docker.md`, 18.5 | C |
+| 152 | Passo sul limite di domande: account con parola d'ordine scelta dalla persona, limite giornaliero alto, prova contro i robot alla registrazione; da valutare l'ingresso con collegamento via email e l'effetto sulla privacy (legata alla riga 61) | nessuno misurato; oggi il tetto è il limite di spesa della chiave | `coda.md`, "Accesso dall'esterno, correzione (12/12/2026)", voce 1; `piano-docker.md`, 18.13 (E-9, E-10) | C, U |
+| 153 | Codice d'ingresso più corto e codice QR per le riunioni | nessuno misurato; oggi 64 caratteri | `coda.md`, "Accesso dall'esterno, correzione (12/12/2026)", voce 2; `piano-docker.md`, 18.19 | C |
+| 154 | Copia dei file statici in nginx (`proxy_cache` su `/static/`) | E8 (12/12): circa 145 richieste a un primo caricamento; nessun difetto misurato dopo la correzione | `coda.md`, "Accesso dall'esterno, correzione (12/12/2026)", voce 3; `piano-docker.md`, 18.19 | C |
+| 155 | Un codice d'ingresso per persona (legata alla riga 148) | nessuno misurato | `coda.md`, "Accesso dall'esterno, correzione (12/12/2026)", voce 4; `piano-docker.md`, 18.19, "Soluzione migliore" | C |
+| 156 | Prima di una dimostrazione aprire la pagina e fare una domanda: dopo un riavvio il motore si carica alla prima domanda | nessuno misurato; sul server circa 13,5 s (S2) | `coda.md`, "Accesso dall'esterno, correzione (12/12/2026)", voce 5; `piano-docker.md`, "Soluzione migliore, da valutare a parte" | documenti |
+| 157 | Non lanciare `do-release-upgrade` sul server; un cambio di versione di Ubuntu come giro a parte | nessuno misurato | `coda.md`, "Accesso dall'esterno, correzione (12/12/2026)", voce 6 | documenti |
 
 ## Punto 4. Lettura e consegna
 

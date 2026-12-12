@@ -18,14 +18,23 @@ kB); il giro resta aperto per S7, i guasti, con i comandi pronti.
 in 18.16; passo 27 della roadmap, tetto 2 giri): nginx e certbot sul
 server, nome di prova con certificato, porte 80 e 443, parola d'ordine
 comune al proxy; l'app non cambia. Due sere (18.17); prima del
-collegamento, l'elenco di 18.18.
+collegamento, l'elenco di 18.18. **Correzione approvata e applicata il
+12/12/2026** (18.19, secondo giro del passo 27): collegamento d'ingresso
+con un cookie di 30 giorni, perché su iPhone la parola d'ordine era
+richiesta a ogni rientro (E5); zona di limite propria per i file
+statici e 60 connessioni per indirizzo (E8). Prima sera, E5-E10, `kill
+1` e prove da dentro fatti (18.19.5); restano le prove lunghe e il
+riavvio. **12/12/2026, sera: passo 27 fatto** (18.19.5): prove lunghe,
+riavvio del server (S7 ed E11) e C10 passano; app e nginx tornano su da
+soli. **Giro 3 chiuso** con S7 (17.16). Prima del collegamento restano i
+punti 2-5 di 18.18.
 
 Sezioni 0-11: la proposta come scritta nel giro di sola proposta del
 09/12/2026, con le correzioni rese necessarie dalle decisioni (indicate
 come "Corretto dopo l'approvazione"). Sezioni 12-15: decisioni, giro 1,
 proposta su uv, comandi del giro 2. Sezione 16: esiti del giro 2.
 Sezione 17: piano operativo del giro 3. Sezione 18: proposta per
-l'accesso dall'esterno. In fondo, tre sezioni "Soluzione migliore":
+l'accesso dall'esterno, con la correzione del 12/12 in 18.19. In fondo, tre sezioni "Soluzione migliore":
 quella del giro 1, quella del giro 3 e quella dell'accesso dall'esterno.
 
 **Proposta da approvare** (testo del giro di sola proposta). Scritta da
@@ -2194,6 +2203,7 @@ costo vero è nella console). Immagine `abetone-prova:7957ce0`, profilo
 | S5 | `VmHWM` sotto 2.700 MB, nessun riavvio | **1.952.748 kB** (circa 1.907 MB) alla domanda 20, fermo dalla domanda 3; stessa ora di avvio in tutte le righe; contenitore `running healthy`, 0 riavvii, `OOMKilled false`; a riposo 1,047 GiB su 4 GiB (`docker stats`) | **passa** |
 | S6 | righe distinguibili, profilo, impronte | 20 righe con `commit` che finisce per `+server`, una per domanda; una sola combinazione: profilo `prova`, `impronta_archivio` `9b9867f9…bbd2ec61`, `impronta_sqlite` `4db53eeb…bb83` | **passa** |
 | S7 | guasti | non fatto: lo farà chi mantiene il progetto in un secondo momento (comandi sotto) | aperto |
+| S7, **12/12/2026** | guasti, fatti con E11 della sezione 18 (18.19.5) | (a) `kill 1`: riavvii da 0 a 1, `running healthy`, ripartita nello stesso secondo; (b) riavvio del server alle 21:47:56, avvio del sistema 21:48:09, senza comandi a mano: Docker `active`, contenitore `running healthy` partito alle 20:48:20 UTC, `OOMKilled false`, 8501 solo su `127.0.0.1`, `ufw invariato`. Connessioni del contenitore durante una domanda: facoltative, non fatte | **passa** |
 
 **Il tempo, a confronto.** Mediana del tempo di recupero: **Streamlit
 4,24 s** (R4 del giro A4), **server 6,96 s**, **soglia 8 s**: passa,
@@ -2220,6 +2230,8 @@ riavvio.
 
 **Stato del giro 3**: S0-S6 passano; il giro resta aperto per S7. Sono
 3 giri su 4 del tetto; la riserva non è stata usata.
+**(12/12/2026) S7 passa** (riga sopra, e 18.19.5): **giro 3 chiuso**,
+3 giri su 4 del tetto.
 
 #### S7: i comandi, pronti e non lanciati
 
@@ -2271,6 +2283,9 @@ domanda l'ora di avvio sarà quella nuova.
 decisioni e le aggiunte di 18.16 (due sere e punti di fermata in 18.17;
 prima del collegamento, 18.18). Il testo qui sotto è quello della
 proposta; le correzioni portano "Corretto dopo l'approvazione".
+**Corretta il 12/12/2026** (18.19): collegamento d'ingresso con cookie e
+limiti nuovi; T1-T3 di 18.10 sono sostituiti dalla versione applicata in
+18.19.1. **Fatta il 12/12/2026**: esiti in 18.19.5.
 
 **PROPOSTA da approvare** (testo della proposta). Scritta da Claude Code l'11/12/2026, giro di
 sola proposta: nessun codice, nessuna rete, nessun Postgres, nessun
@@ -2650,7 +2665,11 @@ fermata 5, 0,05 $ a domanda). Le 5 domande finiscono nel registro con
 
 **Dopo E0-E10 passate**: il collegamento si può dare, con le decisioni
 E-9 ed E-10. **Corretto dopo l'approvazione**: dopo E0-E11 e l'elenco
-di 18.18.
+di 18.18. **Corretto il 12/12/2026** (18.19): E5 con la sola parola
+d'ordine non passa su iPhone; si rifà con il collegamento d'ingresso
+(C1). La correzione scritta in E8 (scorta a 150) è sostituita dalla zona
+propria per `/static/`; si aggiungono le prove C1-C10 e L1-L4 di
+18.19.3.
 
 ### 18.10 I comandi, in ordine, e come si torna indietro
 
@@ -2863,6 +2882,9 @@ healthy`, un'ora di partenza (in UTC) dopo l'avvio del sistema, `false`
 (se dice `starting`, si rilancia la riga dopo 30 s); `ss` come in 18.4;
 `ufw invariato`; `401`. Poi dal telefono, rete mobile: la pagina con la
 parola d'ordine, senza domande. Regola: E11 in 18.9.
+
+**Corretto il 12/12/2026**: T1-T3 qui sotto sono quelli della proposta
+dell'11/12; la versione applicata sul server è in 18.19.1. T4 non cambia.
 
 **T1. `/etc/nginx/conf.d/abetone-prova.conf`**
 
@@ -3161,6 +3183,637 @@ Tutte vere, in quest'ordine:
    collegamento (E-3).
 5. Il collegamento solo a pochissimi valutatori. **Prima di ogni
    allargamento**: il passo 21 (E-9) e il parere sulla privacy (E-10).
+
+### 18.19 Correzione del 12/12/2026: collegamento d'ingresso e limiti nuovi
+
+**Approvata il 12/12/2026** da chi mantiene il progetto, applicata sul
+server lo stesso giorno. Proposta da Claude Code in due parti (ingresso
+con cookie; limiti), approvate insieme. È il **secondo giro del passo 27**,
+cioè la riserva del tetto (E-11): se una prova di sotto non passa, ci si
+ferma e decide chi mantiene il progetto.
+
+**Perché.**
+- **E5 non passa con la sola parola d'ordine.** Su iPhone, Safari, rete
+  mobile: lucchetto valido e pagina aperta, ma la parola d'ordine è
+  richiesta a ogni rientro nel browser dopo averlo messo in secondo
+  piano, anche due volte di fila con la parola giusta; salvarla nel
+  telefono non evita la richiesta. Lo stato della pagina resta. Così non
+  si può dare a chi valuta (18.14, punto 4, era il dubbio).
+- **E8: 62 file statici respinti con 429** al primo caricamento della
+  pagina dal PC, nello stesso secondo. Nel codice di Streamlit 1.63.0
+  `static/index.html` chiede subito un file di stile e circa 70 file
+  JavaScript, e altri ne arrivano dopo (in `static/static/` 304 file
+  JavaScript, 3 di stile, 77 di caratteri e immagini): un primo
+  caricamento fa circa 145 richieste. Dal secondo caricamento il browser
+  li tiene, perché Streamlit li manda con `public, immutable, max-age`
+  di un anno (`web/server/starlette/starlette_static_routes.py`). In una
+  riunione più persone escono dallo stesso indirizzo. La correzione
+  scritta prima in E8 (scorta a 150) reggeva una persona sola.
+
+**Decisioni del 12/12/2026.**
+
+| # | Decisione |
+|---|---|
+| E-13 | **Collegamento d'ingresso** `https://<prova.dominio>/entra/<codice>`: chi lo apre riceve un cookie di **30 giorni** ed entra senza richieste; chi non ha il cookie giusto riceve la richiesta della parola d'ordine come prima (E-3 resta come seconda strada) |
+| E-14 | **Il codice**: 64 caratteri esadecimali (256 bit) generati sul server con `openssl rand`, solo nel file `/etc/nginx/abetone-prova-codice.conf` (`600 root:root`), mai nel repository, mai nei registri |
+| E-15 | **Limiti** (cambia E-4): zona propria per `/static/`, **50 richieste al secondo, scorta 600**; scorta generale **80** (invariata), per pagina, ingresso e WebSocket; **60 connessioni** per indirizzo (erano 20) |
+| E-16 | La copia dei file statici in nginx (`proxy_cache`) **resta per dopo** (coda) |
+
+**Che cosa cambia per chi valuta.** Prima il collegamento era solo un
+indirizzo e il segreto era la parola d'ordine; ora **il collegamento
+stesso dà l'accesso**: chi lo riceve inoltrato entra. Il punto 4 di 18.18
+cambia di conseguenza: il collegamento è il segreto, e va mandato come
+tale. L'accesso si toglie a tutti insieme cambiando il codice (sotto).
+Il collegamento va aperto **in Safari**: se un'app lo apre nel suo
+browser interno, il cookie resta dentro quell'app.
+
+**Come funziona.**
+- `auth_basic $abetone_parola`: una `map` sul cookie `abetone_accesso`
+  dà `off` con il codice giusto, altrimenti il testo della finestra
+  ("Prototipo in prova"). Una seconda `map` su `$uri` dà il valore di
+  `Set-Cookie` solo per `/entra/<codice>`; un valore vuoto non aggiunge
+  l'intestazione. Un codice sbagliato riceve lo stesso 302 verso `/`
+  senza cookie, poi la richiesta della parola: nessun messaggio d'errore.
+- **Il limite vale anche sull'ingresso.** In nginx `return` agisce nella
+  fase di riscrittura, prima di `limit_req`: per questo `/entra/` passa
+  da `try_files` a una location con nome (`@entra`), dove sta il
+  `return`; il limite si conta nella location `/entra/`, una volta per
+  richiesta (C8 lo ha confermato).
+- **Il codice non entra nei registri.** Le location dell'ingresso, anche
+  sulla porta 80, hanno `access_log off` e `error_log /dev/null crit`,
+  così anche il rifiuto per il limite, che nginx scrive negli errori con
+  la riga della richiesta, non lo contiene. Il cookie non è nel formato
+  del registro degli accessi.
+- **Il codice non passa da `sudo` come argomento**: `sudo` scrive ogni
+  comando in `/var/log/auth.log` e nel journal. Si genera e si legge
+  dentro `sudo sh -c '…'`, dove `sudo` registra il testo del comando, non
+  il valore. Per lo stesso motivo non si usa `sudo nginx -T`, che stampa
+  la configurazione con il codice.
+- **Le intestazioni in un file comune**
+  (`/etc/nginx/snippets/abetone-intestazioni.conf`): un `add_header` in
+  una location toglie tutti quelli del `server`, e `@entra` aggiunge
+  `Set-Cookie` e `Cache-Control`.
+- **Il cookie**: `Path=/; Max-Age=2592000; Secure; HttpOnly;
+  SameSite=Lax`. `Lax` e non `Strict`: il cookie nasce dentro una
+  navigazione partita da un'altra app (Messaggi, Mail), e su un'apertura
+  da un collegamento esterno un cookie `Strict` non si manda.
+- **Il WebSocket lo manda?** Sì, per come funzionano le due cose:
+  l'apertura è una richiesta HTTP verso lo stesso nome della pagina, a
+  cui il browser allega i cookie di quel nome; `Secure` va bene con
+  `wss`, `SameSite` non ferma una richiesta dello stesso sito, `HttpOnly`
+  vieta solo la lettura a JavaScript. Il cookie sta nell'archivio
+  permanente di Safari, mentre le credenziali Basic, da quello che si è
+  visto in E5, non vengono riusate alla riconnessione dopo il secondo
+  piano (spiegazione non verificata). C7 e C1 lo confermano dal lato
+  delle prove.
+- **`/static/`**: un `limit_req` nella location sostituisce quello del
+  `server`, quindi lì vale solo la zona dei file statici; `limit_conn`,
+  non ridefinito, si eredita; `proxy_set_header` nella location cancella
+  quelli del `server`, per questo `Host` e `Authorization ""` sono
+  ripetuti. Si possono provare parole d'ordine via `/static/` al ritmo
+  di 50 al secondo: con una parola casuale di almeno 20 caratteri e un
+  codice di 256 bit non cambia niente, e i tentativi restano in
+  `errori.log`.
+- **60 connessioni**: la 443 parla HTTP/1.1, un browser apre fino a 6
+  connessioni verso lo stesso nome più il WebSocket; `limit_conn` conta
+  una connessione solo mentre serve una richiesta, il WebSocket per tutta
+  la sua durata. Sei browser aperti: 6; tre che caricano insieme: 18 in
+  più; con schede in più e margine doppio, 60.
+- **Il cookie arriva anche all'app** (nginx toglie `Authorization`, non
+  il cookie); C9 cerca il codice anche in `docker logs`.
+
+**Corretto sul server, all'applicazione** (riportato da chi mantiene il
+progetto): `nginx -t` falliva con "could not build map_hash, you should
+increase map_hash_bucket_size: 64", perché le chiavi delle mappe del
+codice sono lunghe (`/entra/` più 64 caratteri). Aggiunta
+`map_hash_bucket_size 128;` in T1, subito sotto `server_tokens off;`;
+la configurazione è valida. T1 qui sotto è la versione applicata.
+
+#### 18.19.1 I file, nella versione applicata
+
+Sostituiscono T1-T3 di 18.10; T4 non cambia. Segnaposti:
+`<prova.dominio>` il nome (lo mette `sed` dalla variabile `D`),
+`<codice>` il codice (lo mette il comando del blocco 3, mai a mano).
+
+**T1. `/etc/nginx/conf.d/abetone-prova.conf`** (`root`, `644`)
+
+```nginx
+# Accesso dall'esterno all'app di prova (piano Docker del progetto,
+# sezione 18). Valori comuni ai file abetone-prova-http e -https.
+server_tokens off;
+map_hash_bucket_size 128;
+
+# WebSocket di Streamlit: la richiesta di apertura passa l'Upgrade all'app.
+map $http_upgrade $connection_upgrade {
+    default upgrade;
+    ''      close;
+}
+
+# Indirizzo di chi visita, ridotto, solo per il registro degli accessi:
+# IPv4 con l'ultimo numero a 0, IPv6 con i primi tre gruppi.
+map $remote_addr $indirizzo_ridotto {
+    ~^(?<ip4>\d+\.\d+\.\d+)\.\d+$                       $ip4.0;
+    ~^(?<ip6>[0-9a-fA-F]*:[0-9a-fA-F]*:[0-9a-fA-F]*):   $ip6::;
+    default                                             -;
+}
+
+# Niente browser, niente provenienza, niente nome utente, niente "?…".
+log_format abetone_ridotto '$indirizzo_ridotto [$time_local] "$request_method $uri" $status $body_bytes_sent $request_time';
+
+# Limiti per indirizzo, tenuti solo in memoria. I file statici di
+# Streamlit hanno una zona propria: un primo caricamento ne chiede ~145.
+limit_req_zone  $binary_remote_addr zone=abetone_richieste:10m rate=5r/s;
+limit_req_zone  $binary_remote_addr zone=abetone_statici:10m rate=50r/s;
+limit_conn_zone $binary_remote_addr zone=abetone_connessioni:10m;
+
+# Codice d'ingresso: mappe in un file a parte, leggibile solo da root.
+include /etc/nginx/abetone-prova-codice.conf;
+```
+
+**Il file del codice, `/etc/nginx/abetone-prova-codice.conf`** (`root:root`, `600`)
+
+```nginx
+# Codice d'ingresso dell'app di prova (piano Docker, sezione 18). Segreto:
+# non si copia, non si stampa, non va nel repository.
+# Chi ha il cookie giusto non riceve la richiesta della parola d'ordine.
+map $cookie_abetone_accesso $abetone_parola {
+    "<codice>"  off;
+    default     "Prototipo in prova";
+}
+
+# Il cookie si dà solo a chi apre il collegamento con il codice giusto;
+# un valore vuoto non aggiunge l'intestazione.
+map $uri $abetone_cookie {
+    "/entra/<codice>"  "abetone_accesso=<codice>; Path=/; Max-Age=2592000; Secure; HttpOnly; SameSite=Lax";
+    default            "";
+}
+```
+
+**Le intestazioni, `/etc/nginx/snippets/abetone-intestazioni.conf`** (`root`, `644`)
+
+```nginx
+# Intestazioni di sicurezza del nome di prova (piano Docker, 18.6), in un
+# file solo perché un add_header in una location toglie quelli del server.
+add_header Strict-Transport-Security "max-age=86400" always;
+add_header X-Content-Type-Options "nosniff" always;
+add_header X-Frame-Options "SAMEORIGIN" always;
+add_header Referrer-Policy "no-referrer" always;
+add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
+add_header X-Robots-Tag "noindex, nofollow, noarchive" always;
+```
+
+**T2. `/etc/nginx/sites-available/abetone-prova-http`** (`root`, `644`; nuova la location `/entra/`)
+
+```nginx
+# Porta 80 (piano Docker, sezione 18). Chi arriva dall'indirizzo IP o con
+# un altro nome: connessione chiusa senza risposta.
+server {
+    listen 80 default_server;
+    listen [::]:80 default_server;
+    server_name _;
+    access_log off;
+    return 444;
+}
+
+# Il nome di prova: verifica del certificato e rinvio a HTTPS.
+server {
+    listen 80;
+    listen [::]:80;
+    server_name <prova.dominio>;
+    access_log /var/log/abetone-prova/accessi.log abetone_ridotto;
+    error_log  /var/log/abetone-prova/errori.log error;
+    add_header X-Robots-Tag "noindex, nofollow, noarchive" always;
+
+    location ^~ /.well-known/acme-challenge/ {
+        root /var/www/acme;
+        default_type text/plain;
+    }
+
+    # Collegamento d'ingresso aperto in http: non si registra e il codice
+    # non si porta avanti; si rimanda alla pagina, che chiede la parola.
+    location ^~ /entra/ {
+        access_log off;
+        error_log /dev/null crit;
+        return 302 https://$host/;
+    }
+
+    location / {
+        return 301 https://$host$request_uri;
+    }
+}
+```
+
+Chi apre il collegamento in `http://` ha già mandato il codice in
+chiaro: il collegamento si dà sempre con `https://`; dopo la prima
+visita HSTS fa passare Safari a HTTPS da solo.
+
+**T3. `/etc/nginx/sites-available/abetone-prova-https`** (`root`, `644`)
+
+```nginx
+# Porta 443 (piano Docker, sezione 18). Chi arriva dall'indirizzo IP o con
+# un altro nome: negoziato TLS rifiutato, nessun certificato mostrato.
+server {
+    listen 443 ssl default_server;
+    listen [::]:443 ssl default_server;
+    server_name _;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_reject_handshake on;
+    access_log off;
+}
+
+# Il nome di prova: parola d'ordine o cookie d'ingresso, limiti,
+# intestazioni, inoltro all'app su 127.0.0.1:8501.
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    server_name <prova.dominio>;
+
+    ssl_certificate     /etc/letsencrypt/live/<prova.dominio>/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/<prova.dominio>/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+
+    access_log /var/log/abetone-prova/accessi.log abetone_ridotto;
+    error_log  /var/log/abetone-prova/errori.log error;
+
+    # Pagina, ingresso, WebSocket: limite stretto. /static/ ha il suo, sotto.
+    limit_req zone=abetone_richieste burst=80 nodelay;
+    limit_req_status 429;
+    # Cinque o sei browser per indirizzo: 6 connessioni ciascuno mentre la
+    # pagina si carica, più il WebSocket, che conta finché resta aperto.
+    limit_conn abetone_connessioni 60;
+    limit_conn_status 429;
+
+    # "off" con il cookie d'ingresso giusto, altrimenti la parola d'ordine.
+    auth_basic $abetone_parola;
+    auth_basic_user_file /etc/nginx/abetone-prova.htpasswd;
+
+    include /etc/nginx/snippets/abetone-intestazioni.conf;
+
+    location = /robots.txt {
+        auth_basic off;
+        default_type text/plain;
+        return 200 "User-agent: *\nDisallow: /\n";
+    }
+
+    # Collegamento d'ingresso: non registrato, nemmeno negli errori. Passa
+    # da try_files perché il limite di richieste agisce dopo "return":
+    # così il limite vale anche qui.
+    location ^~ /entra/ {
+        auth_basic off;
+        access_log off;
+        error_log /dev/null crit;
+        try_files /.nessun-file-abetone @entra;
+    }
+
+    location @entra {
+        auth_basic off;
+        access_log off;
+        error_log /dev/null crit;
+        include /etc/nginx/snippets/abetone-intestazioni.conf;
+        add_header Cache-Control "no-store" always;
+        add_header Set-Cookie $abetone_cookie always;
+        return 302 https://$host/;
+    }
+
+    # File statici di Streamlit (con l'impronta nel nome, tenuti dal browser
+    # un anno): scorta per tre primi caricamenti insieme dallo stesso
+    # indirizzo. Parola d'ordine o cookie come nel resto del sito.
+    location ^~ /static/ {
+        limit_req zone=abetone_statici burst=600 nodelay;
+        proxy_pass http://127.0.0.1:8501;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header Connection "";
+        proxy_set_header Authorization "";
+    }
+
+    location / {
+        proxy_pass http://127.0.0.1:8501;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection $connection_upgrade;
+        proxy_set_header Authorization "";
+        # La connessione di Streamlit resta aperta anche senza traffico.
+        proxy_read_timeout 3600s;
+        proxy_send_timeout 3600s;
+    }
+}
+```
+
+#### 18.19.2 I comandi, nell'ordine
+
+Sul server, un blocco alla volta, leggendo l'uscita prima del blocco
+seguente. I file si scrivono con `sudo tee` e un heredoc tra apici
+(`<<'EOF'`), così le variabili di nginx restano come sono; il nome si
+inserisce con `sed` dalla variabile `D`. Il testo dei file è quello di
+18.19.1 (nei blocchi 3-7 si incolla tra la riga del `tee` e `EOF`); qui
+sotto, per non ripeterlo, `…` al suo posto.
+
+**Blocco 0. Il nome e le variabili.**
+
+```sh
+D='<prova.dominio>'
+sudo -v
+[ -n "$D" ] && echo "nome: $D"
+R="$D:443:127.0.0.1"
+```
+
+`sudo -v` chiede subito la parola di `sudo`, così le righe incollate
+dopo non finiscono nel prompt. Atteso: `nome:` seguito dal nome.
+
+**Blocco 1. Lo stato di prima e la copia di nginx.**
+
+```sh
+sudo nginx -t
+curl -s -o /dev/null -w '%{http_code}\n' --resolve "$R" "https://$D/"
+sudo tar -C / -czpf /root/nginx-prima-cookie.tgz etc/nginx
+sudo chmod 600 /root/nginx-prima-cookie.tgz
+sudo tar -tzf /root/nginx-prima-cookie.tgz | grep -E 'abetone|sites-enabled/'
+```
+
+Atteso: `syntax is ok`; `401`; nell'elenco `conf.d/abetone-prova.conf`,
+`abetone-prova.htpasswd`, i due file di `sites-available` e i due
+collegamenti di `sites-enabled`. Se manca qualcosa, non si va avanti.
+
+**Blocco 2. Chiusura della 443 durante la modifica** (le prove da
+dentro passano dall'interfaccia locale, che `ufw` lascia aperta).
+
+```sh
+sudo ufw delete allow 443/tcp
+sudo ufw status verbose | grep -c '443'
+```
+
+Atteso: `Rule deleted` (IPv4 e IPv6), poi `0`.
+
+**Blocco 3. Il file del codice.**
+
+```sh
+sudo install -m 600 -o root -g root /dev/null /etc/nginx/abetone-prova-codice.conf
+sudo tee /etc/nginx/abetone-prova-codice.conf > /dev/null <<'EOF'
+…
+EOF
+sudo sh -c 'sed -i "s/<codice>/$(openssl rand -hex 32)/g" /etc/nginx/abetone-prova-codice.conf'
+sudo sh -c 'grep -oE "[0-9a-f]{64}" /etc/nginx/abetone-prova-codice.conf | uniq -c | sed -E "s/[0-9a-f]{64}/(codice)/"'
+sudo grep -c '<codice>' /etc/nginx/abetone-prova-codice.conf
+sudo stat -c '%a %U:%G %n' /etc/nginx/abetone-prova-codice.conf
+```
+
+Il codice si genera e si scrive al posto dei tre segnaposti tutto
+dentro `sudo sh -c`: non compare a schermo, nella storia della shell né
+nel registro di `sudo`. Atteso, esattamente: `3 (codice)` su una riga;
+`0`; `600 root:root`. Con un'altra uscita non si va avanti e si rifà il
+blocco: un codice vuoto aprirebbe il sito a chi manda un cookie vuoto.
+
+**Blocco 4. Le intestazioni.**
+
+```sh
+sudo install -d -m 755 /etc/nginx/snippets
+sudo tee /etc/nginx/snippets/abetone-intestazioni.conf > /dev/null <<'EOF'
+…
+EOF
+```
+
+**Blocco 5. T1** (non contiene il nome).
+
+```sh
+sudo tee /etc/nginx/conf.d/abetone-prova.conf > /dev/null <<'EOF'
+…
+EOF
+```
+
+**Blocco 6. T2.**
+
+```sh
+sudo tee /etc/nginx/sites-available/abetone-prova-http > /dev/null <<'EOF'
+…
+EOF
+sudo sed -i "s/<prova\.dominio>/$D/g" /etc/nginx/sites-available/abetone-prova-http
+```
+
+**Blocco 7. T3.**
+
+```sh
+sudo tee /etc/nginx/sites-available/abetone-prova-https > /dev/null <<'EOF'
+…
+EOF
+sudo sed -i "s/<prova\.dominio>/$D/g" /etc/nginx/sites-available/abetone-prova-https
+```
+
+**Blocco 8. Controlli dei file e ricarica.**
+
+```sh
+sudo grep -rlE '<prova|<codice' /etc/nginx/
+sudo grep -c "server_name $D;" /etc/nginx/sites-available/abetone-prova-http /etc/nginx/sites-available/abetone-prova-https
+sudo test -f "/etc/letsencrypt/live/$D/fullchain.pem" && echo "certificato trovato"
+sudo grep -n 'limit_req\|limit_conn' /etc/nginx/conf.d/abetone-prova.conf /etc/nginx/sites-available/abetone-prova-https
+sudo nginx -t && sudo systemctl reload nginx
+```
+
+Atteso: nessun segnaposto; `:1` per ciascuno dei due siti; `certificato
+trovato`; in T1 le due `limit_req_zone` (5r/s e 50r/s) e la
+`limit_conn_zone`, in T3 `burst=80`, `limit_conn abetone_connessioni 60`
+e `burst=600`; `syntax is ok`. Con un errore si torna indietro (18.19.4);
+non si stacca mai con un `nginx -t` in errore (18.17).
+
+**Blocco 9. Prove da dentro, con la 443 chiusa** (regole in 18.19.3).
+
+```sh
+c=$(sudo sh -c 'grep -oE "[0-9a-f]{64}" /etc/nginx/abetone-prova-codice.conf | head -n1')
+echo "${#c}"
+# C2
+curl -s -o /dev/null -w '%{http_code}\n' --resolve "$R" "https://$D/"
+# C3
+curl -s -o /dev/null -w '%{http_code}\n' -H 'Cookie: abetone_accesso=sbagliato' --resolve "$R" "https://$D/"
+curl -s -o /dev/null -w '%{http_code}\n' -H 'Cookie: abetone_accesso=' --resolve "$R" "https://$D/"
+curl -s -o /dev/null -w '%{http_code}\n' -H "Cookie: abetone_accesso=$(openssl rand -hex 32)" --resolve "$R" "https://$D/"
+# C4
+curl -s -D - -o /dev/null --resolve "$R" "https://$D/entra/sbagliato"
+# C5
+curl -s -D - -o /dev/null --resolve "$R" "https://$D/entra/$c" | sed "s/$c/(codice)/g"
+# C6
+curl -s -o /dev/null -w '%{http_code}\n' -H "Cookie: abetone_accesso=$c" --resolve "$R" "https://$D/"
+# C7
+curl -s -o /dev/null -w '%{http_code}\n' --http1.1 --max-time 5 -H 'Connection: Upgrade' -H 'Upgrade: websocket' -H 'Sec-WebSocket-Version: 13' -H 'Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==' -H "Origin: https://$D" --resolve "$R" "https://$D/_stcore/stream"
+curl -s -o /dev/null -w '%{http_code}\n' --http1.1 --max-time 5 -H "Cookie: abetone_accesso=$c" -H 'Connection: Upgrade' -H 'Upgrade: websocket' -H 'Sec-WebSocket-Version: 13' -H 'Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==' -H "Origin: https://$D" --resolve "$R" "https://$D/_stcore/stream"
+# C8
+for i in $(seq 150); do curl -s -o /dev/null -w '%{http_code}\n' --resolve "$R" "https://$D/entra/sbagliato"; done | sort | uniq -c
+# L2
+seq 450 | xargs -P 18 -I{} curl -s -o /dev/null -w '%{http_code}\n' --resolve "$R" "https://$D/static/js/index.ByR4Z2EF.js" | sort | uniq -c
+# L3
+seq 1500 | xargs -P 18 -I{} curl -s -o /dev/null -w '%{http_code}\n' --resolve "$R" "https://$D/static/js/index.ByR4Z2EF.js" | sort | uniq -c
+# E8 di nuovo, dopo 20 s per la scorta generale
+sleep 20; for i in $(seq 150); do curl -s -o /dev/null -w '%{http_code}\n' --resolve "$R" "https://$D/"; done | sort | uniq -c
+```
+
+Il codice sta in una variabile della shell, letta senza stamparla e
+senza passarla come argomento a `sudo`; `curl` gira senza `sudo`. `echo
+"${#c}"` deve dare `64`. Il file di L2 e L3 è quello di Streamlit
+1.63.0; senza cookie la risposta è 401 comunque, e conta solo che non
+sia 429.
+
+**Blocco 10. Riapertura e collegamento**, solo con le condizioni di
+18.19.3.
+
+```sh
+sudo ufw allow 443/tcp
+sudo ufw status verbose | diff ~/abetone/misure/ufw-dopo-g4.txt - && echo "ufw invariato"
+sudo sh -c 'printf "https://%s/entra/%s\n" "$1" "$(grep -oE "[0-9a-f]{64}" /etc/nginx/abetone-prova-codice.conf | head -n1)"' sh "$D"
+```
+
+Atteso: `ufw invariato`. L'ultima riga è l'unico comando che stampa il
+codice: il collegamento completo, da salvare nel gestore delle parole
+d'ordine; il registro di `sudo` scrive il testo del comando, non il
+codice. Sull'iPhone il collegamento si incolla in Safari.
+
+**Blocchi 11-14, fuori e dal telefono**: C1, L1 e L4, C9, E6, come in
+18.19.3. Il comando per L1 e L4, sul server:
+
+```sh
+sudo awk '$6 == 429 && $1 != "127.0.0.0"' /var/log/abetone-prova/accessi.log | wc -l
+```
+
+Il comando per C9, sul server:
+
+```sh
+sudo sh -c 'c=$(grep -oE "[0-9a-f]{64}" /etc/nginx/abetone-prova-codice.conf | head -n1); grep -rlF -e "$c" /var/log/; journalctl -b --no-pager | grep -cF -e "$c"; docker logs abetone-prova 2>&1 | grep -cF -e "$c"'
+sudo grep -c '/entra/' /var/log/abetone-prova/accessi.log /var/log/abetone-prova/errori.log
+```
+
+**Blocco 15. E11 con C10.** I comandi di N10 (a)-(c), con `sudo nginx -t`
+prima del riavvio (atteso `syntax is ok`; con un errore non si
+riavvia). Dopo il riavvio le variabili della shell sono perse: prima dei
+controlli di (c) si rifanno `D`, `sudo -v`, `R` e `c` come nei blocchi 0
+e 9; alla fine di (c), C10:
+
+```sh
+curl -s -o /dev/null -w '%{http_code}\n' --resolve "$R" "https://$D/"
+curl -s -o /dev/null -w '%{http_code}\n' -H "Cookie: abetone_accesso=$c" --resolve "$R" "https://$D/"
+unset c
+```
+
+#### 18.19.3 Prove, con la regola scritta prima
+
+| # | Prova | Passa | Non passa |
+|---|---|---|---|
+| C2 | Senza cookie, da dentro | `401` | `200`: ritorno indietro subito, la 443 resta chiusa |
+| C3 | Cookie sbagliato, vuoto, casuale | `401` tre volte | come C2 |
+| C4 | `/entra/sbagliato` | `302` verso `https://<prova.dominio>/`, **nessun** `Set-Cookie`, `Cache-Control: no-store`, le sei intestazioni | un `Set-Cookie`: ritorno indietro subito |
+| C5 | `/entra/<codice>`, con il codice coperto nell'uscita | come C4 più `Set-Cookie: abetone_accesso=(codice); Path=/; Max-Age=2592000; Secure; HttpOnly; SameSite=Lax` | senza cookie o senza intestazioni: non si riapre con la modifica, si riporta |
+| C6 | Con il cookie giusto | `200` | `401`: `auth_basic` con la variabile non funziona come atteso; ritorno indietro, la 443 si riapre con la configurazione di prima |
+| C7 | Apertura del WebSocket senza e con il cookie | `401`, poi un codice diverso da 401 (atteso `101`) | con il cookie `401`: come C6 |
+| C8 | 150 richieste a `/entra/sbagliato` | `302` e almeno qualche `429` | nessun `429`: si annota, non blocca (256 bit) |
+| L2 | 450 richieste a un file statico, 18 in parallelo (tre primi caricamenti) | solo `401` | un `429`: ritorno indietro, o si corregge e si rifà; la 443 resta chiusa |
+| L3 | Come L2, 1500 richieste | `401` e almeno qualche `429` | nessun `429`: si annota, non blocca |
+| E8 | Di nuovo, 150 su `/` dopo 20 s | `401` e qualche `429` | nessun `429`: la scorta generale è sbagliata; ritorno indietro |
+| — | **Riapertura della 443** | solo con C2-C7, L2 ed E8 passati | — |
+| C1 | iPhone, Safari, rete mobile: (a) secondo piano 1 minuto e rientro; (b) telefono bloccato almeno 10 minuti e rientro; (c) Safari chiuso dal selettore, riaperto, `https://<prova.dominio>/` senza codice; (d) una domanda | nessuna richiesta in (a)-(c), la domanda risponde | una richiesta: il collegamento non si dà; si tiene la configurazione o si torna indietro, e si decide |
+| L1 | Dal PC, finestra privata, primo caricamento con il collegamento | nessun `429` dato a indirizzi diversi da `127.0.0.0` | `429` su `/static/`: si conta N (file statici di un caricamento) e la scorta diventa 4 × N arrotondato alle centinaia |
+| L4 | Sul PC 6 schede, più il telefono sulla Wi-Fi del PC; una domanda dall'ultima scheda | tutte caricate e collegate, la domanda risponde, nessun `429` nuovo | `429` su `/_stcore/stream` o pagine su "Connecting": si alza `limit_conn` |
+| C9 | Il codice nei registri: `/var/log/`, journal dell'avvio, `docker logs`; `/entra/` nei due registri del nome | nessun file, `0`, `0`; `:0` e `:0` | il collegamento non si dà; si cambia il codice e si corregge il punto che lo ha scritto |
+| E6 | Come in 18.9, con il cookie | due risposte con la riga di diagnosi | come in 18.9 |
+| E11 | Come in 18.9, con `sudo nginx -t` prima del riavvio | come in 18.9 | come in 18.9 |
+| C10 | Dopo il riavvio: senza cookie, con il cookie; dal telefono la pagina senza codice | `401`, `200`; nessuna richiesta | `401` con il cookie: il file del codice non è stato letto all'avvio (`sudo nginx -t`, `systemctl status nginx`); regola di E11 |
+
+E4 ed E9 restano validi: senza cookie si riceve ancora 401, e i registri
+non cambiano formato. Che cosa le prove non dicono: tre persone vere che
+aprono la pagina nello stesso secondo (L2 le simula con 18 connessioni
+sullo stesso file, più veloci di una rete mobile, quindi più dure
+dell'uso reale); il tetto di 60 connessioni non si raggiunge a mano, L4
+controlla solo che l'uso previsto ci stia dentro.
+
+#### 18.19.4 Ritorno indietro e cambio del codice
+
+**Ritorno alla configurazione di prima della correzione**, un comando:
+
+```sh
+sudo mv /etc/nginx "/root/nginx-scartata-$(date +%H%M%S)" && sudo tar -C / -xzpf /root/nginx-prima-cookie.tgz && sudo nginx -t && sudo systemctl restart nginx
+```
+
+Mette da parte la `/etc/nginx` modificata, rimette la copia del blocco 1
+con i permessi, controlla e riavvia nginx (il `restart` chiude anche le
+pagine aperte). Atteso: `syntax is ok`, poi `401` con C2. Se la 443 era
+chiusa, con il 401 visto: `sudo ufw allow 443/tcp`. Se la catena si
+ferma dopo il `mv`: `sudo mv /root/nginx-scartata-<ora> /etc/nginx`,
+`sudo nginx -t`, e si riporta. La cartella scartata contiene il codice:
+si cancella quando non serve più.
+
+**Togliere l'accesso a tutti: cambio del codice.**
+
+```sh
+sudo sh -c 'sed -i -E "s/[0-9a-f]{64}/$(openssl rand -hex 32)/g" /etc/nginx/abetone-prova-codice.conf'
+sudo sh -c 'grep -oE "[0-9a-f]{64}" /etc/nginx/abetone-prova-codice.conf | uniq -c | sed -E "s/[0-9a-f]{64}/(codice)/"'
+sudo stat -c '%a %U:%G %n' /etc/nginx/abetone-prova-codice.conf
+sudo nginx -t && sudo systemctl restart nginx
+```
+
+Atteso: `3 (codice)`, `600 root:root`, `syntax is ok`. Il `restart`
+chiude i WebSocket aperti; il collegamento vecchio e i cookie vecchi
+portano alla richiesta della parola d'ordine. Per chiudere anche quella,
+si cambia la parola (18.5). Il collegamento nuovo si vede con l'ultimo
+comando del blocco 10.
+
+#### 18.19.5 Esiti (12/12/2026, riportati da chi mantiene il progetto)
+
+| # | Esito | Stato |
+|---|---|---|
+| N0-N8, E0-E4 (prima sera) | DNS su tutti e quattro i server autorevoli; certificato ottenuto al primo tentativo, scade il 12/03/2027; 401 da dentro e da fuori; 301 da http; `robots.txt`; intestazioni presenti; 8501 chiusa da fuori; `ufw` con le sole righe nuove 80 e 443; `logrotate` senza errori; file di prova tolto; `nginx -t` valido. Dal browser del PC l'app si apre con la parola d'ordine e risponde | **passano** |
+| E5, con la parola d'ordine | iPhone, Safari, rete mobile: lucchetto valido, pagina aperta, ma la parola richiesta a ogni rientro dopo il secondo piano (anche due volte di fila con la parola giusta; salvarla non aiuta); lo stato della pagina resta | **non passa**: motivo di questa correzione |
+| E7 | recupero 7,20, 7,31, 7,02 s; mediana 7,20 s (soglia 8 s), massimo 7,31 s (limite 8,10 s) | **passa** |
+| E8, prima della correzione | 140 con 401 e 10 con 429 su 150; ma 62 file statici respinti con 429 al primo caricamento dal PC | il limite agisce; la scorta non regge un caricamento: motivo dei limiti nuovi |
+| E9 | indirizzi tutti ridotti, nessun `?` | **passa** |
+| E10 | rinnovo simulato riuscito | **passa** |
+| S7 (a), `kill 1` | riavvii da 0 a 1, `running healthy`, ripartita nello stesso secondo | **passa** |
+| Applicazione | `nginx -t` in errore su `map_hash_bucket_size`; corretto in T1 (sopra), configurazione valida | fatto |
+| C2, C3 | 401 quattro volte | **passano** |
+| C4 | 302 senza cookie | **passa** |
+| C5 | 302 con `Set-Cookie` | **passa** |
+| C6 | 200 con il cookie | **passa** |
+| C7 | WebSocket 401 senza cookie, 101 con il cookie | **passa** |
+| C8 | 138 con 302 e 12 con 429 | **passa**: il limite vale anche sull'ingresso |
+| L2 | 450 con 401 | **passa** |
+| L3 | non riportato | — |
+| E8, dopo la correzione | 140 con 401 e 10 con 429 | **passa** |
+| Riapertura della 443 | `ufw invariato` | fatta |
+| C1 | iPhone, Safari, rete mobile: ingresso dal collegamento senza richieste; nessuna richiesta dopo il secondo piano (a); seconda domanda riuscita dopo dieci minuti di telefono bloccato (b, d, insieme a E6). Il caso (c), Safari chiuso dal selettore e riaperto, non è riportato a parte | **passa** |
+| E6 | seconda domanda riuscita dopo dieci minuti di telefono bloccato, senza ricaricare | **passa** |
+| L1, L4 | finestra privata sul PC, sei schede, domanda dall'ultima; i `429` a indirizzi esterni restano 62, quelli di prima della correzione: nessuno nuovo | **passano** |
+| C9 | codice assente da `/var/log`, dal journal e dai registri dell'app; nessuna riga `/entra/` in `accessi.log` ed `errori.log` | **passa** |
+| E11 (S7 b), prima del riavvio | `nginx -t` valido; `docker`, `nginx`, `certbot.timer` `enabled`; `unless-stopped`; avvio del sistema 2026-12-11 12:32:34; riavvio alle 21:47:56 | — |
+| E11 (S7 b), dopo il riavvio, senza comandi a mano | avvio del sistema 2026-12-12 21:48:09; `docker`, `nginx` e `certbot.timer` `active`; contenitore `running healthy`, partito alle 20:48:20 UTC (21:48:20 ora italiana, 11 s dopo l'avvio del sistema), `OOMKilled false`; in ascolto 22, 80 e 443 su tutte le interfacce, 8501 solo su `127.0.0.1`; `ufw invariato` | **passa** |
+| C10 | 401 senza cookie, 200 con il cookie | **passa** |
+| Connessioni del contenitore (17.16, facoltativa) | non riportata | saltata |
+
+Non riportati a parte, e non necessari alla regola: l'ora di partenza di
+nginx (`ActiveEnterTimestamp`): un servizio `active` dopo il riavvio è
+partito per forza dopo l'avvio del sistema; la pagina dal telefono dopo
+il riavvio (C10 da dentro con il cookie dà 200); L3.
+
+**Esito del passo 27 (12/12/2026): fatto.** E0-E11 passano, con E5 nella
+forma corretta di 18.19 (collegamento d'ingresso; con la sola parola
+d'ordine non passava); C1-C10 e L1, L2, L4 passano. Due giri su due del
+tetto, la riserva usata per la correzione. S7 è chiuso (17.16), e con
+lui il giro 3. **Prima di dare il collegamento** restano i punti 2-5 di
+18.18: la spesa vera della chiave e il tetto mensile alzato prima della
+settimana a server fermo; il messaggio con le quattro avvertenze;
+il collegamento trattato come segreto (18.19: è lui che dà l'accesso;
+la parola d'ordine, per chi la riceve, per un canale diverso);
+pochissimi valutatori.
+
+**Che cosa non ho potuto stabilire** (in aggiunta a 18.14): il motivo
+vero per cui Safari non riusa le credenziali Basic dopo il secondo
+piano; il comportamento di Safari con il cookie oltre i primi giorni (il
+limite a 7 giorni di Safari colpisce la memoria scrivibile da
+JavaScript, non un cookie `HttpOnly` messo dal server dello stesso sito:
+da conoscenza generale, non verificato).
+
+**Soluzione migliore, da valutare a parte.** Un codice per persona invece
+di uno comune: le stesse due `map`, con una riga per valutatore in
+ciascuna e un ruolo nel commento (`# valutatore-1`). Si toglie l'accesso
+a una persona sola cancellando le sue due righe e riavviando nginx, e un
+collegamento inoltrato si chiude da solo; il costo è un collegamento da
+mandare a ogni persona. I registri restano senza codice e senza persona.
+In coda.
 
 ---
 
