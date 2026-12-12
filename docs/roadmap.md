@@ -71,7 +71,8 @@ originale, in `docs/coda.md`.
 - **App di prova sul server, raggiungibile dall'esterno** (12/12/2026):
   passo 27 fatto, giro 3 del piano Docker chiuso
   (`docs/piano-docker.md`, 18.19.5). Nome di prova con certificato,
-  ingresso da un collegamento con cookie o con la parola d'ordine; il
+  ingresso da un collegamento con cookie o con la parola d'ordine (dal
+  12/12 sera anche la parola d'ordine lascia il cookie, 18.20); il
   collegamento non è ancora stato dato (18.18, punti 2-5). Server fermo
   dal 14 al 18/12.
 - Baseline: la regressione finale del 16/11/2026 (commit `715b411`), 55
@@ -200,6 +201,9 @@ una zona propria per i file statici e 60 connessioni per indirizzo
 (E-15). Il collegamento ora è il segreto. Prima di darlo: i punti 2-5 di
 18.18 (spesa e tetto della chiave, messaggio con le avvertenze,
 pochissimi valutatori).
+(12/12/2026 sera) **Correzione 18.20** fatta e provata: anche la parola
+d'ordine lascia il cookie di 30 giorni; per togliere l'accesso a tutti
+si cambia il codice, non basta la parola.
 
 Dopo, nell'ordine relativo di prima: 25 (insieme di domande
 nuovo); 24 (taglio a livelli); le altre fonti (C, in sequenza, non in

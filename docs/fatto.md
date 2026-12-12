@@ -1422,6 +1422,12 @@ selezione accesa sul ramo di prova).
   passano; dopo il riavvio app e nginx tornano su da soli
   (`docs/piano-docker.md`, 18.19). 2 giri su 2 del tetto. Il
   collegamento non è ancora stato dato (18.18, punti 2-5).
+- **Accesso dall'esterno, correzione 18.20**: anche chi entra con nome e
+  parola d'ordine riceve il cookie d'ingresso di 30 giorni, solo dopo
+  una risposta 200 dell'app; P1-P7 da dentro e la prova su iPhone
+  passano (`docs/piano-docker.md`, 18.20). Cambiare la parola di un
+  utente non gli toglie più l'accesso prima di 30 giorni; per toglierlo
+  a tutti si cambia il codice.
 
 ## Spostato dalla roadmap il 12 dicembre 2026
 
