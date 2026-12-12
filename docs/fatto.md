@@ -1409,3 +1409,48 @@ passi" non è stato toccato.
 (`docs/piano-tappa-7.md`, proposta da approvare), in una sessione
 nuova. (10/12/2026) La tappa 7 è chiusa nel codice (4 giri su 4,
 selezione accesa sul ramo di prova).
+
+## Fatti il 12 dicembre 2026
+
+- **Giro 3 del piano Docker chiuso**: S0-S7 passano; S7 (guasti) con
+  `kill 1` e il riavvio del server (`docs/piano-docker.md`, 17.16 e
+  18.19.5). 3 giri su 4 del tetto.
+- **Passo 27, accesso dall'esterno, fatto**: nginx e certbot sul
+  server, nome di prova con certificato, porte 80 e 443, ingresso da un
+  collegamento con cookie di 30 giorni o con la parola d'ordine, limiti
+  con una zona propria per i file statici; E0-E11, C1-C10 e L1, L2, L4
+  passano; dopo il riavvio app e nginx tornano su da soli
+  (`docs/piano-docker.md`, 18.19). 2 giri su 2 del tetto. Il
+  collegamento non è ancora stato dato (18.18, punti 2-5).
+
+## Spostato dalla roadmap il 12 dicembre 2026
+
+Testo tolto da `docs/roadmap.md` il 12/12/2026, parola per parola, alla
+chiusura del passo 27 e del giro 3 del piano Docker; i rimandi interni
+sono quelli della roadmap. Fonte: `git show HEAD:docs/roadmap.md`,
+commit `84a7b31`. Nella roadmap resta, al loro posto, il rimando a
+questa sezione; i paragrafi "Giro 3 approvato" (con la direzione di
+F.8) e "Passo 27 approvato" (con le decisioni E-9 ed E-10) restano
+nella roadmap.
+
+**(era parte di "Ordine dei passi" della roadmap, righe 163-166)**
+
+(11/12/2026) **Server**: giro 3 del piano Docker, l'app di prova sul
+server provata dal PC con un inoltro SSH, senza porte aperte; PROPOSTA
+da approvare (`docs/piano-docker.md`, sezione 17). Indirizzo pubblico,
+app unica e spegnimento di Streamlit sono giri successivi (17.7).
+
+**(era parte di "Ordine dei passi" della roadmap, righe 178-189)**
+
+(11/12/2026) **Giro 3 sul server**: S0-S6 passano (ordini identici al
+PC; mediana del recupero 6,96 s contro 4,24 su Streamlit, soglia 8 s,
+poco margine; memoria 1.952.748 kB); resta S7, i guasti
+(`docs/piano-docker.md`, 17.16). Leva principale sul tempo, da misurare:
+meno candidati da riordinare (indice, riga 139).
+(11/12/2026) **Accesso dall'esterno**, proposto come passo 27:
+PROPOSTA da approvare (`docs/piano-docker.md`, sezione 18). nginx e
+certbot sul server, nome di prova con certificato, porte 80 e 443,
+parola d'ordine comune al proxy, l'app invariata su `127.0.0.1:8501`;
+tutto provato entro il 13/12, server fermo dal 14 al 18/12. Da
+decidere: il passo 21 prima del collegamento a pochissime persone o
+dopo (decisione E-9).

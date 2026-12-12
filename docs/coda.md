@@ -6611,6 +6611,53 @@ non sono fatte. Indice: `docs/modifiche-in-attesa.md`, righe 147-151.
    cambio di configurazione dell'app, con la sua prova. Nessun difetto
    misurato.
 
+## Accesso dall'esterno, correzione (12/12/2026)
+
+Voci nate con la correzione del 12/12/2026 (`docs/piano-docker.md`,
+18.19). Regola c: non entrano nel giro; non sono fatte. Indice:
+`docs/modifiche-in-attesa.md`, righe 152-157.
+
+1. (12/12/2026) **Il passo sul limite di domande** (passo 21; riga 61
+   dell'indice), proposta di chi mantiene il progetto: account con una
+   parola d'ordine scelta dalla persona; un limite giornaliero alto, che
+   un umano non raggiunge; una prova contro i robot alla registrazione.
+   Da valutare: l'ingresso con un collegamento mandato per email, e
+   l'effetto sulla privacy (un account è un dato personale, e un
+   indirizzo email lo è sempre: punto sulla privacy, E-10 di 18.13).
+   Nessun difetto misurato; oggi il tetto è il limite di spesa della
+   chiave (E-9).
+2. (12/12/2026) **Un codice d'ingresso più corto, e un codice QR per le
+   riunioni**, proposta di chi mantiene il progetto. Oggi il codice è di
+   64 caratteri esadecimali (256 bit), scomodo da scrivere a mano. Da
+   valutare: quanti caratteri bastano con il limite di richieste che vale
+   anche sull'ingresso (C8 di 18.19.5); che un codice QR mostrato in una
+   riunione dà l'accesso a chiunque lo fotografi, finché il codice non si
+   cambia. Nessun difetto misurato.
+3. (12/12/2026) **La copia dei file statici in nginx** (`proxy_cache` su
+   `/static/`): dal secondo visitatore li serve nginx, senza passare dal
+   processo dell'app; da provare che la copia non vada mai a chi non ha
+   passato la parola d'ordine o il cookie. Decisione E-16 di 18.19: resta
+   per dopo. Nessun difetto misurato; E8 ha mostrato circa 145 richieste
+   a un primo caricamento.
+4. (12/12/2026) **Un codice d'ingresso per persona** invece di uno
+   comune (18.19, "Soluzione migliore"): l'accesso si toglie a una
+   persona sola. Legata alla riga 148 dell'indice (parola d'ordine per
+   persona). Nessun difetto misurato.
+5. (12/12/2026) **Prima di una dimostrazione, aprire la pagina e fare
+   una domanda**, proposta di chi mantiene il progetto: dopo un riavvio
+   del server o dell'app il motore non è carico. Nel codice si carica
+   alla **prima domanda**, non all'apertura della pagina: la carica
+   `carica_catena` (`app/app.py`), chiamata solo quando si risponde;
+   sul server circa 13,5 s (S2 del giro 3). Legata alla voce "motore
+   pronto all'avvio" in "Soluzione migliore, da valutare a parte" di
+   `docs/piano-docker.md`. Nessun difetto misurato.
+6. (12/12/2026) **Non lanciare `do-release-upgrade` sul server**,
+   proposta di chi mantiene il progetto: il passaggio a una versione
+   nuova di Ubuntu cambia nginx, certbot, Docker e il sistema sotto
+   l'app, nessuno provato. Gli aggiornamenti di sicurezza automatici
+   (sezione 6) restano. Un cambio di versione si fa come un giro, con
+   copia di sicurezza e prove. Nessun difetto misurato.
+
 ## Parcheggio
 
 Idee che non interrompono il lavoro in corso (nuova, 21/11/2026). Regola:
