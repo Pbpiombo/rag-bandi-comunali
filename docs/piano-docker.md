@@ -2285,7 +2285,9 @@ prima del collegamento, 18.18). Il testo qui sotto è quello della
 proposta; le correzioni portano "Corretto dopo l'approvazione".
 **Corretta il 12/12/2026** (18.19): collegamento d'ingresso con cookie e
 limiti nuovi; T1-T3 di 18.10 sono sostituiti dalla versione applicata in
-18.19.1. **Fatta il 12/12/2026**: esiti in 18.19.5.
+18.19.1. **Fatta il 12/12/2026**: esiti in 18.19.5. **Corretta di nuovo
+il 12/12/2026 sera** (18.20): anche chi entra con nome e parola d'ordine
+riceve il cookie d'ingresso. Fatta e provata lo stesso giorno.
 
 **PROPOSTA da approvare** (testo della proposta). Scritta da Claude Code l'11/12/2026, giro di
 sola proposta: nessun codice, nessuna rete, nessun Postgres, nessun
@@ -2502,6 +2504,11 @@ richiesta, quindi la parola nuova vale subito per chi entra (da
 confermare con la prova di 18.9, nota a E5). Il `restart` (non `reload`,
 che lascia vivere le connessioni aperte) chiude i WebSocket già aperti:
 al ricollegamento la pagina chiede di nuovo la parola.
+
+**Corretto il 12/12/2026** (18.20): chi è già entrato con la parola
+d'ordine ha un cookie di 30 giorni, e il cambio della parola non gli
+toglie l'accesso; vale solo per chi entra senza cookie. Per togliere
+l'accesso a tutti si cambia il codice (18.19.4).
 
 **Funziona con la connessione sempre aperta di Streamlit?** Sì, per come
 funzionano le due cose; non è ancora provato con un telefono.
@@ -3753,6 +3760,10 @@ portano alla richiesta della parola d'ordine. Per chiudere anche quella,
 si cambia la parola (18.5). Il collegamento nuovo si vede con l'ultimo
 comando del blocco 10.
 
+**Corretto il 12/12/2026** (18.20): il codice compare ora in 4 punti del
+file, quindi l'atteso è `4 (codice)`. Il cambio annulla anche i cookie
+ottenuti con la parola d'ordine.
+
 #### 18.19.5 Esiti (12/12/2026, riportati da chi mantiene il progetto)
 
 | # | Esito | Stato |
@@ -3814,6 +3825,133 @@ a una persona sola cancellando le sue due righe e riavviando nginx, e un
 collegamento inoltrato si chiude da solo; il costo è un collegamento da
 mandare a ogni persona. I registri restano senza codice e senza persona.
 In coda.
+
+### 18.20 Correzione del 12/12/2026 sera: il cookie anche a chi entra con la parola d'ordine
+
+**Approvata e applicata il 12/12/2026** da chi mantiene il progetto.
+Proposta da Claude Code in chat, giro di sola proposta; comandi lanciati
+sul server da chi mantiene il progetto. Il passo 27 aveva usato i suoi
+due giri: questa è una correzione a parte, con tetto di un giro senza
+riserva (con una prova non passata si tornava alla configurazione di
+18.19).
+
+**Perché.** Con 18.19 su iPhone entrava senza richieste solo chi apriva
+il collegamento d'ingresso; chi entrava con nome e parola d'ordine se
+la vedeva chiedere a ogni rientro (E5).
+
+**Che cosa cambia.** Due aggiunte, nient'altro:
+- in fondo al file del codice, una mappa nuova:
+
+  ```nginx
+  # Il cookie d'ingresso anche a chi entra con nome e parola d'ordine giusti:
+  # solo su una risposta 200 dell'app, che arriva solo dopo auth_basic
+  # superato, e solo se la parola era richiesta (cioè senza un cookie valido).
+  map "$abetone_parola|$status|$upstream_status" $abetone_cookie_parola {
+      "Prototipo in prova|200|200"  "abetone_accesso=<codice>; Path=/; Max-Age=2592000; Secure; HttpOnly; SameSite=Lax";
+      default                       "";
+  }
+  ```
+
+  Il codice è lo stesso di 18.19, copiato dentro `sudo sh -c`: il
+  collegamento e i cookie già dati restano validi. Il codice compare ora
+  in 4 punti del file;
+- in T3, in fondo alla `location /`, dopo `proxy_send_timeout 3600s;`:
+
+  ```nginx
+          # Cookie d'ingresso a chi è appena entrato con la parola d'ordine;
+          # un add_header qui toglie quelli del server, che si ripetono.
+          include /etc/nginx/snippets/abetone-intestazioni.conf;
+          add_header Set-Cookie $abetone_cookie_parola;
+  ```
+
+T1, T2, le intestazioni, i limiti e `/static/` non cambiano.
+
+**Perché una richiesta respinta non riceve il cookie.**
+- `auth_basic` agisce nella fase di accesso: una parola sbagliata
+  termina lì con 401 e non arriva all'app, quindi niente `200|200`.
+- Le risposte che nascono prima del controllo hanno un altro esito
+  (429 dei limiti, 400 o 413 della lettura della richiesta).
+- La riga sta solo nella `location /`, dove l'unica risposta 200 è
+  quella dell'app.
+- Non si usa `$remote_user`: è il nome letto dall'intestazione prima
+  del confronto della parola, presente anche sui 401 e su `/robots.txt`,
+  che risponde 200 senza parola (P3).
+- Se `$upstream_status` fosse vuoto al momento delle intestazioni, il
+  cookie non arriverebbe: un errore che non apre niente (P4 lo avrebbe
+  mostrato).
+
+**Conseguenza per chi gestisce.**
+- Chi entra con la parola d'ordine riceve un cookie di 30 giorni.
+  **Cambiare la parola d'ordine di un utente non gli toglie più
+  l'accesso prima di 30 giorni**, se è già entrato.
+- **Per togliere l'accesso a tutti si cambia il codice** (18.19.4,
+  atteso ora `4 (codice)`). Il cambio annulla insieme il collegamento e
+  tutti i cookie, anche quelli ottenuti con la parola. Dopo il cambio
+  si entra solo con la parola d'ordine: per chiudere anche quella si
+  cambia la parola (18.5), dopo il codice.
+- Corretto qui: 18.5 ("la parola nuova vale subito") vale ancora per
+  chi entra senza cookie, non per chi ha già il cookie.
+
+**Il file degli utenti web** contiene ora due utenti (N3 ne prevedeva
+uno). Per questo il blocco 6 si è corretto all'applicazione (sotto).
+
+#### 18.20.1 Comandi
+
+Blocchi 0-9 della proposta, con la stessa forma di 18.19.2:
+- il nome in `D`;
+- copia di `/etc/nginx` in `/root/nginx-prima-cookie-parola.tgz` (`600`);
+- la 443 chiusa durante la modifica;
+- file con `sudo tee` e heredoc tra apici;
+- confronto di T3 con la copia;
+- riapertura dopo le prove da dentro.
+
+Ritorno indietro, un comando, come in 18.19.4, con la copia nuova:
+
+```sh
+sudo mv /etc/nginx "/root/nginx-scartata-$(date +%H%M%S)" && sudo tar -C / -xzpf /root/nginx-prima-cookie-parola.tgz && sudo nginx -t && sudo systemctl restart nginx
+```
+
+**Blocco 6, corretto all'applicazione.** Il nome per le prove si
+scrive fisso, non si legge dal file, che ha due righe. `<utente_web>` è
+il nome di uno dei due utenti, scritto a mano sul server; la parola si
+chiede senza mostrarla e non va negli argomenti di nessun comando.
+
+```sh
+U='<utente_web>'
+sudo grep -c "^$U:" /etc/nginx/abetone-prova.htpasswd
+read -rsp "Parola d'ordine web: " P; echo
+```
+
+Atteso: `1`, poi la richiesta della parola. Con `0` il nome è
+sbagliato e non si va avanti.
+
+#### 18.20.2 Esiti (12/12/2026 sera, riportati da chi mantiene il progetto)
+
+| # | Esito | Stato |
+|---|---|---|
+| Preparazione | `nginx -t` valido; 401 da dentro; copia della configurazione fatta prima di toccare; codice in 3 punti; `map_hash_bucket_size 128` alla riga 4 di T1; 443 chiusa per tutta la modifica | fatto |
+| Mappa nuova | codice in 4 punti, nessun segnaposto, `600 root:root` | fatto |
+| T3 | confronto con la copia: solo `87a88,91`, quattro righe aggiunte (due di commento, l'`include` delle intestazioni, `add_header Set-Cookie` con la variabile nuova), nessuna tolta; `nginx -t` valido, ricarica, 401 da dentro | fatto |
+| P1 | senza credenziali: 401, 6 intestazioni, nessun cookie | **passa** |
+| P2 | parola sbagliata: 401, 6 intestazioni, nessun cookie | **passa** |
+| P3 | `/robots.txt` con credenziali sbagliate: 200, 6 intestazioni, nessun cookie | **passa** |
+| P4 | parola giusta: 200, `Set-Cookie` con `Path=/`, `Max-Age=2592000`, `Secure`, `HttpOnly`, `SameSite=Lax`, 6 intestazioni; "cookie ricevuto = codice" | **passa** |
+| P5 | con il cookie ricevuto: 200 senza `Set-Cookie` nuovo, 6 intestazioni; WebSocket 401 senza cookie, 101 con | **passa** |
+| P6 | 150 tentativi con parola sbagliata: 143 con 401, 7 con 429, nessun `Set-Cookie` | **passa** |
+| P7 | codice assente da `/var/log`, dal journal e dai registri del contenitore (0 e 0) | **passa** |
+| Riapertura e R1 | nginx riavviato, 443 riaperta, nginx attivo, 401 da dentro, `ufw` uguale a `ufw-dopo-g4.txt` | **passa** per la parte riportata |
+| I0-I4 | iPhone, Safari non in navigazione privata, dati del sito cancellati prima: ingresso scrivendo l'indirizzo, nome e parola una volta sola; nessuna richiesta al rientro dal secondo piano, dopo Safari chiuso e riaperto, dopo dieci minuti di blocco | **passano** |
+
+Non riportati a parte: dopo il riavvio di nginx, il 200 con il cookie e
+quello con la parola d'ordine (R1). Il 401 e il WebSocket con il cookie
+(P5) bastano a dire che la configurazione è attiva; il telefono è
+entrato dopo. Non riportata nemmeno la domanda di I3: il rientro senza
+richieste c'è, la risposta non è annotata.
+
+**Esito: correzione fatta.** Un giro su uno. Il collegamento resta il
+segreto principale, e da oggi lo è anche la parola d'ordine, per 30
+giorni dopo il primo ingresso. Prima di dare l'accesso restano i punti
+2-5 di 18.18.
 
 ---
 

@@ -6658,6 +6658,25 @@ Voci nate con la correzione del 12/12/2026 (`docs/piano-docker.md`,
    (sezione 6) restano. Un cambio di versione si fa come un giro, con
    copia di sicurezza e prove. Nessun difetto misurato.
 
+## Accesso dall'esterno, 18.20 (12/12/2026)
+
+Voci nate con la correzione 18.20 (`docs/piano-docker.md`). Regola c:
+non entrano nel giro; non sono fatte. Indice:
+`docs/modifiche-in-attesa.md`, riga 158.
+
+1. (12/12/2026) **Codice d'ingresso più corto**, decisione di chi
+   mantiene il progetto: 20 caratteri bastano, perché i tentativi sono
+   limitati anche sull'ingresso (C8 di 18.19.5, P6 di 18.20.2). Precisa
+   la voce 2 di "Accesso dall'esterno, correzione (12/12/2026)" (riga
+   153). Osservazione di Claude Code: con 18.20 forse non serve più,
+   perché chi non ha il collegamento scrive nome e parola d'ordine una
+   volta e riceve lo stesso cookie; si decide lunedì 14. Se si accorcia:
+   20 caratteri da un alfabeto di lettere e cifre (più bit dei 20
+   caratteri esadecimali, con la stessa lunghezza). Il cambio annulla
+   collegamento e cookie di tutti, come 18.19.4; nel file del codice
+   cambiano i 4 punti insieme. Da fare lunedì 14 o dopo il 18, **mai
+   insieme a un'altra modifica**. Nessun difetto misurato.
+
 ## Parcheggio
 
 Idee che non interrompono il lavoro in corso (nuova, 21/11/2026). Regola:

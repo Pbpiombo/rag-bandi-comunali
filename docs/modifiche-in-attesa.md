@@ -136,6 +136,7 @@ approvare (V18-V26).
 | 155 | Un codice d'ingresso per persona (legata alla riga 148) | nessuno misurato | `coda.md`, "Accesso dall'esterno, correzione (12/12/2026)", voce 4; `piano-docker.md`, 18.19, "Soluzione migliore" | C |
 | 156 | Prima di una dimostrazione aprire la pagina e fare una domanda: dopo un riavvio il motore si carica alla prima domanda | nessuno misurato; sul server circa 13,5 s (S2) | `coda.md`, "Accesso dall'esterno, correzione (12/12/2026)", voce 5; `piano-docker.md`, "Soluzione migliore, da valutare a parte" | documenti |
 | 157 | Non lanciare `do-release-upgrade` sul server; un cambio di versione di Ubuntu come giro a parte | nessuno misurato | `coda.md`, "Accesso dall'esterno, correzione (12/12/2026)", voce 6 | documenti |
+| 158 | Codice d'ingresso più corto, 20 caratteri di lettere e cifre; forse non serve più con 18.20, si decide lunedì 14; da fare lunedì 14 o dopo il 18, da solo (precisa la riga 153) | nessuno misurato; tentativi limitati anche sull'ingresso (C8, P6) | `coda.md`, "Accesso dall'esterno, 18.20 (12/12/2026)", voce 1; `piano-docker.md`, 18.20 | C |
 
 ## Punto 4. Lettura e consegna
 
