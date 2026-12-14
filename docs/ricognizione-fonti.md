@@ -299,6 +299,12 @@ bando applicabile al territorio non presente in altre fonti acquisite.
 La ricognizione è chiusa dopo due fonti candidate consecutive senza
 apporto.
 
+(14/12/2026) Superata dal criterio del 14/12/2026: una fonte entra se
+negli ultimi 12 mesi ha pubblicato almeno un bando o un fondo utile a un
+richiedente della Toscana (comuni e Unioni, imprese, terzo settore,
+scuole, persone) non presente in altre fonti acquisite
+(`docs/censimento-fonti-ministeri.md`, sezione 1).
+
 ## 7. AZIONI APERTE (in ordine)
 
 1. Decidere la regola di filtraggio del CSV Incentivi Italia (3.3) e

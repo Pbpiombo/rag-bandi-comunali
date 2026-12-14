@@ -41,6 +41,11 @@ dettaglio in `docs/piano-verso-la-demo.md`, sezione A.8.
   collegamento prima del taglio ed è **saltata**. Nessun file
   `faq_*.txt` è stato aperto; le pagine di Cultura e Sport Missione
   Comune non sono candidate (hanno l'avviso).
+  (14/12/2026) Con il criterio del 14/12/2026 i bandi per cittadini e
+  famiglie entrano; con la regola R2 la pagina della riga 15 ha 10
+  collegamenti a documenti prima del taglio (prova in
+  `..\dati-grezzi\censimento-ministeri\prova-faq-2026-12-14\`;
+  `docs/censimento-fonti-ministeri.md`, sezione 7).
 - **robots.txt** dalle copie salvate in `..\dati-grezzi\` (cartelle
   `robots\` di `avvisi\`, `scansioni\` e `manuali\`), letto senza rete
   con `urllib.robotparser` per dire se l'indirizzo del PDF è consentito.
