@@ -101,6 +101,19 @@ gli 11 bandi per cittadini e famiglie.
 - L'articolo del decreto legislativo 184/2025 sull'obbligo di
   registrazione nel catalogo resta **non verificato** e non si scrive.
 
+**Decisioni di metodo** di chi mantiene il progetto (14/12/2026), prese
+durante il censimento e riusate dal passo 29:
+- si leggono prima le fonti dove il catalogo nazionale è vuoto o quasi;
+  le fonti già coperte si leggono dopo, come controllo;
+- le regole del fuori bando si cercano nella sezione "Sovvenzioni,
+  contributi, sussidi, vantaggi economici" di Amministrazione
+  trasparente, dentro il tetto di richieste per fonte;
+- le scuole sono un tipo di richiedente a sé, ma non decidono l'ordine
+  delle ondate;
+- le ricerche fatte con altri modelli danno piste: conta solo ciò che si
+  vede sulla pagina ufficiale, e un modello che attribuisce la stessa
+  risposta a quasi tutti gli enti non vale come conferma.
+
 ## 3. Elenco ufficiale
 
 Dal sito del Governo, pagine "I Ministeri" e "Uffici, dipartimenti,

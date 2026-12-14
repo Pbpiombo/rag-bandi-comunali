@@ -96,6 +96,10 @@ bandi e scansioni siano esportati nei CSV (`aggiorna_csv` in `schema.py`).
   non nel giro in corso, finché il passo in corso non è chiuso.
 - Ogni passo ha un tetto di giri, deciso all'inizio e scritto nel suo piano;
   arrivati al tetto ci si ferma e decide chi mantiene il progetto.
+- Alla chiusura di ogni passo o sessione lunga, prima del /clear, le
+  proposte ("una strada forse migliore") e le decisioni prese in chat si
+  cercano nei documenti; quelle che mancano si scrivono in coda o si
+  elencano a chi mantiene il progetto (regola del 14/12/2026).
 
 ## Documenti
 

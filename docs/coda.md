@@ -6899,7 +6899,7 @@ A5):
 
 Voci nate dal censimento delle fonti ministeriali (giro 1 di 4,
 14/12/2026). Regola c: non entrano nel giro. Indice:
-`docs/modifiche-in-attesa.md`, righe 182-197.
+`docs/modifiche-in-attesa.md`, righe 182-200.
 
 1. (14/12/2026) **Lettore del progetto su un sito che esclude per nome
    gli agenti di Anthropic.** Il robots.txt del Ministero del Lavoro e
@@ -6917,7 +6917,7 @@ Voci nate dal censimento delle fonti ministeriali (giro 1 di 4,
 
 Voci della seconda fermata del censimento (14/12/2026), approvate da chi
 mantiene il progetto; documento: `docs/censimento-fonti-ministeri.md`.
-Indice: righe 183-197.
+Indice: righe 183-200.
 
 2. (14/12/2026) **Sentinella sui calendari degli inviti dei programmi
    regionali, prima che sui ministeri.** Regolamento (UE) 2021/1060, art.
@@ -7077,6 +7077,36 @@ Indice: righe 183-197.
     SQLite, non sulle scansioni. Mancano: il titolo delle pagine scartate,
     la data di apertura delle edizioni passate, un legame esplicito tra
     le edizioni.
+17. (14/12/2026) **Titolo ed edizioni dalle pagine salvate dalle
+    scansioni, senza rete.** Le pagine salvate in
+    `..\dati-grezzi\scansioni\` hanno il titolo nell'HTML: unire slug,
+    titolo e data di chiusura (`scansioni.csv`) dà insieme le edizioni
+    dello stesso bando e le loro date. Prima si conta quante righe di
+    `scansioni.csv` hanno la pagina salvata, perché non tutte ce l'hanno.
+    Serve al conteggio dei ricorrenti della voce 14 e ai bandi ricorrenti
+    della voce 16: si fanno insieme.
+18. (14/12/2026) **La sezione "Sovvenzioni, contributi, sussidi,
+    vantaggi economici", criteri e modalità, di Amministrazione
+    trasparente come pagina comune dove cercare le regole del fuori
+    bando.** Decisione presa da chi mantiene il progetto il 14/12/2026
+    (era una proposta del censimento): le regole del fuori bando si
+    cercano lì, dentro il tetto di richieste per fonte
+    (`docs/censimento-fonti-ministeri.md`, sezione 2, "Decisioni di
+    metodo"). Sta nello stesso percorso su ogni sito; nel censimento è
+    stata usata dentro le 4 richieste per fonte (Interno, Esteri,
+    Economia, Difesa) e spesso è un indice con i criteri un livello sotto,
+    per dipartimento. Si lega alla voce 8.
+19. (14/12/2026) **Il catalogo come primo filtro per decidere dove
+    leggere i siti.** Decisione presa da chi mantiene il progetto il
+    14/12/2026 (era una proposta del censimento): si leggono prima le
+    fonti dove il catalogo è vuoto o quasi, le altre dopo come controllo
+    (`docs/censimento-fonti-ministeri.md`, sezione 2, "Decisioni di
+    metodo"). Prima di leggere un sito si contano le righe del
+    catalogo per quell'ente: dove il catalogo copre già (Imprese e Made in
+    Italy, Direzione Cinema) il sito serve da controllo; dove è vuoto
+    (comuni, terzo settore, persone) va letto. Ricontrollare il conteggio
+    a ogni aggiornamento del catalogo (voce 10;
+    `docs/censimento-fonti-ministeri.md`, sezione 10, ondata 3).
 
 ## Parcheggio
 
