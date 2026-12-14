@@ -2289,6 +2289,18 @@ limiti nuovi; T1-T3 di 18.10 sono sostituiti dalla versione applicata in
 il 12/12/2026 sera** (18.20): anche chi entra con nome e parola d'ordine
 riceve il cookie d'ingresso. Fatta e provata lo stesso giorno.
 
+**Come si toglie l'accesso, oggi** (riassunto del 14/12/2026 di 18.5,
+18.12, 18.19.4 e 18.20; se c'è un dubbio valgono quelle). Chi entra con il
+collegamento d'ingresso o con nome e parola d'ordine riceve un cookie di
+30 giorni. Cambiare la parola d'ordine quindi non toglie l'accesso a chi
+è già entrato. Per togliere l'accesso a tutti si cambia il codice
+(18.19.4, atteso `4 (codice)`): il cambio annulla il collegamento e tutti
+i cookie, anche quelli ottenuti con la parola. Dopo il cambio si entra
+ancora con la parola d'ordine. Per chiudere anche questa strada si cambia
+la parola (18.5), dopo il codice. A server fermo si chiude senza toccare
+il server (18.12): si cancella la riga DNS, oppure si revoca la chiave del
+modello nella console (la pagina si apre, ma le domande falliscono).
+
 **PROPOSTA da approvare** (testo della proposta). Scritta da Claude Code l'11/12/2026, giro di
 sola proposta: nessun codice, nessuna rete, nessun Postgres, nessun
 collegamento al server, nessuna chiamata al modello, nessun commit.

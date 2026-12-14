@@ -137,6 +137,20 @@ approvare (V18-V26).
 | 156 | Prima di una dimostrazione aprire la pagina e fare una domanda: dopo un riavvio il motore si carica alla prima domanda | nessuno misurato; sul server circa 13,5 s (S2) | `coda.md`, "Accesso dall'esterno, correzione (12/12/2026)", voce 5; `piano-docker.md`, "Soluzione migliore, da valutare a parte" | documenti |
 | 157 | Non lanciare `do-release-upgrade` sul server; un cambio di versione di Ubuntu come giro a parte | nessuno misurato | `coda.md`, "Accesso dall'esterno, correzione (12/12/2026)", voce 6 | documenti |
 | 158 | Codice d'ingresso più corto, 20 caratteri di lettere e cifre; forse non serve più con 18.20, si decide lunedì 14; da fare lunedì 14 o dopo il 18, da solo (precisa la riga 153) | nessuno misurato; tentativi limitati anche sull'ingresso (C8, P6) | `coda.md`, "Accesso dall'esterno, 18.20 (12/12/2026)", voce 1; `piano-docker.md`, 18.20 | C |
+| 159 | Gli avvisi scaduti restano nell'archivio, per le misure e per migliorare le risposte (decisione 1 del 14/12) | nessuno; 8 dei 22 bandi con avviso caricato sono scaduti al 14/12 | `coda.md`, "Bandi scaduti nella ricerca (14/12/2026)", voce 1 | D |
+| 160 | In fase 1 la ricerca normale cita solo bandi aperti (decisione 2 del 14/12); oggi non è così nei frammenti e nei bandi citati: righe 163 e 164 | lettura del codice (14/12): nessun filtro sui frammenti, `rag.py:631-652`; nessuna etichetta, `app.py:510-525` | `coda.md`, "Bandi scaduti nella ricerca (14/12/2026)", voce 2 | C |
+| 161 | Bando aperto bloccato da un'edizione precedente: la risposta lo dice citando l'avviso aperto, senza concludere sul caso; il collegamento al bando passato in fase 2 (decisione 3 del 14/12) | nessuno misurato | `coda.md`, "Bandi scaduti nella ricerca (14/12/2026)", voce 3 | I, C |
+| 162 | Ricerca che include gli scaduti, con un menu a tendina (aperti, scaduti, entrambi) sullo stato calcolato dalla scadenza; da valutare, nessuna data (decisione 4 del 14/12) | nessuno misurato | `coda.md`, "Bandi scaduti nella ricerca (14/12/2026)", voce 4 | U, C |
+| 163 | Etichetta "scaduto il …" nei bandi citati, accanto a quella della sospensione | lettura del codice (14/12): `app.py:510-525`, solo la sospensione | `coda.md`, "Bandi scaduti nella ricerca (14/12/2026)", voce 5 | U |
+| 164 | Scaduti fuori dai frammenti quando la domanda non nomina un bando (fuori, non in fondo: decisione 2); restano se il bando è nominato; regressione contro la baseline e regola scritta prima | lettura del codice (14/12): `rag.py:631-652`, stato solo nell'intestazione (`:447`) | `coda.md`, "Bandi scaduti nella ricerca (14/12/2026)", voce 6 | C, M |
+| 165 | Una sola funzione di stato al posto delle tre (`stato_documenti.py:46`, `selezione_bandi.py:287`, `interrogazioni_bandi.py:473`) | nessuno misurato | `coda.md`, "Bandi scaduti nella ricerca (14/12/2026)", voce 7 | C |
+
+(14/12/2026) Righe 159-165 dalla lettura del codice sui bandi scaduti.
+Esito in due righe: nei dati strutturati gli scaduti sono esclusi dagli
+elenchi degli aperti, a parte nelle liste per tema e marcati nel
+dettaglio, con lo stato calcolato dalla scadenza alla data della domanda;
+nei frammenti dei documenti non c'è filtro né peso, e i bandi citati non
+hanno l'etichetta "scaduto". Nessuna riga entra nella tappa 6b (riga 47).
 
 ## Punto 4. Lettura e consegna
 
