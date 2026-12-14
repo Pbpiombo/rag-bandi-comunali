@@ -1,0 +1,706 @@
+# Piano della tappa 6b: trovare i bandi dalle parole degli avvisi (14/12/2026)
+
+Tappa 6b del 19e (`docs/piano-19e.md`, sezione 3), strada C. Scritto il
+14/12/2026 dopo due giri di sola proposta, con le decisioni di chi
+mantiene il progetto dello stesso giorno. **Approvato**: decisioni nella
+sezione 2. Nessun codice in questo giro.
+
+Fonti lette: `docs/piano-19e.md` (tappe 6a, 6b, 7; sezioni 4-8),
+`docs/piano-fermata-2.md` (sezione 12, "Decidere il bando a punteggio"),
+`docs/coda.md` ("Ricerca per nome e parole comuni", "Decidere il bando a
+punteggio", "Fermata 5, giro 5.3", "Giro A4 del carico", voce 6, "Giro 3
+del piano Docker, esiti", voce 2, "Bandi scaduti nella ricerca"),
+`docs/modifiche-in-attesa.md`, `docs/piano-verso-la-demo.md` (A.9.6,
+A.9.12-A.9.14), `docs/mappa-del-progetto.md`; il codice di
+`src/chains/router.py`, `src/chains/rag.py`, `src/motore.py`,
+`src/retrieval.py`, `src/selezione_bandi.py`,
+`src/database/interrogazioni_bandi.py`, `src/recupero_documenti.py`,
+`src/registro_domande.py`, `src/config.py`; i CSV di `data/processed/`;
+SQLite in sola lettura per le scadenze di cinque bandi.
+
+## 1. Cornice: trovare largo, mostrare stretto
+
+Cornice di chi mantiene il progetto (14/12/2026).
+
+- **Due lavori distinti.** *Trovare*: non perdere il bando giusto, con
+  più ricerche possibile. *Scegliere*: tra i trovati mostrarne pochi e
+  pertinenti. Oggi l'app li fa insieme: ciò che trova è ciò che cita.
+- Separati, ciò che l'utente vede non dipende dalla grandezza
+  dell'archivio, e la ricerca nello storico è la stessa macchina con un
+  filtro diverso (decisione 4 del 14/12, menu aperti, scaduti, entrambi).
+- **Regola di prodotto.** Quando le ricerche concordano, l'app mostra solo
+  il bando o i pochi bandi concordi; quando è incerta propone fino a 3
+  candidati nel riquadro; se non c'è niente di solido lo dice e consiglia
+  come precisare la domanda. I bandi citati devono essere un numero
+  consultabile e non devono comparire bandi che non c'entrano.
+- **Ogni miglioria si misura quando entra, sempre sulle stesse domande.**
+  L'insieme H (sezione 8.1) è il metro fisso della tappa.
+- **Trovare il bando e trovare il passo dentro il bando sono due cose
+  diverse.** Una ricerca può portare il bando giusto e non il frammento
+  che risponde (caso delle telecamere, sezione 5.1). La griglia di questa
+  tappa misura il primo; il secondo lo misurano R1 in B e le voci sulle
+  schede che indicano dove cercare.
+- **Metodo di valutazione** (chi mantiene il progetto, 14/12/2026): ogni
+  soluzione di ricerca ha il suo interruttore e si valuta accendendo e
+  spegnendo. Per non provare tutte le combinazioni: ciascuna da sola,
+  tutte insieme, tutte meno una. La tabella è per domanda: quale
+  interruttore la fa trovare, che cosa non si trova e perché. Interruttori
+  esistenti e da fare: sezione 6.4.
+
+Che cosa fa la 6b in questa cornice: aggiunge una ricerca (P, parole negli
+avvisi) al lavoro di trovare, e mette i trovati nel riquadro, cioè nel
+lavoro di scegliere fatto dall'utente. Non cambia ciò che il modello legge.
+
+## 2. Decisioni di chi mantiene il progetto (14/12/2026)
+
+Primo gruppo, sulla proposta del giro 0:
+
+1. **Aggancio in `prepara`**: approvato, come correzione del piano del 19e
+   (sezione 4).
+2. **`snowballstemmer`**: approvato. Dalla pagina ufficiale: licenza
+   BSD-3-Clause, Python puro, italiano supportato. La versione si legge
+   all'installazione, nel giro 1, e si scrive qui (sezione 6.2).
+3. **Scaduti nel riquadro**: con l'etichetta, come oggi. Nessun filtro
+   nella 6b.
+4. **Insieme H**: approvato; lo scrive chi mantiene il progetto prima del
+   giro 1 (sezione 8.1).
+5. **Regola di chiusura e tetto**: approvati, con le aggiunte della
+   griglia (sezione 8.4: C1-C4, E2, E3; tetto 3 giri).
+6. **Tempi**: non sono un vincolo. Una decina di secondi alla prima domanda
+   va bene: poi si estraggono i bandi e si lavora sui selezionati.
+
+Secondo gruppo, sulle risposte ai punti A-G:
+
+7. **Una chiamata del router per domanda**, non tre. Il prezzo si rilegge
+   sulla pagina ufficiale per il modello del `.env` prima di lanciarle,
+   nel giro 1.
+8. **Il giro 1 comincia dalla misura di R da sola** sulle 14 domande di H,
+   senza router e senza modello, con una fermata subito dopo. Le decisioni
+   per i suoi esiti sono scritte qui prima di lanciarla (sezione 8.2). Il
+   modulo P si scrive solo dopo quella fermata.
+9. **La strada G-a insieme alla riga 164 è la tappa successiva alla 6b**:
+   passo 28 della roadmap, previsto (sezione 12).
+10. **Correzione sugli interventi accettata** (sezione 3, ultima voce).
+11. **Regola C1-C4, E2, E3 e tetto di 3 giri**: approvati come
+    riproposti.
+
+## 3. Osservazioni di chi mantiene il progetto
+
+- **Non sono domande generiche**: sono domande specifiche che non nominano
+  il bando. Parole come "Chianina" o "arnie" stanno nell'avviso di un solo
+  bando e dovrebbero bastare a identificarlo.
+- **La causa è che la ricerca nelle schede spegne quella nei testi.** Le
+  schede dovrebbero migliorare la ricerca, non sostituirla. Il solo
+  riquadro aggira la causa ma non la toglie: la causa la toglie il passo
+  28 (sezione 12).
+- **Schede che indicano dove cercare nell'avviso** (voce in coda,
+  `docs/coda.md`, "Tappa 6b, proposta (14/12/2026)", voce 2). Correzione
+  accettata: gli interventi nelle schede ci sono, ma sono pochi e
+  generici. Riproduttori: una sola riga, "Acquisto di animali riproduttori
+  maschi e femmine iscritti ai Libri Genealogici", senza "bovini" né
+  "Chianina". Operatore forestale: una sola riga, "Percorso formativo
+  obbligatorio per Operatrice/Operatore Forestale, 40 ore". Un bando Pmi
+  non ne ha nessuna (`interventi_bando.csv`, letto il 14/12/2026).
+
+## 4. Correzione del piano del 19e: l'aggancio
+
+Il piano del 19e (`docs/piano-19e.md`, tappa 6b) metteva la ricerca per
+parole "solo nel ripiego di `dettaglio_bando`". **Corretto il 14/12/2026:
+la 6b si aggancia in `prepara` (`src/chains/rag.py`), dopo le
+interrogazioni del router, e non dipende da quale interrogazione il router
+ha scelto.**
+
+Motivo, letto nel codice. Per le domande che descrivono un bando senza
+nominarlo il router sceglie `bandi_per_beneficiario` con `"documenti":
+false` (istruzioni del router, `src/chains/router.py:53-60`, ed esempio
+`:78-79`). Allora:
+- `dettaglio_bando` non è chiamato, quindi il suo ripiego non entra mai;
+- `prepara` non cerca nei frammenti (`src/chains/rag.py:622`; recupero
+  "-" nel registro, `:654-657`);
+- `candidati_della_domanda` guarda solo gli esiti di `dettaglio_bando`
+  (`src/selezione_bandi.py:126-140`), quindi nessun riquadro.
+È il percorso dei due casi veri dell'11/12 ("Giro A4 del carico", voce 6)
+e della riga 79 dell'indice (9 domande generali su 10 senza ricerca nei
+documenti). Agganciata a `dettaglio_bando`, la 6b non li avrebbe toccati.
+
+## 5. Stato di oggi
+
+**Percorso di una domanda che descrive un bando.** Router
+(`router.py:178-210`) → interrogazioni (`rag.py:605`) → frammenti solo se
+`documenti` o bandi scelti (`rag.py:622`) → filtro solo con un
+`bando_per_nome` (`rag.py:94-132`) → candidati del riquadro solo da
+`dettaglio_bando` (`selezione_bandi.py:110-140`) → risposta.
+
+**I bandi dei cinque casi veri** (registro degli avvisi e SQLite, 14/12):
+
+| caso | bando | avviso tra i frammenti | stato al 14/12/2026 |
+|---|---|---|---|
+| Chianina | aiuti per l'acquisto di riproduttori | sì | aperto fino al 2027-04-15 |
+| apicoltore, arnie | aziende apistiche | sì (allegati A1, A3, A4, A5) | **scaduto il 2026-12-04** |
+| post laurea | dopo la laurea | sì | aperto fino al 2027-07-15 |
+| aziende forestali | operatore forestale | sì | aperto fino al 2027-01-15 |
+| neolaureati | tirocinanti under 35 | sì | aperto fino al 2027-01-10 |
+
+**Che cosa esiste già di lessicale.**
+
+| pezzo | dove | nella 6b |
+|---|---|---|
+| `tokenizza` | `src/retrieval.py:34` | si riusa, poi la radice |
+| BM25 del motore sul testo con il contesto davanti | `src/motore.py:679-686` | **non si tocca**: è quello misurato (R1, R2) |
+| `cerca_nel_bando`, `cerca_nei_bandi` | `src/motore.py:698-779` | no: percorso del filtro |
+| `rank-bm25==0.2.2` | `requirements.txt` | si riusa per l'ordine dentro P |
+| `e_frammento_di_avviso`, `bandi_con_avvisi` | `src/recupero_documenti.py:309-335` | si riusano per raggruppare (mai `id_bando` da solo) |
+| confronto sulle prime 5 lettere sui campi SQLite | `src/database/interrogazioni_bandi.py:1269-1568` | no: è la regola che confonde "caldaia" e "calda" |
+| testo pieno `italian` di Postgres | `src/pgstore.py:116-118` | no: percorso della demo |
+| variante "B, BM25 per bando" | `docs/piano-fermata-2.md`, 12.2-12.4 | calcolo di riferimento per E2 |
+| `stato_del_candidato`, `differenze`, `mostra_riquadro`, `gemelli_per_titolo` | `src/selezione_bandi.py:287`, `:328`; `app/app.py:1209`; `interrogazioni_bandi.py:1372` | si riusano per mostrare |
+
+### 5.1 Il caso delle telecamere (aggiunto il 14/12/2026)
+
+Ricordo di chi mantiene il progetto, dichiarato non preciso: una domanda
+del tipo "posso mettere telecamere se sono un apicoltore?" non ha trovato
+che il bando per gli apicoltori ammette la videosorveglianza tra gli
+interventi.
+
+**Nei documenti il caso non è scritto.** Cercati "telecamer" e
+"videosorvegl" in `docs/`: compaiono solo nelle parole della strada C
+(`coda.md`, "Ricerca per nome e parole comuni", dove "telecamere" resta
+scoperta), nella misura b della fermata 2 ("videosorveglianza" → mercati
+rionali, `piano-fermata-2.md`, 12.3), nel caso V19 dei Punti Digitale
+(telecamere del Comune, `piano-19e.md`, tappa 7) e tra i mancati della
+lettura del 19d ("telecamere di controllo", `coda.md`, "Prossimi passi",
+voce 21). Quest'ultima riguarda la metà di controllo: i suoi file non si
+aprono, e il caso non è stato seguito oltre il testo di `coda.md`.
+Domanda ed esito esatti, quindi, non ci sono: si cercano nel registro del
+passo 20 (testo "telecamer" nella tabella `domande`), lettura di chi
+mantiene il progetto, o si scrive la domanda dal ricordo, marcata così.
+
+**Che cosa dice il testo, in sola lettura** (copia della copia di lavoro
+del Chroma, 1.958 frammenti, nessun modello):
+- "telecamer" non compare in nessun frammento; "videosorveglianza" una
+  volta sola, nel documento dei mercati rionali (pag. 34), che non è un
+  avviso;
+- nell'avviso apistico (Decreto 14025/2026, allegato A4, pag. 13,
+  frammento 42) l'elenco delle attrezzature ha: "Sistemi di monitoraggio a
+  distanza degli alveari (antifurto, valutazione produttiva in peso)".
+  "Antifurto" e "monitoraggio a distanza" compaiono solo lì, in un solo
+  bando;
+- la scheda del bando ha quattro interventi, uno per azione ("acquisto di
+  attrezzature e sistemi di gestione" per la B5): niente telecamere né
+  antifurto;
+- "apicolt" sta negli avvisi di due bandi (apistici e riproduttori);
+- il bando apistico è scaduto il 2026-12-04.
+
+**Quale guasto.** Il testo non dice "videosorveglianza" né "telecamere":
+la domanda e l'avviso non hanno nessuna parola in comune sul punto, e
+l'avviso parla di monitoraggio antifurto degli alveari, non di
+videosorveglianza. Un'app corretta dovrebbe dire "l'avviso ammette
+'sistemi di monitoraggio a distanza degli alveari (antifurto…)'; se le
+telecamere vi rientrano va verificato con l'ente", non "ammette la
+videosorveglianza". Tra a e b **non si può scegliere senza il router**:
+- se il router ha scelto una lista per beneficiario con `documenti`
+  falso, è il guasto a (come Chianina): il bando non arriva ai testi;
+- se ha scelto `dettaglio_bando` con "aziende apistiche" (è l'esempio
+  delle sue istruzioni, `router.py:87-88`), il filtro restringe agli
+  apistici e il guasto è b: il frammento 42 deve salire con "telecamere"
+  contro "monitoraggio a distanza … antifurto", senza parole in comune.
+
+**Misura nel giro 1** (descrizione, fuori da H e dalla regola): la
+domanda trovata nel registro, o scritta dal ricordo, entra con i casi
+veri. Senza modello: posizione del frammento 42 dell'allegato A4 nel
+percorso A (primi 30 candidati e primi 10 dopo il riordino) e nel
+percorso B sul bando apistico (`cerca_nel_bando`); colonne P e R della
+griglia. Con la chiamata del router già prevista per la colonna S (una in
+più, circa 0,03 $): quale strada sceglie, quindi a o b.
+
+**Quale ricerca lo raggiunge.**
+
+| ricerca | il bando | il passo (frammento 42) |
+|---|---|---|
+| S, schede | solo se il router chiama `dettaglio_bando` | no: gli interventi della scheda sono per azione |
+| P, parole negli avvisi | sì, probabile: "apicolt" è indicativa (2 bandi) | no: nessuna radice in comune |
+| R, significato con il riordinatore | da misurare | da misurare: è l'unica che può legare "telecamere" a "monitoraggio a distanza … antifurto" |
+| sinonimi per voce (in coda, voce 4) | — | solo se "cosa" si espande verso "antifurto" o "monitoraggio": "videosorveglianza" non basta, non è nel testo |
+| schede che indicano dove cercare (in coda, voce 2) | — | sì, con il bando scelto: "attrezzature ammesse: allegato A4, pag. 13" porta la ricerca filtrata sull'elenco |
+
+È il caso che separa le due cose della cornice: P e la griglia possono
+trovare il bando; il passo lo trovano R, o le schede che indicano dove
+cercare.
+
+## 6. Disegno: tre ricerche e una griglia
+
+Idea di chi mantiene il progetto (14/12/2026): tre ricerche accese
+insieme; ciascuna propone fino a 3 bandi, anche meno o nessuno; griglia di
+al più 9 caselle. Un bando proposto da più ricerche è affidabile; un bando
+proposto da una sola compare nel riquadro, così non si perde. Scopo: non
+perdere bandi.
+
+### 6.1 Che cosa propone ciascuna ricerca (punto A)
+
+Regole comuni:
+- si propongono solo bandi di natura "bando";
+- **famiglia**: un bando e i suoi gemelli per titolo (`gemelli_per_titolo`,
+  soglia 7/10 già decisa, `SOGLIA_GEMELLI`); in ogni colonna **una
+  famiglia occupa un posto solo** (sezione 10.2);
+- al più 3 posti per colonna: è il tetto del riquadro
+  (`MASSIMO_BANDI_SELEZIONATI`), non un numero da tarare.
+
+**S, schede** (la ricerca di oggi, con il router):
+- `dettaglio_bando`: i bandi delle righe del risultato (bando per nome,
+  bandi per titolo, candidati del testo unito, scaduti trovati con i
+  candidati aperti), se le famiglie sono al più 3; se sono di più, S non
+  propone niente (la stessa regola di `candidati_della_domanda`, dove
+  "troppi" vale "nessuno");
+- liste per beneficiario, per tema, per ente, in scadenza: **non
+  propongono**. Sono elenchi in ordine di scadenza, non di pertinenza, e
+  restano nei DATI come oggi. Nella misura si annota a parte, come
+  descrizione, se il bando atteso compare nell'elenco;
+- nessuna interrogazione sui bandi: S non propone niente.
+
+**P, parole negli avvisi** (la ricerca nuova):
+- la domanda si spezza con `tokenizza` e ogni parola si riduce alla radice
+  con lo stemmer italiano di Snowball;
+- per ogni radice si contano le **famiglie** che la hanno nel testo pulito
+  (senza contesto) dei frammenti di avviso (`e_frammento_di_avviso`);
+- una radice è **indicativa** se sta negli avvisi di 1, 2 o 3 famiglie.
+  Le parole comuni ("per", "contributo", "domanda") cadono da sole, senza
+  un elenco di parole vuote;
+- **una radice presente negli avvisi di una sola famiglia porta sempre
+  quella famiglia tra i proposti** ("chianina" i riproduttori, "arni" gli
+  apistici: da verificare con lo stemmer installato). Se le famiglie con
+  una radice unica sono più di 3, P non propone niente;
+- i posti che restano si riempiono con le altre famiglie che hanno radici
+  indicative, in quest'ordine: numero di radici indicative contenute (dal
+  più alto); somma di 1/(famiglie che hanno la radice) (dalla più alta);
+  punteggio BM25 del frammento migliore sulle radici (variante B della
+  fermata 2), arrotondato a 9 decimali; `id_bando` della famiglia;
+- nessuna radice indicativa: P non propone niente;
+- il motivo di ogni proposta: le parole della domanda trovate, il file e
+  la pagina del frammento migliore. Mai il contesto, che non si cita.
+
+**R, significato con il riordinatore** (la ricerca di oggi, accesa anche
+per queste domande):
+- il percorso A di oggi: `recupera_riordinati` sul motore invariato, senza
+  filtro, sulla domanda normalizzata;
+- R propone gli `id_bando` diversi dei frammenti di avviso nelle **prime 3
+  posizioni**, raccolti in famiglie;
+- nessun frammento di avviso nelle prime 3: R non propone niente.
+
+**Concordanza**: un bando (una famiglia) proposto da 2 o 3 colonne. La
+concordanza tra due gemelli diversi della stessa famiglia vale come
+concordanza della famiglia; si riporta anche a parte.
+
+### 6.2 Stemmer, indice, punto di aggancio
+
+- **Libreria**: `snowballstemmer` (BSD-3-Clause, Python puro). Peso
+  nell'immagine trascurabile; stesse radici su Windows e su Linux a parità
+  di versione. Versione fissata: **da scrivere qui nel giro 1**, in
+  `requirements.txt` e in `docker/requisiti-linux-py314.txt`. Un test
+  fissa alcune radici.
+- **Indice**: modulo nuovo `src/ricerca_per_bando.py`, costruito in
+  `costruisci_catena` dai `Frammenti` già in memoria del motore (stessa
+  cosa su Chroma e su `chunk_motore`): niente tabella nuova, niente
+  scrittura su Postgres, una volta per processo (la catena è in
+  `st.cache_resource`, `app/app.py:224`). Radici già calcolate tenute in
+  memoria.
+- **Aggancio**: in `prepara`, dopo le interrogazioni. La griglia si
+  calcola se l'interruttore è acceso, c'è il motore, non c'è una selezione
+  applicata e il router ha chiamato almeno un'interrogazione sui bandi.
+  Precedenza nel riquadro: bandi selezionati; poi i candidati di oggi
+  (`candidati_della_domanda`, quando la domanda nomina un bando); poi la
+  griglia. La griglia non cambia filtro, DATI, frammenti né richiesta al
+  modello.
+- **Che cosa mostra il riquadro** (regola di prodotto, sezione 1): se c'è
+  almeno un bando concorde, solo i concordi (al più 3 famiglie); se no,
+  fino a 3 famiglie dall'unione delle colonne, in quest'ordine: posizione
+  migliore in una colonna, poi R, P, S, poi `id_bando`. Nessun numero
+  mostrato (regola del 30/11/2026). Niente di proposto: nessun riquadro
+  (il consiglio su come precisare la domanda è la riga 9 dell'indice,
+  non la 6b).
+- **Predicato `ammesso(id_bando)`**: P ed R lo ricevono; nella 6b vale
+  sempre vero. Il filtro sugli scaduti (riga 164) e quello per chi chiede
+  si agganceranno qui. Nella 6b gli scaduti compaiono nel riquadro con
+  "scaduto il …" (`stato_del_candidato`), come oggi (decisione 3).
+- **Interruttore**: uno per ricerca, sezione 6.4. Spento su `main` e nei
+  profili `prova` e `ufficiale`; si accende solo dentro il processo di
+  misura. Accenderlo in un profilo è un commit a parte, con test e M1.
+
+### 6.3 Restringere il conteggio ai bandi ammessi: che cosa si può oggi
+
+Il conteggio delle famiglie di una radice regge meglio sui bandi ammessi
+per chi chiede che su tutto l'archivio (sezione 7). Con i dati di oggi:
+- **bandi aperti**: sì, lo stato si calcola dalla scadenza (`scaduto`,
+  `interrogazioni_bandi.py:372-383`);
+- **ente del menu** (Comune, Unione): sì, con `filtro_ente`
+  (`interrogazioni_bandi.py:113-125`) sui tipi di `beneficiari_bando`;
+- **tipo di chi chiede** (impresa agricola, turistica, persona…): la
+  lista chiusa dei 12 tipi c'è in `beneficiari_bando`, ma chi chiede non
+  si sa dalla domanda (passo 18); l'unico segnale oggi è il parametro
+  `tipo` che il router passa a `bandi_per_beneficiario`;
+- **territorio**: **no**. Il campo `territorio` dei bandi è testo libero:
+  sui 113 bandi, una decina di forme diverse ("Toscana", "Regione
+  Toscana", "nazionale (20 regioni nel catalogo)", elenchi di comuni,
+  zone di un GAL, 6 vuoti). Serve un campo chiuso (riga 66 dell'indice,
+  profilo territoriale).
+
+Nella 6b il conteggio si fa su tutti gli avvisi; il restringimento entra
+con il predicato `ammesso`, dopo.
+
+### 6.4 Interruttori e combinazioni da misurare
+
+Metodo della cornice (sezione 1): ogni ricerca ha il suo interruttore;
+ciascuna da sola, tutte insieme, tutte meno una.
+
+**Già esistenti** (`src/config.py`), che toccano trovare o scegliere:
+
+| interruttore | che cosa | fase |
+|---|---|---|
+| `ORDINE_C_LR` | motore in memoria e riordinatore: la ricerca R | trovare |
+| `FILTRO_PER_BANDO`, `FILTRO_SUI_GEMELLI` | frammenti ristretti al bando trovato per nome (o alla coppia) | trovare il passo |
+| `SPOSTAMENTI_VICINI` | frammenti vicini degli avvisi | trovare il passo |
+| `RIPIEGO_ANCHE_CON_SCADUTI` | candidati del testo unito anche con soli scaduti (dentro S) | trovare |
+| `SELEZIONE_BANDI` | riquadro e bandi scelti | scegliere |
+| `CANDIDATI_RIORDINO` | quanti candidati al riordinatore (un numero, non acceso o spento) | trovare |
+
+La ricerca nelle schede (S) non ha un interruttore: il router c'è sempre.
+
+**Da fare.** Proposta, da confermare a inizio giro 1: al posto di un solo
+`CANDIDATI_PER_PAROLE`, un interruttore della griglia con l'elenco delle
+ricerche accese, come `SPOSTAMENTI_VICINI`:
+`RICERCHE_GRIGLIA: tuple[str, ...] = ()`, con valori tra `"schede"`,
+`"parole"`, `"significato"` (e più avanti `"sinonimi"`, `"dove_cercare"`).
+Vuoto: nessuna griglia, percorso di oggi. Dopo la 6b: `TESTI_SEMPRE_ACCESI`
+(passo 28) e il filtro degli scaduti nei frammenti (riga 164), ciascuno
+con il suo.
+
+**Combinazioni.** Con tre ricerche, "ciascuna da sola, tutte, tutte meno
+una" sono 3 + 1 + 3 = 7, cioè tutte le combinazioni non vuote; con quattro
+sarebbero 9 su 15. Poiché le colonne si calcolano l'una indipendente
+dall'altra, ogni combinazione si ricava dalle colonne già calcolate, senza
+rilanciare ricerche né chiamare di nuovo il router: vale finché nessuna
+ricerca usa l'uscita di un'altra (se lo farà, la combinazione si rilancia).
+
+**Tabella per domanda** (uscita del giro 1, accanto alla griglia): per
+ogni domanda di H, le combinazioni in colonna e "trovato sì/no" nelle
+caselle; poi quale interruttore la fa trovare (la ricerca senza la quale
+non si trova più); e, se non si trova, perché, con una classe scritta
+ora: *parola assente dal testo dell'avviso*; *testi spenti dal router*;
+*bando trovato, passo non salito*; *radice in troppe famiglie*; *bando
+scaduto*; *gemello al posto del bando*; *altro* (con una riga).
+
+## 7. Limiti noti
+
+- **Per queste domande la colonna S non propone quasi mai niente**: il
+  router sceglie una lista per beneficiario, che per la regola della
+  sezione 6.1 non propone. La concordanza è in pratica tra P e R.
+- **La concordanza vale solo se le ricerche restano diverse tra loro.**
+  Due ricerche che leggono le stesse parole sbagliano insieme. Con più
+  ricerche (sinonimi, schede che indicano dove cercare) la regola "quante
+  su quante" va decisa con le misure e con un insieme più grande di H.
+- **La regola della radice indicativa (da 1 a 3 famiglie)** regge se il
+  conteggio si fa sui bandi ammessi per chi chiede (territorio e bandi
+  aperti), non su tutto l'archivio: è quel numero che conta, e cresce
+  molto meno dell'archivio. Nella 6b il conteggio è su tutti gli avvisi;
+  il filtro si aggancerà al predicato `ammesso` (sezione 6.3).
+- **Un sinonimo non copre il caso specifico di una categoria** ("Chianina"
+  rispetto a "bovini"): lì serve il testo dell'avviso, cioè P o R.
+- **Radici diverse per parole vicine**: "neolaureati" e "laureati" danno
+  radici diverse; P non li unisce (materia dei sinonimi, in coda).
+- **Parole citate per escluderle** ("frigo bar" tra le spese escluse):
+  limite noto dal 25/11, che P non vede.
+- **H è piccolo**: 14 domande con bando atteso. Le regole di chiusura sono
+  scritte prima, ma un esito vicino alla soglia vale come indicazione.
+
+## 8. Misure
+
+### 8.1 L'insieme H
+
+Foglio fuori dal repository: `..\dati-grezzi\prova\tappa-6b\foglio_H.xlsx`,
+generato da `crea_foglio_h.py` nella stessa cartella dai CSV di
+`data/processed/` (impronte nel foglio "fonti"). Quattordici bandi: quelli
+con almeno un avviso tra i frammenti e non scaduti al 14/12/2026 (titolo,
+ente, chi può chiedere, cosa finanzia, parole del titolo da evitare),
+più 6 righe per domande senza bando pertinente.
+
+Regole:
+- lo scrive chi mantiene il progetto, prima del giro 1, senza aprire gli
+  avvisi e senza vedere le uscite della 6b;
+- domande specifiche che non nominano il bando, come le farebbe un
+  imprenditore o un tecnico comunale, con parole proprie e senza le parole
+  distintive del titolo (il codice lo controlla all'inizio del giro 1:
+  una domanda con una parola del titolo si segnala e si riscrive prima di
+  misurare, mai dopo);
+- all'inizio del giro 1 si calcola l'impronta sha256 del foglio; da lì
+  non cambia. Se una regola della 6b cambia dopo aver visto le uscite su
+  H, H è bruciato e ne serve uno nuovo;
+- **i due bandi Pmi** (righe 3 e 4 del foglio) sono una famiglia: per le
+  loro domande vale come atteso la famiglia; il gemello giusto si riporta
+  a parte;
+- i 5 casi veri si riportano solo come **descrizione**, mai nella regola.
+
+### 8.2 Giro 1, prima parte: R da sola (decisione 8)
+
+Senza router, senza modello, senza codice nuovo in `src/`: script fuori
+dal repository in `..\dati-grezzi\prova\tappa-6b\`, motore di oggi su una
+copia del Chroma e del file dei contesti (come `misura_r1.py` del carico),
+modelli locali. Per ognuna delle 20 domande di H: i primi 10 frammenti
+del percorso A, le famiglie delle prime 3 posizioni (colonna R), e se il
+bando atteso è nei primi 10 (descrizione).
+
+Decisioni, scritte prima di lanciarla (R = domande su 14 con il bando
+atteso tra i proposti di R):
+
+| esito | decisione |
+|---|---|
+| R ≥ 12 su 14 | la ricerca nei testi basta a trovare: il modulo P **non si scrive** e la libreria non si installa; ci si ferma e si propone di chiudere la 6b con la sola colonna R nel riquadro (giro 2) e di anticipare il passo 28 |
+| 8 ≤ R ≤ 11 | si scrive il modulo P e si va alla seconda parte (griglia completa) |
+| R ≤ 7 | si scrive il modulo P e si va alla seconda parte; si annota che il passo 28 (dare al modello i frammenti di R) da solo non basterebbe, e chi mantiene il progetto decide se l'ordine tra 6b e passo 28 resta |
+
+Fermata subito dopo, con la tabella domanda per domanda. Le 6 domande
+senza bando pertinente: che cosa propone R (descrizione).
+
+### 8.3 Giro 1, seconda parte: P e la griglia
+
+- modulo P, interruttore, aggancio in `prepara`, test (ognuno fallisce
+  senza la modifica che protegge), M1, ruff, pytest;
+- E2 sulla taratura (189 domande, come la fermata 2) ed E3 sulle 8 coppie
+  della strada C: script fuori dal repository;
+- **colonna S**: una chiamata del router per domanda sulle 20 domande di
+  H, più una per il caso delle telecamere (sezione 5.1), poi le
+  interrogazioni su una copia di SQLite. **Manual**: chiama il
+  modello. Stima: circa 5-6 mila token in ingresso (istruzioni con
+  repertorio e stato) e da 0,3 a 1,5 mila in uscita, ragionamento
+  compreso; circa 0,6 $ con prezzi intorno a 3 $ e 15 $ per milione di
+  token; tetto 1 $. Prima di lanciare, il prezzo si rilegge sulla pagina
+  ufficiale per il modello del `.env` (decisione 7);
+- P ed R senza chiamate al modello.
+
+**Uscita, per ognuna delle 20 domande (punto B):** la griglia (colonne S,
+P, R; righe i bandi proposti); se il bando atteso è proposto da 3, 2, 1 o
+nessuna colonna; ogni colonna da sola e l'unione; i bandi concordi non
+attesi; che cosa mostrerebbe il riquadro con la regola della sezione 6.2
+(descrizione); per le 6 domande senza bando pertinente, tutto ciò che
+esce. Il bando atteso presente nell'elenco della lista per beneficiario
+(S) si annota a parte.
+
+### 8.4 Regola di chiusura (approvata il 14/12/2026)
+
+| | regola |
+|---|---|
+| C1 identità | M1 334 su 334 a interruttore spento; R1 A 74 e B 85 su 97 a k=10, **gli stessi fatti**; R2 sulle 21 domande con l'impronta complessiva del giro A4, a interruttore acceso e spento; richiesta al modello identica a interruttore acceso (test su `prepara` con motore e router finti); pytest e ruff come attesi |
+| C2 non perdere | il bando atteso è in almeno una colonna in **≥ 12 su 14** |
+| C3 parole | P da sola propone il bando atteso in **≥ 10 su 14** |
+| C4 concordanza | bandi concordi ma non attesi: **≤ 1 sulle 20**, e **0** sulle 6 senza bando pertinente |
+| E2 libreria | sulla taratura (189 domande, archivio di oggi), Snowball non perde più di 3 domande rispetto alla radice provvisoria della fermata 2, né nel "primo giusto" né nel "tra i primi 3" |
+| E3 strada C | delle 8 coppie pertinenti della strada C, almeno 6 tra i proposti di P; prima di misurare si scrive dal registro quali stanno nei frammenti |
+| memoria | l'indice di P aggiunge al più 50 MB (`tracemalloc`). I tempi si misurano come descrizione (decisione 6) |
+
+**Decisione per ogni esito:**
+
+| esito | decisione |
+|---|---|
+| C1 non passa | è un difetto: si corregge nel giro; se non si trova entro il tetto ci si ferma |
+| C2 e C3 passano | giro 2: riquadro con la griglia (sezione 10) |
+| C2 passa, C3 no | se R da sola fa ≥ 12, come nella prima riga della tabella 8.2; se no, giro 2 con la griglia e P segnata come debole, decisione di chi mantiene il progetto |
+| C2 non passa | 6b chiusa come "non adottata", con la tabella; si passa al passo 28, ai sinonimi e alle schede che indicano dove cercare |
+| C4 passa | si può proporre la tappa del punto D (sezione 9) |
+| C4 non passa | la concordanza non entra mai nella risposta; la griglia resta nel riquadro |
+| E2 non passa | si sceglie con una decisione tra Snowball e la radice provvisoria; nessuna taratura |
+| E3 non passa | fermata con la tabella; decide chi mantiene il progetto |
+| memoria oltre 50 MB | fermata; alternative: radici calcolate una volta al caricamento, indice più leggero |
+
+## 9. Un bando concorde nella risposta (punto D)
+
+Due forme:
+- **D1, nei DATI**: il dettaglio del bando concorde si aggiunge, scritto
+  dal programma, come per i bandi scelti (`blocchi_dei_bandi_scelti`);
+- **D2, filtro sui frammenti**: restringe i frammenti al bando concorde.
+  Contraddice la decisione 4 del 25/11/2026 ("filtro solo con un bando
+  trovato per nome, mai su un candidato non scelto dall'utente").
+
+Tutte e due cambiano la richiesta al modello. Servono: una base nuova
+della M1; una regressione delle risposte contro la baseline
+(`docs/piano-insieme-prova.md`) sui lotti già registrati, mai il lotto 4;
+per D2 anche R1 in A con una regola scritta prima. **Prima ancora, il
+filtro sugli scaduti nei frammenti (riga 164)**: oggi un bando concorde
+scaduto entrerebbe nella risposta, contro la decisione 2 del 14/12/2026
+(il caso dell'apicoltore). **Tappa a sé**, fuori dal tetto della 6b: si
+apre dopo la 6b con C4 passato, dopo il passo 28, e con una decisione di
+chi mantiene il progetto che precisi la regola del 25/11.
+
+## 10. Giro 2: riquadro, registro, famiglie
+
+### 10.1 Riquadro
+
+`app/app.py`: il riquadro mostra i bandi della griglia con la regola della
+sezione 6.2, ognuno con il motivo scritto dal codice (le parole trovate,
+il file e la pagina) e lo stato (`stato_del_candidato`). Test con AppTest.
+Il solo riquadro **non cambia R1** (A 74, B 85 su 97): i frammenti e la
+richiesta al modello sono gli stessi; nella 6b R1 è un controllo di
+identità (punto F). Accendere R "anche per queste domande" vuol dire due
+cose diverse: R calcolata per la griglia, che non cambia niente nella
+risposta; i frammenti di R dati al modello, che è il passo 28 e cambia la
+richiesta (non R1).
+
+### 10.2 Una famiglia, un posto
+
+Oggi **no**: `candidati_della_domanda` restituisce il bando e i suoi
+gemelli come voci separate (`selezione_bandi.py:120-123`), e ognuna occupa
+un posto dei 3 del riquadro; il tetto della selezione conta i singoli
+bandi. Le **edizioni** dello stesso bando non hanno una relazione propria:
+diventano gemelli solo se i titoli passano la quota di 7/10 (con l'anno
+diverso è probabile, non verificato). Regola proposta:
+- nelle colonne della griglia e nel riquadro una famiglia occupa **un
+  posto**, mostrato come una voce sola con i suoi membri e le differenze
+  (`differenze`, D10 della tappa 7);
+- la scelta resta per singolo bando dentro la famiglia (requisito del
+  30/11/2026, `docs/piano-19e.md`, tappa 7);
+- un test sul database in memoria con due edizioni dello stesso bando
+  (2026 e 2027) controlla che diventino una famiglia; se non lo diventano,
+  la relazione delle edizioni è una voce a parte, non della 6b.
+
+### 10.3 La griglia nel registro delle domande
+
+Il registro (`src/registro_domande.py`) ha già `candidati` e `proposti`
+nella tabella `domande`, e in `segnali` le scelte nel riquadro,
+"Seleziona", "Togli" e la categoria "Manca un bando che conosco". Manca la
+griglia. Proposta, **senza scrivere su Postgres** (la scrittura dello
+schema è un giro Manual a parte, di chi mantiene il progetto, come per il
+passo 20):
+
+- un campo nuovo in `CAMPI_DOMANDA`, `griglia`, di tipo `jsonb`, nullo a
+  interruttore spento:
+  ```
+  {"versione": 1,
+   "colonne": {"schede": [id...], "parole": [id...], "significato": [id...]},
+   "famiglie": {"<id>": [id...]},
+   "concordi": [id...],
+   "mostrati": [id...]}
+  ```
+  solo identificativi di bandi; niente parole della domanda, niente testi
+  (la domanda è già nel registro, con le regole del passo 20);
+- che cosa l'utente ha scelto o scartato resta in `segnali` (scelta nel
+  riquadro, "nessuno di questi", "Seleziona", "Togli"), già legato a
+  `id_risposta`;
+- schema: `ALTER TABLE registro.domande ADD COLUMN griglia jsonb;`, da
+  far leggere e lanciare a chi mantiene il progetto; da verificare che
+  l'utente di sola aggiunta del registro scriva la colonna nuova senza un
+  permesso in più;
+- un campo nuovo è una decisione (docstring del modulo): con il suo test
+  e la M1.
+Nessun dato personale: identificativi di bandi e di sessione casuale,
+come oggi.
+
+## 11. Disaccordo tra risposta e riquadro (punto E)
+
+Nel giro 3, con la prova a mano, per ogni domanda una riga: la risposta
+dice che non ci sono bandi (sì/no, con la frase); il riquadro propone un
+bando pertinente (sì/no, quale); giudizio di chi mantiene il progetto. Si
+conta quante domande hanno "nessun bando" nella risposta e un candidato
+pertinente nel riquadro. È la misura del limite dichiarato del solo
+riquadro (sezione 3); il passo 28 la deve far scendere.
+
+## 12. Strade per la causa di fondo (punto G) e passo 28
+
+| strada | costo | rischio | che cosa si rimisura |
+|---|---|---|---|
+| **G-a. Testi sempre accesi per le domande sui bandi**: in `prepara`, se il router chiama un'interrogazione sui bandi si cerca anche nei documenti, come D8 per i bandi scelti | poco codice; circa 10 frammenti in più a domanda, stima circa +0,02 $ da misurare; più tempo (non è un vincolo) | frammenti di bandi scaduti, quindi insieme alla riga 164; risposte più lunghe o miste | base nuova della M1; regressione delle risposte sui lotti registrati; R1 invariato; chiude la riga 79 |
+| G-b. Istruzioni del router cambiate perché metta `documenti` a vero | una riga di prompt più una regressione | il router resta variabile; dipende dal modello | regressione obbligatoria contro la baseline |
+| G-c. Schede che indicano dove cercare nell'avviso | grande; passi 22 e 24 | estrazione di pagine e paragrafi | dati e scheda |
+| G-d. La griglia di questa tappa | sezioni 6-10 | aggira la causa, non la toglie | sezione 8 |
+
+**Scelta: G-a insieme alla riga 164, come passo 28 della roadmap, subito
+dopo la 6b** (decisione 9). G-a toglie la causa nel codice, senza modello
+e senza la variabilità del router: le schede aggiungono informazione e non
+spengono più i testi. La griglia del giro 1 dice se basta (prima parte,
+sezione 8.2). Con i frammenti davanti il modello vede già il testo del
+bando, e la concordanza nella risposta (sezione 9) serve meno. La riga 164
+va insieme perché G-a porta frammenti a domande che non nominano un bando,
+proprio il caso in cui la decisione 2 del 14/12 vuole fuori gli scaduti.
+
+## 13. Giri, fermate, tetto
+
+**Tetto: 3 giri.**
+
+| giro | che cosa | modalità | fermate | costo |
+|---|---|---|---|---|
+| 1 | prima parte: R da sola su H (sezione 8.2); poi, secondo l'esito, P, test, E2, E3, colonna S con il router, griglia, C1-C4 | **Manual**: chiama il modello per la colonna S, e installa la libreria | dopo R da sola; dopo codice e test; prima delle chiamate al router (prezzo); alla tabella dei risultati | circa 0,6 $, tetto 1 $ |
+| 2 | riquadro con la griglia, una famiglia un posto, campo `griglia` del registro (senza scrittura su Postgres), AppTest | Auto | test e schermate | 0 $ |
+| 3 | prova a mano in locale (i 5 casi veri e 5 domande di H), conteggio della sezione 11 | **Manual**: chiama il modello e il giudizio è a mano | giudizio | circa 0,50 $ (circa 0,05 $ a domanda, dal giro A4) |
+
+Fuori dal tetto: la scrittura dello schema del registro (giro Manual a
+parte), l'accensione nel profilo `prova` (commit di chi mantiene il
+progetto, con test e M1), il passaggio al server.
+
+**File che il giro 1 propone di toccare**, da approvare a inizio giro:
+nuovi `src/ricerca_per_bando.py`, `tests/test_ricerca_per_bando.py` e un
+file di test per l'aggancio; modificati `src/config.py` (interruttore e
+profili), `src/chains/rag.py` (costruzione dell'indice e aggancio),
+`requirements.txt` e `docker/requisiti-linux-py314.txt` (la libreria).
+Nessun test esistente cambia.
+
+## 14. Rischi
+
+- **Bandi gemelli ed edizioni**: arrivano insieme; una famiglia un posto
+  (sezione 10.2). Le edizioni si separano solo con la scadenza, cioè con
+  il predicato `ammesso`.
+- **Parole comuni a molti bandi**: oltre 3 famiglie non sono indicative,
+  quindi P tace; R propone comunque. Le 6 domande senza bando pertinente
+  dicono quanto rumore resta (C4).
+- **Domande corte, gergo, sigle**: "api" come sigla; un errore di
+  battitura dà una radice che non c'è, quindi P tace.
+- **Archivio che cresce**: più bandi, meno radici indicative su tutto
+  l'archivio; per questo il conteggio va ristretto ai bandi ammessi
+  (sezione 6.3). L'indice di `rank_bm25` tiene un dizionario per
+  frammento: oltre qualche migliaio di frammenti serve un indice invertito
+  o il testo pieno di Postgres, che usa anch'esso Snowball (stessa soglia
+  della decisione 1 del 25/11/2026).
+- **Scaduti**: l'apicoltore avrà il bando apistico "scaduto il
+  2026-12-04" nel riquadro (decisione 3). È coerente con la 6b; il filtro
+  arriva con il passo 28.
+
+## 15. Voci della ricerca già in coda: trovare o scegliere
+
+Righe di `docs/modifiche-in-attesa.md`.
+
+| riga | voce | fase |
+|---|---|---|
+| 8 | selezione dei bandi, filtro sul bando scelto, scelta tra gemelli, "quale bando?" | scegliere |
+| 9 | domanda vaga: tre voci, consiglio su come farla | scegliere |
+| 10 | "questo bando no" quando il filtro è giusto | scegliere |
+| 11 | filtro sui gemelli con la scelta dell'utente | scegliere |
+| 12 | apistici: l'app chiede quale azione | scegliere |
+| 21 | parola chiave della domanda usata per cercare nel bando | trovare |
+| 47 | tappa 6b (questo piano) | trovare |
+| 48 | rimedi 2-5 del 19e | entrambi: 2 e 4 scegliere, 3 e 5 trovare |
+| 49 | taglio a livelli (passo 24) | trovare |
+| 50 | strade A e B, espansione, glossario | trovare |
+| 51 | varianti del riordinatore | trovare |
+| 52 | elenco dei bandi con avvisi al router, coerenza dopo il filtro, gemelli salvati | scegliere |
+| 55 | router: strategia, elenco dei documenti | trovare |
+| 56 | chi chiede (passo 18) | scegliere |
+| 65 | fonti nuove e copertura | trovare (a monte) |
+| 78 | bandi scartati fuori dai citati | scegliere |
+| 79 | domande generali senza ricerca nei documenti | trovare (passo 28) |
+| 86 | pertinenza per chi chiede decisa nel codice | scegliere |
+| 92 | filtro sui bandi scelti più ricerca generale per gli altri | entrambi |
+| 95, 96 | tasti "Seleziona" e bandi non pertinenti tra i citati | scegliere |
+| 120, 122 | etichette dell'argomento generose; contesti che non nominano il bando | trovare |
+| 125 | fatti 45 e 72 persi in A | trovare |
+| 132, 140 | casi veri della 6b | trovare |
+| 139 | meno candidati da riordinare | trovare (rischio di perdere) |
+| 141, 142 | domanda precedente persa; risposte fuori dalla selezione | scegliere |
+| 160, 162, 163, 164 | scaduti: cita solo gli aperti, menu, etichetta, fuori dai frammenti | scegliere |
+| 166-174 | voci nuove di questo piano (174: bandi di prova costruiti per mettere in difficoltà la ricerca) | fase scritta in ciascuna; la 174 scegliere |
+
+## 16. Soluzione migliore, a parte
+
+**Calcolare R una volta sola e riusarla.** Nel giro 2 la colonna R della
+griglia e i frammenti del passo 28 sono la stessa ricerca (percorso A,
+riordinatore compreso). Se la griglia la calcola in `prepara` e conserva i
+frammenti trovati, il passo 28 diventa quasi solo una scelta su che cosa
+passare al modello: niente seconda ricerca, niente secondo riordino, e la
+griglia salvata nel registro mostra esattamente i frammenti da cui viene
+la colonna R. Costo: nel giro 2 la griglia tiene i primi 10 frammenti di
+R, non solo i bandi delle prime 3 posizioni; nessun cambiamento alla
+richiesta finché il passo 28 non lo decide.

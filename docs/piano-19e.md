@@ -306,6 +306,14 @@ andare online da sola.
 - **Cosa può andare storto**: parole citate per escluderle (limite
   noto, voce del 25/11); sigle ("API"). Interruttore.
 - **Punto di arresto**: tabella parola per parola.
+- (14/12/2026) **Corretta**: la 6b non si aggancia al ripiego di
+  `dettaglio_bando` ma a `prepara` (`src/chains/rag.py`), dopo le
+  interrogazioni, e non dipende da quale interrogazione il router ha
+  scelto. Motivo: per le domande che descrivono un bando senza nominarlo
+  il router sceglie `bandi_per_beneficiario` con `"documenti": false`,
+  quindi `dettaglio_bando` non è chiamato e il ripiego non entra mai (i
+  due casi veri dell'11/12). Piano approvato, con la griglia di tre
+  ricerche e la regola di chiusura nuova: `docs/piano-tappa-6b.md`.
 
 ### Tappa 7. Scelta del bando quando è incerto
 

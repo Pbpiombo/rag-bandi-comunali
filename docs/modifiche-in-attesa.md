@@ -152,6 +152,24 @@ dettaglio, con lo stato calcolato dalla scadenza alla data della domanda;
 nei frammenti dei documenti non c'è filtro né peso, e i bandi citati non
 hanno l'etichetta "scaduto". Nessuna riga entra nella tappa 6b (riga 47).
 
+| # | Che cosa | Difetto misurato | Dove | Tipo |
+|---|---|---|---|---|
+| 166 | Indice esteso ai campi (titolo, beneficiari, interventi) dei bandi senza avviso, con la ricerca per radici della 6b al posto delle prime 5 lettere; fase: trovare (legata alla riga 47) | nessuno misurato; "caldaia" trovata da "calda" | `coda.md`, "Tappa 6b, proposta (14/12/2026)", voce 1 | C |
+| 167 | Schede che indicano dove cercare nell'avviso (pagine o paragrafi accanto ai dati estratti); gli interventi nelle schede sono pochi e generici; fase: trovare (legata alle righe 62, 49 e 120) | riproduttori e operatore forestale: una sola riga generica di interventi; un bando Pmi nessuna (14/12) | `coda.md`, "Tappa 6b, proposta (14/12/2026)", voce 2 | D, C |
+| 168 | **Passo 28**: testi sempre accesi per le domande sui bandi, insieme alla riga 164; subito dopo la 6b (decisione del 14/12); fase: trovare (chiude la riga 79) | 9 domande generali su 10 senza ricerca nei documenti (06/12); due casi veri (11/12) | `coda.md`, "Tappa 6b, proposta (14/12/2026)", voce 3; roadmap, passo 28; `piano-tappa-6b.md`, sezione 12 | C, M |
+| 169 | Sinonimi ed espansione solo per "chi chiede" e "cosa vuole fare o comprare", come ricerca a sé nella griglia; preferenza per l'arricchimento dei bandi al caricamento controllato a mano; fase: trovare (legata alla riga 50) | nessuno misurato | `coda.md`, "Tappa 6b, proposta (14/12/2026)", voce 4 | C, D |
+| 170 | Domanda di chiarimento quando la griglia non converge; fase: scegliere (legata alle righe 8 e 9) | nessuno misurato | `coda.md`, "Tappa 6b, proposta (14/12/2026)", voce 5 | U, C |
+| 171 | "Manca un bando che conosco" collegato alla griglia salvata: bando mai trovato o trovato e scartato; fase: trovare e scegliere | nessuno misurato | `coda.md`, "Tappa 6b, proposta (14/12/2026)", voce 6; `piano-tappa-6b.md`, 10.3 | C |
+| 172 | Il blocco "solo come storico" delle liste per tema rientra nella decisione 4 (con il menu su "aperti" non compare); fase: scegliere (legata alla riga 162) | nessuno misurato | `coda.md`, "Bandi scaduti nella ricerca (14/12/2026)", voce 8 | C |
+| 173 | Il bando cercato per nome resta com'è, con "non più aperto"; fase: scegliere | nessuno misurato | `coda.md`, "Bandi scaduti nella ricerca (14/12/2026)", voce 9 | — |
+| 174 | Bandi di prova costruiti per mettere in difficoltà la ricerca (gemello con anno diverso, parola solo tra le spese escluse, sole parole comuni, altro territorio), solo nelle copie delle misure, marcati come finti, fuori dal repository; prima le trappole che ci sono già; fase: scegliere (legata alla riga 106) | nessuno misurato | `coda.md`, "Tappa 6b, proposta (14/12/2026)", voce 7 | D, M |
+
+(14/12/2026) **Riga 47, tappa 6b**: piano approvato,
+`docs/piano-tappa-6b.md` (tre ricerche e una griglia, aggancio in
+`prepara`, tetto 3 giri; la sezione 15 dice per ogni voce della ricerca se
+serve a trovare o a scegliere). Righe 166-174 dai giri di proposta della
+6b; la 168 è il passo 28, previsto subito dopo la 6b.
+
 ## Punto 4. Lettura e consegna
 
 | # | Che cosa | Difetto misurato | Dove | Tipo |
