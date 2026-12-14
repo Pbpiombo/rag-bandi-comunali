@@ -163,6 +163,13 @@ hanno l'etichetta "scaduto". Nessuna riga entra nella tappa 6b (riga 47).
 | 172 | Il blocco "solo come storico" delle liste per tema rientra nella decisione 4 (con il menu su "aperti" non compare); fase: scegliere (legata alla riga 162) | nessuno misurato | `coda.md`, "Bandi scaduti nella ricerca (14/12/2026)", voce 8 | C |
 | 173 | Il bando cercato per nome resta com'è, con "non più aperto"; fase: scegliere | nessuno misurato | `coda.md`, "Bandi scaduti nella ricerca (14/12/2026)", voce 9 | — |
 | 174 | Bandi di prova costruiti per mettere in difficoltà la ricerca (gemello con anno diverso, parola solo tra le spese escluse, sole parole comuni, altro territorio), solo nelle copie delle misure, marcati come finti, fuori dal repository; prima le trappole che ci sono già; fase: scegliere (legata alla riga 106) | nessuno misurato | `coda.md`, "Tappa 6b, proposta (14/12/2026)", voce 7 | D, M |
+| 175 | Classe "modifica" nel registro degli avvisi per gli addendum che sostituiscono un articolo (Arti, righe 19 e 21 dello studio), letti insieme all'avviso al carico | nessuno misurato | `coda.md`, "Scarico dei lotti 1b, 2 e 1c (14/12/2026)", voce 1 | D, C |
+| 176 | Riga 6 dello studio: numero del decreto di modifica nella scheda (270 del 25/01/2025 o 670 del 15/01/2025), da verificare a mano | lettura del 14/12: pagina e nome del file non tornano | `coda.md`, stessa sezione, voce 2 | D |
+| 177 | Pagine tagliate prima di ogni collegamento dalla parola "faq" (righe 15 e 22): file indicato a mano | nessuno misurato | `coda.md`, stessa sezione, voce 3 | D |
+| 178 | Riga 35 dello studio: testo in vigore dopo il decreto 12930/2026, per richiesta all'ente o a un nuovo scarico | nessuno misurato | `coda.md`, stessa sezione, voce 4 | D |
+| 179 | Riga 21 dello studio: l'addendum 401/2026 cita l'avviso come decreto 160 del 05/03/2024, la scheda dice 205/2024; da verificare a mano sulla banca dati degli atti | lettura del 14/12: addendum e scheda non tornano | `coda.md`, stessa sezione, voce 5 | D |
+| 180 | Taglio alla prima "faq" troppo largo per le pagine con un menu: regola scritta prima e provata sulle pagine salvate, senza mai leggere le FAQ; prima di leggere altre pagine di ministeri (legata alla riga 177) | due pagine saltate (righe 15 e 22) | `coda.md`, stessa sezione, voce 6 | C |
+| 181 | Controllo "allegato in testa" dello scarico: frontespizi (riga 24) e abbreviazioni "ALL", "All." (righe 19 e 21) | lettura del 14/12: tre falsi dubbi su 11 file | `coda.md`, stessa sezione, voce 7 | C |
 
 (14/12/2026) **Riga 47, tappa 6b**: piano approvato,
 `docs/piano-tappa-6b.md` (tre ricerche e una griglia, aggancio in

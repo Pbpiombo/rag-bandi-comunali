@@ -6841,6 +6841,56 @@ voce 7, riga 174.
    bandi scaduti (indice, riga 106). Fase: scegliere. Nessun difetto
    misurato.
 
+## Scarico dei lotti 1b, 2 e 1c (14/12/2026)
+
+Voci nate dal giro A5 (`docs/piano-verso-la-demo.md`, A.9.15). Regola c:
+non entrano nel giro. Indice: `docs/modifiche-in-attesa.md`, righe
+175-181.
+
+1. (14/12/2026) **Gli addendum come classe "modifica" nel registro.** Per
+   Arti l'avviso del 2024 non ha un testo coordinato: le modifiche sono
+   addendum che sostituiscono un articolo (righe 19 e 21: risorse e unità
+   di costo). Al carico serve la coppia "avviso più modifiche", come per
+   le proroghe, con la modifica che prevale sull'articolo che sostituisce.
+   Una classe "modifica" in `documenti_bandi.csv`, con l'impronta
+   dell'avviso in `sostituisce` o in una colonna nuova, da decidere.
+   Nessun difetto misurato; il verificatore non sa se una fonte è in
+   vigore (A.9.9).
+2. (14/12/2026) **Riga 6: numero del decreto di modifica.** La scheda
+   (`bandi.csv`, `riferimento_atto`) e il testo della pagina dicono
+   «decreto 270 del 25 gennaio 2025»; il titolo della sezione dice «15
+   gennaio» e il file si chiama «Decreto n.670 del 15-01-2025». Da vedere
+   a mano sulla banca dati degli atti prima di correggere la scheda;
+   nessun CSV toccato.
+3. (14/12/2026) **Pagine con "faq" prima dei collegamenti** (riga 22 MIT,
+   come la riga 15): il taglio esclude tutta la pagina. Serve qualcuno che
+   apra la pagina ufficiale e indichi il file (canale "scarico a mano"
+   della decisione del 05/12/2026).
+4. (14/12/2026) **Riga 35: testo in vigore dopo il decreto 12930/2026.**
+   La pagina del 14/12 non l'ha. Canale lecito: una richiesta all'ente, o
+   un nuovo controllo della pagina al prossimo scarico.
+
+Aggiunte di chi mantiene il progetto (14/12/2026, via ai testi del giro
+A5):
+
+5. (14/12/2026) **Riga 21: numero dell'avviso nell'addendum.**
+   L'addendum 401/2026 cita l'avviso come decreto 160 del 05/03/2024, la
+   scheda dice 205/2024. Dubbio da verificare a mano sulla banca dati
+   degli atti; nessun CSV toccato.
+6. (14/12/2026) **Taglio alla prima "faq" troppo largo per le pagine con
+   un menu** (righe 15 e 22): tagliare al primo titolo di sezione con
+   "faq" o "domande frequenti", invece che alla prima riga qualsiasi. Con
+   una regola scritta prima e provata sulle pagine salvate, senza mai
+   leggere le FAQ. Da fare prima di leggere altre pagine di ministeri.
+   Nessun difetto misurato oltre alle due pagine saltate.
+7. (14/12/2026) **Il controllo "allegato in testa" sbaglia sui
+   frontespizi e sulle abbreviazioni**: riga 24 (frontespizio, "Allegato
+   1" non in testa) e righe 19 e 21 ("ALL A" e "All A" nel nome: lo
+   strumento ha risposto "non applicabile", ma la prima pagina comincia
+   con "Allegato A"). Cercarlo nelle prime due pagine e riconoscere "All."
+   e "ALL" ridurrebbe i falsi dubbi. Strumento fuori dal repository
+   (`..\dati-grezzi\strumenti\scarico-2026-12-14\verifica.py`).
+
 ## Parcheggio
 
 Idee che non interrompono il lavoro in corso (nuova, 21/11/2026). Regola:

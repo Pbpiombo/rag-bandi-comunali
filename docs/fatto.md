@@ -1460,3 +1460,13 @@ parola d'ordine comune al proxy, l'app invariata su `127.0.0.1:8501`;
 tutto provato entro il 13/12, server fermo dal 14 al 18/12. Da
 decidere: il passo 21 prima del collegamento a pochissime persone o
 dopo (decisione E-9).
+
+## Fatti il 14 dicembre 2026
+
+- **Scarico dei lotti 1b, 2 e 1c, solo file** (giro A5, il quinto e
+  ultimo della parte A): 11 file su 11 in `..\dati-grezzi\avvisi\2026-12-14\`
+  (4 avvisi del lotto 1b, 2 avvisi di Arti con 3 addendum, i testi
+  aggiornati delle righe 6 e 14); 17 richieste, nessun blocco. La riga 6
+  è "dubbia" (numero del decreto), la riga 35 resta senza testo in
+  vigore, la riga 22 senza file. Niente archivio, registro non toccato
+  (`docs/piano-verso-la-demo.md`, A.9.15).

@@ -1627,6 +1627,53 @@ Riavvio: l'ora di avvio deve essere la stessa in tutte e 10 le righe.
   parte.
 - Fermata 5: niente sul database.
 
+#### A.9.15 Giro A5: scarico dei lotti 1b, 2 e 1c (14/12/2026)
+
+**Giro 5 di 5 della parte A** (il margine di A.9.7): il tetto è
+raggiunto. Consegna di chi mantiene il progetto del 14/12/2026 (V24
+corretta in A.9.12): lotti 1b e 2 e lotto 1c **scaricati come soli
+file**. Niente archivio, contesti, Chroma o Postgres, nessuna chiamata al
+modello, registro degli avvisi non toccato. In più, con il via: i 3
+addendum di Arti delle righe 19 e 21, una richiesta alla pagina della
+riga 35 e una pagina per la riga 22.
+
+**Strumento.** Come A.8: script fuori dal repository, in
+`..\dati-grezzi\strumenti\scarico-2026-12-14\`, con `Lettore` e le stesse
+regole più strette (un nuovo tentativo al più, nessuno su un 429; 401, 403
+e 429 fermano il sito; un file non PDF ferma tutto). Gli indirizzi vengono
+dalle pagine salvate il 23-24/11, tagliate alla prima "faq".
+
+**Richieste: 17**, tutte al primo tentativo con codice 200: 4 robots.txt,
+11 file e 2 pagine. **11 file su 11**, tutti PDF; nessun blocco, nessuna
+eccezione al robots.txt. Cartella `..\dati-grezzi\avvisi\2026-12-14\`, con
+`elenco.csv` (indirizzo, ora, codice, byte, sha256) e
+`controllo_meccanico.csv`.
+
+**Esiti** (prima pagina guardata dallo strumento; il controllo a mano lo
+fa chi mantiene il progetto):
+- lotto 1b, righe 26, 24, 23, 20: avvisi veri. La riga 24 non ha
+  "Allegato 1" in testa: c'è un frontespizio, quindi il controllo
+  meccanico della regola di A.2 non passa;
+- lotto 2, righe 19 e 21: gli avvisi originali del 2024. I 3 addendum
+  (decreti 400/2026 e Arti 37/2026 per la riga 19, 401/2026 per la riga
+  21) sono di una pagina, con testo pieno, e sostituiscono un articolo
+  ciascuno. L'addendum 401/2026 cita l'avviso come «Decreto n. 160 del
+  05/03/2024», la scheda dice 205/2024: dubbio;
+- lotto 1c, riga 14: testo «aggiornato alle modifiche» del decreto
+  23818/2026, diverso dall'originale del 10/12;
+- lotto 1c, riga 6: testo «aggiornato alle modifiche». Il nome del file
+  dice decreto 670 del 15/01/2025, la pagina e la scheda dicono 270 del
+  25/01/2025, e il PDF non porta nessuno dei due numeri: **dubbio**,
+  decide chi mantiene il progetto. Senza valore di prova: «Apaci» non
+  compare più (7 volte nell'originale);
+- riga 35: pagina uguale al 23/11, nessun testo in vigore dopo il
+  12930/2026. Resta fuori;
+- riga 22: la pagina del MIT si taglia alla prima "faq" subito dopo il
+  titolo, senza collegamenti prima. Non scaricato.
+
+Le righe 19-21, 23, 24 e 26 scadono entro il 31/12/2026: i file servono
+al corpo di prova, non all'app.
+
 ---
 
 ## Parte B. Corpo di prova con i bandi vecchi, piccolo
