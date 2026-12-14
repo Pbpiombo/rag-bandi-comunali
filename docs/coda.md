@@ -6682,7 +6682,8 @@ non entrano nel giro; non sono fatte. Indice:
 Voci nate dalla lettura del codice del 14/12/2026 (sola lettura, nessuna
 modifica) sulla domanda: come tratta oggi la ricerca i bandi scaduti?
 Regola c: non entrano nel giro; non sono fatte. **Nessuna entra nella
-tappa 6b.** Indice: `docs/modifiche-in-attesa.md`, righe 159-165.
+tappa 6b.** Indice: `docs/modifiche-in-attesa.md`, righe 159-165; voci 8
+e 9, righe 172 e 173.
 
 Esito in due righe. Nei dati strutturati gli scaduti sono esclusi dagli
 elenchi degli aperti (`src/database/interrogazioni_bandi.py:806`, `:875`,
@@ -6747,6 +6748,98 @@ Proposte di Claude Code (14/12/2026):
    non si separino col tempo. Seguono la stessa regola (`scaduto`,
    `src/database/interrogazioni_bandi.py:372-383`) ma ciascuna la scrive
    a modo suo; nessun difetto misurato.
+
+Precisazioni di chi mantiene il progetto (14/12/2026, giro di proposta
+della tappa 6b):
+
+8. (14/12/2026) **Il blocco "solo come storico" delle liste per tema**
+   (`src/database/interrogazioni_bandi.py:1052-1069`, `:1093`) rientra
+   nella decisione 4: con il menu su "aperti" non compare. Fase:
+   scegliere. Nessun difetto misurato.
+9. (14/12/2026) **Il bando cercato per nome resta com'è**, con "scaduto
+   il …, non più aperto" nel dettaglio (`dettaglio_bando`,
+   `src/database/interrogazioni_bandi.py:1811-1815`): chi lo nomina lo
+   vuole, e lo stato è dichiarato. Fase: scegliere. Nessun difetto
+   misurato.
+
+## Tappa 6b, proposta (14/12/2026)
+
+Voci nate dai due giri di proposta della tappa 6b
+(`docs/piano-tappa-6b.md`). Regola c: non entrano nel giro in corso; non
+sono fatte, salvo la voce 3, che è il passo 28 della roadmap. Ogni voce
+dice la fase, secondo la cornice "trovare largo, mostrare stretto" del
+piano (sezione 1). Indice: `docs/modifiche-in-attesa.md`, righe 166-171;
+voce 7, riga 174.
+
+1. (14/12/2026) **Indice esteso ai campi dei bandi senza avviso**: la
+   stessa ricerca per radici della 6b anche su titolo, beneficiari e
+   interventi dei bandi di SQLite che non hanno avvisi tra i frammenti (91
+   dei 113 bandi), al posto del confronto sulle prime 5 lettere del
+   ripiego del testo unito (quello che confonde "caldaia" con "calda").
+   Non tocca le pagine salvate. Proposta di Claude Code; fase: trovare.
+   Nessun difetto misurato; da fare dopo la chiusura della 6b.
+2. (14/12/2026) **Schede che indicano dove cercare nell'avviso**, idea di
+   chi mantiene il progetto: accanto ai dati estratti, il posto
+   nell'avviso ("interventi ammessi: pagine da N a M", o i paragrafi),
+   così un dato mancante o sbagliato nella scheda non fa perdere
+   l'informazione. Gli interventi nelle schede sono pochi e generici:
+   riproduttori, una sola riga ("Acquisto di animali riproduttori maschi e
+   femmine iscritti ai Libri Genealogici", senza "bovini" né "Chianina");
+   operatore forestale, una sola riga ("Percorso formativo obbligatorio
+   per Operatrice/Operatore Forestale, 40 ore"); un bando Pmi nessuna
+   (`interventi_bando.csv`, 14/12/2026). Legata alla scheda del bando
+   (passo 22), al taglio a livelli (passo 24) e alle etichette
+   dell'argomento assegnate con troppa generosità ("Giro A3 del carico
+   (10/12/2026)", voce 4; indice, riga 120). Fase: trovare (il passo dentro
+   il bando). Caso: le telecamere dell'apicoltore
+   (`docs/piano-tappa-6b.md`, 5.1), dove l'elenco delle attrezzature
+   ammesse sta nell'allegato A4, pag. 13, e la scheda ha un intervento per
+   azione.
+3. (14/12/2026) **Testi sempre accesi per le domande sui bandi** (strada
+   G-a del piano, sezione 12): in `prepara`, se il router chiama
+   un'interrogazione sui bandi si cerca anche nei documenti, come oggi con
+   i bandi scelti (D8). Toglie la causa dei casi veri: la ricerca nelle
+   schede che spegne quella nei testi. Insieme alla riga 164 (scaduti fuori
+   dai frammenti). **Decisione di chi mantiene il progetto del
+   14/12/2026: passo 28 della roadmap, subito dopo la 6b.** Fase: trovare.
+   Difetto misurato: 9 domande generali su 10 senza ricerca nei documenti
+   (riga 79); i due casi veri dell'11/12.
+4. (14/12/2026) **Sinonimi ed espansione della domanda**, con il vincolo
+   di chi mantiene il progetto: si espandono solo le parole che riempiono
+   le voci "chi chiede" e "cosa vuole fare o comprare" (decisione del
+   30/11/2026), mai le parole di contorno; i sinonimi di "chi chiede" si
+   confrontano con i beneficiari, quelli di "cosa" con gli interventi e il
+   testo. Si tengono come una ricerca a sé nella griglia, non mescolati a
+   P. Preferenza per l'arricchimento dei bandi al caricamento, voce per
+   voce e controllato a mano. Un sinonimo non copre il caso specifico di
+   una categoria ("Chianina" rispetto a "bovini"): lì serve il testo.
+   Legata a "Ricerca per nome e parole comuni (25/11/2026)", espansione
+   della domanda e strada B (indice, riga 50). Fase: trovare. Caso delle
+   telecamere (`docs/piano-tappa-6b.md`, 5.1): "telecamere" →
+   "videosorveglianza" non basta, perché l'avviso scrive "sistemi di
+   monitoraggio a distanza degli alveari (antifurto…)"; servirebbe
+   l'espansione verso il concetto, non il sinonimo.
+5. (14/12/2026) **Domanda di chiarimento quando la griglia non
+   converge**: nessun bando concorde e candidati di famiglie diverse.
+   Legata alle voci del 30/11/2026 della tappa 7 (`docs/piano-19e.md`,
+   tappa 7: famiglie di bandi, tre voci di ogni bando proposto) e alla
+   domanda vaga in tre voci (indice, riga 9). Fase: scegliere.
+6. (14/12/2026) **"Manca un bando che conosco" collegato alla griglia
+   salvata** (`docs/piano-tappa-6b.md`, 10.3): con la griglia nel
+   registro si distingue il bando mai trovato da nessuna ricerca da quello
+   trovato e poi scartato (non mostrato, o mostrato e non scelto). Legata
+   alla categoria `bando_mancante` di `src/registro_domande.py`. Fase:
+   trovare (il mai trovato) e scegliere (lo scartato).
+7. (14/12/2026) **Bandi di prova costruiti per mettere in difficoltà la
+   ricerca**, idea di chi mantiene il progetto, per più avanti: gemello con
+   anno diverso, parola citata solo tra le spese escluse, bando di sole
+   parole comuni, stesso tema per un altro territorio. Regole: mai
+   nell'archivio vero né in Postgres, solo nelle copie usate per le
+   misure; marcati come finti; fuori dal repository; meglio partire da
+   bandi veri modificati; prima di costruirne si usano le trappole che ci
+   sono già (gli scaduti e i gemelli). Legata al corpo di prova con i
+   bandi scaduti (indice, riga 106). Fase: scegliere. Nessun difetto
+   misurato.
 
 ## Parcheggio
 

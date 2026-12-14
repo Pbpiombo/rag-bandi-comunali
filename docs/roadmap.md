@@ -167,6 +167,10 @@ parola non sta nei titoli; con più avvisi rende di più); poi **date e
 importi scritti dal codice** (indice, riga 23); poi **i bandi scartati
 fuori dai citati** (righe 78 e 96); poi C1, la prima fonte nuova (MIT,
 V9) e B; F con il server.
+(14/12/2026) **Tappa 6b**: piano approvato, `docs/piano-tappa-6b.md`
+(tre ricerche e una griglia; aggancio in `prepara`, correzione del piano
+del 19e; tetto 3 giri). Subito dopo la 6b, il **passo 28** (testi sempre
+accesi per le domande sui bandi, insieme alla riga 164 dell'indice).
 (11/12/2026) **Server**, proposta del giro 3: testo in `docs/fatto.md`,
 "Spostato dalla roadmap il 12 dicembre 2026".
 (11/12/2026) **Giro 3 approvato** (17.13); passi sul PC fatti, immagine
@@ -337,6 +341,14 @@ Passo nuovo della sezione B:
 
 18. **Chi chiede**, prima del passo 9. In dubbio, unione dei tipi. Casi
     da coprire in `coda.md`, voce 9 dei Difetti del 14/11.
+28. **Testi sempre accesi per le domande sui bandi** (nuovo, 14/12/2026;
+    strada G-a di `docs/piano-tappa-6b.md`, sezione 12): quando il
+    router chiama un'interrogazione sui bandi si cerca anche nei
+    documenti, così le schede non spengono più la ricerca nei testi.
+    Insieme agli scaduti fuori dai frammenti quando la domanda non nomina
+    un bando (riga 164 dell'indice). Subito dopo la tappa 6b. Base nuova
+    della M1 e regressione delle risposte contro la baseline; chiude la
+    riga 79 dell'indice.
 
 ### C. Fonti, in sequenza
 
