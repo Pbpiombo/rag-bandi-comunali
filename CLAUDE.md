@@ -169,6 +169,25 @@ bandi e scansioni siano esportati nei CSV (`aggiorna_csv` in `schema.py`).
   - Per le pagine valgono robots.txt e condizioni d'uso scritte; dove non
     c'è un limite esplicito, le pagine pubbliche si leggono, con poche
     richieste.
+  - (14/12/2026) Un robots.txt che esclude per nome gli agenti di
+    Anthropic vale quando a scegliere e leggere le pagine è Claude Code.
+    Se valga anche per un lettore del progetto che gira da solo, con il
+    suo nome dichiarato, è una decisione aperta
+    (`docs/modifiche-in-attesa.md`, riga 182).
+  - (14/12/2026) Un feed dichiarato da un sito è un canale per i
+    programmi: un solo tentativo; se risponde una barriera ci si ferma.
+- Perimetro dei bandi (decisione di chi mantiene il progetto del
+  14/12/2026, che sostituisce il criterio degli studi di novembre): l'app
+  copre tutti i richiedenti (comuni e Unioni, imprese, enti del terzo
+  settore, scuole, persone singole) e solo bandi e fondi, cioè avvisi
+  pubblici con una domanda da presentare per ottenere un contributo, un
+  finanziamento o un'agevolazione. Fuori, senza raccoglierli: gare,
+  concorsi per assunzioni e incarichi, riparti senza domanda,
+  graduatorie, notizie, borse di studio, premi, selezioni di volontari,
+  bonus che si ottengono senza un bando. Il fuori bando (contributi
+  chiesti fuori da un avviso) si annota come oggetto diverso. Una fonte
+  vale se è utile a un richiedente della Toscana, non solo al territorio
+  pilota (`docs/censimento-fonti-ministeri.md`).
 - I contesti per frammento scritti da un modello servono solo a cercare: non
   si citano, non si mostrano e non arrivano al verificatore, che lavora sul
   testo pulito del frammento.

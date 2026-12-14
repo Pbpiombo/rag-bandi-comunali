@@ -171,6 +171,9 @@ V9) e B; F con il server.
 (tre ricerche e una griglia; aggancio in `prepara`, correzione del piano
 del 19e; tetto 3 giri). Subito dopo la 6b, il **passo 28** (testi sempre
 accesi per le domande sui bandi, insieme alla riga 164 dell'indice).
+(14/12/2026) Dopo la 6b e il passo 28, il **passo 29** (fonti
+ministeriali per ondate, `docs/censimento-fonti-ministeri.md`); prima
+non si costruisce niente.
 (11/12/2026) **Server**, proposta del giro 3: testo in `docs/fatto.md`,
 "Spostato dalla roadmap il 12 dicembre 2026".
 (11/12/2026) **Giro 3 approvato** (17.13); passi sul PC fatti, immagine
@@ -352,7 +355,9 @@ Passo nuovo della sezione B:
 
 ### C. Fonti, in sequenza
 
-Studio in `docs/piano-fonti-burt-ministeri.md`.
+Studio in `docs/piano-fonti-burt-ministeri.md`. (14/12/2026) Censimento
+delle fonti ministeriali con il criterio del 14/12/2026:
+`docs/censimento-fonti-ministeri.md`.
 
 11. **Scansione settimanale del Portale della Regione**, con i requisiti
     di `coda.md`, era la voce 3 dei Prossimi passi.
@@ -361,12 +366,16 @@ Studio in `docs/piano-fonti-burt-ministeri.md`.
     mano del Portale, perché la demo online usa la data vera. Tocca solo
     l'archivio vero, mai la copia congelata del passo 0.
 12. **MIT**: elenco dei contributi attivi (studio, 2.3 B).
+    (14/12/2026) Ricollocato nel passo 29: la pagina dei contributi va
+    letta a mano (illeggibile con la regola R2 delle FAQ).
 13. **BURT**: sommario della Parte III, ogni mercoledì; mai la Parte IV
     (studio, 1.3 e 3.3). Nessuno dei due casi del consulente passava
     dal BURT (19/11/2026); prima vengono i PDF dei bandi già in
     archivio (passo 19).
 14. **Ministero dell'Interno, Finanza locale** (studio, 2.3 A).
+    (14/12/2026) Ricollocato nel passo 29, ondata 1.
 15. **Dipartimento per lo Sport e Sport e Salute** (studio, 2.3 C).
+    (14/12/2026) Ricollocato nel passo 29, ondata 1.
 16. **Misura di copertura su un elenco esterno**, prima e dopo
     (`coda.md`, "Prova di copertura" tra le voci di "Prima della demo";
     `docs/ricognizione-fonti.md`, sezione 8).
@@ -378,6 +387,13 @@ Studio in `docs/piano-fonti-burt-ministeri.md`.
     robots.txt letto), misura ricorrente una volta al mese su venti
     bandi noti. Voce vicina: il passo 16. Dettaglio in
     `coda.md`, "Copertura dell'archivio (22/11/2026)".
+29. **Fonti ministeriali per ondate** (nuovo, 14/12/2026): censimento
+    in `docs/censimento-fonti-ministeri.md`; tre ondate pesate sui
+    richiedenti del progetto (sezione 10). Viene dopo la tappa 6b e il
+    passo 28: in questo passo non si costruisce niente prima di allora.
+    Prima della prima ondata: il dato "chi può chiedere" migliorato e la
+    sentinella (`coda.md`, "Censimento delle fonti ministeriali", voci 2-4;
+    indice, righe 183-185).
 
 I due casi sono arrivati il 19/11/2026: nessuno passava dal BURT.
 L'ordine dei passi 12-15 si riconferma dopo la videochiamata della prima
@@ -459,6 +475,16 @@ Ordine previsto: PDF, valutazione, fascicolo.
 
 ## Decisioni prese
 
+- (14/12/2026) **Perimetro dei bandi**: tutti i richiedenti (comuni e
+  Unioni, imprese, terzo settore, scuole come tipo a sé, persone singole),
+  solo bandi e fondi con una domanda; fuori gare, concorsi, riparti senza
+  domanda, graduatorie, notizie, borse di studio, premi, selezioni di
+  volontari, bonus senza bando; il fuori bando si annota a parte; una
+  fonte vale se è utile a un richiedente della Toscana. Testo in
+  `CLAUDE.md`, "Principi del progetto". Il robots.txt del Ministero del
+  Lavoro, che esclude per nome gli agenti di Anthropic, vale quando a
+  leggere è Claude Code (lettore autonomo: decisione aperta, indice riga
+  182). Censimento: `docs/censimento-fonti-ministeri.md`.
 - **Si acquisiscono tutti i bandi**, anche quelli per i privati, con i tipi di
   beneficiari e le condizioni. Si filtra al momento della domanda.
 - **Lo stato di un bando si calcola dalla scadenza**, mai dall'etichetta del

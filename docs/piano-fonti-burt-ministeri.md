@@ -1,5 +1,9 @@
 Studio esterno da un modello, verificato a mano il 18/11/2026 sui punti indicati.
 
+(14/12/2026) Il criterio di questo studio ("fonti utili ai Comuni", "bando
+applicabile al territorio") è superato dal criterio del 14/12/2026; le
+fonti scartate qui sono riaperte in `docs/censimento-fonti-ministeri.md`.
+
 # Piano: BURT e fonti nazionali
 
 Data: 18 novembre 2026. Studio, nessuna modifica al codice, nessuna

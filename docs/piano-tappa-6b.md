@@ -227,6 +227,28 @@ più, circa 0,03 $): quale strada sceglie, quindi a o b.
 trovare il bando; il passo lo trovano R, o le schede che indicano dove
 cercare.
 
+### 5.2 Il caso delle rievocazioni (aggiunto il 14/12/2026)
+
+Caso vero, solo come descrizione (come i 5 casi veri, mai nella regola).
+Domanda usata dal consulente pilota, dal testo di `coda.md`, "Riscontro
+del consulente pilota e fonti (19/11/2026)": «bandi o contributi per
+associazioni ed enti in materia di rievocazioni storiche o culturali».
+
+Osservazione del consulente pilota, riportata da chi mantiene il progetto
+il 14/12/2026: la difficoltà è trovare anche le opportunità simili, non
+perfettamente calzanti. È il bisogno a cui risponde il riquadro dei
+candidati (sezione 1: trovare largo, mostrare stretto).
+
+Stato in sola lettura, 14/12/2026: in `data/processed/bandi.csv` ci sono
+`fondo-rievocazione-storica-2027` (Direzione generale Spettacolo) e
+`rievocazione-storica-2025` (Regione Toscana); non ci
+sono i due bandi regionali chiamati "D3" e "FSE Musei" (nessun titolo o
+id con "D3"; l'unico bando sui musei è `sistemi-museali-2026`, marcato
+`non_bando`). Le opportunità simili ministeriali (carnevali storici,
+festival cori e bande, Anniversari di interesse nazionale) sono nel
+censimento delle fonti (`docs/censimento-fonti-ministeri.md`, sezione 4),
+non in archivio.
+
 ## 6. Disegno: tre ricerche e una griglia
 
 Idea di chi mantiene il progetto (14/12/2026): tre ricerche accese

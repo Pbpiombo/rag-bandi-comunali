@@ -3242,6 +3242,10 @@ riga nasce solo dalla pagina ufficiale o dall'atto.
   automatico: scrivere al Cesvot; serve un filtro "chi presenta la
   domanda", perché le selezioni per persone singole non sono bandi per
   enti.
+  (14/12/2026) Con il criterio del 14/12/2026 le selezioni per persone
+  singole entrano se danno un contributo con una domanda; il filtro "chi
+  presenta la domanda" resta, per non proporre a un comune un avviso per
+  i cittadini (`docs/censimento-fonti-ministeri.md`, sezione 1).
 - Altri indici visti: newsletter mensile sui bandi del Comune di Livorno
   (in PDF, con i link alle pagine ufficiali), candidata come segnale per
   i Comuni; Infobandi di CSVnet, solo consultazione a mano (nella pagina
@@ -6890,6 +6894,189 @@ A5):
    con "Allegato A"). Cercarlo nelle prime due pagine e riconoscere "All."
    e "ALL" ridurrebbe i falsi dubbi. Strumento fuori dal repository
    (`..\dati-grezzi\strumenti\scarico-2026-12-14\verifica.py`).
+
+## Censimento delle fonti ministeriali (14/12/2026)
+
+Voci nate dal censimento delle fonti ministeriali (giro 1 di 4,
+14/12/2026). Regola c: non entrano nel giro. Indice:
+`docs/modifiche-in-attesa.md`, righe 182-197.
+
+1. (14/12/2026) **Lettore del progetto su un sito che esclude per nome
+   gli agenti di Anthropic.** Il robots.txt del Ministero del Lavoro e
+   delle Politiche sociali (`www.lavoro.gov.it`, letto il 14/12/2026)
+   vieta tutto il sito, per nome, a ClaudeBot e anthropic-ai; per tutti
+   gli altri programmi, compreso il nome dichiarato dal Lettore del
+   progetto (`rag-bandi-comunali`), non c'è divieto sulle pagine.
+   Decisione di chi mantiene il progetto del 14/12/2026: nel censimento
+   il divieto vale anche per noi, perché a scegliere e leggere le pagine
+   è un agente di Anthropic; nessuna richiesta a quel sito oltre al
+   robots.txt e alla home già lette; la struttura della pagina la annota
+   a mano chi mantiene il progetto. **Decisione ancora da prendere:** se
+   un lettore del progetto che gira da solo, con il suo nome dichiarato,
+   possa leggere quel sito, visto che il robots.txt lo consente.
+
+Voci della seconda fermata del censimento (14/12/2026), approvate da chi
+mantiene il progetto; documento: `docs/censimento-fonti-ministeri.md`.
+Indice: righe 183-197.
+
+2. (14/12/2026) **Sentinella sui calendari degli inviti dei programmi
+   regionali, prima che sui ministeri.** Regolamento (UE) 2021/1060, art.
+   49, par. 2: contenuto da citare dal testo ufficiale, non letto dal
+   censimento (EUR-Lex ha risposto con una verifica anti-robot). Chi
+   mantiene il progetto ha verificato il 14/12/2026 su pagine
+   istituzionali che la Regione Toscana pubblica i calendari dei
+   programmi dei due fondi europei, uno anche in csv. Riguarda la fonte
+   principale del progetto e annuncia i bandi prima che escano. Quei
+   calendari non sono tra le pagine lette dal progetto (`scansioni.csv`,
+   `elenchi.csv`, `fonti.csv`: nessun calendario).
+3. (14/12/2026) **Il dato "chi può chiedere" è debole dove viene dal
+   catalogo: va migliorato prima della prima ondata.** Su 413 righe di
+   `beneficiari_bando.csv`, 178 vengono dal catalogo con tipi generici
+   ("Impresa") e 11 dicono "altri soggetti pubblici e/o privati" senza
+   distinguere un comune da un'associazione. Con tutti i richiedenti nel
+   perimetro è il dato che evita di proporre a un comune un avviso per i
+   cittadini. Si lega alla cornice "trovare largo, mostrare stretto"
+   (`docs/piano-tappa-6b.md`, sezione 1): trovare può essere largo,
+   mostrare deve escludere i bandi che il richiedente non può chiedere.
+   Misura in `docs/censimento-fonti-ministeri.md`, sezione 8.
+4. (14/12/2026) **Sentinella come primo passo dell'aggiornamento
+   bisettimanale.** Prima i feed degli avvisi; dove mancano, il confronto
+   dell'elenco dei collegamenti con la lettura precedente; uscita "novità
+   da guardare"; una riga di configurazione per fonte (pagina, segnale,
+   frequenza), nessuna interpretazione. Fonti e segnali nella tabella del
+   censimento, sezione 4.
+5. (14/12/2026) **"L'amministratore indica il documento e l'estrattore
+   compila la scheda" come funzione dell'app.** Collegamento o PDF dato
+   dall'amministratore, poi lo stesso estrattore dei bandi. Circa un terzo
+   delle fonti viste è chiuso ai programmi: non è un'eccezione.
+6. (14/12/2026) **Testo incollato.** Per i siti chiusi ai programmi
+   l'amministratore copia il testo dell'elenco nell'app; l'app lo
+   confronta con quello della volta prima e mostra solo le voci nuove,
+   divise tra "sembra un bando o un fondo" e "non lo è". A leggere il sito
+   è una persona.
+7. (14/12/2026) **Casella di posta dedicata alle newsletter delle
+   fonti.** Ciò che arriva per posta è una pista e mai un dato; niente
+   viene eseguito (allegati e collegamenti non si aprono in automatico);
+   nessun nome o recapito conservato.
+8. (14/12/2026) **Il fuori bando come oggetto diverso dal bando.** Primo
+   caso: la "Richiesta di contributi" degli Anniversari di interesse
+   nazionale, regole nel DPCM del 10/04/2024, art. 2, c. 2. Altri
+   candidati: i criteri e modalità per dipartimento (Interno, Economia).
+   Non si disegna ora.
+9. (14/12/2026) **Regola R2 delle FAQ nel codice del progetto**, con i
+   test e un via specifico (`docs/censimento-fonti-ministeri.md`, sezione
+   7). Insieme: una sezione FAQ con un titolo senza la parola
+   ("Chiarimenti", "Quesiti"), che nessuna delle due regole riconosce; il
+   caso "frequentano" (pagina dei buoni scuola), dove la parola taglia
+   senza essere una FAQ.
+10. (14/12/2026) **Aggiornamento del catalogo nell'archivio.** Il file
+    del 14/12/2026 ha 127 righe in più di quello del 12/11 (per esempio
+    i Mini contratti di sviluppo dell'automotive); è fuori dal
+    repository, in `..\dati-grezzi\censimento-ministeri\2026-12-14\file\`.
+    Giro a parte; nessun CSV toccato dal censimento.
+11. (14/12/2026) **Gazzetta Ufficiale come canale di scoperta** comune a
+    tutti i ministeri (decisione del 14/12/2026: in coda, non nel
+    censimento).
+12. (14/12/2026) **Pagine pubbliche disegnate con JavaScript**, decisione
+    aperta: usarle con un browser automatico lo decide chi mantiene il
+    progetto. Per lo Sport non serve (dati nell'HTML); servirebbe per il
+    portale del fondo asilo, migrazione e integrazione e per il GSE. Resta
+    il divieto per i siti con una barriera (verifica del browser, CAPTCHA,
+    accesso).
+13. (14/12/2026) **Feed previsti che oggi non funzionano**: Famiglia,
+    feed "Avvisi e bandi" vuoto il 14/12/2026 (canale previsto, da
+    ricontrollare ed eventualmente segnalare all'ente).
+14. (14/12/2026) **Domanda da chiudere: dove sono "D3" e "FSE Musei"?**
+    Citati in una notizia della Regione del 17/11/2026 su contributi già
+    assegnati, emersi da una richiesta vera del consulente pilota
+    (rievocazioni storiche o culturali, `docs/piano-tappa-6b.md`, 5.2).
+    Con questi nomi non sono in `data/processed/bandi.csv`. Tre
+    possibilità:
+    1. erano già chiusi prima della prima scansione della Regione (15/09/2026):
+       bandi scaduti mai visti, nessun difetto;
+    2. sono in archivio con un altro titolo: "D3" e "FSE Musei" sono
+       sigle, non titoli; la riga `sistemi-museali-2026`, segnata come
+       graduatoria, potrebbe essere l'esito di uno dei due;
+    3. erano aperti durante le scansioni e non sono stati letti: solo
+       questo sarebbe un buco di copertura, da collegare alla misura del
+       13/11/2026 (`docs/ricognizione-fonti.md`, 8.4) e al passo 16.
+
+    Che cosa c'è, in sola lettura e senza rete (14/12/2026):
+    - la sigla "D3" non compare in `bandi.csv`, in `scansioni.csv` né
+      nelle pagine salvate in `..\dati-grezzi\scansioni\` e
+      `..\dati-grezzi\avvisi\`; "FSE" non compare accanto ai musei in
+      nessuna pagina salvata sui musei;
+    - scansioni della Regione: 15/09/2026 (42 pagine), 11/11/2026 (127),
+      12-13/11 e 24/11 (poche);
+    - `sistemi-museali-2026` (caso 2 possibile): decreto 17747 del
+      04/08/2026, scadenza 25/09/2026, verificato il 14/09/2026, `non_bando`
+      perché la pagina mostra la graduatoria; il bando era aperto alla
+      prima scansione;
+    - "Bando per contributo a musei ed ecomusei di rilevanza regionale
+      2026" (caso 1 o 2 possibile): in `scansioni.csv`, visto l'11/11/2026
+      e scartato come scaduto il 08/06/2026, prima della prima scansione;
+      non è in `bandi.csv`;
+    - entrambi tornano ogni anno: in `scansioni.csv` ci sono le edizioni
+      di "Sistemi museali" 2019, 2021, 2022, 2023 e di "Musei ed ecomusei
+      di rilevanza regionale" 2020-2023, tutte scartate come scadute o
+      come graduatorie.
+
+    Resta da verificare: quale atto c'è dietro ciascuna sigla. Metodo: si
+    parte dalla graduatoria della notizia del 17/11, che cita il decreto
+    del bando, per arrivare al numero dell'atto e sapere se è un bando con
+    domanda o un riparto; poi si confronta il numero con
+    `riferimento_atto` in `bandi.csv` e con `scansioni.csv`. Un bando
+    chiuso che torna ogni anno va segnato come ricorrente, perché la
+    prossima edizione si può sorvegliare (i due bandi dei musei lo
+    sembrano).
+
+    Il caso di `sistemi-museali-2026`: era aperto alla prima scansione ed
+    è segnato `non_bando` perché la pagina mostrava la graduatoria. Da
+    rivedere quando si tratterà la regola della natura, non ora.
+
+    Prossimo passo, da non fare ora: contare da `scansioni.csv`, senza
+    rete, le righe scartate come scadute il cui titolo (oggi lo slug) si
+    ripete con l'anno cambiato, per sapere quanti bandi ricorrenti ha la
+    Regione e che oggi non sono segnati come tali. Si lega alla voce 2
+    (calendari regionali: dove c'è il calendario, le edizioni annunciate
+    si confrontano con quelle passate) e alla voce 16.
+15. (14/12/2026) **Prova piccola prima del passo 29: il calendario in csv
+    di un programma regionale.** Un file solo, indicato da una persona,
+    nessun modello. Due usi: per la sentinella (voce 2), i bandi annunciati
+    prima che escano; per il dato "chi può chiedere" (voce 3), quanto i
+    tipi di richiedente del progetto concordano con quelli dichiarati
+    dalla Regione sui bandi già in archivio. La regola di confronto e le
+    decisioni per ogni esito si scrivono prima di aprire il file.
+16. (14/12/2026) **Bandi ricorrenti proposti anche quando oggi non sono
+    aperti** (idea di chi mantiene il progetto). I bandi ricorrenti si
+    segnano come tali e l'app li può proporre quando una domanda li
+    riguarda, dicendo più o meno quando vengono ripresentati. Condizioni:
+    - stanno in un blocco a parte, mai tra i bandi aperti, con scritto che
+      oggi non si può presentare domanda;
+    - la data non è una previsione dell'app ma il dato delle edizioni
+      passate, citato con la fonte ("le ultime N edizioni sono uscite tra
+      il … e il …");
+    - dove esiste un calendario ufficiale degli inviti si usa quello
+      (voce 2).
+
+    Collegata alla voce 14 (i due bandi annuali dei musei), alla voce 2,
+    alle famiglie di bandi (`docs/piano-tappa-6b.md`, 10.2, "Una famiglia,
+    un posto") e alla decisione 4 del 14/12/2026 sugli scaduti (menu
+    aperti, scaduti, entrambi; `docs/piano-tappa-6b.md`, sezione 1). Non
+    entra nella tappa 6b né nel passo 28.
+
+    Servono il riconoscimento delle edizioni dello stesso bando e le date
+    delle edizioni passate. Che cosa c'è già (lettura del 14/12/2026):
+    `scansioni.csv` ha 386 righe con indirizzo, fonte, slug, esito,
+    motivo, avvisi e data di esame, ma né titolo né data di apertura; per
+    67 righe scartate il motivo porta la sola data di chiusura ("scaduto
+    il AAAA-MM-GG"), per 41 salvate come storico lo stesso con "storico:";
+    89 slug contengono un anno, unico appiglio per riconoscere le
+    edizioni. Nel codice, `ANNO_NEL_TITOLO` e `gemelli_per_titolo`
+    (`src/database/interrogazioni_bandi.py`) lavorano sui bandi in
+    SQLite, non sulle scansioni. Mancano: il titolo delle pagine scartate,
+    la data di apertura delle edizioni passate, un legame esplicito tra
+    le edizioni.
 
 ## Parcheggio
 
