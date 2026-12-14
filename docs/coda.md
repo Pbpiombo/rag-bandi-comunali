@@ -6677,6 +6677,77 @@ non entrano nel giro; non sono fatte. Indice:
    cambiano i 4 punti insieme. Da fare lunedì 14 o dopo il 18, **mai
    insieme a un'altra modifica**. Nessun difetto misurato.
 
+## Bandi scaduti nella ricerca (14/12/2026)
+
+Voci nate dalla lettura del codice del 14/12/2026 (sola lettura, nessuna
+modifica) sulla domanda: come tratta oggi la ricerca i bandi scaduti?
+Regola c: non entrano nel giro; non sono fatte. **Nessuna entra nella
+tappa 6b.** Indice: `docs/modifiche-in-attesa.md`, righe 159-165.
+
+Esito in due righe. Nei dati strutturati gli scaduti sono esclusi dagli
+elenchi degli aperti (`src/database/interrogazioni_bandi.py:806`, `:875`,
+`:1119`), stanno in un blocco a parte nelle liste per tema (`:1052-1069`,
+`:1093`) e sono marcati "scaduto il …, non più aperto" in
+`dettaglio_bando` (`:1811-1815`); lo stato si calcola sempre dalla
+scadenza alla data della domanda, mai da un campo salvato (`:372-383`,
+`src/database/stato_documenti.py:46-60`). Nei frammenti dei documenti
+invece non c'è filtro né peso (`src/chains/rag.py:631-652`: lo stato si
+aggiunge solo nell'intestazione, `:447`, dopo il recupero), e l'elenco
+"Bandi citati" non ha l'etichetta "scaduto" (`app/app.py:510-525`, solo la
+sospensione); al 14/12/2026, dei 22 bandi con avviso caricato
+(`data/processed/documenti_bandi.csv`, uso "frammenti") 8 sono scaduti, 14
+no, nessuno senza scadenza.
+
+Decisioni di chi mantiene il progetto (14/12/2026):
+
+1. (14/12/2026) **Gli avvisi scaduti non si cancellano dall'archivio**:
+   restano finché servono alle misure e per migliorare le risposte.
+2. (14/12/2026) **In fase 1 la ricerca normale cita solo bandi aperti.**
+   Oggi non è così nei frammenti dei documenti e nell'elenco dei bandi
+   citati: è il lavoro delle voci 5 e 6.
+3. (14/12/2026) **Un bando aperto bloccato da un'edizione precedente**
+   (per esempio è escluso chi ha già avuto il contributo): la risposta lo
+   deve dire già in fase 1, citando l'avviso aperto in cui la regola è
+   scritta. L'app riporta la regola e non conclude sul caso di chi chiede.
+   Il collegamento al bando passato è materia della fase 2, insieme al
+   profilo dell'utente.
+4. (14/12/2026) **Ricerca che include gli scaduti**: possibile anche in
+   fase 1, da valutare più avanti. Forma pensata: un menu a tendina
+   (aperti, scaduti, entrambi) basato sullo stato già calcolato dalla
+   scadenza. Nessuna data fissata.
+
+Proposte di Claude Code (14/12/2026):
+
+5. (14/12/2026) **Etichetta "scaduto il …" nei bandi citati**, accanto a
+   quella della sospensione (`app/app.py:510-525`, `stato_sospensione`
+   in `:538-556`). Tocca solo l'app: niente motore, niente istruzioni. Da
+   sola non rispetta la decisione 2 (un bando scaduto resta citato, ma
+   dichiarato); serve anche quando il bando scaduto è nominato nella
+   domanda, dove citarlo è giusto. Nessun difetto misurato.
+6. (14/12/2026) **Scaduti fuori dai frammenti quando la domanda non
+   nomina un bando**, con regressione contro la baseline e regola scritta
+   prima. Delle due forme, solo **fuori** rispetta la decisione 2: messi
+   in fondo, i frammenti scaduti restano nel contesto e il modello può
+   ancora citarli. Si toglierebbero dopo il recupero e prima della
+   risposta (`src/chains/rag.py:652`, dove lo stato è già calcolato), non
+   dentro il motore: l'identità degli ordini del motore non cambia, cambia
+   quello che legge il modello. Quando il bando scaduto è **nominato**
+   nella domanda (filtro per bando attivo, `src/chains/rag.py:625-633`,
+   o bando scelto nel riquadro) i suoi frammenti restano, con lo stato
+   nell'intestazione e la regola di `ISTRUZIONI` "STATO DEL BANDO NEI
+   FRAMMENTI" (`src/chains/rag.py:401-406`), come oggi. Da decidere nella
+   regola scritta prima: i frammenti senza un bando collegato (nessuno
+   stato, `src/database/stato_documenti.py:63-83`) restano; se tolti gli
+   scaduti ne restano meno di k, se ne cercano altri o no. Nessun
+   difetto misurato con l'insieme di prova.
+7. (14/12/2026) **Una sola funzione di stato al posto delle tre**:
+   `_stato_da_scadenza` (`src/database/stato_documenti.py:46`),
+   `stato_del_candidato` (`src/selezione_bandi.py:287`) e lo stato di
+   `formatta_bando` (`src/database/interrogazioni_bandi.py:473`), perché
+   non si separino col tempo. Seguono la stessa regola (`scaduto`,
+   `src/database/interrogazioni_bandi.py:372-383`) ma ciascuna la scrive
+   a modo suo; nessun difetto misurato.
+
 ## Parcheggio
 
 Idee che non interrompono il lavoro in corso (nuova, 21/11/2026). Regola:
