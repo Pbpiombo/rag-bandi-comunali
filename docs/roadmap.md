@@ -176,6 +176,27 @@ sull'insieme H: 8 su 14, riga "8 ≤ R ≤ 11"; bando atteso tra i primi 10
 frammenti in 13 su 14; esito in `docs/piano-tappa-6b.md`, sezione 8.5).
 **Seconda parte da fare**: modulo P, test, E2, E3, colonna S con il
 router, griglia, C1-C4 (sezione 8.3; giro Manual).
+(17/12/2026) **Seconda parte, metà senza modello: codice e test fatti**
+(`docs/piano-tappa-6b.md`, sezione 8.6; M1, R1 e R2 lato Chroma passano,
+R2 lato Postgres non lanciato); restano la fermata 3 e la colonna S con
+il router.
+(17/12/2026) **Ordine dopo la 6b, PROPOSTA da approvare**; finché non è
+approvata vale l'ordine qui sopra:
+1. chiudere la 6b;
+2. un **insieme di domande nuovo e piccolo**, anticipo ridotto del passo
+   25: le domande vere del registro tenute distinte, domande scritte da
+   modelli diversi sugli avvisi pubblici, almeno 20 senza bando
+   pertinente, con la provenienza per riga e il controllo di coerenza
+   (`piano-tappa-6b.md`, 8.1, "Passo fisso per gli insiemi futuri");
+3. il **passo 28** con le piste (a), (b) e (d) di `docs/coda.md`, "Piste
+   da una ricerca esterna (17/12/2026)", una alla volta, misurate prima e
+   dopo;
+4. **dati freschi**: il giro bisettimanale, lo sviluppo rurale e il piano
+   forestale regionale, i calendari regionali, i bandi ricorrenti, l'ondata
+   1 del passo 29;
+5. **prima dei tester**: "scaduto il" nei bandi citati, date e importi
+   scritti dal codice, l'app unica con il profilo ufficiale, il passo 21,
+   il parere sulla privacy.
 (14/12/2026) Dopo la 6b e il passo 28, il **passo 29** (fonti
 ministeriali per ondate, `docs/censimento-fonti-ministeri.md`); prima
 non si costruisce niente.

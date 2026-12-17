@@ -7134,6 +7134,72 @@ in corso. Indice: `docs/modifiche-in-attesa.md`, righe 201-202.
    quando c'è anche P. Nella chat della seconda fermata il conteggio era
    7, sbagliato; 6 è contato dal file della misura. Fase: scegliere.
 
+## Tappa 6b, giro 1, seconda parte (17/12/2026)
+
+Voci nate dalla metà senza modello della seconda parte
+(`docs/piano-tappa-6b.md`, sezione 8.6). Regola c: non entrano nel giro
+in corso. Indice: `docs/modifiche-in-attesa.md`, righe 203-204.
+
+1. (17/12/2026) **Rigenerare `docker/requisiti-linux-py314.txt` con
+   `uv pip compile` alla prossima immagine.** La riga di
+   `snowballstemmer==3.1.1` è scritta a mano, nello stesso formato, con il
+   solo hash della ruota (`py3-none-any`), per non fare una seconda
+   richiesta in rete nel giro 1; mancano l'hash del pacchetto sorgente e
+   la riga `-c` del file dei vincoli che `uv` scriverebbe. Decisione di
+   chi mantiene il progetto del 17/12/2026.
+2. (17/12/2026) **Passare al modello i frammenti riordinati senza una
+   seconda ricerca**, legata al passo 28. Nella 6b la colonna R riusa già
+   i frammenti della ricerca di oggi (`riordinati` in `prepara`) quando
+   `prepara` cerca nei testi; il passo 28 potrebbe dare al modello proprio
+   quei frammenti, invece di rifare ricerca e riordino. È la sezione 16
+   del piano della 6b, ristretta oggi al calcolo della griglia. Cambia la
+   richiesta al modello: si misura dentro il passo 28, con la sua regola.
+   Proposta di Claude Code, approvata come voce di coda; fase: trovare.
+
+## Piste da una ricerca esterna (17/12/2026)
+
+Piste portate da chi mantiene il progetto da una ricerca esterna. **Non
+verificate sulla fonte**: sono piste, non risultati. Si misurano su un
+insieme diverso da H e **mai dentro la 6b**. Regola c: non entrano nel
+giro in corso. Indice: `docs/modifiche-in-attesa.md`, righe 205-211.
+
+1. (17/12/2026) **(a) Il bando giudicato dal suo frammento migliore**:
+   cioè i primi 3 bandi diversi nell'ordine dei frammenti, invece dei bandi
+   delle prime 3 posizioni. Regola candidata per la voce "R contata su più
+   posizioni" ("Tappa 6b, giro 1, prima parte (17/12/2026)", voce 1; riga
+   201); da scrivere prima e da guardare insieme a C4. Fase: trovare.
+2. (17/12/2026) **(b) Più candidati al riordino, o una quota di frammenti
+   per bando**, contro il taglio a 30 candidati: nella riga 12 di H il
+   bando atteso non è mai tra i 30 candidati (`piano-tappa-6b.md`, 8.5).
+   Legata alle righe 51 (60 candidati) e 139 (meno candidati, per il
+   tempo), che vanno in direzioni opposte. Fase: trovare.
+3. (17/12/2026) **(c) Meno peso ai frammenti generici sui richiedenti**,
+   per il bando che esce in molte domande che non lo riguardano (bando
+   9d883c, "Tappa 6b, giro 1, prima parte (17/12/2026)", voce 2; riga
+   202). Fase: scegliere.
+4. (17/12/2026) **(d) Il modello dice se il bando risponde alla domanda**;
+   se nessuno risponde, l'app tace. Legata al principio "Il modello
+   classifica i primi 10-15" della roadmap e al "non lo trovo" della
+   fermata 4, rimasto aperto come limite noto. Chiama il modello: costo e
+   regressione da scrivere prima. Fase: scegliere.
+5. (17/12/2026) **(e) Riscrivere la domanda nel linguaggio dei bandi**,
+   legata alla voce sui sinonimi ("Tappa 6b, proposta (14/12/2026)", voce
+   4; riga 169). Fase: trovare.
+6. (17/12/2026) **(f) Prima il bando su una sintesi, poi il passo dentro
+   il bando**, legata alle schede che indicano dove cercare ("Tappa 6b,
+   proposta (14/12/2026)", voce 2; riga 167). Fase: trovare.
+7. (17/12/2026) **(g) Far leggere al modello i bandi scelti per intero**,
+   invece dei soli frammenti, quando l'utente ha scelto i bandi (tappa 7).
+   Costo per risposta da misurare. Fase: trovare il passo.
+
+**Da lasciare**, dalla stessa ricerca: le correzioni statistiche che
+chiedono centinaia di domande (H ne ha 20); una soglia fissa sul
+punteggio del riordinatore.
+
+**Avvertenza sulla griglia**: l'accordo tra ricerche come segnale di
+fiducia non risulta misurato da altri. Lo decide C4 della 6b
+(`piano-tappa-6b.md`, 8.4), non questa pista.
+
 ## Parcheggio
 
 Idee che non interrompono il lavoro in corso (nuova, 21/11/2026). Regola:

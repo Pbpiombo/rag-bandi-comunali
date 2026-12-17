@@ -320,6 +320,26 @@ concordanza della famiglia; si riporta anche a parte.
   di versione. Versione fissata: **da scrivere qui nel giro 1**, in
   `requirements.txt` e in `docker/requisiti-linux-py314.txt`. Un test
   fissa alcune radici.
+- (17/12/2026) **Fissato nel giro 1** (sezione 8.6). Libreria:
+  `snowballstemmer==3.1.1`, licenza BSD-3-Clause, impronta sha256 della
+  ruota `7e207fa178741da09cdee59d3ecec3827ad5f92b1fc5c9ff3755b639f71f5752`;
+  nel file Docker la riga è scritta a mano, con il solo hash della ruota
+  (rigenerazione in coda). **Famiglie**: componenti connesse dei gemelli
+  diretti (`quota_titoli` almeno `SOGLIA_GEMELLI`) su tutti i bandi di
+  natura "bando" di SQLite (113 al 17/12/2026); l'id della famiglia è il
+  più piccolo dei suoi membri. Sui 22 bandi con avvisi sono **uguali a
+  quelle usate per R** nella sezione 8.5 (`misura_r_h.py`), compresi i
+  gemelli senza avvisi; confermato da chi mantiene il progetto il
+  17/12/2026. **Tre scelte di lettura della 6.1**, decise prima di vedere
+  le uscite di P su H e confermate da chi mantiene il progetto il
+  17/12/2026:
+  1. corpus del BM25: tutti i frammenti dell'archivio, testo pulito, sulle
+     radici, come la variante B della fermata 2; una famiglia ha il
+     punteggio del suo frammento di avviso migliore;
+  2. ordine nella colonna P: prima le famiglie portate da una radice
+     unica, poi le altre; dentro ciascun gruppo i criteri della 6.1;
+  3. parole del motivo: le parole della domanda la cui radice indicativa
+     sta negli avvisi della famiglia.
 - **Indice**: modulo nuovo `src/ricerca_per_bando.py`, costruito in
   `costruisci_catena` dai `Frammenti` già in memoria del motore (stessa
   cosa su Chroma e su `chunk_motore`): niente tabella nuova, niente
@@ -661,6 +681,81 @@ parte (sezione 8.3).
 Nessuna regola della 6b è cambiata dopo aver visto le uscite: H resta
 valido.
 
+### 8.6 Giro 1, seconda parte: codice e test (17/12/2026)
+
+La metà senza modello della seconda parte (sezione 8.3): modulo P,
+interruttore, aggancio in `prepara`, colonna S come funzione pura, test,
+C1 nelle parti che non chiamano il modello e non leggono Postgres.
+Nessuna chiamata al modello, nessuna scrittura su Postgres, nessun
+commit, nessuna misura su H; il foglio H non è stato aperto.
+
+- **Libreria.** La pagina di PyPI letta da Claude Code ha risposto con una
+  barriera ("Client Challenge"), non aggirata; versione e licenza le ha
+  lette chi mantiene il progetto nel browser (3.1.1, del 03/06/2026,
+  BSD-3-Clause). Poi un solo scarico, `pip download
+  snowballstemmer==3.1.1 --no-deps`, in
+  `..\dati-grezzi\pacchetti\snowballstemmer-3.1.1\`. Dai metadati della
+  ruota: versione 3.1.1, licenza BSD-3-Clause, `Requires-Python: >=3.3`,
+  `py3-none-any`, stemmer italiano presente; impronta nella sezione 6.2.
+  Installata dal file locale, senza rete.
+- **Radici, attese scritte prima** da chi mantiene il progetto: "arnie" e
+  "arnia" la stessa radice, "chianina" una sua. Rispettate (`arni`,
+  `chianin`).
+- **Famiglie, controllo prima del codice**
+  (`..\dati-grezzi\prova\tappa-6b\confronta_famiglie.py`, copia del
+  Chroma, impronte del Chroma vero uguali prima e dopo): sui 22 bandi con
+  avvisi, i gruppi delle componenti connesse e quelli di `misura_r_h.py`
+  coincidono (nessun gruppo diverso); calcolate su tutti i bandi di natura
+  "bando", coincidono anche con i gemelli senza avvisi (`incentivi-4939`,
+  `incentivi-3662`). Definizione nella sezione 6.2.
+- **File toccati.** Nuovi `src/ricerca_per_bando.py` (radici, famiglie,
+  colonne S, P e R, griglia e concordanza, `ammesso` sempre vero, le sei
+  interrogazioni sui bandi, l'insieme delle famiglie per ogni radice),
+  `tests/test_ricerca_per_bando.py`, `tests/test_griglia_in_prepara.py`.
+  Modificati `src/config.py` (solo `RICERCHE_GRIGLIA = ()`, fuori dai
+  profili, sezione 13), `src/chains/rag.py` (`griglia_della_catena`:
+  famiglie e indice una volta per catena, solo con l'interruttore acceso
+  e un motore con il riordino; `griglia_della_domanda`; in `prepara` la
+  chiave `griglia` solo a interruttore acceso, `None` quando la griglia
+  non si calcola; R riusa i frammenti della ricerca di oggi quando
+  `prepara` la fa), `requirements.txt`, `docker/requisiti-linux-py314.txt`.
+  Una ricerca sconosciuta in `RICERCHE_GRIGLIA` è un errore.
+- **Test.** 46 nuovi (32 e 14); nessun test esistente cambia. Mutazioni
+  (`..\dati-grezzi\prova\tappa-6b\mutazioni_giro1.py`): **32 su 32**
+  fanno fallire il test che proteggono; il test della versione fallisce
+  senza la libreria fissata. Rafforzati dopo il primo giro delle
+  mutazioni, perché passavano anche con la mutazione: la radice unica (un
+  caso in cui l'ordine lascerebbe fuori la famiglia), la somma di
+  1/(famiglie) (un BM25 che va contro la somma), R oltre le prime 3
+  posizioni (un quarto frammento di una famiglia nuova). Corretti prima
+  che passassero, per errori dei dati finti e non del modulo: titoli
+  finti simili tra loro (tutti in una famiglia); BM25 negativo con due
+  soli frammenti (aggiunti documenti di sempre); un pareggio non previsto
+  tra tre famiglie con le stesse radici (attesa scritta come insieme);
+  nell'aggancio, la colonna P sulla domanda dei parcheggi propone due
+  famiglie, non una ("spese" e "ammesse" sono indicative).
+- **ruff e pytest**: ruff 11 segnalazioni, come prima; pytest 2550
+  passed, 3 deselected, 2 xfailed (2504 più 46).
+- **C1, parti senza modello** (uscite in `..\dati-grezzi\prova\tappa-6b\`):
+  - M1 (script copiati in `m1\`): sette esecuzioni, **334 su 334**,
+    richieste intere identiche, stesso SQLite, «M1 giro F1: PASSA»;
+  - R1 (copia in `r1\`, confronto con la misura "dopo" del carico): **A 74,
+    B 85** su 97 a k=10, per fatto **identico** (stessi fatti, stessi
+    primi 10 in A e in B); Chroma vero, 6 file, impronte uguali;
+  - R2 lato Chroma, a interruttore spento e acceso dentro il processo
+    (`r2_griglia_accesa.py`): impronta complessiva `2860cde2c1cbf49c` tutte
+    e due le volte, file identici a quello del giro A4;
+  - richiesta al modello identica a interruttore acceso: test su
+    `prepara` con motore, riordino, router e modello finti, con tre
+    router;
+  - **parte mancante: R2 lato Postgres**, non lanciato (legge
+    `chunk_motore` in rete).
+- **Restano**: la fermata 3 (E2, E3, memoria e tempi, tabella di P ed R
+  su H con unione e concordi, C3, descrizioni della riga 12, del bando
+  9d883c e dei piani di welfare; impronta del foglio H prima e dopo) e la
+  colonna S con il router (giro Manual, prezzo da rileggere); C2 e C4
+  completi solo dopo S. Nessuna regola della 6.1 e della 8.4 è cambiata.
+
 ## 9. Un bando concorde nella risposta (punto D)
 
 Due forme:
@@ -790,6 +885,18 @@ file di test per l'aggancio; modificati `src/config.py` (interruttore e
 profili), `src/chains/rag.py` (costruzione dell'indice e aggancio),
 `requirements.txt` e `docker/requisiti-linux-py314.txt` (la libreria).
 Nessun test esistente cambia.
+
+(17/12/2026) **Differenza da quanto scritto sopra**: `RICERCHE_GRIGLIA`
+sta in `src/config.py`, vuoto, ma **fuori da `PROFILI` e da
+`INTERRUTTORI_DEI_PROFILI`**, come `FILTRO_SUI_GEMELLI` (decisione di chi
+mantiene il progetto del 17/12/2026). Motivo: nei profili avrebbe fatto
+cambiare tre test esistenti di `tests/test_profili.py` (gli interruttori
+dei profili uguali ai valori di main; la riga del profilo scritta per
+intero; gli interruttori del profilo ufficiale che non sono di sola prova
+diversi da `()`), e nessun test esistente doveva cambiare. Fuori dai
+profili resta vuoto anche con `prova` e `ufficiale`; un test nuovo lo
+fissa. Accenderlo in un profilo resta un commit a parte, con test e M1, e
+cambierà quei tre test.
 
 ## 14. Rischi
 
