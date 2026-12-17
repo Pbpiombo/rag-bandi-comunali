@@ -191,6 +191,15 @@ hanno l'etichetta "scaduto". Nessuna riga entra nella tappa 6b (riga 47).
 | 200 | Decisione presa il 14/12/2026: il catalogo come primo filtro, si leggono prima i siti dove è vuoto o quasi e gli altri dopo come controllo; conteggio da ricontrollare a ogni aggiornamento del catalogo (legata alla riga 191) | censimento: Imprese e Made in Italy 7 su 17 nel catalogo, Presidenza quasi niente | `coda.md`, stessa sezione, voce 19 | M |
 | 201 | R contata sulle famiglie dei primi 10 frammenti invece che delle prime 3 posizioni; da valutare solo su un insieme diverso da H, con la regola scritta prima e insieme a C4; fase: trovare (legata alla riga 47) | su H, bando atteso tra i primi 10 in 13 su 14 contro R = 8 (17/12); 13 è un tetto, non un esito | `coda.md`, "Tappa 6b, giro 1, prima parte (17/12/2026)", voce 1 | M |
 | 202 | Bando che esce tra i primi tre di R per domande che non lo riguardano (risorse, 9d883c): rischio per C4; fase: scegliere (legata alla riga 47) | su H, 6 domande su 20, mai atteso (17/12) | `coda.md`, stessa sezione, voce 2 | M |
+| 203 | Rigenerare `docker/requisiti-linux-py314.txt` con `uv pip compile` alla prossima immagine: la riga di `snowballstemmer==3.1.1` è scritta a mano con il solo hash della ruota | nessuno misurato | `coda.md`, "Tappa 6b, giro 1, seconda parte (17/12/2026)", voce 1 | C |
+| 204 | Passare al modello i frammenti riordinati senza una seconda ricerca (la colonna R li riusa già); si misura dentro il passo 28 (legata alla riga 168) | nessuno misurato | `coda.md`, stessa sezione, voce 2; `piano-tappa-6b.md`, sezione 16 | C, M |
+| 205 | Pista esterna non verificata (a): il bando giudicato dal suo frammento migliore, i primi 3 bandi diversi; regola candidata per la riga 201, su un insieme diverso da H, mai nella 6b | nessuno misurato | `coda.md`, "Piste da una ricerca esterna (17/12/2026)", voce 1 | M |
+| 206 | Pista esterna non verificata (b): più candidati al riordino o una quota di frammenti per bando, contro il taglio a 30 (legata alle righe 51 e 139) | riga 12 di H: bando atteso mai tra i 30 candidati (17/12) | `coda.md`, stessa sezione, voce 2 | C, M |
+| 207 | Pista esterna non verificata (c): meno peso ai frammenti generici sui richiedenti, per il bando che esce in molte domande (legata alla riga 202) | su H, bando 9d883c in 6 domande su 20 (17/12) | `coda.md`, stessa sezione, voce 3 | C, M |
+| 208 | Pista esterna non verificata (d): il modello dice se il bando risponde alla domanda; se nessuno risponde, l'app tace (legata al "non lo trovo" della fermata 4) | nessuno misurato | `coda.md`, stessa sezione, voce 4 | I, C, M |
+| 209 | Pista esterna non verificata (e): riscrivere la domanda nel linguaggio dei bandi (legata alla riga 169) | nessuno misurato | `coda.md`, stessa sezione, voce 5 | C, M |
+| 210 | Pista esterna non verificata (f): prima il bando su una sintesi, poi il passo (legata alla riga 167) | nessuno misurato | `coda.md`, stessa sezione, voce 6 | D, C, M |
+| 211 | Pista esterna non verificata (g): far leggere al modello i bandi scelti per intero | nessuno misurato | `coda.md`, stessa sezione, voce 7 | C, I, M |
 
 (14/12/2026) **Riga 47, tappa 6b**: piano approvato,
 `docs/piano-tappa-6b.md` (tre ricerche e una griglia, aggancio in
@@ -201,6 +210,15 @@ serve a trovare o a scegliere). Righe 166-174 dai giri di proposta della
 (17/12/2026) **Riga 47**: prima parte del giro 1 chiusa (R da sola su H,
 8 su 14; `piano-tappa-6b.md`, sezione 8.5); seconda parte da fare. Righe
 201-202 dalla sua misura.
+
+(17/12/2026) **Riga 47**: seconda parte del giro 1, metà senza modello:
+codice e test fatti (`piano-tappa-6b.md`, sezione 8.6); restano la
+fermata 3 e la colonna S con il router. Righe 203-204 da questa metà;
+righe 205-211 dalle piste di una ricerca esterna, non verificate, da
+misurare su un insieme diverso da H e mai nella 6b (da lasciare: le
+correzioni statistiche che chiedono centinaia di domande e una soglia
+fissa sul punteggio del riordinatore; l'accordo tra ricerche come segnale
+di fiducia non risulta misurato da altri e lo decide C4).
 
 ## Punto 4. Lettura e consegna
 

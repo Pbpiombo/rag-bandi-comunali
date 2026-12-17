@@ -25,6 +25,7 @@ from src.config import (
     FILTRO_SUI_GEMELLI,
     MODEL_NAME,
     ORDINE_C_LR,
+    RICERCHE_GRIGLIA,
     SELEZIONE_BANDI,
     SPOSTAMENTI_VICINI,
 )
@@ -40,6 +41,18 @@ from src.recupero_documenti import (
     ripulisci_domanda,
 )
 from src.retrieval import RecuperoIbrido, normalizza_domanda
+from src.ricerca_per_bando import (
+    PAROLE,
+    RICERCHE,
+    SCHEDE,
+    SIGNIFICATO,
+    Griglia,
+    IndiceParole,
+    chiama_i_bandi,
+    colonna_schede,
+    colonna_significato,
+    famiglie_dal_database,
+)
 from src.selezione_bandi import (
     candidati_della_domanda,
     con_i_bandi_scelti,
@@ -524,6 +537,60 @@ def candidati_dagli_esiti(esiti: list) -> tuple[str, ...]:
         conn.close()
 
 
+def griglia_della_catena(recupero, riordino) -> tuple:
+    """Famiglie e indice di P per la griglia della tappa 6b, una volta per catena.
+
+    (None, None) con RICERCHE_GRIGLIA vuoto: niente si costruisce e il
+    percorso è quello di prima. Acceso, serve un motore (i Frammenti in
+    memoria, su Chroma o su chunk_motore) con il riordino; senza, nessun
+    effetto, scritto nel registro. L'indice di P solo con "parole" accesa.
+    Una ricerca sconosciuta in RICERCHE_GRIGLIA è un errore, non si ignora.
+    """
+    if not RICERCHE_GRIGLIA:
+        return None, None
+    sconosciute = sorted(set(RICERCHE_GRIGLIA) - set(RICERCHE))
+    if sconosciute:
+        raise ValueError(f"RICERCHE_GRIGLIA: ricerche sconosciute {sconosciute}")
+    frammenti = getattr(recupero, "frammenti", None)
+    if riordino is None or frammenti is None:
+        registro.warning(
+            "RICERCHE_GRIGLIA acceso senza l'ordine c-LR e un motore: nessun effetto"
+        )
+        return None, None
+    conn = connetti()
+    try:
+        famiglie = famiglie_dal_database(conn)
+    finally:
+        conn.close()
+    indice = (
+        IndiceParole(frammenti.testi, frammenti.metadati, famiglie)
+        if PAROLE in RICERCHE_GRIGLIA
+        else None
+    )
+    return famiglie, indice
+
+
+def griglia_della_domanda(
+    domanda: str, esiti: list, famiglie, indice, cerca_significato
+) -> dict:
+    """Le colonne accese della griglia per una domanda, in tipi semplici.
+
+    cerca_significato: chiamata solo con "significato" accesa, dà i
+    frammenti della ricerca di oggi (recupera_riordinati). Le colonne
+    nell'ordine di RICERCHE: schede, parole, significato.
+    """
+    colonne = {}
+    if SCHEDE in RICERCHE_GRIGLIA:
+        colonne[SCHEDE] = colonna_schede(esiti, famiglie)
+    if PAROLE in RICERCHE_GRIGLIA:
+        colonne[PAROLE] = indice.proponi(domanda)
+    if SIGNIFICATO in RICERCHE_GRIGLIA:
+        colonne[SIGNIFICATO] = colonna_significato(
+            [doc.metadata for doc, _, _ in cerca_significato()], famiglie
+        )
+    return Griglia(colonne, famiglie).come_dati()
+
+
 def costruisci_catena(
     codice_ente: str,
     k: int = K_DEFAULT,
@@ -574,6 +641,7 @@ def costruisci_catena(
             "FILTRO_PER_BANDO acceso senza l'ordine c-LR e un motore: "
             "nessun effetto (decisione 4 del 28/11/2026)"
         )
+    famiglie, indice = griglia_della_catena(recupero, riordino)
 
     if recupero is None:
         recupero = RecuperoIbrido()
@@ -616,6 +684,9 @@ def costruisci_catena(
         dati = formatta_dati(esiti) or "(nessun dato numerico richiesto)"
 
         filtro = frozenset()
+        # i frammenti della ricerca di oggi (percorso A), se prepara la fa:
+        # la colonna R della griglia li riusa (tappa 6b)
+        riordinati = None
         inizio_recupero = time.perf_counter()
         # D8: con dei bandi scelti si cerca nei documenti anche se il router
         # dice di no
@@ -637,6 +708,7 @@ def costruisci_catena(
                 trovati = recupera_riordinati(
                     recupero, riordino, contesti, domanda, k=k
                 )
+                riordinati = trovati
             # Frammenti vicini degli avvisi (passo 19e, rimedio 1): spenti se
             # il recupero non sa dare un frammento (Postgres, oggi); con
             # l'ordine c-LR vengono dopo il riordino
@@ -657,6 +729,30 @@ def costruisci_catena(
             origini = []
 
         contesto = formatta(documenti) or "(nessun frammento documentale)"
+
+        griglia = {}
+        if RICERCHE_GRIGLIA:
+            # Tappa 6b (docs/piano-tappa-6b.md, sezione 6.2): solo a
+            # interruttore acceso, con un motore, senza una selezione
+            # applicata e con almeno un'interrogazione sui bandi; None
+            # altrimenti. Non cambia DATI, frammenti né richiesta al modello
+            griglia["griglia"] = (
+                griglia_della_domanda(
+                    domanda,
+                    esiti,
+                    famiglie,
+                    indice,
+                    lambda: (
+                        riordinati
+                        if riordinati is not None
+                        else recupera_riordinati(
+                            recupero, riordino, contesti, domanda, k=k
+                        )
+                    ),
+                )
+                if famiglie is not None and not applicati and chiama_i_bandi(esiti)
+                else None
+            )
 
         diagnosi = {}
         if DIAGNOSI_ONLINE:
@@ -685,6 +781,7 @@ def costruisci_catena(
             "contesto": contesto,
             "dati": dati,
             "profilo": descrivi_profilo(profilo),
+            **griglia,
             **diagnosi,
             **scelta,
         }

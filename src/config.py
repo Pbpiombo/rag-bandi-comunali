@@ -134,6 +134,16 @@ FILTRO_SUI_GEMELLI = False
 # richiesta al modello è identica byte per byte a quella di prima (confine
 # C4). Si accende solo sul ramo di prova, dove c'è il motore (D11).
 SELEZIONE_BANDI = False
+# Griglia delle ricerche che trovano i bandi (tappa 6b, docs/piano-tappa-6b.md,
+# sezioni 6 e 6.4): l'elenco delle ricerche accese, tra "schede", "parole" e
+# "significato" (RICERCHE di src/ricerca_per_bando.py). Vuoto: nessuna
+# griglia, percorso di prima. Acceso, prepara di src/chains/rag.py aggiunge
+# all'esito la chiave "griglia"; la richiesta al modello non cambia. Serve un
+# motore con il riordino (ORDINE_C_LR). Vuoto su main e fuori dai profili
+# (decisione del 17/12/2026): nessun profilo lo accende; si accende solo
+# dentro il processo di misura. Accenderlo in un profilo è un commit a parte,
+# con test e M1.
+RICERCHE_GRIGLIA: tuple[str, ...] = ()
 # Quanti bandi si possono selezionare insieme (decisione 3 del 07/12/2026).
 # Più bandi vogliono dire più testo al modello (i dati di ciascuno), quindi
 # più costo e più tempo per ogni risposta.
