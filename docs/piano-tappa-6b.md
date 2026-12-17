@@ -229,7 +229,8 @@ cercare.
 
 ### 5.2 Il caso delle rievocazioni (aggiunto il 14/12/2026)
 
-Caso vero, solo come descrizione (come i 5 casi veri, mai nella regola).
+Caso vero, solo come descrizione, mai nella regola (come i 5 casi veri
+dell'11/12 e le telecamere della sezione 5.1; correzione del 17/12/2026).
 Domanda usata dal consulente pilota, dal testo di `coda.md`, "Riscontro
 del consulente pilota e fonti (19/11/2026)": «bandi o contributi per
 associazioni ed enti in materia di rievocazioni storiche o culturali».
@@ -458,7 +459,40 @@ Regole:
 - **i due bandi Pmi** (righe 3 e 4 del foglio) sono una famiglia: per le
   loro domande vale come atteso la famiglia; il gemello giusto si riporta
   a parte;
-- i 5 casi veri si riportano solo come **descrizione**, mai nella regola.
+- i casi veri (i 5 dell'11/12, le telecamere della sezione 5.1 e le
+  rievocazioni della 5.2) si riportano solo come **descrizione**, mai
+  nella regola (correzione del 17/12/2026: erano "i 5 casi veri").
+
+**Scrittura e controlli prima della misura (17/12/2026).** Il controllo
+delle parole del titolo (`_parole` e `_simili` di
+`interrogazioni_bandi.py`, sulla colonna "parole del titolo da evitare")
+ha trovato parole del titolo nelle righe 6, 7, 8, 9 e 10. Un controllo di
+coerenza tra domanda e bando atteso, fatto da Claude Code sulle schede
+senza aprire gli avvisi, ha segnalato le righe 1 (domanda sulle api,
+bando dei riproduttori), 9 e 10. Chi mantiene il progetto ha riscritto le
+righe 1, 6, 7, 8 e 10 e ritoccato la 9, **prima della misura e dopo il
+controllo**; il secondo controllo delle parole del titolo è pulito.
+- Righe 9 e 10: **volute** così, con il bando atteso invariato. Riga 9:
+  chi chiede assume una persona sotto i 35 anni e una sopra (nota del
+  foglio: "voluto: uno ammesso per età e uno no"). Riga 10: chi chiede
+  (un ente di formazione privato) può non essere tra gli ammessi.
+- Riga 8: riscritta con un richiedente non ammesso (una fondazione; il
+  bando ammette enti locali, parchi e consorzi), **non dichiarata
+  voluta**. Il bando atteso è stato trovato comunque al primo posto
+  (sezione 8.5).
+- Nota del foglio sulle righe 3 e 4: "dal foglio non riesco a distinguere
+  il bando pmi sotto i 50 k e quello ue-blending." Per questo vale la
+  famiglia.
+- Impronta del foglio dopo la riscrittura, da qui fissa:
+  `c846c855d99a15ec48c8f9a1c53c40e017b0413f7e7888156c3ea5312d59dc39`
+  (`..\dati-grezzi\prova\tappa-6b\foglio_H.sha256`).
+
+**Passo fisso per gli insiemi futuri** (decisione di chi mantiene il
+progetto del 17/12/2026): prima di misurare, oltre al controllo delle
+parole del titolo, un controllo di coerenza tra ogni domanda e il suo
+bando atteso, fatto da chi non ha scritto le domande, sulle schede e senza
+aprire gli avvisi. Le incoerenze si segnalano; chi ha scritto le domande
+le corregge o le dichiara volute, prima di calcolare l'impronta.
 
 ### 8.2 Giro 1, prima parte: R da sola (decisione 8)
 
@@ -530,6 +564,102 @@ esce. Il bando atteso presente nell'elenco della lista per beneficiario
 | E2 non passa | si sceglie con una decisione tra Snowball e la radice provvisoria; nessuna taratura |
 | E3 non passa | fermata con la tabella; decide chi mantiene il progetto |
 | memoria oltre 50 MB | fermata; alternative: radici calcolate una volta al caricamento, indice più leggero |
+
+### 8.5 Esito del giro 1, prima parte (17/12/2026)
+
+Misura di R da sola su H, come da sezione 8.2. Script fuori dal
+repository, `..\dati-grezzi\prova\tappa-6b\misura_r_h.py`; uscite
+`r_h.json` e `r_h_uscita.txt` nella stessa cartella. Motore di oggi su
+una copia del Chroma con il file dei contesti (1958 righe, uguali
+all'ultima R1 del carico; 1642 di avvisi, 1564 contesti), riordino su 30
+candidati, niente frammenti vicini, niente filtro, modelli in locale,
+nessuna rete, nessuna chiamata al modello, `src/config.py` non toccato.
+Le impronte del Chroma vero (6 file) sono uguali prima e dopo.
+
+- Impronta del foglio H: `c846c855…dc39` (sezione 8.1), verificata dallo
+  script prima di misurare.
+- **R = 8 su 14.** Riga applicata della tabella 8.2: **8 ≤ R ≤ 11**, cioè
+  si scrive il modulo P e si va alla seconda parte (griglia completa).
+  L'esito sta sulla soglia: vale come indicazione (sezione 7, "H è
+  piccolo"), la riga della tabella non cambia.
+- Famiglie: il bando atteso conta come proposto se R propone lui o un suo
+  gemello diretto (`quota_titoli` ≥ `SOGLIA_GEMELLI` sui titoli di
+  `bandi.csv`). Scaduti compresi (`ammesso` sempre vero).
+
+**Tabella per domanda.** "Pos. su 30": posizione del primo frammento di
+avviso della famiglia attesa tra i 30 candidati, prima e dopo il riordino
+(solo descrizione, decisione del 17/12/2026: non entra in R).
+
+| n | bando atteso | R (famiglie nelle prime 3 posizioni) | atteso in R | nei primi 10 | pos. su 30 prima → dopo |
+|---|---|---|---|---|---|
+| 1 | riproduttori | **riproduttori**; uso e gestione sostenibile delle risorse (9d883c) | **sì** | sì | 1 → 1 |
+| 2 | assegno GOL | piani di welfare; operatore forestale; dopo la laurea | no | sì (4°) | 5 → 4 |
+| 3 | Pmi fino a 50 mila (7057d9) | **Pmi 7057d9**; piani di welfare; obbligazioni | **sì**, gemello giusto | sì | 10 → 1 |
+| 4 | Pmi EU-Blending (8cd3ac) | **famiglia Pmi** (7057d9 al 1°, 8cd3ac al 2°); tirocinanti | **sì**, gemello giusto al 2° | sì | 1 → 1 |
+| 5 | rievocazione storica | **rievocazione**; educazione musicale | **sì** | sì | 1 → 1 |
+| 6 | piani di welfare | voucher per i familiari | no | sì (9°) | 13 → 9 |
+| 7 | obbligazioni e garanzia | risorse (9d883c); voucher per i familiari | no | sì (7°) | 24 → 7 |
+| 8 | progetti sui dati | **progetti sui dati** | **sì** | sì | 1 → 1 |
+| 9 | tirocinanti under 35 | famiglia Pmi | no | sì (10°) | 3 → 10 |
+| 10 | dopo la laurea | voucher Just in Time; assegno GOL; operatore forestale | no | sì (9°) | 2 → 9 |
+| 11 | operatore forestale | **operatore forestale** | **sì** | sì | 1 → 1 |
+| 12 | turismo EU blending | risorse (9d883c); piani di welfare | no | **no** | assente → assente |
+| 13 | voucher per i familiari | **voucher per i familiari**; piani di welfare | **sì** | sì | 4 → 1 |
+| 14 | voucher Just in Time | **voucher Just in Time**; assegno GOL; voucher per i familiari | **sì** | sì | 13 → 1 |
+
+Il bando atteso è tra i primi 10 frammenti in **13 domande su 14**. Delle
+6 perse: righe 6 e 7, il riordino lo fa salire (13 → 9, 24 → 7) ma non
+fino alle prime 3; righe 9 e 10, il riordino lo fa scendere (3 → 10,
+2 → 9); riga 2, al 4° posto; riga 12, mai tra i 30 candidati. Il bando
+apistico (scaduto) compare tra i primi 10 nelle righe 9 e 19, mai nelle
+prime 3. Le famiglie attese delle righe 9 e 12 hanno un gemello per
+titolo del catalogo (`incentivi-4939`, `incentivi-3662`), mai proposto.
+
+**Riga 12, mai trovata tra i 30 candidati** (lettura in sola lettura dei
+metadati della copia, senza rete e senza aprire gli avvisi; solo
+descrizione). Il bando ha **128 frammenti di avviso**, da un solo file,
+119 con il contesto: è tra i più grandi dell'archivio (22 bandi con
+avvisi; mediana 68 frammenti, da 5 a 165). Il suo unico gemello per
+titolo, `incentivi-3662` (quota 17/21, scaduto il 2026-04-30), **non ha
+frammenti di avviso**: i gemelli non c'entrano, perché nessun frammento
+di un gemello ha preso il posto del bando atteso. Il bando non sale
+neppure tra i candidati, quindi la causa sta prima del riordino; quale
+sia (parole della domanda assenti dall'avviso o altro) non si è letto,
+per non aprire l'avviso.
+
+**Le 6 domande senza bando pertinente: che cosa propone R.**
+
+| n | domanda, in breve | R propone |
+|---|---|---|
+| 15 | wi-fi nei sentieri | risorse (9d883c); punti digitale facilitato |
+| 16 | strada sterrata da asfaltare | famiglia Pmi |
+| 17 | libri scolastici | assegno GOL; riproduttori |
+| 18 | gite di più giorni per anziani | punti digitale facilitato; piani di welfare; turismo EU blending |
+| 19 | eco-doppler di un ospedale | risorse (9d883c); famiglia Pmi |
+| 20 | riparazione di un telescopio | risorse (9d883c); tirocinanti |
+
+R propone sempre qualcosa, anche dove non c'è un bando pertinente. Il
+bando sulle risorse (9d883c) sta nelle prime 3 posizioni in **6 domande
+su 20** (righe 1, 7 e 12 delle 14; righe 15, 19 e 20 delle 6 senza bando)
+e non è mai il bando atteso: rischio per C4, voce in coda. Seguono la
+famiglia Pmi (5 domande, di cui 2 con la famiglia attesa) e i piani di
+welfare (5, di cui 0 attese). Correzione del 17/12/2026: alla seconda
+fermata il conteggio detto in chat era 7, sbagliato; 6 è contato dal file
+`r_h.json`.
+
+**Tempi** (descrizione): caricamento 47 s; da 6 a 9,5 s per domanda;
+189 s in tutto.
+
+**Lettura di chi mantiene il progetto (17/12/2026)**, scritta come
+lettura e non come regola: il bando atteso è tra i primi 10 frammenti in
+13 domande su 14, quindi trovare riesce quasi sempre e il problema è
+scegliere; R propone sempre qualcosa anche dove non c'è un bando
+pertinente; il passo 28, che dà al modello i primi 10 frammenti, ha buone
+probabilità. La regola della tabella 8.2 non cambia: si va alla seconda
+parte (sezione 8.3).
+
+Nessuna regola della 6b è cambiata dopo aver visto le uscite: H resta
+valido.
 
 ## 9. Un bando concorde nella risposta (punto D)
 
@@ -648,7 +778,7 @@ proprio il caso in cui la decisione 2 del 14/12 vuole fuori gli scaduti.
 |---|---|---|---|---|
 | 1 | prima parte: R da sola su H (sezione 8.2); poi, secondo l'esito, P, test, E2, E3, colonna S con il router, griglia, C1-C4 | **Manual**: chiama il modello per la colonna S, e installa la libreria | dopo R da sola; dopo codice e test; prima delle chiamate al router (prezzo); alla tabella dei risultati | circa 0,6 $, tetto 1 $ |
 | 2 | riquadro con la griglia, una famiglia un posto, campo `griglia` del registro (senza scrittura su Postgres), AppTest | Auto | test e schermate | 0 $ |
-| 3 | prova a mano in locale (i 5 casi veri e 5 domande di H), conteggio della sezione 11 | **Manual**: chiama il modello e il giudizio è a mano | giudizio | circa 0,50 $ (circa 0,05 $ a domanda, dal giro A4) |
+| 3 | prova a mano in locale (i 5 casi veri dell'11/12, le rievocazioni e 5 domande di H; le telecamere restano fuori perché la traccia viene dalla metà di controllo; correzione del 17/12/2026), conteggio della sezione 11 | **Manual**: chiama il modello e il giudizio è a mano | giudizio | circa 0,50 $ (circa 0,05 $ a domanda, dal giro A4) |
 
 Fuori dal tetto: la scrittura dello schema del registro (giro Manual a
 parte), l'accensione nel profilo `prova` (commit di chi mantiene il
