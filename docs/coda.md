@@ -7108,6 +7108,32 @@ Indice: righe 183-200.
     a ogni aggiornamento del catalogo (voce 10;
     `docs/censimento-fonti-ministeri.md`, sezione 10, ondata 3).
 
+## Tappa 6b, giro 1, prima parte (17/12/2026)
+
+Voci nate dalla misura di R da sola sull'insieme H
+(`docs/piano-tappa-6b.md`, sezione 8.5). Regola c: non entrano nel giro
+in corso. Indice: `docs/modifiche-in-attesa.md`, righe 201-202.
+
+1. (17/12/2026) **R contata su più posizioni.** Nelle 6 domande perse da
+   R il bando atteso è comunque tra i primi 10 frammenti in 5 casi, e in
+   4 il riordino lo sposta di molte posizioni (in su nelle righe 6 e 7,
+   in giù nelle righe 9 e 10). Una R contata sulle famiglie dei primi 10
+   ha 13 su 14 come tetto su H; quante ne troverebbe dipende da come si
+   riducono le famiglie a 3 posti (per prima posizione, per numero di
+   frammenti…), regola da scrivere prima. Proporrebbe anche più bandi
+   nelle domande senza bando pertinente, quindi va guardata insieme a
+   C4. È una regola nuova vista dopo le uscite: **si valuta solo
+   su un insieme diverso da H**, con la regola scritta prima. Proposta di
+   Claude Code, approvata come voce di coda; fase: trovare.
+2. (17/12/2026) **Un bando che esce tra i primi tre per domande che non
+   lo riguardano.** Il bando sull'uso e la gestione sostenibile delle
+   risorse (`...-9d883c`) sta nelle prime 3 posizioni di R in 6 domande
+   su 20 di H (3 delle 14 con bando atteso, 3 delle 6 senza bando
+   pertinente) e non è mai il bando atteso. Rischio per C4 (bandi
+   concordi ma non attesi): da guardare nella seconda parte del giro 1,
+   quando c'è anche P. Nella chat della seconda fermata il conteggio era
+   7, sbagliato; 6 è contato dal file della misura. Fase: scegliere.
+
 ## Parcheggio
 
 Idee che non interrompono il lavoro in corso (nuova, 21/11/2026). Regola:

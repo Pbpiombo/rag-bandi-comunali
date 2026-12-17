@@ -189,12 +189,18 @@ hanno l'etichetta "scaduto". Nessuna riga entra nella tappa 6b (riga 47).
 | 198 | Titolo ed edizioni dalle pagine salvate dalle scansioni, senza rete: slug, titolo e data di chiusura insieme, dopo aver contato quante scansioni hanno la pagina salvata (legata alle righe 195 e 197) | nessuno misurato | `coda.md`, stessa sezione, voce 17 | D, M |
 | 199 | Decisione presa il 14/12/2026: le regole del fuori bando si cercano in "Sovvenzioni, contributi…", criteri e modalità, di Amministrazione trasparente, dentro il tetto di richieste per fonte (legata alla riga 189) | censimento: spesso un indice con i criteri per dipartimento | `coda.md`, stessa sezione, voce 18 | D |
 | 200 | Decisione presa il 14/12/2026: il catalogo come primo filtro, si leggono prima i siti dove è vuoto o quasi e gli altri dopo come controllo; conteggio da ricontrollare a ogni aggiornamento del catalogo (legata alla riga 191) | censimento: Imprese e Made in Italy 7 su 17 nel catalogo, Presidenza quasi niente | `coda.md`, stessa sezione, voce 19 | M |
+| 201 | R contata sulle famiglie dei primi 10 frammenti invece che delle prime 3 posizioni; da valutare solo su un insieme diverso da H, con la regola scritta prima e insieme a C4; fase: trovare (legata alla riga 47) | su H, bando atteso tra i primi 10 in 13 su 14 contro R = 8 (17/12); 13 è un tetto, non un esito | `coda.md`, "Tappa 6b, giro 1, prima parte (17/12/2026)", voce 1 | M |
+| 202 | Bando che esce tra i primi tre di R per domande che non lo riguardano (risorse, 9d883c): rischio per C4; fase: scegliere (legata alla riga 47) | su H, 6 domande su 20, mai atteso (17/12) | `coda.md`, stessa sezione, voce 2 | M |
 
 (14/12/2026) **Riga 47, tappa 6b**: piano approvato,
 `docs/piano-tappa-6b.md` (tre ricerche e una griglia, aggancio in
 `prepara`, tetto 3 giri; la sezione 15 dice per ogni voce della ricerca se
 serve a trovare o a scegliere). Righe 166-174 dai giri di proposta della
 6b; la 168 è il passo 28, previsto subito dopo la 6b.
+
+(17/12/2026) **Riga 47**: prima parte del giro 1 chiusa (R da sola su H,
+8 su 14; `piano-tappa-6b.md`, sezione 8.5); seconda parte da fare. Righe
+201-202 dalla sua misura.
 
 ## Punto 4. Lettura e consegna
 

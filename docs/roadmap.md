@@ -171,6 +171,11 @@ V9) e B; F con il server.
 (tre ricerche e una griglia; aggancio in `prepara`, correzione del piano
 del 19e; tetto 3 giri). Subito dopo la 6b, il **passo 28** (testi sempre
 accesi per le domande sui bandi, insieme alla riga 164 dell'indice).
+(17/12/2026) **Tappa 6b, giro 1: prima parte chiusa** (R da sola
+sull'insieme H: 8 su 14, riga "8 ≤ R ≤ 11"; bando atteso tra i primi 10
+frammenti in 13 su 14; esito in `docs/piano-tappa-6b.md`, sezione 8.5).
+**Seconda parte da fare**: modulo P, test, E2, E3, colonna S con il
+router, griglia, C1-C4 (sezione 8.3; giro Manual).
 (14/12/2026) Dopo la 6b e il passo 28, il **passo 29** (fonti
 ministeriali per ondate, `docs/censimento-fonti-ministeri.md`); prima
 non si costruisce niente.
