@@ -7200,6 +7200,149 @@ punteggio del riordinatore.
 fiducia non risulta misurato da altri. Lo decide C4 della 6b
 (`piano-tappa-6b.md`, 8.4), non questa pista.
 
+## Ricerca, seconda versione (ipotesi del 18/12/2026)
+
+Ipotesi di chi mantiene il progetto, dopo la chiusura della prima
+versione della griglia (`docs/piano-tappa-6b.md`, sezione 8.8). **Da
+scrivere come regole prima di misurare e da provare solo su un insieme
+diverso da H** (H è stato visto, sezione 8.1). Ogni pezzo in più ha un
+costo in secondi e in cose da misurare: si aggiunge uno alla volta.
+Regola c: non entra nel giro in corso. Indice:
+`docs/modifiche-in-attesa.md`, righe 212-219.
+
+1. (18/12/2026) **Le due ricerche, parole e significato, lavorano in
+   parallelo per trovare**: al passo successivo va l'unione dei bandi
+   trovati. Fase: trovare.
+2. (18/12/2026) **Valutazione dopo la ricerca**: il modello dice, bando
+   per bando, se risponde alla domanda e cita il passo; il codice
+   controlla che il passo citato stia nel frammento; si mostrano solo i
+   bandi che passano e, se nessuno passa, l'app lo dice. **Da costruire
+   per primo.** Legata alla pista (d) ("Piste da una ricerca esterna
+   (17/12/2026)", voce 4; riga 208) e al passo 28. Fase: scegliere.
+3. (18/12/2026) **L'accordo tra le ricerche non decide niente**: si
+   registra per ogni domanda, insieme al giudizio della valutazione, e si
+   valuta sulle domande vere se predice la risposta giusta. Se sì, potrà
+   diventare regola. Fase: scegliere (misura).
+4. (18/12/2026) **R: un bando giudicato dal suo frammento migliore;
+   quota di frammenti per bando.** Legata alle piste (a) e (b) (righe 205
+   e 206) e alla riga 201. Fase: trovare.
+5. (18/12/2026) **Parole che contano**: analisi della domanda per tenere
+   solo le parole di contenuto. Due varianti da confrontare: il router
+   restituisce le parole chiave nella stessa chiamata, con il controllo
+   del codice che stiano nella domanda; oppure un modello piccolo per
+   l'analisi grammaticale, solo dopo aver verificato la licenza. **Un
+   elenco fisso di parole vuote non si usa**: non distingue le sigle
+   dalle parole del parlato (per esempio "fi" e "mi"). Nasce dalla
+   lettura sulle parole del parlato (`piano-tappa-6b.md`, 8.7: "mi" porta
+   un bando in 10 domande su 20). Fase: trovare.
+6. (18/12/2026) **P propone solo su una parola di contenuto presente in
+   una o due famiglie**, altrimenti tace. Fase: trovare.
+7. (18/12/2026) **Sinonimi nel linguaggio dei bandi solo quando la
+   ricerca non trova niente**, solo per i nomi, segnati come sinonimi e
+   validi solo se la loro radice esiste nell'indice degli avvisi. Legata
+   alla pista (e) (riga 209) e alla riga 169. Fase: trovare.
+8. (18/12/2026) **Un pezzo alla volta**: ogni pezzo in più ha un costo in
+   secondi e in cose da misurare; si aggiunge uno alla volta, con la
+   misura prima e dopo. Regola di metodo per le voci 1-7.
+
+## Proposte del 18/12/2026
+
+Proposte di chi mantiene il progetto e voci nate dalla misura della
+seconda parte del giro 1 della 6b (`docs/piano-tappa-6b.md`, sezioni 8.7
+e 8.8). Regola c: non entrano nel giro in corso. Indice:
+`docs/modifiche-in-attesa.md`, righe 220-228.
+
+1. (18/12/2026) **Campo "regime di aiuto" per ogni bando**, letto
+   dall'avviso. Nota **da riverificare sulla fonte quando si costruisce**:
+   de minimis generale, regolamento (UE) 2023/2831, 300.000 euro in tre
+   anni per impresa unica; de minimis agricolo, regolamento (UE)
+   1408/2013 modificato dal 2024/3118, 50.000 euro in tre anni. Per il
+   cumulo l'app rimanda al Registro nazionale degli aiuti di Stato e non
+   calcola il plafond dell'impresa. Legata al punto 6 della proposta del
+   18/12 in roadmap (scheda riassuntiva).
+2. (18/12/2026) **Tabella dei riferimenti a cui i bandi rimandano** (per
+   esempio l'elenco dei comuni montani), riempita solo quando un bando la
+   richiede.
+3. (18/12/2026) **Campo "territorio" chiuso**, legato alla riga 66
+   dell'indice (profilo territoriale) e alla sezione 6.3 del piano della
+   6b (oggi testo libero in una decina di forme).
+4. (18/12/2026) **Graduatorie delle edizioni passate come storico dei
+   bandi ricorrenti** (oggi fuori perimetro come bandi): da decidere.
+   Legata alla riga 197.
+5. (18/12/2026) **Confronto misurato con due assistenti generici** su
+   dieci domande scritte prima: bando giusto, stato, scadenza e importo,
+   fonte.
+6. (18/12/2026) **Proroghe: accorgersene con il giro bisettimanale.**
+7. (18/12/2026) **Limite delle radici**: "banda", "bando" e "bandi" danno
+   la stessa radice di Snowball, `band`, presente negli avvisi di 19
+   famiglie; per questo "banda" da sola non trova il bando
+   dell'educazione musicale (E3, `piano-tappa-6b.md`, 8.7). La regola
+   della 6b non cambia.
+8. (18/12/2026) **Salvare sempre i voti del riordinatore dei primi 10
+   nelle misure**: in `r_h.json` mancavano, e la descrizione (c) della
+   6b si è potuta fare solo ricalcolando R. Fatto da ora in `p_h.json`.
+   Proposta di Claude Code, approvata il 18/12/2026.
+9. (18/12/2026) **Tre conferme dalle descrizioni della 6b**
+   (`piano-tappa-6b.md`, 8.7), legate alle piste del 17/12: la riga 12
+   di H ha il primo frammento del bando atteso al 52° posto
+   sull'archivio intero, quindi fuori dal taglio a 30 candidati (pista
+   (b), riga 206); il bando 9d883c ha 157 frammenti di avviso contro una
+   mediana di 64,5 ed esce in 3 dei 10 concordi non attesi (pista (c),
+   riga 207); i voti del riordinatore sul primo frammento si
+   sovrappongono tra domande con e senza bando pertinente (conferma il
+   "da lasciare" sulla soglia fissa del riordinatore).
+
+## Insieme di domande nuovo, proposta (18/12/2026)
+
+Proposta di Claude Code, approvata come voce di coda da chi mantiene il
+progetto il 18/12/2026. Regola c: non entra nel giro in corso. Indice:
+`docs/modifiche-in-attesa.md`, riga 229.
+
+1. (18/12/2026) **Per l'insieme di domande nuovo** (punto 1 della
+   proposta del 18/12 in roadmap): i bandi affini accettabili si fissano
+   per ogni domanda e se ne calcola l'impronta **prima di vedere
+   qualunque uscita**, come per H (`piano-tappa-6b.md`, 8.1); **ogni
+   domanda si scrive in due registri, parlato e tecnico**, per vedere se
+   una regola regge solo su un modo di scrivere. Motivo: su H, scritto
+   come parlerebbe una persona, la radice "mi" porta un bando in 10
+   domande su 20 (`piano-tappa-6b.md`, 8.7). Fase: misura.
+
+## Griglia a tre colonne, seconda versione (ipotesi del 18/12/2026)
+
+Ipotesi di chi mantiene il progetto. **Da scrivere come regole prima di
+misurare e da provare su un insieme diverso da H** (H è stato visto,
+`piano-tappa-6b.md`, 8.1). Prima versione e sua chiusura:
+`piano-tappa-6b.md`, sezioni 6, 8.7 e 8.8. Si legge insieme a "Ricerca,
+seconda versione (ipotesi del 18/12/2026)". Regola c: non entra nel giro
+in corso. Indice: `docs/modifiche-in-attesa.md`, righe 230-234.
+
+1. (18/12/2026) **Tre colonne che sbagliano per motivi diversi**:
+   *parole* (la parola precisa della domanda sta nell'avviso);
+   *significato* (l'avviso parla dello stesso argomento); *requisiti*
+   (dai dati: chi chiede rientra tra i destinatari, il bando è aperto, il
+   territorio è quello giusto). Nella prima versione P ed R sbagliavano
+   insieme sullo stesso bando (9d883c, `piano-tappa-6b.md`, 8.8); la
+   colonna dei requisiti non legge il testo. Legata al predicato
+   `ammesso` (`piano-tappa-6b.md`, 6.2 e 6.3) e alle righe 56, 164 e
+   222. Fase: trovare e scegliere.
+2. (18/12/2026) **Caselle con tre valori: forte, debole, niente**; per i
+   requisiti anche **"escluso", che vale come veto**. Che cosa è forte e
+   che cosa è debole si scrive prima di misurare.
+3. (18/12/2026) **La valutazione dopo la ricerca resta fuori dalla
+   griglia**, come verifica ("Ricerca, seconda versione (ipotesi del
+   18/12/2026)", voce 2; riga 213).
+4. (18/12/2026) **Come si valuta**: prima si registrano la griglia e il
+   verdetto della valutazione, **senza regole**; poi una tabella per
+   combinazione di caselle con la quota di bandi giusti o affini; si
+   misura se gli errori delle colonne sono indipendenti; i due tasti di
+   segnalazione (passo 20) fanno da riscontro sulle domande vere. Legata
+   alla voce 3 della stessa ipotesi sulla ricerca (riga 214). Fase:
+   misura.
+5. (18/12/2026) **Dipende da due lavori già in lista**: il dato "chi può
+   chiedere" della scheda del bando (punto 6 della proposta del 18/12 in
+   roadmap) e le domande di affinamento, per sapere chi chiede (punto 8
+   della stessa proposta).
+
 ## Parcheggio
 
 Idee che non interrompono il lavoro in corso (nuova, 21/11/2026). Regola:

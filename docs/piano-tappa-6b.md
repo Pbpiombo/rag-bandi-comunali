@@ -514,6 +514,12 @@ bando atteso, fatto da chi non ha scritto le domande, sulle schede e senza
 aprire gli avvisi. Le incoerenze si segnalano; chi ha scritto le domande
 le corregge o le dichiara volute, prima di calcolare l'impronta.
 
+(18/12/2026) **H è stato visto** (decisione di chi mantiene il
+progetto): dopo le misure delle sezioni 8.5 e 8.7 le uscite di R e di P
+su H sono note, quindi H **non si usa più per giudicare regole nuove**.
+Resta il metro della prima versione della griglia e si può riportare
+come descrizione; una regola nuova si giudica su un insieme diverso.
+
 ### 8.2 Giro 1, prima parte: R da sola (decisione 8)
 
 Senza router, senza modello, senza codice nuovo in `src/`: script fuori
@@ -681,6 +687,17 @@ parte (sezione 8.3).
 Nessuna regola della 6b è cambiata dopo aver visto le uscite: H resta
 valido.
 
+(18/12/2026) **Correzione sulla mediana dei frammenti.** Qui sopra:
+"22 bandi con avvisi; mediana 68 frammenti, da 5 a 165". Ricontato il
+18/12/2026 sulla stessa copia dell'archivio (solo metadati, impronte del
+Chroma vero uguali prima e dopo): **68 è la mediana su 23 `id_bando`**,
+compreso il documento di sempre dei mercati rionali, che ha `id_bando` ma
+non è un avviso (117 frammenti, `e_frammento_di_avviso` falso); **sui 22
+bandi con frammenti di avviso la mediana è 64,5**, da 5 a 165. Il
+massimo e il numero della riga 12 (128) non cambiano. Contati con il
+contesto, i frammenti di avviso hanno mediana 58 (119 per la riga 12,
+come scritto sopra). Nella sezione 8.7 vale 64,5.
+
 ### 8.6 Giro 1, seconda parte: codice e test (17/12/2026)
 
 La metà senza modello della seconda parte (sezione 8.3): modulo P,
@@ -755,6 +772,264 @@ commit, nessuna misura su H; il foglio H non è stato aperto.
   9d883c e dei piani di welfare; impronta del foglio H prima e dopo) e la
   colonna S con il router (giro Manual, prezzo da rileggere); C2 e C4
   completi solo dopo S. Nessuna regola della 6.1 e della 8.4 è cambiata.
+
+### 8.7 Esito del giro 1, seconda parte: P e R su H (18/12/2026)
+
+Misura senza modello della seconda parte (sezione 8.3), salvo la colonna
+S (sezione 8.8). Script fuori dal repository, in
+`..\dati-grezzi\prova\tappa-6b\`: `misura_p_h.py` (P ed R su H, E3,
+memoria e tempi, descrizioni a-d; uscite `p_h.json` e `p_h_uscita.txt`)
+e `misura_e2.py` (E2; uscite `e2.json` e `e2_uscita.txt`). Nessuna
+chiamata al modello, nessuna rete, nessun Postgres, nessun commit.
+Copia del Chroma con il file dei contesti (1958 righe), copia di SQLite
+in una cartella temporanea (`archivio_da`), modelli in locale; impronte
+del Chroma vero (6 file) uguali prima e dopo. `RICERCHE_GRIGLIA` acceso
+con "parole" e "significato" solo dentro il processo di misura, come in
+`r2_griglia_accesa.py`: `src/config.py` non è stato toccato, e
+`git status` è rimasto vuoto. Impronta del foglio H prima e dopo:
+`c846c855…dc39`, quella registrata (sezione 8.1).
+
+**Regole di lettura fissate prima di misurare** (approvate da chi
+mantiene il progetto il 18/12/2026, prima del lancio):
+1. **E2**: differenza netta tra radice provvisoria e Snowball, separata
+   nel "primo giusto" e nel "tra i primi 3", come alla fermata 2 del 19e;
+   persi e guadagnati sempre a parte, con i numeri di riga. "Primo
+   giusto": il bando esatto (un gemello conta come sbagliato, come alla
+   fermata 2).
+2. **C2 e C4 come stato parziale**, finché manca S: l'unione di P ed R è
+   un limite inferiore di C2; i concordi non attesi tra P ed R sono un
+   minimo per C4 (S può solo aggiungere proposte e concordanze).
+3. **Classi del motivo** (sezione 6.4), assegnate dallo script. Per P:
+   nessuna radice della domanda negli avvisi della famiglia attesa →
+   *parola assente dal testo dell'avviso*; radici presenti ma tutte in
+   più di 3 famiglie → *radice in troppe famiglie*; più di 3 famiglie
+   con una radice unica → *altro: P tace*; radici indicative ma posti
+   occupati da altre famiglie → *altro: superata nell'ordine*. Per R:
+   *altro: nei primi 10 ma non nelle prime 3*; *altro: non tra i 30
+   candidati*. Non applicabili in questo giro: *testi spenti dal router* e
+   *bando trovato, passo non salito* (servono S e il passo), *bando
+   scaduto* (`ammesso` sempre vero), *gemello al posto del bando* (si
+   conta per famiglia).
+
+Fissata prima anche la condizione della descrizione (c): i voti del
+riordinatore dal ricalcolo di R solo se i primi 10 coincidono con
+`r_h.json` in tutte le 20 domande. Coincidono (fonte, numero del
+frammento, bando), e coincidono anche le famiglie di R.
+
+**Eccezione per E2** (approvata da chi mantiene il progetto il
+18/12/2026, prima del lancio). Le 189 domande della taratura non sono
+salvate da sole: stanno nei fogli dei fatti, che contengono anche la metà
+di controllo. Le ha lette **solo il programma**, con la funzione della
+fermata 2 (`domande` di `punteggio_bando.py`, importata e non
+modificata), che tiene le sole righe della taratura con il file della
+divisione; lo script si fermava se non erano 189. L'uscita stampata dal
+caricamento è stata scartata; niente della metà di controllo è stato
+stampato, salvato, contato o mostrato, nemmeno in un errore (un errore
+si sarebbe riportato solo con il suo tipo); il foglio non è stato aperto
+per leggerlo. **Motivo**: senza quel foglio E2 non si misura, e la
+fermata 2 aveva letto la taratura nello stesso modo. È un'eccezione alla
+lettera della condizione ("non si aprono le domande della metà di
+controllo e i file che le contengono"), non al suo scopo: la metà di
+controllo non è stata vista né misurata.
+
+**Esito della regola della sezione 8.4**
+
+| regola | esito |
+|---|---|
+| C1 identità | passata nelle parti senza modello (sezione 8.6); R ricalcolata uguale a `r_h.json` in 20 su 20 |
+| C2 non perdere | **parziale: 9 su 14** con P ed R (limite inferiore); S non misurata per decisione (sezione 8.8) |
+| C3 parole | **non passa: 5 su 14** (soglia 10); S non entra in C3, quindi è definitivo |
+| C4 concordanza | **non passa già come minimo**: 10 concordi non attesi sulle 20 (soglia ≤ 1), 2 sulle 6 senza bando pertinente (soglia 0) |
+| E2 libreria | **passa** (sotto) |
+| E3 strada C | **passa: 7 su 8** (soglia 6) |
+| memoria | **passa: 9,7 MB** trattenuti (limite 50) |
+
+**E2 sulla taratura** (189 domande: 97 dei fogli, 92 a mano). Controllo
+di riproduzione: `Punteggi` della fermata 2 sui frammenti di
+`..\dati-grezzi\prova\19d\v0\` ridà **143** "primo giusto" (come la
+sezione 12.3 di `piano-fermata-2.md`); "tra i primi 3" 178. Poi la
+variante B sull'archivio di oggi (1958 righe, 22 bandi con frammenti),
+cambiando solo la funzione radice. I numeri di riga sono la posizione da
+1 a 189 nell'ordine di `domande("taratura")` (prima i fogli, poi le
+domande a mano).
+
+| | provvisoria | Snowball | netta | persi | guadagnati |
+|---|---|---|---|---|---|
+| primo giusto | 133 | 134 | −1 | 2, 81, 104, 121, 127, 128, 145, 155, 162, 179 | 4, 33, 62, 87, 103, 117, 123, 152, 153, 156, 165 |
+| tra i primi 3 | 169 | 167 | +2 | 61, 104, 116, 132, 149 | 87, 105, 152 |
+
+**E3 sulle 8 coppie.** Scritto prima di misurare, dal registro
+(`..\dati-grezzi\prova\parole-ricerca\giudizi_strada_c_uscita.txt`, file
+e pagine in `strada_c_stessa_2026-11-25.json`, colonna `uso` di
+`documenti_bandi.csv` del 18/12/2026): **tutte e 8 stanno in file
+"frammenti"** (miele, arnie, api e alveari negli allegati A1, A3, A4, A5
+del decreto 14025; banda e banda musicale nell'allegato A del decreto
+24161, oltre che nella pagina salvata; biblioteca nell'avviso di Cultura
+Missione Comune; costumi nel DM 20-03-2025 n. 75). Soglia quindi 6 su 8.
+
+| parola | radici (famiglie che le hanno) | bando atteso tra i proposti di P |
+|---|---|---|
+| miele | miel (2) | sì, 1° (con le risorse 9d883c) |
+| arnie | arni (1) | sì, 1° |
+| api | api (2) | sì, 1° (con i progetti sui dati) |
+| alveari | alvear (1) | sì, 1° |
+| banda | band (19) | **no: P tace** |
+| banda musicale | band (19), musical (2) | sì, 1° (con la rievocazione) |
+| biblioteca | bibliotec (1) | sì, 1° |
+| costumi | costum (1) | sì, 1° |
+
+**"banda", "bando" e "bandi" danno la stessa radice, `band`, presente
+negli avvisi di 19 famiglie.** La regola non cambia; il limite va in
+coda.
+
+**Memoria e tempi** (descrizione, decisione 6). Indice di P con le
+famiglie: 9,7 MB trattenuti, picco 15,5 MB, 6,8 s per costruirlo; 6995
+radici, 20 famiglie con avvisi. Caricamento dei modelli 51 s; R da 6,1 a
+7,4 s a domanda; la griglia da P ed R da 0,01 a 0,04 s a domanda; in
+tutto 192 s.
+
+**Tabella per domanda** (sezione 6.4, colonne che ci sono: P, R e la
+loro unione; S manca). "La fa trovare": la ricerca senza la quale non si
+trova più.
+
+| n | bando atteso | P | R | P+R | la fa trovare | classe, P | classe, R | concordi non attesi |
+|---|---|---|---|---|---|---|---|---|
+| 1 | riproduttori | **sì** (allevatore, specie) | **sì** | sì | entrambe | — | — | risorse 9d883c |
+| 2 | assegno GOL | no | no | **no** | nessuna | radice in troppe famiglie | nei primi 10, non nelle prime 3 | dopo la laurea |
+| 3 | Pmi | no | **sì** | sì | significato | radice in troppe famiglie | — | — |
+| 4 | Pmi (8cd3ac) | no | **sì** | sì | significato | radice in troppe famiglie | — | — |
+| 5 | rievocazione | **sì** (spettacolo, romano, costumi) | **sì** | sì | entrambe | — | — | — |
+| 6 | piani di welfare | no | no | **no** | nessuna | superata nell'ordine ("voucher", 3 famiglie) | nei primi 10, non nelle prime 3 | voucher per i familiari |
+| 7 | obbligazioni | no | no | **no** | nessuna | radice in troppe famiglie | nei primi 10, non nelle prime 3 | risorse 9d883c; voucher per i familiari |
+| 8 | progetti sui dati | no | **sì** | sì | significato | P tace (più di 3 famiglie con radice unica) | — | — |
+| 9 | tirocinanti | no | no | **no** | nessuna | radice in troppe famiglie | nei primi 10, non nelle prime 3 | — |
+| 10 | dopo la laurea | **sì** (solo "sì") | no | sì | parole | — | nei primi 10, non nelle prime 3 | — |
+| 11 | operatore forestale | **sì** (boschi, caduti) | **sì** | sì | entrambe | — | — | — |
+| 12 | turismo EU blending | no | no | **no** | nessuna | radice in troppe famiglie | non tra i 30 candidati | — |
+| 13 | voucher per i familiari | **sì** (figli) | **sì** | sì | entrambe | — | — | piani di welfare |
+| 14 | voucher Just in Time | no | **sì** | sì | significato | radice in troppe famiglie | — | assegno GOL; voucher per i familiari |
+
+Per combinazione: P da sola 5, R da sola 8, P+R 9, su 14. Nelle 5
+trovate da P, P propone il gemello giusto. Concordi con il bando atteso:
+righe 1, 5, 11, 13. Che cosa mostrerebbe il riquadro con la regola della
+sezione 6.2 e le sole P ed R (descrizione): nelle righe con almeno un
+concorde, i soli concordi, quindi nelle righe 2, 6, 7 e 14 solo bandi non
+attesi; nelle altre fino a 3 famiglie dall'unione (`p_h.json`, campo
+`riquadro_P_R`).
+
+**Le 6 domande senza bando pertinente: tutto ciò che esce.** P propone
+sempre qualcosa (6 su 6), come R.
+
+| n | P (parole del motivo) | R | concordi |
+|---|---|---|---|
+| 15 | educazione musicale ("abbonamento"); voucher per i familiari ("mi"); risorse ("montano", "fi") | risorse; punti digitale | **risorse** |
+| 16 | parcheggi ("strada", "asfaltarla"); voucher per i familiari ("mi") | Pmi | — |
+| 17 | voucher per i familiari ("figli", "mi"); Pmi ("usati"); progetti sui dati ("gratuitamente") | assegno GOL; riproduttori | — |
+| 18 | voucher per i familiari ("mi"); dopo la laurea ("terziario"); piani di welfare ("anziani") | punti digitale; piani di welfare; turismo EU blending | **piani di welfare** |
+| 19 | voucher per i familiari ("mi"); operatore forestale ("montana"); punti digitale ("montana") | risorse; Pmi | — |
+| 20 | assegno GOL ("col", "affrontare"); punti digitale ("osservatorio"); voucher per i familiari ("mi") | risorse; tirocinanti | — |
+
+**Descrizioni** (non sono regole della 6b; nessuna regola della 6.1 o
+della 8.4 è cambiata dopo averle viste).
+
+(a) **Riga 12, oltre i 30 candidati.** La stessa ricerca ibrida di oggi
+su tutto l'archivio (1958 frammenti, ampiezza piena, senza riordino; sui
+primi 30 l'ordine è uguale a quello di `recupera`). Il primo frammento
+della famiglia attesa è al **52° posto** (densa #1528, lessicale #19);
+nessuno nei primi 50, 3 nei primi 100 (posti 52, 75, 99), 128 in tutto.
+Tra i primi cinque della famiglia (posti 52, 75, 99, 116, 129), il
+migliore per significato è il 129°: 50° nella densa ma 1854° nella
+lessicale. Il primo, 19° nella lista per parole (che la ricerca di oggi
+prende fino al 20° posto), non sta nella lista per significato: con il
+punteggio di una sola lista resta oltre il 30° candidato (dedotto
+dall'ordine, non misurato a parte).
+
+(b) **Il bando 9d883c e i piani di welfare.**
+- 9d883c, "Contributi per uso e gestione sostenibile delle risorse
+  genetiche…": in P nelle righe 1, 4, 7, 15; in R (prime 3) nelle righe
+  1, 7, 12, 15, 19, 20; in tutte e due nelle righe 1, 7, 15. **Lo propone
+  anche P**, non solo R, con parole come "allevatore", "specie",
+  "tessuto", "srl", "montano". I frammenti che lo portano in R vengono
+  sempre dallo stesso file, il testo coordinato del bando (classe
+  "consolidato" nel registro), testo e non tabella, pagine 12-48, da 1100
+  a 1400 caratteri circa. Frammenti di avviso: **157**, contro una
+  mediana di **64,5** sui 22 bandi con avvisi.
+- Piani di welfare (`…-c8bc42`): in P nelle righe 5, 13, 18; in R nelle
+  righe 2, 3, 12, 13, 18; in tutte e due nelle righe 13 e 18. Frammenti
+  dall'allegato del decreto 23619 (classe "avviso"), testo, pagine 7-15,
+  da 1400 a 1500 caratteri circa. Frammenti di avviso: **69**, vicino
+  alla mediana.
+
+(c) **Voti del riordinatore sul primo frammento** (dal ricalcolo, primi
+10 identici in 20 su 20). Nelle 14 domande con bando atteso: da 0,005 a
+0,740, mediana 0,068. Nelle 6 senza: da 0,006 a 0,112, mediana 0,008.
+**Si sovrappongono**: tutto l'intervallo delle 6 sta dentro quello delle
+14; 4 delle 6 stanno sotto 0,009, e delle 14 solo la riga 5 (0,005). Nelle
+14 il primo frammento è del bando atteso solo in 8; nella riga 12 non è
+di un avviso. Solo numeri, nessuna soglia. Da ora i voti dei primi 10 si
+salvano nelle misure (`p_h.json`).
+
+(d) **P nelle 6 domande senza bando pertinente**: propone sempre da 2 a 3
+famiglie (tabella sopra); il bando 9d883c lo propone in una sola di
+queste (riga 15), R in tre (righe 15, 19, 20).
+
+**Lettura dopo le uscite: le parole del parlato** (di Claude Code, scritta
+come lettura e non come regola). La sezione 6.1 presuppone che le parole
+comuni cadano da sole, perché stanno negli avvisi di molte famiglie.
+Vale per le parole comuni negli avvisi, non per quelle del parlato, che
+negli avvisi sono rare: la radice **"mi"** è indicativa e porta il bando
+dei voucher per i familiari in **10 domande su 20** (righe 7, 11, 12, 14,
+15-20); in 8 di queste è l'unica parola del motivo (righe 7, 11, 14, 15,
+16, 18, 19, 20). Fanno lo stesso "sì", "potrebbe", "molti", "molto",
+"spesso", "col"; la riga 10 è trovata da P solo per "sì". Le domande di H
+sono scritte come parlerebbe una persona, gli avvisi in registro formale.
+Pesa su C3 e su C4; non entra in nessuna regola, e H non si usa più per
+giudicarne di nuove (sezione 8.1).
+
+### 8.8 Chiusura della prima versione (18/12/2026)
+
+**Decisione di chi mantiene il progetto (18/12/2026).** La prima
+versione della griglia **non si adotta**. C3 non passa (5 su 14) e C4 non
+passa già come minimo (10 concordi non attesi su 20, 2 sulle 6 senza
+bando). **La colonna S non si misura e C2 resta parziale a 9 su 14: è una
+decisione, non un esito**, presa perché nessun risultato di S porterebbe
+a costruire il riquadro con questa versione. I giri 2 e 3 (sezione 13)
+non si fanno. Il codice resta su `main` a interruttore spento
+(`RICERCHE_GRIGLIA = ()`). L'idea **non è scartata**: resta aperta come
+seconda versione della ricerca, un'ipotesi in `docs/coda.md`, "Ricerca,
+seconda versione (ipotesi del 18/12/2026)", da scrivere come regole prima
+di misurare e da provare solo su un insieme diverso da H.
+
+**Lettura di chi mantiene il progetto (18/12/2026)**, scritta come
+lettura e non come regola: il voto tra ricerche regge se ogni ricerca è
+abbastanza buona, se gli errori sono indipendenti e se una ricerca può
+tacere. Qui P fa 5 su 14; P ed R sbagliano insieme sullo stesso bando
+molto grande (9d883c, righe 1, 7, 15); e nessuna delle due tace (P tace
+in una sola domanda su 20, la riga 8, ed era una domanda con bando
+atteso).
+
+**Conteggio dei 10 concordi non attesi** (dal file `p_h.json` già
+scritto, senza rilanciare misure; solo conteggio, nessuna regola). Le
+parole sono quelle del motivo di P; R propone per significato e non ha
+parole. Il tema vicino è giudicato da Claude Code sui soli titoli.
+
+| riga | bando atteso | concorde non atteso | parole di P | dipende da | tema vicino all'atteso |
+|---|---|---|---|---|---|
+| 1 | riproduttori | risorse genetiche (9d883c) | allevatore, specie | contenuto | sì (allevamento) |
+| 2 | assegno GOL | dopo la laurea | sì | solo parlato | dubbio (orientamento e formazione) |
+| 6 | piani di welfare | voucher per i familiari | voucher, quotidiana | contenuto | sì (conciliazione vita-lavoro) |
+| 7 | obbligazioni | risorse genetiche (9d883c) | srl | contenuto (sigla) | no |
+| 7 | obbligazioni | voucher per i familiari | mi | solo parlato | no |
+| 13 | voucher per i familiari | piani di welfare | figli, baby | contenuto | sì (conciliazione vita-lavoro) |
+| 14 | voucher Just in Time | assegno GOL | molti, molto | solo parlato | sì (formazione per il lavoro) |
+| 14 | voucher Just in Time | voucher per i familiari | mi | solo parlato | no |
+| 15 | nessuno | risorse genetiche (9d883c) | montano, fi | contenuto | — |
+| 18 | nessuno | piani di welfare | anziani | contenuto | — |
+
+In tutto: **4 dipendono solo da parole del parlato** (righe 2, 7, 14 due
+volte), **6 da parole di contenuto**; tra le 8 con un bando atteso, **4
+sono di tema vicino** (righe 1, 6, 13, 14 GOL), 1 dubbio (riga 2), 3 no.
+Il bando 9d883c è 3 dei 10.
 
 ## 9. Un bando concorde nella risposta (punto D)
 
@@ -878,6 +1153,10 @@ proprio il caso in cui la decisione 2 del 14/12 vuole fuori gli scaduti.
 Fuori dal tetto: la scrittura dello schema del registro (giro Manual a
 parte), l'accensione nel profilo `prova` (commit di chi mantiene il
 progetto, con test e M1), il passaggio al server.
+
+(18/12/2026) **I giri 2 e 3 non si fanno**: la prima versione della
+griglia non è adottata, e la colonna S del giro 1 non si misura per
+decisione (sezione 8.8). Il giro 1 si chiude qui, con un giro su 3.
 
 **File che il giro 1 propone di toccare**, da approvare a inizio giro:
 nuovi `src/ricerca_per_bando.py`, `tests/test_ricerca_per_bando.py` e un

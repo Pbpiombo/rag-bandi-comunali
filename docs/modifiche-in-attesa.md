@@ -200,6 +200,29 @@ hanno l'etichetta "scaduto". Nessuna riga entra nella tappa 6b (riga 47).
 | 209 | Pista esterna non verificata (e): riscrivere la domanda nel linguaggio dei bandi (legata alla riga 169) | nessuno misurato | `coda.md`, stessa sezione, voce 5 | C, M |
 | 210 | Pista esterna non verificata (f): prima il bando su una sintesi, poi il passo (legata alla riga 167) | nessuno misurato | `coda.md`, stessa sezione, voce 6 | D, C, M |
 | 211 | Pista esterna non verificata (g): far leggere al modello i bandi scelti per intero | nessuno misurato | `coda.md`, stessa sezione, voce 7 | C, I, M |
+| 212 | Ricerca, seconda versione (ipotesi): parole e significato in parallelo per trovare, al passo successivo l'unione dei bandi; regole scritte prima, solo su un insieme diverso da H | 6b, prima versione: P da sola 5 su 14, P+R 9 su 14 su H (18/12) | `coda.md`, "Ricerca, seconda versione (ipotesi del 18/12/2026)", voce 1 | C, M |
+| 213 | Valutazione dopo la ricerca: il modello dice bando per bando se risponde e cita il passo, il codice controlla il passo nel frammento, si mostrano solo i bandi che passano, se nessuno l'app lo dice; da costruire per primo (legata alle righe 168 e 208) | su H, R e P propongono sempre qualcosa nelle 6 domande senza bando (18/12) | `coda.md`, stessa sezione, voce 2 | C, I, M |
+| 214 | L'accordo tra le ricerche non decide: si registra con il giudizio della valutazione e si misura sulle domande vere se predice la risposta giusta | su H, 10 concordi non attesi su 20 (18/12) | `coda.md`, stessa sezione, voce 3 | M |
+| 215 | R: un bando giudicato dal suo frammento migliore; quota di frammenti per bando (legata alle righe 201, 205 e 206) | riga 12 di H: primo frammento atteso al 52° posto (18/12) | `coda.md`, stessa sezione, voce 4 | C, M |
+| 216 | Parole che contano: solo le parole di contenuto della domanda, dal router nella stessa chiamata (controllo del codice) o da un modello piccolo per l'analisi grammaticale (licenza da verificare); niente elenco fisso di parole vuote | su H, "mi" porta un bando in 10 domande su 20 (18/12) | `coda.md`, stessa sezione, voce 5 | C, I, M |
+| 217 | P propone solo su una parola di contenuto presente in una o due famiglie, altrimenti tace | su H, P tace in 1 domanda su 20 (18/12) | `coda.md`, stessa sezione, voce 6 | C, M |
+| 218 | Sinonimi nel linguaggio dei bandi solo quando la ricerca non trova niente, solo per i nomi, segnati come sinonimi, validi solo se la radice è nell'indice degli avvisi (legata alle righe 169 e 209) | nessuno misurato | `coda.md`, stessa sezione, voce 7 | C, M |
+| 219 | Regola di metodo della seconda versione: un pezzo alla volta, con il costo in secondi e la misura prima e dopo | nessuno misurato | `coda.md`, stessa sezione, voce 8 | M |
+| 220 | Campo "regime di aiuto" per ogni bando, letto dall'avviso; de minimis generale e agricolo da riverificare sulla fonte; per il cumulo rimando al Registro nazionale degli aiuti di Stato, nessun calcolo del plafond | nessuno misurato | `coda.md`, "Proposte del 18/12/2026", voce 1 | D, U |
+| 221 | Tabella dei riferimenti a cui i bandi rimandano (per esempio i comuni montani), riempita solo quando un bando la richiede | nessuno misurato | `coda.md`, stessa sezione, voce 2 | D |
+| 222 | Campo "territorio" chiuso (legata alla riga 66) | sui 113 bandi, una decina di forme del campo libero (14/12) | `coda.md`, stessa sezione, voce 3; `piano-tappa-6b.md`, sezione 6.3 | D |
+| 223 | Graduatorie delle edizioni passate come storico dei bandi ricorrenti: da decidere (legata alla riga 197) | nessuno misurato | `coda.md`, stessa sezione, voce 4 | D |
+| 224 | Confronto misurato con due assistenti generici su dieci domande scritte prima: bando giusto, stato, scadenza e importo, fonte | nessuno misurato | `coda.md`, stessa sezione, voce 5 | M |
+| 225 | Proroghe: accorgersene con il giro bisettimanale | nessuno misurato | `coda.md`, stessa sezione, voce 6 | D |
+| 226 | Limite delle radici: "banda", "bando" e "bandi" hanno la stessa radice `band`, in 19 famiglie | E3: "banda" da sola non trova il bando musicale (18/12) | `coda.md`, stessa sezione, voce 7 | C |
+| 227 | Salvare sempre i voti del riordinatore dei primi 10 nelle misure | `r_h.json` senza voti (18/12) | `coda.md`, stessa sezione, voce 8 | M |
+| 228 | Tre conferme dalle descrizioni della 6b: riga 12 al 52° posto con il taglio a 30; bando 9d883c con 157 frammenti contro una mediana di 64,5; voti del riordinatore sovrapposti (legata alle righe 206 e 207) | descrizioni (a)-(c) della 6b (18/12) | `coda.md`, stessa sezione, voce 9 | M |
+| 229 | Insieme di domande nuovo: bandi affini accettabili fissati per ogni domanda, con l'impronta prima di vedere qualunque uscita; ogni domanda in due registri, parlato e tecnico | su H, "mi" porta un bando in 10 domande su 20 (18/12) | `coda.md`, "Insieme di domande nuovo, proposta (18/12/2026)", voce 1 | M |
+| 230 | Griglia a tre colonne, seconda versione (ipotesi): parole, significato, requisiti (destinatari, bando aperto, territorio), che sbagliano per motivi diversi; regole scritte prima, solo su un insieme diverso da H (legata alle righe 56, 164 e 222) | 6b, prima versione: P ed R sbagliano insieme sul bando 9d883c (18/12) | `coda.md`, "Griglia a tre colonne, seconda versione (ipotesi del 18/12/2026)", voce 1 | C, M |
+| 231 | Caselle forte, debole, niente; per i requisiti anche "escluso", che vale come veto | nessuno misurato | `coda.md`, stessa sezione, voce 2 | C |
+| 232 | La valutazione dopo la ricerca resta fuori dalla griglia, come verifica (legata alla riga 213) | nessuno misurato | `coda.md`, stessa sezione, voce 3 | C, M |
+| 233 | Come si valuta: griglia e verdetto della valutazione registrati senza regole; tabella per combinazione di caselle con la quota di bandi giusti o affini; indipendenza degli errori delle colonne; i due tasti di segnalazione come riscontro (legata alla riga 214) | nessuno misurato | `coda.md`, stessa sezione, voce 4 | M |
+| 234 | Dipendenze della griglia a tre colonne: "chi può chiedere" della scheda del bando e domande di affinamento (punti 6 e 8 della proposta del 18/12 in roadmap) | nessuno misurato | `coda.md`, stessa sezione, voce 5 | D, U |
 
 (14/12/2026) **Riga 47, tappa 6b**: piano approvato,
 `docs/piano-tappa-6b.md` (tre ricerche e una griglia, aggancio in
@@ -219,6 +242,22 @@ misurare su un insieme diverso da H e mai nella 6b (da lasciare: le
 correzioni statistiche che chiedono centinaia di domande e una soglia
 fissa sul punteggio del riordinatore; l'accordo tra ricerche come segnale
 di fiducia non risulta misurato da altri e lo decide C4).
+
+(18/12/2026) **Riga 47**: prima versione della griglia **non adottata**
+(decisione di chi mantiene il progetto; `piano-tappa-6b.md`, sezioni 8.7
+e 8.8): P da sola 5 su 14, C4 non passa già come minimo, E2, E3 e
+memoria passano; colonna S non misurata per decisione, C2 parziale a 9
+su 14; giri 2 e 3 non fatti; codice su `main` a interruttore spento. La
+riga resta aperta come seconda versione della ricerca: righe 212-219,
+ipotesi da scrivere come regole prima di misurare e da provare solo su un
+insieme diverso da H. Righe 220-228 dalle proposte del 18/12/2026 e dalla
+misura.
+
+(18/12/2026) **Riga 47**: riga 229 per l'insieme di domande nuovo
+(proposta di Claude Code, approvata come voce di coda); righe 230-234
+dalla griglia a tre colonne, seconda versione, ipotesi di chi mantiene il
+progetto da scrivere come regole prima di misurare e da provare su un
+insieme diverso da H.
 
 ## Punto 4. Lettura e consegna
 

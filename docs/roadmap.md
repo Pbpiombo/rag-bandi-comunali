@@ -197,6 +197,50 @@ approvata vale l'ordine qui sopra:
 5. **prima dei tester**: "scaduto il" nei bandi citati, date e importi
    scritti dal codice, l'app unica con il profilo ufficiale, il passo 21,
    il parere sulla privacy.
+(18/12/2026) **Tappa 6b: prima versione della griglia non adottata**
+(decisione di chi mantiene il progetto; `docs/piano-tappa-6b.md`,
+sezioni 8.7 e 8.8). Senza modello: P da sola 5 su 14 (C3 non passa), 10
+concordi non attesi su 20 e 2 sulle 6 senza bando (C4 non passa già come
+minimo); E2, E3 e memoria passano. La colonna S non si misura e C2 resta
+parziale a 9 su 14, per decisione e non per esito; i giri 2 e 3 non si
+fanno; il codice resta su `main` a interruttore spento. L'idea resta
+aperta come seconda versione della ricerca (`docs/coda.md`, "Ricerca,
+seconda versione (ipotesi del 18/12/2026)"). H è stato visto e non giudica
+più regole nuove.
+(18/12/2026) **PROPOSTA da approvare**, che aggiorna quella del 17/12
+senza cambiare l'ordine in vigore; finché non è approvata vale l'ordine
+qui sopra.
+*Ricerca*, un pezzo alla volta, ognuno misurato prima e dopo; ci si
+ferma quando le soglie sono raggiunte:
+1. **insieme di domande nuovo**, con i bandi affini accettabili segnati
+   per ogni domanda e almeno 20 domande senza bando pertinente;
+2. **soglie di "abbastanza" scritte prima di misurare**: bando giusto
+   mostrato, e nessuna proposta nelle domande senza bando;
+3. **valutazione dopo la ricerca**, dentro il passo 28;
+4. **un bando giudicato dal suo frammento migliore**, e quota di
+   frammenti per bando;
+5. **parole che contano e sinonimi**.
+*Prodotto*:
+6. **scheda riassuntiva dei bandi citati**, con i campi: chi può
+   chiedere, cosa finanzia, quanto (minimo, massimo, percentuale), spesa
+   minima, scadenza con stato calcolato e proroghe, territorio, regime di
+   aiuto, come si presenta la domanda, documenti da preparare, fonte;
+   campo vuoto se la fonte non lo dice;
+7. **prefattibilità minima sul bando scelto**: ogni requisito con "sì,
+   no, da verificare" e la fonte; l'app mostra fatti, non prevede
+   l'esito;
+8. **domande di affinamento** tra la prima e la seconda domanda: il campo
+   lo sceglie il codice, il modello scrive solo la domanda; risposte
+   tenute nella sessione, non salvate;
+9. **fonti e dati freschi** sul territorio attuale;
+10. **allargamento a macchia d'olio**: altri comuni della provincia, poi
+    il capoluogo, poi oltre;
+11. **profilo salvato e segnalazioni**, dopo il parere sulla privacy.
+Decisioni di chi mantiene il progetto (18/12/2026): si resta sul
+territorio attuale finché estrazione e struttura non sono buone; il
+settore per la parte profonda si decide arrivati al punto 6, forse più di
+uno; le FAQ entrano caso per caso; il passo 29 resta, con l'ordine delle
+ondate da rivedere secondo il settore.
 (14/12/2026) Dopo la 6b e il passo 28, il **passo 29** (fonti
 ministeriali per ondate, `docs/censimento-fonti-ministeri.md`); prima
 non si costruisce niente.
