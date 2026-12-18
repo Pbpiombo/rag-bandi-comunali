@@ -7343,6 +7343,28 @@ in corso. Indice: `docs/modifiche-in-attesa.md`, righe 230-234.
    roadmap) e le domande di affinamento, per sapere chi chiede (punto 8
    della stessa proposta).
 
+## Insieme di domande nuovo, piano (18/12/2026)
+
+Proposte di Claude Code nate dalla scrittura di
+`docs/piano-insieme-domande.md` (PROPOSTA da approvare), sezione 16
+("Soluzione migliore, a parte"). Il piano riprende la voce 1 di "Insieme
+di domande nuovo, proposta (18/12/2026)" (riga 229). Regola c: non
+entrano nel piano finché non sono approvate. Indice:
+`docs/modifiche-in-attesa.md`, righe 235-237.
+
+1. (18/12/2026) **Strato per bando per Cultura e Sport Missione
+   Comune**: sono una famiglia per il titolo ma con oggetti diversi; con
+   lo strato per famiglia tutti i bisogni di uno dei due possono finire
+   nella stessa metà. Fase: misura.
+2. (18/12/2026) **Colonna "stesso oggetto" per le famiglie**: le
+   famiglie dai titoli (`famiglie_dai_titoli`) mettono insieme oggetti
+   diversi (Cultura e Sport Missione Comune), e la 6b contava per
+   famiglia. Servirebbe anche alle misure della ricerca. Fase: misura.
+3. (18/12/2026) **Scenari scambiati**: sugli stessi scenari, domande
+   scritte da entrambi i modelli per un terzo dei bisogni, per misurare
+   quanto il risultato dipende da chi scrive la domanda. Costo: 2-4
+   chiamate brevi. Fase: misura.
+
 ## Parcheggio
 
 Idee che non interrompono il lavoro in corso (nuova, 21/11/2026). Regola:
