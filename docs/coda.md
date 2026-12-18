@@ -7365,6 +7365,23 @@ entrano nel piano finché non sono approvate. Indice:
    quanto il risultato dipende da chi scrive la domanda. Costo: 2-4
    chiamate brevi. Fase: misura.
 
+(18/12/2026) **Voci 1, 2 e 3 approvate** da chi mantiene il progetto
+con il piano (`piano-insieme-domande.md`, sezione 0.1). Voce 1 e voce 3
+entrate nel piano (sezioni 9.2 e 4.6; le domande doppie stanno nelle 4
+chiamate del prompt B, senza chiamate in più). Voce 2 entrata nel piano
+per l'insieme N (famiglie di oggetto, sezione 2.1); **per le misure della
+ricerca in generale resta aperta qui**.
+
+Proposte di Claude Code dopo l'approvazione, **non approvate**
+(`piano-insieme-domande.md`, sezione 17). Indice: righe 238-239.
+
+4. (18/12/2026) **Domande senza bando da 6 a 40 parole**, come il
+   parlato del prompt B: con minimi diversi la lunghezza distingue le
+   senza bando da quelle con bando. Fase: misura.
+5. (18/12/2026) **Piantate P4 costruite dal codice**, accoppiando il
+   parlato di un bisogno con il tecnico di un altro dello stesso bando.
+   Fase: misura.
+
 ## Parcheggio
 
 Idee che non interrompono il lavoro in corso (nuova, 21/11/2026). Regola:

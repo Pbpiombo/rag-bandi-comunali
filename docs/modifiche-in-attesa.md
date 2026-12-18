@@ -226,6 +226,8 @@ hanno l'etichetta "scaduto". Nessuna riga entra nella tappa 6b (riga 47).
 | 235 | Insieme N: strato per bando per Cultura e Sport Missione Comune, oggetti diversi nella stessa famiglia | nessuno misurato | `coda.md`, "Insieme di domande nuovo, piano (18/12/2026)", voce 1 | M |
 | 236 | Colonna "stesso oggetto" per le famiglie dai titoli, anche per le misure della ricerca | nella 6b Cultura e Sport Missione Comune contavano come una famiglia (18/12) | `coda.md`, stessa sezione, voce 2 | D, M |
 | 237 | Insieme N: scenari scambiati, domande di entrambi i modelli su un terzo dei bisogni | nessuno misurato | `coda.md`, stessa sezione, voce 3 | M |
+| 238 | Insieme N: domande senza bando da 6 a 40 parole, come il parlato | nessuno misurato | `coda.md`, stessa sezione, voce 4 | M |
+| 239 | Insieme N: piantate P4 costruite dal codice, parlato e tecnico di due bisogni diversi | nessuno misurato | `coda.md`, stessa sezione, voce 5 | M |
 
 (14/12/2026) **Riga 47, tappa 6b**: piano approvato,
 `docs/piano-tappa-6b.md` (tre ricerche e una griglia, aggancio in
@@ -265,6 +267,12 @@ insieme diverso da H.
 (18/12/2026) **Riga 229**: piano scritto, `docs/piano-insieme-domande.md`
 (insieme N, PROPOSTA da approvare, tetto 4 giri). Righe 235-237 dalla
 sua sezione 16.
+
+(18/12/2026) **Riga 229**: piano **approvato** da chi mantiene il
+progetto, con D1-D5 e quattro correzioni (`piano-insieme-domande.md`,
+sezione 0.1). Righe 235 e 237 entrate nel piano; riga 236 entrata nel
+piano per l'insieme N e aperta per le misure della ricerca. Righe
+238-239 dalla sua sezione 17, non approvate.
 
 ## Punto 4. Lettura e consegna
 
