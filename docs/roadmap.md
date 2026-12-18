@@ -248,6 +248,11 @@ due tempi, valutatore per bando con domande piantate, metà di controllo
 usata una volta sola alla fine; tetto 4 giri, nessuna misura). Aperta la
 decisione D1: con tre bisogni per bando il conto dà 125-142 domande, 140
 non è sicuro.
+(18/12/2026) **Insieme N: piano APPROVATO** (decisioni D1-D5 e quattro
+correzioni ai prompt e ai pacchetti, `docs/piano-insieme-domande.md`,
+sezione 0.1): 4 bisogni sui 18 avvisi non piccoli, 2 sui piccoli, 153-174
+domande attese dopo le perdite; domande doppie su un terzo dei bisogni,
+misurate a parte. Prossimo passo: giro N1.
 (14/12/2026) Dopo la 6b e il passo 28, il **passo 29** (fonti
 ministeriali per ondate, `docs/censimento-fonti-ministeri.md`); prima
 non si costruisce niente.
