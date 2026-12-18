@@ -1,0 +1,811 @@
+# Piano dell'insieme di domande N (18/12/2026)
+
+**PROPOSTA da approvare.** Scritta da Claude Code il 18/12/2026, con le
+decisioni di chi mantiene il progetto dello stesso giorno (sezione 0).
+Finché non è approvata non si scrive nessuno script e non si fa nessuna
+chiamata.
+
+È l'anticipo del passo 25, punto 1 della proposta del 18/12/2026 in
+`docs/roadmap.md` ("insieme di domande nuovo, con i bandi affini
+accettabili segnati per ogni domanda e almeno 20 domande senza bando
+pertinente"). Riprende la voce di coda "Insieme di domande nuovo, proposta
+(18/12/2026)" (indice, riga 229) e il passo fisso per gli insiemi futuri
+(`piano-tappa-6b.md`, 8.1).
+
+## 0. Decisioni di chi mantiene il progetto (18/12/2026)
+
+1. **Radici vietate**: quelle del titolo, di almeno 3 lettere, non numeri,
+   presenti in al più 3 titoli su 113, più il controllo `_simili`.
+   L'elenco si dà dentro il prompt.
+2. **Scaduti dentro**, con lo stato fissato a una data scritta nel foglio.
+3. **Affini**: i gemelli di famiglia sono affini solo se hanno lo stesso
+   oggetto. I due bandi Pmi sì; Cultura e Sport Missione Comune no. Gli
+   altri affini sono proposte del valutatore confermate da chi mantiene
+   il progetto, con la regola scritta (sezione 9.1).
+4. **Divisione**: gruppo il bisogno (i due registri, più i quasi doppioni
+   sullo stesso bando); strati la famiglia, metà e metà con al più uno di
+   differenza; per le senza bando, lontana o vicina e bando vicino.
+5. **Metà di controllo già esistente** (fatti del 19d): non si legge e non
+   si verifica il contatto; è un limite dichiarato (sezione 13).
+6. **Metà di controllo nuova**: si usa una volta sola, alla fine, sulla
+   configurazione scelta. I pezzi si regolano sulla metà di taratura.
+7. **Scrittura in due tempi**: un modello legge l'avviso e scrive solo lo
+   scenario (soggetto con il vocabolario chiuso, bisogno in parole neutre,
+   file, pagina, passo alla lettera); l'altro, senza l'avviso, scrive le
+   due versioni della domanda. Le parole vietate valgono anche per lo
+   scenario.
+8. **Strato con le parole del titolo ammesse**: un bisogno su tre, segnato
+   in una colonna e misurato a parte.
+9. **Carico leggero**: su ogni bando un solo modello scrive gli scenari e
+   l'altro le domande; i ruoli si scambiano da un bando al successivo,
+   bilanciati per famiglia e per lunghezza dell'avviso. Tre bisogni per
+   bando, due per gli avvisi piccoli.
+10. **Domande vicine con un soggetto non ammesso**: `id_bando_vicino` e
+    regola di misura scritta prima (per "trovare" trovare quel bando è un
+    successo, per "mostrare" no). Chi mantiene il progetto legge tutte le
+    vicine.
+11. **Approvate anche**: testo con il segno di pagina dallo stesso
+    caricatore dell'ingestione; elenco delle schede con tipi di
+    richiedente e "cosa finanzia"; colonne mancanti e fogli lunghi;
+    domande vere in un file separato; uscite in JSON; valutatore per
+    bando, con motivo prima dell'esito e il valore "dubbio"; circa 10% di
+    domande piantate con la soglia di rilevazione scritta prima; misure
+    anche come media per famiglia; ordine del congelamento in sette passi;
+    che cosa si fa se l'archivio cambia.
+
+## 1. Scopo e confini
+
+Scopo: almeno 140 domande per misurare la ricerca un pezzo alla volta
+(proposta del 18/12 in roadmap, punti 1-5) senza usare H, che è stato
+visto (`piano-tappa-6b.md`, 8.1).
+
+Nome: **insieme N**. Cartella, fuori dal repository:
+`..\dati-grezzi\prova\insieme-n\`.
+
+Che cosa l'insieme N **non** è:
+- non è una regressione delle risposte: misura la ricerca (trovare e
+  mostrare il bando), non il testo della risposta;
+- non sostituisce l'insieme di prova del 19d, né le 55 domande della
+  baseline, né le domande vere;
+- non tocca la metà di controllo dei fatti del 19d, che resta chiusa.
+
+Ai modelli esterni vanno solo: testi degli avvisi pubblici (file con uso
+"frammenti"), titoli ed estratti delle schede dei bandi (sezione 2.3),
+scenari e domande scritti da altri modelli, domande piantate scritte da
+chi mantiene il progetto o costruite dal codice. Mai le domande vere,
+mai i file della divisione dei fatti, mai il registro.
+
+## 2. Bandi, testi, elenco delle schede
+
+### 2.1 I bandi
+
+Tutti i bandi con almeno un file "frammenti" in
+`data/processed/documenti_bandi.csv`: **22 bandi in 20 famiglie**
+(`famiglie_dai_titoli` di `src/ricerca_per_bando.py`). Resta fuori
+`incentivi-8659`, che ha solo una presentazione "solo_registro".
+
+Stato al 18/12/2026 con `scaduto` di `interrogazioni_bandi.py`; la data
+dello stato definitiva si scrive nel foglio al giro N1 (decisione 2).
+Caratteri misurati il 18/12 con pypdf su tutti i file del bando con uso
+"frammenti"; si rimisurano al giro N1 con il caricatore dell'ingestione.
+"Piccolo": meno di 25.000 caratteri.
+
+| # | bando | famiglia | stato al 18/12 | file nel testo | caratteri | bisogni |
+|---|---|---|---|---|---|---|
+| 1 | contributi-per-uso-e-gestione-sostenibile-delle-risor-9d883c | sola | scaduto | 1 consolidato | 171.159 | 3 |
+| 2 | sostegno-agli-investimenti-strutturali-aziende-apisti-401650 | sola | scaduto | 4 avvisi (allegati A1, A3, A4, A5) | 157.669 | 3 |
+| 3 | settore-turismo-sovvenzioni-per-abbattere-gli-interes-3b9deb | con `incentivi-3662` (senza avviso) | aperto | 1 avviso | 155.634 | 3 |
+| 4 | bando-2026-pmi-sovvenzioni-per-abbattere-interessi-e-7057d9 | Pmi | aperto | 1 consolidato | 151.474 | 3 |
+| 5 | bando-2026-pmi-sovvenzioni-per-abbattere-interessi-e-8cd3ac | Pmi | aperto | 1 avviso | 148.406 | 3 |
+| 6 | contributi-a-copertura-di-spese-di-emissione-obbligaz-d5ca7a | sola | aperto | 1 avviso | 140.842 | 3 |
+| 7 | assegno-formazione-gol | sola | aperto | 1 avviso | 124.768 | 3 |
+| 8 | contributi-agli-enti-locali-per-lo-sviluppo-di-proget-01bfe9 | sola | aperto | 1 avviso | 87.674 | 3 |
+| 9 | finanziamento-di-percorsi-formativi-per-operatrice-e-98bb7d | sola | aperto | 1 avviso | 83.024 | 3 |
+| 10 | conciliazione-vita-lavoro-contributi-per-piani-di-wel-c8bc42 | sola | aperto | 1 avviso | 78.210 | 3 |
+| 11 | contributi-ai-datori-di-lavoro-per-l-occupazione-di-t-8ebe74 | sola | aperto | 1 avviso | 75.462 | 3 |
+| 12 | sostegno-della-conciliazione-vita-lavoro-voucher-per-768d9b | sola | aperto | 1 avviso | 73.147 | 3 |
+| 13 | contributi-a-enti-locali-e-ets-per-punti-digitale-fac-8db4be | sola | scaduto | 1 consolidato | 69.195 | 3 |
+| 14 | dopo-la-laurea-finanziamenti-per-progetti-di-informaz-851fa7 | sola | aperto | 1 consolidato | 58.856 | 3 |
+| 15 | cultura-missione-comune-2026 | Missione Comune | scaduto | avviso e proroga | 54.939 | 3 |
+| 16 | sport-missione-comune-2026 | Missione Comune | scaduto | avviso e proroga | 53.421 | 3 |
+| 17 | voucher-formativi-just-in-time-per-l-occupabilita-2-0-dbdf71 | sola | aperto | 1 avviso | 46.145 | 3 |
+| 18 | aiuti-per-acquisto-di-riproduttori | sola | aperto | 1 avviso | 41.680 | 3 |
+| 19 | sostegno-a-progetti-di-promozione-ed-educazione-music-e81761 | sola | scaduto | 1 avviso | 23.178 | 2 |
+| 20 | parcheggi-2026 | sola | scaduto | 1 avviso | 19.638 | 2 |
+| 21 | fondo-rievocazione-storica-2027 | sola | aperto | 1 avviso | 19.569 | 2 |
+| 22 | fondo-strade-piccoli-comuni-2026 | sola | scaduto | 1 avviso | 4.844 | 2 |
+
+In tutto 1,84 milioni di caratteri; 14 bandi aperti e 8 scaduti al 18/12.
+Entro il 31/01/2027 scadono anche i bandi 9, 11 e 21: per questo lo stato
+si fissa a una data (decisione 2).
+
+**Famiglie** (decisione 3): i due bandi Pmi (righe 4 e 5) sono affini tra
+loro; Cultura e Sport Missione Comune (righe 15 e 16) sono nella stessa
+famiglia per il titolo ma **non** sono affini, perché hanno oggetti
+diversi. Il bando 3 è in famiglia con `incentivi-3662`, che non ha avviso:
+affine solo se lo conferma chi mantiene il progetto (sezione 9.1).
+
+### 2.2 Il testo dato ai modelli
+
+- Solo i file con uso "frammenti" (classi avviso, consolidato, proroga):
+  il passo citato deve stare nell'archivio. Mai i file "solo_registro"
+  (allegati, elenco dei codici), mai le pagine salvate (rischio di sezioni
+  FAQ, e il passo non sarebbe in un PDF).
+- Estratto con lo **stesso caricatore dell'ingestione** (`carica_pdf` di
+  `src/ingestion/pdf_ingest.py`, più la rimozione delle righe ripetute che
+  fa il caricamento degli avvisi), pagina per pagina. Non si ricostruisce
+  dai frammenti (si sovrappongono di 250 caratteri), e non si usano i
+  contesti scritti dal modello.
+- Ogni pagina comincia con un segno `[[file F, pagina N]]`, dove F è la
+  lettera del file (A, B, …) secondo un elenco in testa al testo, e N il
+  numero della pagina nel PDF, da 1. Il controllo del passo e della pagina
+  lavora su questo stesso testo (sezione 6).
+- Avvisi lunghi: si danno interi (il più lungo è circa 45.000 token). I
+  bisogni devono venire da articoli diversi (prompt A), e il codice
+  riporta la distribuzione delle pagine citate.
+- Più file per un bando: tutti, ciascuno con la sua lettera. Apistici:
+  quattro allegati quasi uguali, uno per azione; lo scenario indica il
+  file. Missione Comune: avviso e proroga; il testo dice in testa che la
+  proroga prevale sull'avviso per i termini.
+- Ogni testo ha la sua impronta sha256, scritta nel foglio "fonti".
+
+### 2.3 L'elenco delle schede
+
+Da `data/processed/bandi.csv`, righe con natura "bando": **113 bandi**
+(aperti e scaduti, con e senza avviso). Per ogni bando una riga:
+
+`id | titolo | ente | tipi di richiedente | cosa finanzia`
+
+- tipi di richiedente: i valori di `tipo` di `beneficiari_bando.csv`, dal
+  vocabolario chiuso (sezione 4.3); 112 bandi su 113 li hanno;
+- cosa finanzia: le descrizioni di `interventi_bando.csv`, unite; 58 bandi
+  su 113 le hanno, gli altri hanno "(non in scheda)";
+- il tema non si usa: è vuoto in 49 bandi su 116.
+
+Circa 36.000 caratteri (circa 10.000 token). Lo stesso elenco, con la
+stessa impronta, va al prompt C e al valutatore.
+
+## 3. Conto delle domande e delle chiamate
+
+### 3.1 Domande
+
+| | conto |
+|---|---|
+| bisogni con bando | 18 bandi × 3 + 4 piccoli × 2 = **62** |
+| domande con bando (due registri) | **124** |
+| strato con le parole del titolo ammesse | 20 o 21 bisogni (40-42 domande), assegnati dal codice prima delle chiamate |
+| domande senza bando scritte | 2 modelli × 30 = 60 |
+| domande senza bando tenute | 25-30 (la proposta); al più 30 |
+| domande piantate | circa 10% di quelle date al valutatore, cioè 15-18; **non contano** nell'insieme |
+| **totale, senza scarti** | **149-154** |
+
+Perdite attese: su H la riscrittura prima della misura ha toccato 5 righe
+su 14 (`piano-tappa-6b.md`, 8.1). Con una riscrittura ammessa per scenario
+e per domanda (sezione 7.3), si stima di perdere dal 10 al 20% dei
+bisogni: restano **100-112 domande con bando**, più 25-30 senza, cioè
+**125-142**.
+
+**Il conto con tre bisogni non regge 140 con sicurezza**: ci arriva solo
+se si perde meno del 10% dei bisogni. Le due strade sono nella sezione 15,
+decisione aperta D1. Raccomandata: **4 bisogni sugli avvisi di almeno
+40.000 caratteri** (i 18 non piccoli), cioè 80 bisogni, 160 domande con
+bando, **153-174 in tutto dopo le perdite**, con lo stesso numero di
+chiamate. Con 4 bisogni lo strato con le parole del titolo resta "un
+bisogno su tre": 26 o 27 bisogni.
+
+Unità indipendenti: le domande sono circa 125-150, ma i bisogni sono la
+metà e le famiglie 20. Una regola che cambia l'esito su un bando sposta
+da 4 a 8 domande insieme: per questo ogni misura si riporta anche come
+media per famiglia (sezione 10).
+
+### 3.2 Chiamate
+
+Ruoli (decisione 9): **modello 1** e **modello 2** scrivono, **modello 3**
+valuta; nessuno dei tre è il modello che l'app usa (si controlla al giro N1
+su `src/config.py`). Su ogni bando uno scrive gli scenari e l'altro le
+domande. Assegnazione: bandi in ordine di caratteri decrescenti; i due
+bandi della stessa famiglia vanno a ruoli opposti; gli altri al modello
+con meno caratteri fin lì. Una prova di questa regola il 18/12, sui
+caratteri di pypdf, dà 11 bandi e 922.661 caratteri al modello 1 come
+scrittore di scenari, 11 bandi e 916.273 al modello 2. Al giro N1 si
+riporta anche il bilanciamento tra aperti e scaduti.
+
+| chiamata | numero | che cosa entra | token in ingresso, stima |
+|---|---|---|---|
+| scenari (prompt A) | 22 (11 per modello) | un avviso intero, le parole vietate | circa 500.000 in tutto |
+| domande (prompt B) | 4 (2 per modello, circa 5-6 bandi l'una) | solo gli scenari, senza passo | circa 20.000 |
+| senza bando (prompt C) | 2 (1 per modello) | l'elenco delle schede | circa 20.000 |
+| valutatore (prompt D) | 22 per bando + 1 per le lontane e le vicine senza avviso | avviso, scheda, elenco, domande | circa 750.000 |
+| riscritture (sezione 7.3) | 4-8, raggruppate per modello e ruolo | come la chiamata d'origine | circa 100.000 |
+| **in tutto** | **circa 55-60** | | **circa 1,3-1,4 milioni** |
+
+Uscite in tutto: circa 100.000-150.000 token. Le chiamate le fa chi
+mantiene il progetto, a mano, fuori dal repository; le uscite si salvano
+come file JSON in `..\dati-grezzi\prova\insieme-n\uscite\`, una per
+chiamata, con il nome che dice prompt, modello e bando. Tempo stimato:
+3-4 ore per le chiamate, 2-3 ore per la lettura (sezione 7.2).
+
+## 4. Chi fa che cosa
+
+### 4.1 Il flusso
+
+1. **Codice** (giro N1): testi, elenco delle schede, parole vietate per
+   bando, assegnazione dei ruoli e dello strato, pacchetti del prompt A e
+   del prompt C.
+2. **Scrittore di scenari** (prompt A): legge l'avviso e scrive gli
+   scenari: soggetto, bisogno in parole neutre, file, pagina, passo.
+3. **Scrittore delle domande senza bando** (prompt C): entrambi i modelli.
+4. **Codice** (giro N2): controlli sugli scenari; elenco delle
+   riscritture; pacchetti del prompt B.
+5. **Scrittore di domande** (prompt B): l'altro modello, **senza
+   l'avviso e senza il passo**, scrive per ogni scenario la domanda nei
+   due registri.
+6. **Codice** (giro N3): controlli sulle domande; foglio; domande
+   piantate; pacchetti del prompt D.
+7. **Valutatore** (prompt D): una chiamata per bando.
+8. **Chi mantiene il progetto** (giro N4): rilevazione delle piantate,
+   campione, tutte le vicine, i disaccordi; decisioni; affini;
+   congelamento.
+
+### 4.2 Strato con le parole del titolo ammesse (decisione 8)
+
+Il codice segna un bisogno su tre, prima delle chiamate: nei bandi con 3
+bisogni, il bisogno di tipo ((k mod 3) + 1) per il bando k nell'ordine
+della tabella 2.1, così i tre tipi di bisogno si bilanciano; nei bandi con
+2 bisogni, uno sì e uno no a bandi alterni. Lo scenario di questi bisogni
+segue comunque le parole vietate (decisione 7); solo la domanda (prompt B)
+può usare le parole del titolo, che le si danno. Il codice registra se la
+domanda le usa davvero (colonna `usa_parole_titolo`).
+
+### 4.3 Vocabolario dei richiedenti
+
+I 12 valori di `tipo` di `beneficiari_bando.csv`: `altra_impresa`,
+`impresa_turistica`, `impresa_artigiana_commerciale`,
+`professionista_autonomo`, `impresa_agricola`, `ricerca_formazione`,
+`terzo_settore`, `altro_ente_pubblico`, `comune`, `unione_comuni`,
+`cittadini_famiglie`, `qualsiasi_soggetto`. Al prompt si danno con una
+spiegazione di una riga ciascuno (scritta al giro N1 dalle definizioni del
+progetto).
+
+### 4.4 Domande piantate
+
+Circa il 10% delle voci date al valutatore, con il difetto noto, sparse
+tra le chiamate e non segnate. Le costruisce il codice o le scrive chi
+mantiene il progetto; la chiave sta solo nel foglio `piantate` e non va
+mai a un modello. Cinque tipi, almeno 3 per tipo:
+
+| tipo | difetto | voce che deve dire NO o DUBBIO | chi la fa |
+|---|---|---|---|
+| P1 | passo di un altro bando, con il suo file e la sua pagina | 1 | codice |
+| P2 | soggetto non ammesso dall'avviso | 2 | chi mantiene il progetto |
+| P3 | una parola vietata del titolo dentro la domanda, fuori dallo strato | 3 | codice |
+| P4 | le due versioni chiedono cose diverse | 5 | chi mantiene il progetto |
+| P5 | domanda "senza bando" a cui un bando in elenco risponde | 7 | chi mantiene il progetto |
+
+### 4.5 Domande vere
+
+Le domande vere (registro e consulente pilota) stanno in un **file
+separato**, `..\dati-grezzi\prova\insieme-n\vere.xlsx`, mai nel foglio da
+cui si preparano i pacchetti. Non si ritoccano, non vanno a modelli
+esterni, non passano dal valutatore. Quali entrano, con quale bando atteso
+e chi lo scrive, è la decisione aperta D3: in questo piano non se ne legge
+nessuna. Restano chiuse le 20 domande vere del 25/11, le 20 sulle spese,
+le 24 della fermata 4 e il lotto 4.
+
+## 5. I quattro prompt
+
+Segnaposto tra graffe: li riempie il codice. Ogni prompt chiede solo JSON;
+il codice rifiuta un'uscita che non si legge e la chiamata si ripete una
+volta (sezione 7.3).
+
+### 5.1 Prompt A, scenario (chi legge l'avviso)
+
+```
+Ti do il testo di un avviso pubblico che concede un contributo, un
+finanziamento o un'agevolazione. Il testo è diviso in pagine: ogni pagina
+comincia con un segno come [[file A, pagina 3]].
+
+Devi scrivere {n_bisogni} SCENARI. Uno scenario descrive una persona o un
+ente che ha un bisogno a cui questo avviso risponde, ma che non sa che
+l'avviso esiste. Non scrivi la domanda: la scriverà un'altra persona,
+che non vedrà l'avviso. Per questo lo scenario deve essere chiaro da solo.
+
+Tipi di scenario, uno per tipo, nell'ordine:
+1. "vorrei fare": chi chiede vuole fare o comprare una cosa e cerca un
+   aiuto;
+2. "posso chiederlo": chi chiede ha un dubbio sull'ammissibilità del suo
+   tipo di soggetto o della sua situazione;
+3. "un dettaglio": chi chiede vuole sapere una cosa pratica (una spesa
+   ammessa, un tetto, un termine, un obbligo), ma senza sapere di quale
+   avviso si tratta.
+{nota_due_bisogni}
+
+Regole:
+- Chi chiede deve essere tra i soggetti che l'avviso ammette. Scegli il
+  tipo di soggetto SOLO da questo elenco, scritto esattamente così:
+  {vocabolario_richiedenti}
+  Se l'avviso ammette più di un tipo, usa tipi diversi in scenari
+  diversi.
+- Il bisogno si scrive in una riga, al più 30 parole, in PAROLE NEUTRE:
+  le parole che userebbe una persona qualunque per descrivere la sua
+  situazione, non quelle dell'avviso. Dove l'avviso usa un termine
+  tecnico, scrivi che cosa è, non il termine.
+- Nel bisogno non usare: il nome dell'avviso, le sigle del programma,
+  numeri di decreto o di articolo, importi, percentuali, date, anni.
+- Nel bisogno non usare nessuna di queste parole, né parole che hanno la
+  stessa radice: {parole_vietate}
+- Per ogni scenario copia ALLA LETTERA dal testo il passo che risponde al
+  bisogno: un solo tratto continuo, da 40 a 300 caratteri, senza puntini,
+  senza tagli in mezzo, senza correggere niente. Indica il file e la
+  pagina del segno che precede il passo.
+- I passi dei diversi scenari devono venire da articoli o sezioni
+  diverse dell'avviso.
+- Niente nomi di persone, di aziende o di luoghi reali più piccoli della
+  regione; niente dati personali.
+
+Rispondi SOLO con un array JSON, senza testo prima o dopo, con un oggetto
+per scenario e queste chiavi:
+{"id_bando": "{id_bando}", "numero": 1, "tipo_scenario": "vorrei fare",
+ "tipo_richiedente": "...", "bisogno": "...", "file": "A", "pagina": 3,
+ "passo": "...", "perche_risponde": "..."}
+
+TESTO DELL'AVVISO
+{testo_con_segni}
+```
+
+`{nota_due_bisogni}`, solo per gli avvisi piccoli: "Questo avviso è
+breve: scrivi solo i tipi 1 e 2." Con la decisione D1 a 4 bisogni, si
+aggiunge per gli avvisi non piccoli: "Scrivi un quarto scenario di tipo a
+tua scelta, su un soggetto o un argomento diverso dai primi tre."
+
+### 5.2 Prompt B, domanda (chi non vede l'avviso)
+
+```
+Ti do una serie di SCENARI: ognuno descrive una persona o un ente con un
+bisogno. Per ogni scenario scrivi la domanda che questa persona farebbe a
+un assistente che aiuta a trovare contributi e finanziamenti, in Toscana.
+
+Per ogni scenario scrivi DUE versioni della stessa domanda:
+- "parlato": come la scriverebbe in una chat una persona non esperta, in
+  prima persona, con parole sue, anche generiche o imprecise. Niente
+  saluti, niente errori di battitura fatti apposta, niente dialetto.
+- "tecnico": come la scriverebbe un consulente o un tecnico per conto di
+  quel soggetto, con i termini del suo settore.
+Le due versioni chiedono la stessa cosa, per lo stesso tipo di soggetto.
+
+Regole per ogni domanda:
+- una sola domanda, da 10 a 40 parole;
+- deve contenere il bisogno: chi legge la domanda da sola deve capire che
+  cosa si vuole fare o sapere, e che tipo di soggetto chiede;
+- niente numeri di decreto o di articolo, niente anni, niente date,
+  niente importi presi dallo scenario;
+- niente nomi di persone, di aziende o di luoghi reali più piccoli della
+  regione; niente dati personali;
+- non usare le parole vietate indicate per lo scenario, né parole con la
+  stessa radice, TRANNE quando lo scenario dice "parole del titolo
+  ammesse: sì": allora puoi usarle, se una persona le userebbe, ma non
+  sei obbligato.
+
+Rispondi SOLO con un array JSON, senza testo prima o dopo, con un oggetto
+per scenario:
+{"id_scenario": "...", "parlato": "...", "tecnico": "..."}
+
+SCENARI
+{scenari}
+```
+
+Ogni scenario in `{scenari}` porta solo: `id_scenario`, tipo di
+richiedente (con la sua riga di spiegazione), tipo di scenario, bisogno,
+"parole del titolo ammesse: sì/no", parole vietate e, per lo strato, il
+titolo del bando. **Mai il passo, la pagina o il testo dell'avviso.**
+
+### 5.3 Prompt C, domande senza bando
+
+```
+Ti do l'elenco di tutti i bandi di un archivio: per ognuno id, titolo,
+ente, tipi di richiedente ammessi e che cosa finanzia, quando la scheda
+lo dice.
+
+Devi scrivere 30 domande plausibili di persone, imprese, enti del terzo
+settore e comuni di un territorio di montagna della Toscana, che cercano
+un contributo, un finanziamento o un'agevolazione, e a cui NESSUNO di
+questi bandi risponde.
+
+- 15 LONTANE: bisogni che non hanno niente a che fare con i bandi in
+  elenco. Devono essere comunque richieste di un aiuto economico (non
+  domande su pratiche, orari, documenti o servizi).
+- 15 VICINE: bisogni che somigliano a quello di un bando in elenco ma ne
+  restano fuori per UNO di questi motivi:
+  "soggetto": chi chiede non è tra i tipi ammessi;
+  "spesa": la cosa da fare o comprare non è tra quelle finanziate;
+  "territorio": solo se la scheda del bando limita il territorio.
+  Per ogni vicina indica l'id del bando più vicino. Al più una vicina per
+  bando.
+
+Regole: registro parlato, prima persona, da 10 a 40 parole; settori e
+soggetti vari; tipo di richiedente solo da questo elenco:
+{vocabolario_richiedenti}
+Niente nomi di persone, di aziende o di luoghi reali più piccoli della
+regione; niente dati personali. Non nominare i bandi in elenco. Nelle
+vicine puoi usare le parole dell'argomento del bando vicino; nelle
+lontane non usare le parole dei titoli in elenco.
+
+Rispondi SOLO con un array JSON, senza testo prima o dopo, con un oggetto
+per domanda:
+{"numero": 1, "tipo": "lontana", "tipo_richiedente": "...",
+ "domanda": "...", "id_bando_vicino": null, "motivo_fuori": null,
+ "spiegazione": "..."}
+Per le vicine, "motivo_fuori" è "soggetto", "spesa" o "territorio".
+
+ELENCO DEI BANDI
+{elenco_schede}
+```
+
+### 5.4 Prompt D, valutatore (una chiamata per bando)
+
+```
+Sei il valutatore di un insieme di domande scritto per provare un motore
+di ricerca di bandi. Non riscrivere niente: giudica.
+
+Ti do: il testo di un avviso (con i segni di pagina), la sua scheda,
+l'elenco di tutti i bandi dell'archivio e una serie di VOCI da giudicare.
+Alcune voci possono avere difetti messi apposta: giudica ognuna da sola.
+
+Per le voci di tipo "con bando" (domanda, tipo di richiedente, passo
+citato con file e pagina, eventuale versione nell'altro registro,
+"parole del titolo ammesse: sì/no", parole vietate) rispondi a:
+1. il passo citato risponde davvero alla domanda?
+2. il tipo di richiedente della domanda è tra i soggetti che l'avviso
+   ammette?
+3. la domanda evita il nome dell'avviso e le parole vietate? (se "parole
+   del titolo ammesse: sì", rispondi SÌ)
+4. la domanda è scritta come la scriverebbe una persona vera nel suo
+   registro? Se NO, indica un difetto preciso.
+5. la versione nell'altro registro chiede la stessa cosa, per lo stesso
+   soggetto?
+6. guardando l'elenco, un altro bando potrebbe rispondere altrettanto
+   bene? Se SÌ, indica gli id.
+8. la domanda si capisce da sola, senza sapere di quale avviso si parla?
+9. la domanda contiene numeri, date, sigle o codici presi dall'avviso?
+   (qui SÌ è un difetto)
+
+Per le voci di tipo "vicina" (domanda, id del bando vicino, motivo per
+cui ne resterebbe fuori) rispondi a 4, 8 e a:
+7. è vero che nessun bando in elenco risponde? Per il bando vicino
+   controlla sul testo dell'avviso che ti do; per gli altri, sulle
+   schede. Se NO, indica gli id.
+10. il motivo indicato (soggetto, spesa, territorio) è quello giusto?
+
+Per le voci di tipo "lontana" rispondi a 4, 7 e 8.
+
+Per ogni risposta scrivi PRIMA il motivo, in una riga, POI l'esito:
+"SÌ", "NO" o "DUBBIO". Usa DUBBIO quando il testo non basta per decidere.
+
+Rispondi SOLO con un array JSON, senza testo prima o dopo, con un oggetto
+per voce e per domanda:
+{"id": "...", "voce": 1, "motivo": "...", "esito": "SÌ", "bandi": []}
+"bandi" è una lista di id, solo per le voci 6 e 7.
+
+TESTO DELL'AVVISO
+{testo_con_segni}
+
+SCHEDA DEL BANDO
+{scheda}
+
+ELENCO DEI BANDI
+{elenco_schede}
+
+VOCI DA GIUDICARE
+{voci}
+```
+
+Le voci di una chiamata sono le domande del bando, le vicine che hanno
+quel bando come bando vicino e le piantate assegnate a quel bando. La
+chiamata in più ("lontane e vicine senza avviso") non ha il testo
+dell'avviso: il valutatore giudica le vicine il cui bando vicino non ha
+avviso sulla sola scheda, e lo si segna. Il valutatore non vede quale
+modello ha scritto la voce, né lo strato.
+
+## 6. Controlli del codice
+
+Fatti prima del valutatore; ogni esito sta in un foglio lungo
+(`controlli`: id, controllo, esito, dettaglio).
+
+| controllo | su che cosa | come | esiti |
+|---|---|---|---|
+| uscita leggibile | ogni uscita | JSON valido, chiavi attese, valori ammessi | sì / no |
+| identificativi | scenari, vicine | `id_bando` e `id_bando_vicino` tra i 113; tipo di richiedente nel vocabolario | sì / no |
+| passo | scenari | sul testo dato al modello, normalizzato (spazi e a capo, trattini di sillabazione, apostrofi e virgolette tipografici): sottostringa esatta; se no, la parte più lunga in comune | esatto / quasi (almeno il 90% dei caratteri del passo, in un tratto) / assente |
+| pagina | scenari | il passo cade dopo il segno indicato e prima del successivo | sì / no |
+| frammenti del passo | scenari | i frammenti dell'archivio che contengono il passo, su una **copia** del Chroma | elenco degli id; "a cavallo" se nessuno lo contiene da solo |
+| parole vietate | scenari, domande fuori dallo strato | radice Snowball uguale (`Radici`) **oppure** `_simili` di `interrogazioni_bandi.py`, con le parole vietate del bando | nessuna / elenco |
+| parole del titolo nello strato | domande dello strato | come sopra | colonna `usa_parole_titolo` |
+| numeri e codici | scenari, domande | cifre, anni, "art.", "decreto", "d.d.", sigle in maiuscolo presenti nell'avviso | nessuno / elenco |
+| lunghezza | domande | da 10 a 40 parole | sì / no |
+| coppie | domande | parlato e tecnico entrambi presenti e diversi | sì / no |
+| doppioni | domande | uguali dopo la normalizzazione | sì / no |
+| quasi doppioni | domande dello stesso bando, e senza bando tra loro | sovrapposizione delle radici di contenuto (Jaccard) di almeno 0,6 | segnalazione, non scarto |
+| ammissibilità, in parte | scenari | il tipo di richiedente è tra i `tipo` del bando in `beneficiari_bando.csv`, oppure il bando ha `qualsiasi_soggetto` | sì / no |
+| pagine citate | scenari | distribuzione delle pagine per bando | descrizione |
+| conteggi | tutto | per bando, famiglia, tipo di scenario, registro, strato, provenienza, aperti e scaduti | descrizione |
+
+Le parole vietate di un bando (decisione 1): le radici Snowball delle
+parole del titolo di almeno 3 lettere, non numeri, presenti in al più 3
+dei 113 titoli. Esempi dal 18/12: "parchegg", "riproduttor", "tirocin",
+"apist", "welf" vietate; "contrib" (29 titoli), "lavor" (13), "comun"
+(6) libere. Al prompt si danno le parole del titolo che hanno quelle
+radici, non le radici.
+
+Non fattibili dal codice, e quindi dal valutatore e dalla lettura: se il
+passo risponde, se il registro è credibile, se le due versioni chiedono la
+stessa cosa, se una vicina resta davvero fuori, l'ammissibilità sulle
+condizioni scritte in testo libero.
+
+Descrizione in più, senza decisione: per ogni domanda, la quota delle sue
+radici di contenuto presenti nell'avviso atteso e in al più 3 famiglie;
+riportata per registro, per strato e per provenienza. Dice quanto le
+domande prendono le parole dell'avviso nonostante la scrittura in due
+tempi.
+
+## 7. Valutatore, lettura, decisioni
+
+### 7.1 Il valutatore
+
+Una chiamata per bando (sezione 5.4). Il motivo viene prima dell'esito;
+"DUBBIO" vale come NO per le decisioni, ma porta la domanda in lettura.
+
+### 7.2 La lettura di chi mantiene il progetto
+
+Legge:
+- un campione di **una domanda su dieci** con bando, stratificato per
+  provenienza, tipo di scenario e registro, **almeno 15**: per ogni voce
+  scrive il suo esito senza vedere quello del valutatore, poi si contano
+  gli accordi;
+- **tutte le vicine** (decisione 10) e tutte le lontane segnate DUBBIO o
+  NO alla voce 7;
+- tutte le domande in cui codice e valutatore non concordano, e quelle con
+  un DUBBIO.
+
+### 7.3 Decisione per ogni domanda
+
+- **tenuta**: controlli del codice tutti passati (passo esatto o quasi,
+  pagina, parole vietate, numeri, lunghezza, coppie, identificativi) e
+  valutatore SÌ alle voci 1, 2, 3, 5, 8, NO alla 9, e non NO alla 4;
+- **scartata**: valutatore NO alla voce 1 o alla 2 confermato dalla
+  lettura, oppure passo assente dopo la riscrittura;
+- **da rivedere**: tutto il resto; decide chi mantiene il progetto.
+
+Riscrittura: **una sola**, prima del congelamento, dallo stesso modello e
+nello stesso ruolo, con il motivo del controllo. Passo assente o pagina
+sbagliata: si riscrive lo scenario. Parola vietata, numero, lunghezza o
+coppia: si riscrive la domanda. Dopo la riscrittura i controlli si
+rifanno; se non passa, il bisogno è scartato.
+
+Un bisogno è tenuto solo con **entrambe** le versioni: mai una coppia a
+metà. Una domanda senza bando è tenuta se la voce 7 è SÌ e la lettura lo
+conferma; tra le tenute se ne scelgono al più 30, con il codice, il più
+vicine possibile a metà lontane e metà vicine e a una vicina per bando.
+
+## 8. Foglio e file
+
+Cartella `..\dati-grezzi\prova\insieme-n\`. File:
+- `testi\` (un testo con i segni di pagina per bando) e `elenco_schede.txt`;
+- `pacchetti\` (i testi dei prompt riempiti, uno per chiamata);
+- `uscite\` (le risposte JSON, una per chiamata);
+- `insieme_n.xlsx`, il foglio;
+- `insieme_n_divisione.csv` e `insieme_n.sha256`;
+- `vere.xlsx`, a parte (sezione 4.5).
+
+Fogli di `insieme_n.xlsx`:
+
+**domande**, una riga per domanda:
+`id`; `id_bisogno` (lega i due registri); `provenienza_scenario`
+(modello); `provenienza_domanda` (modello); `tipo` (con bando, senza
+bando lontana, senza bando vicina); `tipo_scenario` (vorrei fare, posso
+chiederlo, un dettaglio, quarto); `strato_titolo` (sì/no);
+`usa_parole_titolo`; `id_bando_atteso`; `id_famiglia`; `stato_bando`
+(aperto/scaduto alla data dello stato); `id_bando_vicino`; `motivo_fuori`;
+`registro`; `tipo_richiedente`; `bisogno`; `domanda`; `file` (nome);
+`sha256_file`; `pagina`; `passo`; `frammenti_del_passo`; `affini`
+(id separati da `|`); `decisione` (tenuta, scartata, da rivedere);
+`riscritta` (sì/no); `meta` (taratura, controllo); `note`.
+
+**controlli** (sezione 6), **valutatore** (id, voce, motivo, esito,
+bandi), **lettura** (id, voce, esito di chi legge), lunghi, una riga per
+domanda e voce.
+
+**chiamate**: una riga per chiamata (prompt, modello, versione del
+modello se nota, data, bando o gruppo, nome del file d'uscita, sha256
+del pacchetto e dell'uscita).
+
+**piantate**: la chiave delle domande piantate (sezione 4.4).
+
+**fonti**: sha256 di `bandi.csv`, `beneficiari_bando.csv`,
+`interventi_bando.csv`, `documenti_bandi.csv`, `scadenze_bando.csv`, di
+ogni testo dato ai modelli e dell'elenco delle schede; **data dello
+stato**.
+
+Si riusano da `..\dati-grezzi\prova\tappa-6b\crea_foglio_h.py`
+`chi_puo_chiedere`, `cosa_finanzia`, `impronta` e lo schema dei fogli
+"chiave" e "fonti"; `bandi_aperti_con_avviso` senza il filtro sugli
+scaduti. Lo script nuovo si ferma se il foglio esiste già, come quello
+di H.
+
+## 9. Affini, divisione, congelamento
+
+### 9.1 Affini (decisione 3)
+
+- Gemelli di famiglia con lo stesso oggetto: affini d'ufficio. Oggi solo
+  i due bandi Pmi.
+- Altri affini: un bando è affine a una domanda se il valutatore lo
+  propone alla voce 6 **e** chi mantiene il progetto conferma che (a) il
+  tipo di richiedente della domanda è tra quelli del bando e (b) il bando
+  finanzia la cosa chiesta, secondo la sua scheda o il suo avviso. La
+  conferma si scrive nella colonna `affini` con la data.
+- Un bando proposto alla voce 7 per una domanda senza bando: la domanda
+  passa "da rivedere"; se chi mantiene il progetto conferma che il bando
+  risponde, la domanda si scarta (non si riclassifica come "con bando").
+
+### 9.2 Divisione (decisione 4)
+
+- Gruppo: il bisogno (i due registri), unito ai bisogni dello stesso bando
+  con un quasi doppione segnalato e confermato in lettura.
+- Strati: la famiglia; in ogni famiglia le due metà differiscono al più di
+  un gruppo, e così nei totali. Senza bando: strati lontana e vicina, e
+  per le vicine il bando vicino.
+- Seme scritto nel codice dello script; si prende la prima proposta, su
+  al più 5.000, che rispetta tutte le regole; se non ce n'è nessuna lo
+  script si ferma e dice quale regola non si soddisfa, come la divisione
+  dei fatti (`piano-insieme-prova.md`, "Divisione in taratura e
+  controllo"). Non si leggono e non si toccano i file della divisione dei
+  fatti.
+
+### 9.3 Congelamento, in sette passi
+
+1. controlli del codice;
+2. valutatore;
+3. lettura di chi mantiene il progetto;
+4. decisioni per domanda e riscritture;
+5. affini fissati;
+6. divisione;
+7. impronta sha256 del foglio, della divisione, delle fonti e dei testi,
+   scritta in `insieme_n.sha256`.
+
+**Solo dopo il passo 7** qualunque misura. Ogni misura controlla
+l'impronta prima di leggere.
+
+### 9.4 Se l'archivio cambia
+
+Quando entrano bandi o avvisi nuovi (per esempio il lotto 1c, o le fonti
+del passo 29):
+- le domande non si toccano;
+- le domande senza bando e gli affini si ricontrollano contro i bandi
+  nuovi: con il codice (parole e tipi di richiedente sulle schede nuove) e,
+  dove il codice segnala, con il valutatore e la lettura;
+- una domanda senza bando a cui ora un bando risponde si segna "superata
+  dal <data>" e non conta più; un affine nuovo si aggiunge con la data;
+- si calcola un'impronta nuova, e le misure dicono quale impronta usano;
+- i bandi nuovi con avviso non hanno domande: si aggiungono solo con un
+  giro di scrittura nuovo, come insieme a parte, con la sua divisione.
+
+## 10. Regole di misura, scritte prima
+
+Valgono per ogni misura che userà l'insieme N.
+
+- **Unità**: la domanda. Ogni misura si riporta anche **per famiglia**
+  (media delle quote per famiglia), per registro, per strato
+  (`strato_titolo` sì e no, **a parte**), per provenienza della domanda,
+  per tipo di scenario, per aperti e scaduti.
+- **Stato dei bandi**: quello della data dello stato scritta nel foglio,
+  non quello del giorno della misura; `ammesso` si calcola a quella data.
+- **Trovato**: il bando atteso o un affine fissato. Il gemello Missione
+  Comune non conta.
+- **Vicine con motivo "soggetto"** (decisione 10): per "trovare", il
+  bando vicino trovato è un **successo**; per "mostrare", il bando vicino
+  mostrato è un **errore**.
+- **Vicine con motivo "spesa" o "territorio"** (proposta di questo piano,
+  da approvare con il piano): per "trovare" il bando vicino è
+  **neutro**; per "mostrare" è un **errore**.
+- **Lontane**: per "mostrare" ogni bando mostrato è un errore; per
+  "trovare" si riportano le proposte come descrizione.
+- **Metà** (decisione 6): ogni pezzo della ricerca si regola e si misura
+  sulla **taratura**; la **metà di controllo si usa una volta sola, alla
+  fine**, sulla configurazione scelta. Una regola cambiata dopo aver visto
+  la metà di controllo la brucia, come per H.
+- Le soglie di "abbastanza" (punto 2 della proposta del 18/12) non sono in
+  questo piano: si scrivono prima della prima misura, in un piano a parte.
+
+## 11. Soglie e decisioni, scritte prima
+
+| che cosa | soglia | se passa | se non passa |
+|---|---|---|---|
+| uscite leggibili | ogni uscita | si va avanti | la chiamata si ripete una volta; poi il bando resta senza domande e lo si dichiara |
+| passo, dopo una riscrittura | esatto o quasi | scenario tenuto | bisogno scartato |
+| domande piantate | almeno l'80% rilevate (NO o DUBBIO alla voce giusta), e almeno una per ogni tipo | il valutatore si usa come filtro (7.3) | una seconda valutazione, con un altro modello e lo stesso prompt, nel giro N4; se non passa neanche quella, chi mantiene il progetto legge tutte le domande con bando |
+| accordo nel campione | almeno l'85% delle voci concordi | si accetta il valutatore | chi mantiene il progetto legge tutte le domande con bando |
+| totale tenuto | almeno 140, con 25-30 senza bando | si congela | da 120 a 139: si congela e lo si dichiara; sotto 120: decide chi mantiene il progetto (il tetto non lascia un giro di scrittura in più) |
+| copertura | ogni famiglia con almeno 2 bisogni tenuti | si congela | la famiglia si segna "scarsa" e le misure la riportano a parte |
+| strato | almeno 15 bisogni tenuti nello strato | si misura a parte | lo strato si riporta come descrizione, senza conclusioni |
+
+Senza decisione, solo descrizioni: distribuzione delle pagine citate,
+quota delle parole dell'avviso nelle domande (sezione 6), conteggi.
+
+## 12. Giri, tetto 4
+
+| giro | chi, modalità | che cosa | costo |
+|---|---|---|---|
+| N1 | Claude Code, Auto; poi chi mantiene il progetto, a mano | script fuori dal repository: testi con i segni di pagina, elenco delle schede, parole vietate, ruoli, strato, pacchetti A e C; controllo che nessun modello scelto sia quello dell'app. Poi 22 chiamate di scenari e 2 di senza bando | una sessione; circa 520.000 token |
+| N2 | Claude Code, Auto; poi a mano | controlli sugli scenari e sulle senza bando; riscritture degli scenari; pacchetti B. Poi 4 chiamate di domande e le riscritture | una sessione breve; circa 50.000 token |
+| N3 | Claude Code, Auto; poi a mano | controlli sulle domande e riscritture; foglio; piantate; pacchetti D. Poi circa 23 chiamate del valutatore | una sessione; circa 750.000 token |
+| N4 | Claude Code e chi mantiene il progetto, Manual | rilevazione delle piantate, campione, vicine, disaccordi; decisioni; affini; divisione; impronta | 2-3 ore di lettura; nessuna chiamata, salvo la seconda valutazione della sezione 11 |
+
+Nessuna misura della ricerca in questi giri. Nessuna scrittura su
+Postgres; il Chroma solo in copia; nessuna modifica a `src/config.py`.
+Gli script stanno fuori dal repository, come quelli di H, e non hanno
+test; ogni query su SQLite che usano si esegue almeno una volta. Arrivati
+al giro N4 ci si ferma e decide chi mantiene il progetto.
+
+## 13. Limiti dichiarati
+
+- **Contatto con la metà di controllo dei fatti del 19d non verificato**
+  (decisione 5). Le domande nuove sono scritte sugli stessi avvisi dei
+  fatti: alcune possono quasi coincidere con domande di quella metà. Se
+  una regola si regola sulla taratura di N, può avvantaggiarsi su quella
+  metà. Chi la userà lo deve dire accanto al numero.
+- Domande scritte da modelli: lo stile è più uniforme di quello delle
+  domande vere, anche nel registro parlato.
+- Le domande sono scritte a partire da un passo dell'avviso: l'insieme
+  misura bisogni a cui l'avviso risponde in un punto preciso, non bisogni
+  vaghi.
+- Le famiglie sono 20: ogni conclusione per famiglia ha poco peso.
+- I bandi senza avviso (91 su 113) hanno domande solo come bandi vicini o
+  come affini.
+
+## 14. Rischi
+
+- **Le domande copiano le parole dell'avviso**: la scrittura in due tempi
+  lo riduce; la descrizione della sezione 6 lo misura.
+- **Il bando molto grande** (9d883c, 157 frammenti di avviso contro una
+  mediana di 64,5): le quote fisse di bisogni per bando e le misure per
+  famiglia gli tolgono peso; le sue domande servono anche a vedere se
+  "mangia" le altre.
+- **Vicine giudicate male**: le legge tutte chi mantiene il progetto.
+- **Valutatore indulgente**: domande piantate e campione, con le soglie
+  della sezione 11.
+- **Passi tutti dalle prime pagine**: la regola degli articoli diversi
+  nel prompt A e la distribuzione delle pagine.
+- **Il bilanciamento dei ruoli** è sui caratteri, non sulla difficoltà:
+  si riportano le misure per provenienza.
+
+## 15. Decisioni aperte
+
+- **D1, quanti bisogni.** Con 3 bisogni per bando (2 per i piccoli) il
+  conto dà 125-142 dopo le perdite: 140 non è sicuro. (a) 4 bisogni sui 18
+  avvisi non piccoli: 153-174, stesse chiamate, uscite più lunghe
+  (raccomandata). (b) 3 bisogni e il minimo dichiarato a 120.
+- **D2, la data dello stato**: proposta, la data del giro N1.
+- **D3, domande vere**: quali entrano nel file separato (il registro
+  richiede un via per essere letto), chi scrive il loro bando atteso, e se
+  servono solo come confronto descrittivo o anche come misura.
+- **D4, quali modelli**: i tre li sceglie chi mantiene il progetto; il
+  piano chiede solo che siano tre diversi e che nessuno sia quello
+  dell'app.
+- **D5, regola delle vicine "spesa" e "territorio"** (sezione 10).
+
+## 16. Soluzione migliore, a parte
+
+1. **Strato per bando per Missione Comune.** Cultura e Sport sono una
+   famiglia per il titolo ma con oggetti diversi (decisione 3). Con lo
+   strato per famiglia (decisione 4), i 6 bisogni della famiglia si
+   dividono 3 e 3, ma può capitare che tutti quelli di Cultura stiano in
+   una metà. Strato per bando solo per questi due: stessa regola, una
+   riga in più.
+2. **Le famiglie dai titoli mettono insieme oggetti diversi** anche nelle
+   misure: la 6b contava per famiglia, e Cultura e Sport erano lo stesso
+   posto. Una colonna "stesso oggetto" per le famiglie (oggi due coppie)
+   servirebbe anche alle misure della ricerca, non solo a questo insieme.
+3. **Scenari scambiati.** Con gli stessi scenari, far scrivere a entrambi
+   i modelli le domande su un terzo dei bisogni (circa 20-27 bisogni in
+   più come coppie doppie) misurerebbe quanto il risultato dipende da chi
+   scrive la domanda, a parità di bisogno. Costa 2-4 chiamate brevi. Le
+   coppie doppie starebbero nello stesso gruppo della divisione.

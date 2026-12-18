@@ -223,6 +223,9 @@ hanno l'etichetta "scaduto". Nessuna riga entra nella tappa 6b (riga 47).
 | 232 | La valutazione dopo la ricerca resta fuori dalla griglia, come verifica (legata alla riga 213) | nessuno misurato | `coda.md`, stessa sezione, voce 3 | C, M |
 | 233 | Come si valuta: griglia e verdetto della valutazione registrati senza regole; tabella per combinazione di caselle con la quota di bandi giusti o affini; indipendenza degli errori delle colonne; i due tasti di segnalazione come riscontro (legata alla riga 214) | nessuno misurato | `coda.md`, stessa sezione, voce 4 | M |
 | 234 | Dipendenze della griglia a tre colonne: "chi può chiedere" della scheda del bando e domande di affinamento (punti 6 e 8 della proposta del 18/12 in roadmap) | nessuno misurato | `coda.md`, stessa sezione, voce 5 | D, U |
+| 235 | Insieme N: strato per bando per Cultura e Sport Missione Comune, oggetti diversi nella stessa famiglia | nessuno misurato | `coda.md`, "Insieme di domande nuovo, piano (18/12/2026)", voce 1 | M |
+| 236 | Colonna "stesso oggetto" per le famiglie dai titoli, anche per le misure della ricerca | nella 6b Cultura e Sport Missione Comune contavano come una famiglia (18/12) | `coda.md`, stessa sezione, voce 2 | D, M |
+| 237 | Insieme N: scenari scambiati, domande di entrambi i modelli su un terzo dei bisogni | nessuno misurato | `coda.md`, stessa sezione, voce 3 | M |
 
 (14/12/2026) **Riga 47, tappa 6b**: piano approvato,
 `docs/piano-tappa-6b.md` (tre ricerche e una griglia, aggancio in
@@ -258,6 +261,10 @@ misura.
 dalla griglia a tre colonne, seconda versione, ipotesi di chi mantiene il
 progetto da scrivere come regole prima di misurare e da provare su un
 insieme diverso da H.
+
+(18/12/2026) **Riga 229**: piano scritto, `docs/piano-insieme-domande.md`
+(insieme N, PROPOSTA da approvare, tetto 4 giri). Righe 235-237 dalla
+sua sezione 16.
 
 ## Punto 4. Lettura e consegna
 

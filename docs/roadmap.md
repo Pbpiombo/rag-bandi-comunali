@@ -241,6 +241,13 @@ territorio attuale finché estrazione e struttura non sono buone; il
 settore per la parte profonda si decide arrivati al punto 6, forse più di
 uno; le FAQ entrano caso per caso; il passo 29 resta, con l'ordine delle
 ondate da rivedere secondo il settore.
+(18/12/2026) **Insieme di domande nuovo (insieme N), PROPOSTA da
+approvare**: `docs/piano-insieme-domande.md`, punto 1 qui sopra, con le
+decisioni di chi mantiene il progetto dello stesso giorno (scrittura in
+due tempi, valutatore per bando con domande piantate, metà di controllo
+usata una volta sola alla fine; tetto 4 giri, nessuna misura). Aperta la
+decisione D1: con tre bisogni per bando il conto dà 125-142 domande, 140
+non è sicuro.
 (14/12/2026) Dopo la 6b e il passo 28, il **passo 29** (fonti
 ministeriali per ondate, `docs/censimento-fonti-ministeri.md`); prima
 non si costruisce niente.
