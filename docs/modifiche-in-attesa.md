@@ -274,6 +274,10 @@ sezione 0.1). Righe 235 e 237 entrate nel piano; riga 236 entrata nel
 piano per l'insieme N e aperta per le misure della ricerca. Righe
 238-239 dalla sua sezione 17, non approvate.
 
+(18/12/2026) **Righe 238 e 239 approvate** da chi mantiene il progetto
+all'avvio del giro N1 ed entrate nel piano
+(`piano-insieme-domande.md`, sezione 17).
+
 ## Punto 4. Lettura e consegna
 
 | # | Che cosa | Difetto misurato | Dove | Tipo |
