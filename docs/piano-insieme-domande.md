@@ -65,7 +65,10 @@ Decisioni aperte della sezione 15, prese da chi mantiene il progetto:
   il progetto; quali entrano si decide dopo il congelamento, con un via a
   parte per il registro. Non blocca nessun giro (sezione 4.5).
 - **D4**: i tre modelli li sceglie chi mantiene il progetto al giro N1;
-  nel foglio "chiamate" si scrive quale.
+  nel foglio "chiamate" si scrive quale. (18/12/2026, giro N1) Scrittori
+  M1 e M2 di famiglie diverse, nessuno della famiglia del modello
+  dell'app; valutatore V della stessa famiglia del modello dell'app, per
+  eccezione (sezione 0.2, voce 9).
 - **D5**: approvata la regola sulle vicine "spesa" e "territorio"
   (sezione 10).
 - **Sezione 16**: approvate le voci 1, 2 e 3 (entrate nelle sezioni 2.1,
@@ -84,6 +87,58 @@ Correzioni ai prompt e ai pacchetti:
    fatte, con un elenco di controllo; risposte con nomi fissi in una
    cartella sola; il codice rifiuta un file che non si legge dicendo
    quale (sezione 8.1).
+
+### 0.2 Decisioni del giro N1 (18/12/2026)
+
+Prese da chi mantiene il progetto alla fermata 1 del giro N1.
+1. **Parole vietate, precisazione della decisione 1.** Dalle parole del
+   titolo si escludono, confrontando le radici Snowball:
+   - le `PAROLE_VUOTE` di `src/database/interrogazioni_bandi.py` (oggi:
+     bando, bandi, avviso, avvisi, contributi, contributo, per, il, lo,
+     la, di, dei, degli, delle, del, della, e, a, i, gli, le, nel, nella,
+     nei, al, alle, ai, con, su, da, in, un, una, che, cosa);
+   - le preposizioni articolate: del, dello, della, dei, degli, delle,
+     dell, al, allo, alla, ai, agli, alle, all, dal, dallo, dalla, dai,
+     dagli, dalle, dall, nel, nello, nella, nei, negli, nelle, nell, col,
+     coi, sul, sullo, sulla, sui, sugli, sulle, sull;
+   - otto parole generiche: fino, dopo, fare, euro, mila, domande,
+     online, presentazione.
+   Restano vietate, se la regola le dà, "enti", "locali" e "dati". Lo
+   stesso elenco sta nello script del giro N1 (`comune_n.py`).
+2. **"Ente" nell'elenco delle schede**: la colonna resta. Nei pacchetti
+   non entrano enti o persone estranei ai bandi; gli enti che emettono
+   gli avvisi sono contenuto pubblico.
+3. **Bando 11 (`…-8ebe74`)**: ha un gemello senza avviso,
+   `incentivi-4939`, che la tabella 2.1 non riportava (era "sola"). Sta
+   nel foglio "famiglie" come gemello; è affine solo se lo conferma chi
+   mantiene il progetto, come `incentivi-3662` per il bando 3.
+4. **Catena dei testi**: approvata come nella sezione 2.2, dove è
+   scritta la differenza dal testo approvato.
+5. **Nomi di persona nei testi**: il codice toglie le firme e i nomi
+   rimasti dopo la pulizia del caricamento e scrive al loro posto
+   "[nome omesso]"; il rapporto dice solo quanti e in quale file e
+   pagina. Un caso dubbio ferma lo script.
+6. **Impronta dei pacchetti**: chi legge le risposte ricontrolla prima
+   l'impronta del pacchetto e del file di invio (sezione 8.1).
+   (18/12/2026, dopo la fermata 2) Nel foglio "fonti" si registra
+   l'impronta di ciascuno dei quattro prompt (testo del blocco delle
+   sezioni 5.1-5.4) al posto di quella del piano intero, così una
+   correzione al piano che non tocca i prompt non rende vecchio il
+   foglio. Pacchetti, file di invio e loro impronte non sono cambiati.
+7. **File di invio**: per ogni chiamata anche il solo testo da mandare,
+   in `invio\`, con lo stesso nome del pacchetto (sezione 8.1).
+8. **Ordine delle chiamate**: per ogni modello per primo il pacchetto
+   più lungo, come prova; se il modello non lo accetta o tronca la
+   risposta, chi mantiene il progetto si ferma e i ruoli si
+   riassegnano prima delle altre chiamate (sezione 8.1).
+9. **Modelli (parte di D4)**: gli scrittori M1 e M2 sono due modelli di
+   famiglie diverse, nessuno dei due della famiglia del modello
+   dell'app. Il valutatore V è della stessa famiglia del modello
+   dell'app: è un'eccezione, ammessa perché il valutatore non scrive le
+   domande. Limite nella sezione 13; elenco di controllo dei pacchetti D
+   nella sezione 8.1. Che nessuno dei tre sia il modello dell'app lo
+   garantisce chi mantiene il progetto: al giro N1 non si apre la
+   configurazione dei segreti.
 
 ## 1. Scopo e confini
 
@@ -134,7 +189,7 @@ Caratteri misurati il 18/12 con pypdf su tutti i file del bando con uso
 | 8 | contributi-agli-enti-locali-per-lo-sviluppo-di-proget-01bfe9 | sola | aperto | 1 avviso | 87.674 | 4 |
 | 9 | finanziamento-di-percorsi-formativi-per-operatrice-e-98bb7d | sola | aperto | 1 avviso | 83.024 | 4 |
 | 10 | conciliazione-vita-lavoro-contributi-per-piani-di-wel-c8bc42 | sola | aperto | 1 avviso | 78.210 | 4 |
-| 11 | contributi-ai-datori-di-lavoro-per-l-occupazione-di-t-8ebe74 | sola | aperto | 1 avviso | 75.462 | 4 |
+| 11 | contributi-ai-datori-di-lavoro-per-l-occupazione-di-t-8ebe74 | con `incentivi-4939` (senza avviso; era "sola", sezione 0.2) | aperto | 1 avviso | 75.462 | 4 |
 | 12 | sostegno-della-conciliazione-vita-lavoro-voucher-per-768d9b | sola | aperto | 1 avviso | 73.147 | 4 |
 | 13 | contributi-a-enti-locali-e-ets-per-punti-digitale-fac-8db4be | sola | scaduto | 1 consolidato | 69.195 | 4 |
 | 14 | dopo-la-laurea-finanziamenti-per-progetti-di-informaz-851fa7 | sola | aperto | 1 consolidato | 58.856 | 4 |
@@ -188,6 +243,45 @@ l'unità delle medie per famiglia (10) e della copertura (11).
   file. Missione Comune: avviso e proroga; il testo dice in testa che la
   proroga prevale sull'avviso per i termini.
 - Ogni testo ha la sua impronta sha256, scritta nel foglio "fonti".
+
+(18/12/2026, giro N1, approvata: sezione 0.2, voci 4 e 5) **Differenza
+dal testo approvato**: la catena è quella intera del caricamento degli
+avvisi (`scripts/ingestione/carica_avvisi.py`), non solo la rimozione
+delle righe ripetute:
+1. `carica_pdf` (pypdf), pagina per pagina;
+2. premesse tolte fino alla prima riga "DECRETA" (`togli_premesse`);
+3. `pulisci_avviso` di `src/ingestion/avvisi.py`: righe ripetute,
+   contatti di persone, parole spezzate a fine riga;
+4. fuori le pagine che l'archivio salta (`pagine_saltate`: indice,
+   troppo corte) e quelle vuote; le altre tengono il numero della
+   pagina nel PDF;
+5. in più, solo per i testi dati ai modelli: firme e nomi di persona
+   rimasti diventano "[nome omesso]" (`togli_nomi` di `comune_n.py`),
+   con due regole:
+   - **firma**: la prima riga non vuota sotto un'intestazione di firma
+     in maiuscolo, sola sulla riga ("IL" o "LA" seguito da DIRIGENTE,
+     DIRETTORE, DIRETTRICE, CAPO, RESPONSABILE, SEGRETARIO,
+     PRESIDENTE, MINISTRO, COMMISSARIO, COORDINATORE, SINDACO e simili),
+     se è fatta solo di due-quattro parole con l'iniziale maiuscola,
+     con o senza un titolo davanti: il titolo resta, il nome no;
+   - **titolo e nome**, ovunque: un titolo abbreviato con il punto
+     (dott, dr, sig, ing, arch, avv, geom, rag, prof, cons, sen, cav,
+     mons, anche con -ssa o -ra e con lo spazio prima del punto, come
+     "Dott .") seguito da una a tre parole con l'iniziale maiuscola: il
+     titolo resta, il nome no. Non vale se la prima parola è un articolo
+     o una preposizione ("Dec Dir Gen. Del 23/05/2023"). "gen" e "on"
+     non sono titoli: sono abbreviazioni troppo comuni ("Generale").
+   Lo script si ferma su un caso dubbio: un titolo seguito da una
+   maiuscola rimasto dopo la sostituzione; una riga di sole parole in
+   maiuscolo sotto una riga con una qualifica (dirigente, direttore,
+   responsabile, firmato, ministro, commissario e simili, con il limite
+   di parola, per non prendere "AMMINISTRAZIONI"); una riga che somiglia
+   a un nome sotto un'intestazione di firma e non è stata tolta. Al
+   giro N1 i nomi tolti sono 3 (bandi c8bc42 e 768d9b con un titolo,
+   fondo-strade con una firma), oltre ai 5 già tolti dal caricamento.
+Motivo: il passo citato sta nello stesso testo dell'archivio, e i
+contatti di persone non vanno ai modelli. I caratteri del giro N1
+(1,74 milioni) sono misurati su questo testo.
 
 ### 2.3 L'elenco delle schede
 
@@ -248,6 +342,11 @@ Ruoli (decisione 9): **modello 1** e **modello 2** scrivono, **modello 3**
 valuta; nessuno dei tre è il modello che l'app usa (si controlla al giro N1
 su `src/config.py`). I tre li sceglie chi mantiene il progetto al giro N1
 (D4), e il foglio "chiamate" dice quale modello ha fatto ogni chiamata.
+(18/12/2026, giro N1) Nei nomi dei file i ruoli si chiamano **M1**, **M2**
+e **V**. Gli scrittori sono di due famiglie diverse, nessuna quella del
+modello dell'app; V è della famiglia del modello dell'app, per eccezione
+(sezione 0.2, voce 9). Il controllo su `src/config.py` non si fa: lo
+garantisce chi mantiene il progetto.
 Su ogni bando uno scrive gli scenari e l'altro le domande. Assegnazione: bandi in ordine di caratteri decrescenti; i due
 bandi della stessa famiglia vanno a ruoli opposti; gli altri al modello
 con meno caratteri fin lì. Una prova di questa regola il 18/12, sui
@@ -331,7 +430,7 @@ quindi le piantate sono 25-30. Cinque tipi, almeno 5 per tipo:
 | P1 | passo di un altro bando, con il suo file e la sua pagina | 1 | codice |
 | P2 | soggetto non ammesso dall'avviso | 2 | chi mantiene il progetto |
 | P3 | una parola vietata del titolo dentro la domanda, fuori dallo strato | 3 | codice |
-| P4 | le due versioni chiedono cose diverse | 5 | chi mantiene il progetto |
+| P4 | le due versioni chiedono cose diverse: parlato di un bisogno e tecnico di un altro dello stesso bando (sezione 17, voce 2) | 5 | codice |
 | P5 | domanda "senza bando" a cui un bando in elenco risponde | 7 | chi mantiene il progetto |
 
 ### 4.5 Domande vere
@@ -510,7 +609,7 @@ questi bandi risponde.
   bando. Almeno 10 delle 15 vicine devono avere come bando vicino un
   bando segnato "con avviso".
 
-Regole: registro parlato, prima persona, da 10 a 40 parole; settori e
+Regole: registro parlato, prima persona, da 6 a 40 parole; settori e
 soggetti vari; tipo di richiedente solo da questo elenco:
 {vocabolario_richiedenti}
 Niente nomi di persone, di aziende o di luoghi reali più piccoli della
@@ -631,7 +730,7 @@ Fatti prima del valutatore; ogni esito sta in un foglio lungo
 | parole vietate | scenari, domande fuori dallo strato | radice Snowball uguale (`Radici`) **oppure** `_simili` di `interrogazioni_bandi.py`, con le parole vietate del bando | nessuna / elenco |
 | parole del titolo nello strato | domande dello strato | come sopra | colonna `usa_parole_titolo` |
 | numeri e codici | scenari, domande | cifre, anni, "art.", "decreto", "d.d.", sigle in maiuscolo presenti nell'avviso | nessuno / elenco |
-| lunghezza | domande | parlato da 6 a 40 parole, tecnico da 10 a 40 (correzione 1); senza bando da 10 a 40 | sì / no |
+| lunghezza | domande | parlato da 6 a 40 parole, tecnico da 10 a 40 (correzione 1); senza bando da 6 a 40 (sezione 17, voce 1) | sì / no |
 | vicine con avviso | ogni risposta del prompt C | almeno 10 delle 15 vicine hanno un bando vicino "con avviso" (correzione 2) | sì / no |
 | coppie | domande | parlato e tecnico entrambi presenti e diversi | sì / no |
 | doppioni | domande | uguali dopo la normalizzazione | sì / no |
@@ -778,6 +877,23 @@ di H.
   legge. Un file che non si legge si rifà con la stessa chiamata, una
   volta (sezione 11).
 
+(18/12/2026, giro N1; sezione 0.2, voci 6-9):
+- i nomi dei file usano i ruoli `M1`, `M2` e `V` (per esempio
+  `001_A_M1_<id_bando>.txt`);
+- per ogni chiamata c'è anche `invio\<stesso nome>.txt`, con il solo
+  testo da mandare; l'elenco di controllo dice "incolla il testo,
+  oppure allega il file di invio\";
+- per ogni modello la prima chiamata è il pacchetto più lungo, come
+  prova; se il modello non lo accetta o tronca la risposta, chi mantiene
+  il progetto si ferma e i ruoli si riassegnano prima delle altre
+  chiamate. La regola sta in testa a `elenco_NN.txt`;
+- chi legge le risposte ricalcola prima l'impronta del pacchetto e del
+  file di invio e la confronta con quella scritta alla preparazione;
+  se non torna, la risposta non si legge;
+- **pacchetti D**: l'elenco di controllo dice che ogni chiamata del
+  valutatore si fa in una conversazione nuova, una per bando, senza
+  accesso a documenti o note del progetto.
+
 ## 9. Affini, divisione, congelamento
 
 ### 9.1 Affini (decisione 3)
@@ -912,6 +1028,12 @@ al giro N4 ci si ferma e decide chi mantiene il progetto.
   peso.
 - I bandi senza avviso (91 su 113) hanno domande solo come bandi vicini o
   come affini.
+- (18/12/2026, giro N1) **Il valutatore V è della stessa famiglia del
+  modello dell'app** (sezione 0.2, voce 9): i suoi giudizi possono
+  somigliare a quelli di un futuro passo di valutazione dentro l'app.
+  Per questo le voci 6, 7 e 10 valgono solo dopo la conferma di chi
+  mantiene il progetto, che legge tutte le vicine e tutte le proposte di
+  affini.
 
 ## 14. Rischi
 
@@ -978,6 +1100,14 @@ domande doppie entrano nelle 4 chiamate del prompt B. Il testo qui sotto
    coppie doppie starebbero nello stesso gruppo della divisione.
 
 ## 17. Soluzione migliore, dopo l'approvazione (18/12/2026)
+
+(18/12/2026) **Approvate entrambe** da chi mantiene il progetto, all'avvio
+del giro N1. Voce 1 entrata nelle sezioni 5.3 (prompt C: "da 6 a 40
+parole", era "da 10 a 40") e 6 (controllo della lunghezza: senza bando da
+6 a 40, era da 10 a 40). Voce 2 entrata nella sezione 4.4 (P4: "codice",
+era "chi mantiene il progetto"): il codice unisce il parlato di un
+bisogno e il tecnico di un altro bisogno dello stesso bando, al giro N3.
+Il testo qui sotto è quello della proposta.
 
 Proposte di Claude Code, **non approvate**: non entrano nel piano senza
 un via (`docs/coda.md`, "Insieme di domande nuovo, piano (18/12/2026)",

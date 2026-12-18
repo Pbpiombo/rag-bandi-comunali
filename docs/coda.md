@@ -7382,6 +7382,11 @@ Proposte di Claude Code dopo l'approvazione, **non approvate**
    parlato di un bisogno con il tecnico di un altro dello stesso bando.
    Fase: misura.
 
+(18/12/2026) **Voci 4 e 5 approvate** da chi mantiene il progetto,
+all'avvio del giro N1, ed entrate nel piano
+(`piano-insieme-domande.md`, sezione 17; voce 4 nelle sezioni 5.3 e 6,
+voce 5 nella sezione 4.4).
+
 ## Parcheggio
 
 Idee che non interrompono il lavoro in corso (nuova, 21/11/2026). Regola:
