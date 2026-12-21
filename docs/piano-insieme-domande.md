@@ -17,6 +17,12 @@ riscritture delle domande e delle varianti dello strato pronti; restano
 le chiamate 030-032, a mano, poi la fermata 3 (foglio, piantate,
 pacchetti D).
 
+(21/12/2026) Chiamate 030-032 fatte e controllate (sezione 12.2).
+Fermata 3: foglio completo, 30 piantate, 23 pacchetti D (033-055) e il
+programma `valuta_n3.py`, che fa le chiamate del valutatore (sezione
+0.6, decisione 3). Restano: la conferma delle P2 e delle P5, poi le
+chiamate del valutatore, lanciate da chi mantiene il progetto.
+
 È l'anticipo del passo 25, punto 1 della proposta del 18/12/2026 in
 `docs/roadmap.md` ("insieme di domande nuovo, con i bandi affini
 accettabili segnati per ogni domanda e almeno 20 domande senza bando
@@ -368,6 +374,107 @@ Confermate (b), (d) ed (e). Cambiate (a) e (c); aggiunte (f) e (g).
   si capisce può diventare una domanda per "trovare il bando" nella
   variante con la parola del titolo (sezione 10).
 
+**Decisioni di chi mantiene il progetto dopo le chiamate 030-032
+(21/12/2026)**, prese dopo aver visto i controlli delle risposte
+(sezione 12.2).
+1. **La variante "con parola del titolo" di s096 (8ebe74#2) si scarta
+   senza riscrittura**: le coppie del confronto sono **24**. È una scelta
+   più severa della scelta (d), presa per non fare una chiamata in più;
+   il bisogno resta nell'insieme con la versione di prima. Nessuna
+   chiamata 033 di riscrittura.
+2. **I due difetti di registro** delle domande riscritte (s707, parlato
+   non in prima persona; s392, parlato che non è una domanda) non si
+   toccano: li giudica la voce 4 del valutatore.
+3. **Le chiamate del valutatore le fa un programma** che lancia chi
+   mantiene il progetto (`..\dati-grezzi\prova\insieme-n\valuta_n3.py`),
+   non si fanno a mano nelle chat. Motivi: la versione esatta del
+   modello resta registrata, il valutatore non ha memoria né accesso a
+   note, le risposte si salvano da sole. Sostituisce, **per il solo
+   prompt D**, la regola delle conversazioni nuove fatte a mano
+   (sezioni 3.2 e 8.1). Il programma: nome del modello obbligatorio,
+   senza valore predefinito; chiave presa dall'ambiente come fa l'app,
+   mai stampata né scritta; una chiamata per pacchetto, in fila
+   nell'ordine dell'elenco, con il solo testo del file di invio come
+   messaggio, senza strumenti e senza ricerca in rete; registro con
+   l'identificativo del modello restituito dal servizio, la data e i
+   token; ripresa (una risposta già salvata si salta); una risposta
+   fermata dal limite di lunghezza si segnala e non si salva come buona;
+   un errore si riprova una volta, poi ci si ferma; un'opzione di sola
+   stima, una di prova (solo il pacchetto più lungo) e un tetto di
+   spesa. Claude Code non lo lancia mai con la rete: è provato solo con
+   un modello finto.
+
+**Piantate P2 e P5 (decisione di chi mantiene il progetto del
+21/12/2026, proposta nel messaggio d'avvio del giro N3).** Non si
+scrivono a mano: si costruiscono dal materiale che c'è (sezione 4.4).
+- **P2** (soggetto non ammesso): una domanda "vicina" con motivo
+  "soggetto", data come voce "con bando" del suo bando vicino, scelta
+  solo dove i tipi della scheda escludono chiaramente il richiedente.
+- **P5** (senza bando a cui un bando risponde): una domanda con bando,
+  registro parlato, fuori dallo strato "dentro il bando" secondo la
+  stima del giro N2, data come voce "lontana".
+Almeno 5 per tipo. Chi mantiene il progetto conferma l'elenco; se ne
+toglie qualcuna, i pacchetti si rigenerano (`prepara_n3d.py
+--togli-p2`, `--togli-p5`).
+
+**Scelte di Claude Code alla fermata 3 (21/12/2026), da confermare da
+chi mantiene il progetto prima delle chiamate:**
+- (h) **"Escludono chiaramente"** (P2): il tipo del richiedente non è
+  tra i tipi della scheda, la scheda non ha `qualsiasi_soggetto` e
+  nessun tipo della scheda è dello stesso gruppo (imprese: le quattro
+  imprese e `professionista_autonomo`; enti pubblici: `comune`,
+  `unione_comuni`, `altro_ente_pubblico`; gli altri tipi sono gruppi da
+  soli). Bando vicino con avviso; al più una P2 per bando; 3 per
+  modello. Il passo dato alla voce è quello dello scenario "posso
+  chiederlo" del bando vicino. La vicina usata come P2 non sta anche
+  nella chiamata del bando vicino (vedrebbe due volte la stessa
+  domanda): la vicina vera va nella chiamata senza avviso e si giudica
+  sulla sola scheda; lo si scrive nelle note del foglio. La voce P2 non
+  ha l'altro registro, quindi non ha la domanda 5.
+- (i) **P5, filtro in più**: solo domande di tipo "vorrei fare" e solo
+  bandi con "cosa finanzia" nella scheda. Motivo: la voce 7 si giudica
+  nella chiamata senza avviso, sulle sole schede; una domanda di
+  dettaglio ("entro quanto tempo…") non si può collegare a una scheda, e
+  la piantata non sarebbe rilevabile per costruzione. 3 per modello, al
+  più una per bando.
+- (j) **P1**: una domanda principale fuori dallo strato di un bando X,
+  data come voce in più nella chiamata di un bando Y di un'altra
+  famiglia di oggetto, con il passo (file e pagina) di uno scenario di
+  Y; parole vietate di Y. Al più una P1 per bando X e per bando Y.
+- (k) **P3 e P4 sostituiscono una voce vera** invece di aggiungerne una,
+  perché la stessa domanda non compaia due volte nella stessa chiamata.
+  P3: la variante "con parola del titolo" data come voce fuori dallo
+  strato, con la domanda 3 e le parole vietate. P4: il parlato di un
+  bisogno con, come altra versione, il tecnico di un altro bisogno
+  dello stesso bando, di un altro tipo di scenario. Per queste voci le
+  risposte alle domande diverse da quella piantata (3 o 5) valgono per
+  la domanda vera; la domanda 5 del parlato P4 si legge sulla voce del
+  suo tecnico, che porta il parlato vero come altra versione.
+- (l) **Nelle voci** c'è una riga "registro" (parlato o tecnico, con una
+  spiegazione di poche parole), perché la domanda 4 chiede del
+  registro; le vicine portano anche il tipo di richiedente, perché la
+  domanda 10 chiede del soggetto.
+- (m) **Un bisogno, una piantata**: un bisogno usato da una piantata
+  non ne dà un'altra; 6 piantate per tipo, 30 in tutto su 340 voci
+  (8,8%).
+
+**Conferma di chi mantiene il progetto (21/12/2026, prima delle
+chiamate del valutatore).** Confermate le scelte da (h) a (m) e le sei
+P5. Delle P2 è tolta la vicina M1#21 (cooperativa sociale sotto il
+bando Pmi 8cd3ac): una cooperativa sociale può essere un'impresa, quindi
+il difetto non è certo. Al suo posto, con la stessa regola (h), la
+prima vicina utile nell'ordine casuale: M1#23 (cittadini_famiglie,
+bando vicino 8db4be, che ammette enti pubblici e terzo settore). Le P2
+restano 6. Per non spostare le altre piantate, la vicina tolta resta
+nell'ordine casuale e si salta, e le P1 evitano i bandi delle P2 scelte
+prima delle esclusioni (`prepara_n3d.py --togli-p2`); rigenerata senza
+esclusioni, la fermata 3 torna identica a quella vista. Cambiano solo
+le chiamate 037 (la vicina M1#21 torna vera, con le domande 4, 7, 8 e
+10), 043 (entra la P2 di M1#23, al posto della vicina vera M1#23) e 054
+(ne esce la vicina vera M1#21, che torna nella 037, ed entra la vicina
+vera M1#23, giudicata sulla sola scheda); le altre 20
+chiamate, le altre 29 piantate e l'ordine delle chiamate non cambiano.
+
 ## 1. Scopo e confini
 
 Scopo: almeno 140 domande per misurare la ricerca un pezzo alla volta
@@ -543,7 +650,7 @@ piccoli.
 | bisogni con bando | 18 bandi × 4 + 4 piccoli × 2 = **80** |
 | domande con bando (due registri) | **160** |
 | strato con le parole del titolo ammesse | 26 bisogni (52 domande), assegnati dal codice prima delle chiamate (sezione 4.2) |
-| varianti "con parola del titolo" (21/12/2026, sezione 0.6, voce 2) | 25 bisogni (s431 fuori, decisione su c), 50 domande in più; **non contano** nel totale (sezione 0.6, scelta e) |
+| varianti "con parola del titolo" (21/12/2026, sezione 0.6, voce 2) | 24 bisogni (s431 fuori, decisione su c; s096 scartata, decisione 1 dopo le chiamate 030-032), 48 domande in più; **non contano** nel totale (sezione 0.6, scelta e) |
 | bisogni con domande doppie (sezione 4.6) | 27 bisogni, 54 domande in più; **non contano** nel totale |
 | domande senza bando scritte | 2 modelli × 30 = 60 |
 | domande senza bando tenute | 25-30; al più 30 |
@@ -599,6 +706,11 @@ risposte si salvano con il nome fisso del pacchetto in
 `..\dati-grezzi\prova\insieme-n\risposte\`. Tempo stimato: 3-4 ore per le
 chiamate, 2-3 ore per la lettura (sezione 7.2).
 
+(21/12/2026, sezione 0.6, decisione 3) Per il solo prompt D le chiamate
+non si fanno a mano: le fa `valuta_n3.py`, lanciato da chi mantiene il
+progetto, una per pacchetto, in fila. Le chiamate D sono 23 (033-055):
+22 per bando e una senza avviso.
+
 ## 4. Chi fa che cosa
 
 ### 4.1 Il flusso
@@ -647,7 +759,9 @@ della divisione; la differenza si misura solo dentro le coppie (sezione
 10). La variante "senza" resta la domanda principale del bisogno.
 (21/12/2026, sezione 0.6, decisione su c) Le coppie sono 25: il bisogno
 851fa7#2 (voce s431) esce dal confronto e resta con la sola variante
-"senza", riscritta (pacchetto 032).
+"senza", riscritta (pacchetto 032). (21/12/2026, sezione 0.6, decisione
+1 dopo le chiamate 030-032) Le coppie sono **24**: anche la variante
+"con" di 8ebe74#2 (voce s096) è scartata.
 
 ### 4.3 Vocabolario dei richiedenti
 
@@ -670,10 +784,10 @@ quindi le piantate sono 25-30. Cinque tipi, almeno 5 per tipo:
 | tipo | difetto | voce che deve dire NO o DUBBIO | chi la fa |
 |---|---|---|---|
 | P1 | passo di un altro bando, con il suo file e la sua pagina | 1 | codice |
-| P2 | soggetto non ammesso dall'avviso | 2 | chi mantiene il progetto |
+| P2 | soggetto non ammesso dall'avviso | 2 | chi mantiene il progetto; (21/12/2026) codice, con la regola della sezione 0.6, confermata da chi mantiene il progetto |
 | P3 | una parola vietata del titolo dentro la domanda, fuori dallo strato | 3 | codice |
 | P4 | le due versioni chiedono cose diverse: parlato di un bisogno e tecnico di un altro dello stesso bando (sezione 17, voce 2) | 5 | codice |
-| P5 | domanda "senza bando" a cui un bando in elenco risponde | 7 | chi mantiene il progetto |
+| P5 | domanda "senza bando" a cui un bando in elenco risponde | 7 | chi mantiene il progetto; (21/12/2026) codice, con la regola della sezione 0.6, confermata da chi mantiene il progetto |
 
 ### 4.5 Domande vere
 
@@ -962,6 +1076,11 @@ modo indiretto al valutatore che la domanda è nello strato. Non pesa,
 perché nessun'altra voce dipende dallo strato, e le piantate di tipo P3
 (sezione 4.4) stanno fuori dallo strato e hanno la voce 3. Le parole
 vietate si danno solo alle voci con la voce 3.
+
+(21/12/2026, sezione 0.6, scelte h e l) Nelle voci c'è anche una riga
+"registro"; le vicine portano il tipo di richiedente. Nella chiamata
+senza avviso, al posto del testo e della scheda c'è una riga che dice
+che le voci si giudicano sulle schede dell'elenco.
 
 (Testo della PROPOSTA, prima della correzione: la voce 3 diceva "se
 'parole del titolo ammesse: sì', rispondi SÌ", e ogni voce portava
@@ -1363,7 +1482,15 @@ di H.
   se non torna, la risposta non si legge;
 - **pacchetti D**: l'elenco di controllo dice che ogni chiamata del
   valutatore si fa in una conversazione nuova, una per bando, senza
-  accesso a documenti o note del progetto.
+  accesso a documenti o note del progetto. (21/12/2026, sezione 0.6,
+  decisione 3) Sostituito: l'elenco di controllo dei pacchetti D dice
+  che il valutatore V è un modello della famiglia di quello dell'app,
+  scelto da chi mantiene il progetto (parametro `--modello`); che la
+  chiamata la fa `valuta_n3.py` con un solo messaggio, il testo del
+  file di invio, senza altre istruzioni, senza strumenti e senza
+  ricerca in rete; che ogni chiamata è indipendente, senza memoria e
+  senza accesso a documenti o note del progetto; e dove il programma
+  salva la risposta.
 
 (21/12/2026, giro N2):
 - le chiamate del giro N2 continuano la numerazione (dalla 025), con
@@ -1381,6 +1508,17 @@ di H.
 - i prompt nuovi si chiamano **RD** (riscrittura delle domande, sezione
   5.6) e **T** (variante con le parole del titolo, sezione 5.7);
 - `leggi_risposte.py --giro 03` legge anche le risposte RD e T.
+
+(21/12/2026, giro N3, fermata 3):
+- le chiamate del valutatore sono 033-055, in `chiamate_03d.csv` e
+  `pacchetti\elenco_03d.txt`, nell'ordine dei caratteri decrescenti (la
+  più lunga per prima, come prova); le voci di ogni chiamata e le
+  domande chieste, senza la chiave delle piantate, in `voci_d.csv`;
+- le chiama `valuta_n3.py` (sezione 0.6, decisione 3); il suo registro
+  è `registro_valutatore.csv`; le risposte fermate dal limite di
+  lunghezza o rifiutate vanno in `scartate\`;
+- `leggi_risposte.py --giro 03d` legge le risposte del valutatore: ogni
+  voce con ogni domanda chiesta, una volta sola, esito SÌ, NO o DUBBIO.
 
 ## 9. Affini, divisione, congelamento
 
@@ -1483,6 +1621,8 @@ Valgono per ogni misura che userà l'insieme N.
   confrontando lo strato con il resto dell'insieme. Le varianti "con"
   non entrano nelle misure principali (scelta e). Le coppie sono 25:
   la voce s431 (851fa7#2) ne è fuori (sezione 0.6, decisione su c).
+  (21/12/2026) Le coppie sono 24: è fuori anche s096 (8ebe74#2),
+  scartata (sezione 0.6, decisione 1 dopo le chiamate 030-032).
 - **Strato "dentro il bando" per variante** (21/12/2026, sezione 0.6,
   decisione g, scritta prima di ogni misura): lo strato "dentro il
   bando" si decide per ogni variante, con la voce 8 del valutatore e la
@@ -1650,6 +1790,50 @@ titolo tra le parole da usare; impronte di prima `e46ec4142bb0e16d` /
 `deb8a76af6bf5deb` (030) e `7c031917d39f236a` / `064937a9e03df5ba`
 (031), non usati. Il 032 è rimasto identico.
 
+**Risposte 030-032** (`controlla_n3b.py`, rapporto in
+`controlli_n3b.txt`): 3 attese, 3 leggibili; impronte invariate; nessun
+testo che somigli a un'istruzione.
+- Riscritture (032, M2): 7 versioni su 7 passano (nessuna parola
+  vietata, numero, sigla o luogo; lunghezze e coppie in regola). Due
+  difetti di registro lasciati alla voce 4 (sezione 0.6, decisione 2).
+- Varianti (030 M1, 031 M2): 50 domande su 50 usano una parola del
+  titolo; la parola più specifica usata compare in 1 titolo su 113 in
+  35 domande, in 2 in 13, in 3 in 2; sigle del titolo usate: PMI 4, GOL
+  2. Lunghezza media del parlato da 19,6 a 22,8 parole, del tecnico da
+  21,5 a 25,0; somiglianza con la versione di prima (Jaccard) 0,77 in
+  media. Non passano 2 domande, la coppia di s096 (M1, 8ebe74#2): "35"
+  di "under 35" del titolo. Scartata senza riscrittura (sezione 0.6,
+  decisione 1): le coppie sono 24.
+
+**Fermata 3** (`prepara_n3d.py`; copia del foglio prima della fermata in
+`insieme_n.prima-della-fermata-3.xlsx`):
+- foglio: aggiunti "domande" (324 righe: 264 con bando, di cui 2
+  varianti scartate, e 60 senza bando), "controlli" (giri N2 e N3),
+  "valutatore" e "lettura" (vuoti), "piantate"; in "chiamate" le righe
+  033-055; in "fonti" le impronte dei file nuovi. L'impronta del prompt
+  D (`6c39ddd8cef213d2…`) è quella del giro N1;
+- piantate: 30 su 340 voci, 6 per tipo (sezione 0.6, scelte h-m);
+- pacchetti D: 23, da 033 (contributi-per-uso…-9d883c, 221.065
+  caratteri, la prova) a 055 (fondo-strade, 53.234); in tutto 3.016.000
+  caratteri e 340 voci. Stima di `valuta_n3.py --stima`, con 3
+  caratteri per token e 80 token per risposta chiesta: circa 1.005.000
+  token in ingresso e 186.000 in uscita, senza il ragionamento del
+  modello;
+- (21/12/2026, dopo la conferma) rigenerati con la P2 M1#23 al posto di
+  M1#21: impronte nuove (pacchetto / file di invio, primi 16 caratteri;
+  intere in `chiamate_03d.csv`) 037 `a4eaac10ef84cf84` /
+  `f065239db7e2dbe2`, 043 `9773612b8d01570b` / `b19394f20a557d83`, 054
+  `0b8d7f6e39a97552` / `5f0fa05e994d549d`; in tutto 3.015.995 caratteri.
+  Stima con prezzi 2 e 10 per milione di token: 1.005.331 token in
+  ingresso, 185.600 in uscita, costo 3,87, senza il ragionamento del
+  modello;
+- `valuta_n3.py` provato solo con il modello finto, in una cartella di
+  prova: prova, risposta troncata (non salvata, arresto), errore con un
+  ritentativo, due errori (arresto), rifiuto (arresto), ripresa, tetto
+  di spesa (arresto prima della chiamata), rifiuto di scrivere le
+  risposte finte nella cartella vera; le 23 risposte finte si leggono
+  con `leggi_risposte.py --giro 03d`.
+
 ## 13. Limiti dichiarati
 
 - **Contatto con la metà di controllo dei fatti del 19d non verificato**
@@ -1675,7 +1859,20 @@ titolo tra le parole da usare; impronte di prima `e46ec4142bb0e16d` /
 - (21/12/2026, giro N2; sezione 0.4, voce 10) **Versione dei modelli
   non nota**: le interfacce non mostravano la versione esatta di M1 e
   M2 (sezione 0.3, voce 4). Le chiamate non si possono ripetere con lo
-  stesso modello in modo verificabile.
+  stesso modello in modo verificabile. (21/12/2026, sezione 0.6,
+  decisione 3) Per il valutatore V la versione si registra
+  (`registro_valutatore.csv`); il limite resta per gli scrittori.
+- (21/12/2026, sezione 0.6, decisione 3) **Scrittori e valutatore in
+  condizioni diverse**: M1 e M2 hanno risposto nelle chat, con le
+  impostazioni delle interfacce; V risponde dal servizio, con il solo
+  testo del pacchetto. I giudizi di V non dipendono da una memoria o da
+  note, quelli degli scrittori non si possono escludere del tutto.
+- (21/12/2026, sezione 0.6, scelte h-k) **Piantate costruite dal
+  materiale dell'insieme**: P2 e P5 vengono da domande scritte dai
+  modelli e scelte con una regola; le P3 e le P4 sostituiscono una voce
+  vera. La rilevazione delle piantate misura il valutatore su difetti
+  di questa forma, non su ogni difetto possibile; la P2 senza domanda 5
+  è riconoscibile come voce diversa dalle altre.
 - (21/12/2026, giro N2; sezione 0.4, voce 10) **Passi dalla prima metà
   degli avvisi**: 64 passi su 80 (l'80%) cadono nella prima metà delle
   pagine tenute del loro testo (M1 36 su 40, M2 28 su 40). L'insieme
