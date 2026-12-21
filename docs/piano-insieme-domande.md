@@ -6,6 +6,11 @@ Claude Code il 18/12/2026 come PROPOSTA, con le decisioni di chi mantiene
 il progetto dello stesso giorno (sezione 0). Il prossimo passo è il giro
 N1 (sezione 12).
 
+(21/12/2026) Giro N1 fatto (sezione 0.3). Giro N2: controlli e
+decisioni (sezioni 0.4 e 12.1), pacchetti B e una riscrittura pronti;
+restano le chiamate 025-029, a mano. Prima delle chiamate: prompt B
+corretto e strato "dentro il bando" (sezione 0.5).
+
 È l'anticipo del passo 25, punto 1 della proposta del 18/12/2026 in
 `docs/roadmap.md` ("insieme di domande nuovo, con i bandi affini
 accettabili segnati per ogni domanda e almeno 20 domande senza bando
@@ -139,6 +144,130 @@ Prese da chi mantiene il progetto alla fermata 1 del giro N1.
    nella sezione 8.1. Che nessuno dei tre sia il modello dell'app lo
    garantisce chi mantiene il progetto: al giro N1 non si apre la
    configurazione dei segreti.
+
+### 0.3 Fatti del giro N1 (21/12/2026)
+
+Scritti da Claude Code al giro N2, come li ha riportati chi mantiene il
+progetto.
+1. Le 24 chiamate le ha fatte chi mantiene il progetto il 21/12/2026. M1
+   è ChatGPT, M2 è Gemini (foglio "chiamate").
+2. Ogni chiamata è stata fatta allegando il file di `invio\` con questa
+   riga di accompagnamento, sempre uguale: "Segui le istruzioni
+   contenute nel file allegato e rispondi solo con il JSON richiesto,
+   senza testo prima o dopo."
+3. La chiamata 024 è stata rifatta una volta (sezione 11), perché nella
+   prima risposta mancava una chiave in una voce (`leggi_risposte.py`:
+   "oggetto 28: chiave mancante tipo"). La prima risposta è conservata
+   in `..\dati-grezzi\prova\insieme-n\scartate\`.
+4. Le interfacce non mostravano la versione esatta dei modelli. Nel
+   foglio "chiamate" c'è quello che si vedeva: ChatGPT con piano a
+   pagamento, senza indicazione del modello; Gemini in modalità Auto.
+   È un limite dichiarato (sezione 13).
+5. Lettura delle risposte al giro N2: 24 attese, 24 leggibili, nessuna
+   mancante, nessun nome non atteso; impronte di pacchetti e file di
+   invio invariate. Nessun testo delle risposte somiglia a
+   un'istruzione per chi le legge.
+
+### 0.4 Decisioni del giro N2 (21/12/2026)
+
+Prese da chi mantiene il progetto alla fermata 1 del giro N2, **dopo
+aver visto le risposte del giro N1 (scenari e domande senza bando) e
+prima di vedere qualunque domanda del prompt B**. Alla lettera del piano
+le riscritture degli scenari sarebbero state 9 (sezione 12.1).
+1. **Passo, spazi (R1)**: nel confronto del passo (sezione 6) si
+   ignorano anche gli spazi dentro le parole. Motivo: il testo dato ai
+   modelli ha parole spezzate dall'estrazione ("real izzazione",
+   "pr eavviso"), che i modelli ricuciono.
+2. **Pagina corretta dal codice**: quando il passo è esatto (con la
+   regola del punto 1) e compare in un solo punto del testo, il codice
+   corregge la pagina e lo annota (colonna `pagina_corretta`); non è una
+   riscrittura.
+3. **Difetti del bisogno (R2)**: parole vietate, sigle, lunghezza del
+   bisogno e lunghezza del passo negli scenari non portano a
+   riscritture; si annotano. I controlli sulle domande restano quelli
+   del piano.
+4. **Sigle di uso comune (R3)**: non contano come sigle copiate
+   dall'avviso, negli scenari e nelle domande. Elenco chiuso, scritto il
+   21/12/2026: IVA, ISEE, SPID, PEC, IBAN.
+5. **Forma della riscrittura (R4)**: il bisogno e il tipo di
+   richiedente restano fermi; il modello rifà solo file, pagina e passo
+   (e il "perché risponde"); se non trova un passo adatto lo dice e il
+   bisogno si scarta. Testo del blocco nella sezione 5.5.
+6. **Pacchetti B**: contengono subito tutti gli 80 scenari, anche quelli
+   da riscrivere (il prompt B non vede il passo).
+7. **Luoghi**: la domanda senza bando con un luogo nominato più piccolo
+   della regione (M2, numero 30) non si riscrive: resta fuori dalla
+   scelta delle 25-30 tenute (sezione 7.3). Il controllo dei luoghi più
+   piccoli della regione si aggiunge come segnalazione, anche per le
+   domande del prompt B (sezione 6).
+8. **Richiedenti non ammessi secondo la scheda**: i 10 scenari con un
+   tipo di richiedente che non è tra i `tipo` del bando in
+   `beneficiari_bando.csv` non hanno azione ora; li decide la voce 2 del
+   valutatore e li legge tutti chi mantiene il progetto. Dove il
+   valutatore dice che il richiedente è ammesso, si segnala un possibile
+   errore della scheda, in un elenco a parte.
+9. **Frammenti del passo**: si cercano al giro N2, fermata 2, su una
+   copia del Chroma, con la regola del punto 1.
+10. **Limiti nuovi** (sezione 13): la versione dei modelli non nota; i
+    passi presi per l'80% dalla prima metà degli avvisi.
+11. **Parole spezzate nell'archivio**: in `docs/coda.md` e
+    `docs/modifiche-in-attesa.md`, da misurare prima di decidere un
+    rimedio.
+
+### 0.5 Correzione e decisione prima delle chiamate B (21/12/2026)
+
+Prese da chi mantiene il progetto **dopo aver letto gli scenari nel
+pacchetto 025 e prima di vedere qualunque domanda**, prima delle
+chiamate 025-029.
+
+Che cosa si è visto: una parte degli scenari di tipo "un dettaglio" e
+"posso chiederlo" non dice per che cosa è il contributo ("questo
+contributo", "il progetto"). Sono domande che hanno senso con un bando
+già scelto, non per trovarlo. Il difetto viene dal prompt A, che
+chiedeva quei due tipi senza chiedere l'argomento.
+
+1. **Prompt B, una regola in più** (sezione 5.2): "Non aggiungere
+   dettagli che lo scenario non contiene. Se lo scenario non dice per
+   che cosa è il contributo, non inventarlo: scrivi la domanda con
+   quello che c'è." Impronta del prompt aggiornata nel foglio "fonti";
+   i quattro pacchetti B rigenerati, con file di invio e impronte nuovi
+   (sezione 12.1). Il pacchetto R non cambia; pacchetti e risposte del
+   giro N1 non si toccano.
+2. **Strato "dentro il bando"**: le domande a cui la voce 8 del
+   valutatore risponde NO o DUBBIO ("la domanda si capisce da sola")
+   non si scartano per questo; vanno nello strato "dentro il bando",
+   confermato dalla lettura di chi mantiene il progetto (colonna
+   `strato_dentro_bando`). Regola di misura, scritta ora (sezione 10):
+   lo strato non conta per "trovare il bando"; si misura con il bando
+   atteso già scelto, sul passo (il frammento che contiene il passo
+   citato sale tra quelli dati al modello). Gli altri motivi di scarto
+   restano quelli del piano (sezione 7.3).
+3. **Quanto sarà grande lo strato**, descrizione fatta dal codice
+   (`argomento_n2.py`), senza decisioni:
+   - bisogni senza nessuna radice di contenuto in comune con il "cosa
+     finanzia" della scheda né con gli altri bisogni dello stesso bando,
+     tolte le parole generiche della richiesta (elenco chiuso nello
+     script): **12 su 80**, tutti di M2 (posso chiederlo 6, un dettaglio
+     4, vorrei fare 2); senza togliere le parole generiche, 3. Il "cosa
+     finanzia" c'è per 19 bandi su 22;
+   - bisogni con un rimando a un bando già scelto ("questo contributo",
+     "il saldo", "la domanda" e simili, elenco chiuso nello script):
+     **20 su 80** (M1 2, M2 18; un dettaglio 11, posso chiederlo 7,
+     vorrei fare 2);
+   - con l'uno o l'altro segno: **24 su 80**; con entrambi: 8.
+   I due conti sono grezzi in tutte e due le direzioni: due dei 12 hanno
+   l'argomento detto con sinonimi delle parole vietate ("arnie",
+   "aree di sosta"), e il primo conto non vede i bisogni che condividono
+   con gli altri dello stesso bando solo parole generiche ("struttura",
+   "attività").
+4. **Soglie** (sezione 11): il minimo di 140 vale per il totale; il
+   numero di domande che restano per "trovare il bando" (fuori dallo
+   strato "dentro il bando") si dichiara al giro N3, e sotto 80 decide
+   chi mantiene il progetto.
+5. **Coda**: se si rifarà un insieme, il prompt degli scenari deve
+   chiedere che ogni bisogno dica che cosa si vuole fare o finanziare,
+   anche nei tipi "posso chiederlo" e "un dettaglio"
+   (`docs/coda.md`, `docs/modifiche-in-attesa.md`, riga 241).
 
 ## 1. Scopo e confini
 
@@ -559,6 +688,10 @@ Le due versioni chiedono la stessa cosa, per lo stesso tipo di soggetto.
 Varia l'attacco: non cominciare le domande sempre allo stesso modo. Nel
 parlato vanno bene anche frasi brevi, senza formule di cortesia.
 
+Non aggiungere dettagli che lo scenario non contiene. Se lo scenario non
+dice per che cosa è il contributo, non inventarlo: scrivi la domanda con
+quello che c'è.
+
 Regole per ogni domanda:
 - una sola domanda: nel parlato da 6 a 40 parole, nel tecnico da 10 a 40;
 - deve contenere il bisogno: chi legge la domanda da sola deve capire che
@@ -584,6 +717,13 @@ Ogni scenario in `{scenari}` porta solo: `id_scenario`, tipo di
 richiedente (con la sua riga di spiegazione), tipo di scenario, bisogno,
 "parole del titolo ammesse: sì/no", parole vietate e, per lo strato, il
 titolo del bando. **Mai il passo, la pagina o il testo dell'avviso.**
+
+(21/12/2026, sezione 0.5, voce 1) Aggiunto al prompt, prima delle
+chiamate B, il paragrafo "Non aggiungere dettagli che lo scenario non
+contiene. Se lo scenario non dice per che cosa è il contributo, non
+inventarlo: scrivi la domanda con quello che c'è." Testo di prima: lo
+stesso prompt senza quel paragrafo; i pacchetti B generati con quel
+testo non sono stati usati e sono stati sostituiti.
 
 ### 5.3 Prompt C, domande senza bando
 
@@ -715,6 +855,46 @@ vietate si danno solo alle voci con la voce 3.
 "parole del titolo ammesse: sì/no", in contraddizione con la nota che il
 valutatore non vede lo strato.)
 
+### 5.5 Blocco di riscrittura dello scenario (21/12/2026, sezione 0.4, voce 5)
+
+Il pacchetto di riscrittura è il file di invio della chiamata d'origine
+(prompt A, stesso modello e stesso ruolo), parola per parola, seguito da
+questo blocco. Nei nomi dei file il prompt si chiama **R**.
+
+```
+===== FINE DEL TESTO DELL'AVVISO =====
+
+RISCRITTURA DI SCENARI GIÀ SCRITTI
+
+Non scrivere scenari nuovi e non usare il formato di risposta indicato
+sopra. Per questo avviso sono già stati scritti gli scenari qui sotto, ma
+il passo citato non torna con il testo, per il motivo indicato. Il
+bisogno e il tipo di richiedente restano quelli: non cambiarli.
+
+Per ogni scenario rifai solo file, pagina, passo e perche_risponde,
+seguendo le regole sul passo scritte sopra: un solo tratto continuo,
+copiato ALLA LETTERA dal testo, da 40 a 300 caratteri, senza puntini,
+senza tagli in mezzo e senza correggere niente, nemmeno numeri, sigle o
+parole spezzate. Indica il file e la pagina del segno che precede il
+passo.
+
+Se nel testo non c'è un passo che risponde al bisogno, non inventarlo:
+scrivi null in file, pagina e passo, e in perche_risponde il motivo.
+
+Rispondi SOLO con un array JSON, senza testo prima o dopo, con un oggetto
+per scenario e queste chiavi:
+{"id_bando": "{id_bando}", "numero": 1, "file": "A", "pagina": 3,
+ "passo": "...", "perche_risponde": "..."}
+
+SCENARI DA RIFARE
+{scenari_da_rifare}
+```
+
+Ogni scenario in `{scenari_da_rifare}` porta: numero, tipo di scenario,
+tipo di richiedente, bisogno, file e pagina indicati, passo citato e
+motivo del controllo (la quota del passo trovata nel testo e il punto in
+cui il passo smette di tornare).
+
 ## 6. Controlli del codice
 
 Fatti prima del valutatore; ogni esito sta in un foglio lungo
@@ -745,6 +925,27 @@ dei 113 titoli. Esempi dal 18/12: "parchegg", "riproduttor", "tirocin",
 "apist", "welf" vietate; "contrib" (29 titoli), "lavor" (13), "comun"
 (6) libere. Al prompt si danno le parole del titolo che hanno quelle
 radici, non le radici.
+
+(21/12/2026, giro N2; sezione 0.4) Precisazioni ai controlli:
+- **passo**: il confronto ignora anche gli spazi dentro le parole (voce
+  1); il confronto con i soli spazi compressi resta come descrizione
+  (colonna `passo_spazi_compressi`);
+- **pagina**: se il passo è esatto e compare in un solo punto del testo,
+  una pagina sbagliata la corregge il codice e la annota (voce 2);
+- **frammenti del passo**: con la stessa regola sugli spazi, sui
+  frammenti dello stesso file (stesso sha256) della copia del Chroma
+  (voce 9);
+- **numeri e codici**: IVA, ISEE, SPID, PEC e IBAN non contano come
+  sigle copiate dall'avviso (voce 4);
+- **luoghi**, segnalazione nuova (voce 7), su scenari, domande senza
+  bando e domande del prompt B: un nome di un elenco chiuso di luoghi
+  della Toscana più piccoli della regione (province e città capoluogo,
+  zone come Garfagnana o Mugello, i comuni del territorio pilota),
+  scritto in `comune_n.py` il 21/12/2026; in più, come descrizione, le
+  parole con l'iniziale maiuscola a metà frase che non sono in un elenco
+  di parole comuni (Toscana, Comune, Regione e simili);
+- parole vietate, sigle e lunghezze del **bisogno e del passo** negli
+  scenari si annotano e non portano a riscritture (voce 3).
 
 Non fattibili dal codice, e quindi dal valutatore e dalla lettura: se il
 passo risponde, se il registro è credibile, se le due versioni chiedono la
@@ -796,6 +997,21 @@ Un bisogno è tenuto solo con **entrambe** le versioni: mai una coppia a
 metà. Una domanda senza bando è tenuta se la voce 7 è SÌ e la lettura lo
 conferma; tra le tenute se ne scelgono al più 30, con il codice, il più
 vicine possibile a metà lontane e metà vicine e a una vicina per bando.
+
+(21/12/2026, giro N2; sezione 0.4) La riscrittura di uno scenario rifà
+solo file, pagina e passo, con il blocco della sezione 5.5; se il
+modello dice che non c'è un passo adatto, il bisogno si scarta, con le
+sue domande. Una domanda senza bando con un luogo più piccolo della
+regione non si riscrive e resta fuori dalla scelta delle 25-30 tenute
+(voce 7). Un richiedente non ammesso secondo la scheda e giudicato
+ammesso dal valutatore alla voce 2 va in un elenco a parte di possibili
+errori della scheda (voce 8).
+
+(21/12/2026, sezione 0.5, voce 2) Un NO o un DUBBIO alla voce 8 non è un
+motivo di scarto e non rende la domanda "da rivedere" per sé: la
+domanda va nello strato "dentro il bando", se la lettura di chi mantiene
+il progetto lo conferma (colonna `strato_dentro_bando` nel foglio
+"domande"). Gli altri motivi di scarto e di "da rivedere" restano.
 
 ## 8. Foglio e file
 
@@ -894,6 +1110,15 @@ di H.
   valutatore si fa in una conversazione nuova, una per bando, senza
   accesso a documenti o note del progetto.
 
+(21/12/2026, giro N2):
+- le chiamate del giro N2 continuano la numerazione (dalla 025), con
+  `chiamate_02.csv`, `pacchetti\elenco_02.txt` e le stesse cartelle;
+- nei pacchetti B ogni scenario ha un `id_scenario` opaco (per esempio
+  `s017`), che non dice bando, modello né se la domanda è doppia; la
+  chiave sta solo in `chiave_b.csv`, fuori dai pacchetti;
+- le riscritture si chiamano con il prompt `R` (sezione 5.5);
+- `leggi_risposte.py --giro 02` legge anche le risposte B e R.
+
 ## 9. Affini, divisione, congelamento
 
 ### 9.1 Affini (decisione 3)
@@ -978,6 +1203,11 @@ Valgono per ogni misura che userà l'insieme N.
   sulla **taratura**; la **metà di controllo si usa una volta sola, alla
   fine**, sulla configurazione scelta. Una regola cambiata dopo aver visto
   la metà di controllo la brucia, come per H.
+- **Strato "dentro il bando"** (21/12/2026, sezione 0.5, voce 2, scritta
+  prima di vedere qualunque domanda): le sue domande non contano per
+  "trovare il bando"; si misurano con il bando atteso già scelto, sul
+  passo: il frammento che contiene il passo citato sale tra quelli dati
+  al modello.
 - Le soglie di "abbastanza" (punto 2 della proposta del 18/12) non sono in
   questo piano: si scrivono prima della prima misura, in un piano a parte.
 
@@ -993,6 +1223,11 @@ Valgono per ogni misura che userà l'insieme N.
 | totale tenuto | almeno 140, con 25-30 senza bando | si congela | da 120 a 139: si congela e lo si dichiara; sotto 120: decide chi mantiene il progetto (il tetto non lascia un giro di scrittura in più) |
 | copertura | ogni famiglia di oggetto con almeno 2 bisogni tenuti | si congela | la famiglia si segna "scarsa" e le misure la riportano a parte |
 | strato | almeno 15 bisogni tenuti nello strato | si misura a parte | lo strato si riporta come descrizione, senza conclusioni |
+
+(21/12/2026, sezione 0.5, voce 4) Il minimo di 140 della riga "totale
+tenuto" vale per il totale, strato "dentro il bando" compreso. Il numero
+di domande che restano per "trovare il bando" si dichiara al giro N3;
+sotto 80 decide chi mantiene il progetto.
 
 Senza decisione, solo descrizioni: distribuzione delle pagine citate,
 quota delle parole dell'avviso nelle domande (sezione 6), conteggi.
@@ -1011,6 +1246,58 @@ Postgres; il Chroma solo in copia; nessuna modifica a `src/config.py`.
 Gli script stanno fuori dal repository, come quelli di H, e non hanno
 test; ogni query su SQLite che usano si esegue almeno una volta. Arrivati
 al giro N4 ci si ferma e decide chi mantiene il progetto.
+
+### 12.1 Giro N2 (21/12/2026)
+
+Script fuori dal repository: `controlla_n2.py` (controlli),
+`prepara_n2.py` (pacchetti), `leggi_risposte.py` esteso a B e R.
+Rapporto in `..\dati-grezzi\prova\insieme-n\controlli_n2.txt`.
+
+**Fermata 1, scenari (80; M1 40, M2 40)**, alla lettera del piano prima
+della sezione 0.4: passo esatto 69, quasi 3, assente 8; pagina
+sbagliata 3, tutte di M1. Sette degli otto passi assenti avevano parole
+spezzate dall'estrazione ricucite dal modello; l'ottavo (M2, bando
+3b9deb, scenario 2) cambia un numero di legge. Riscritture alla
+lettera: 9.
+
+**Dopo la sezione 0.4**: passo esatto 77 (M1 38, M2 39), quasi 2 (M1),
+assente 1 (M2); pagine corrette dal codice 3 (M1: 9d883c#2 A17→A16,
+9d883c#3 A27→A26, gol#2 A35→A34); **riscritture 1** (M2, 3b9deb#2,
+chiamata 029). Frammenti del passo, sulla copia del Chroma: 76 passi in
+un frammento, 4 in due o tre frammenti che si sovrappongono, nessuno a
+cavallo. Annotati e senza riscrittura (voce 3): 1 parola vietata nel
+bisogno, 1 sigla (AFAM), 3 bisogni di 32-33 parole (M1), 7 passi di
+302-322 caratteri (M1 2, M2 5). Tipo di richiedente nel vocabolario
+80/80, ammesso secondo la scheda 70/80 (M1 37, M2 33; voce 8).
+Nessun luogo nei bisogni. Pagine citate per quarto del testo: 33, 31,
+8, 8.
+
+**Fermata 1, domande senza bando (60; 30 per modello)**: 15 lontane e
+15 vicine ciascuno; vicine con un bando vicino con avviso 12/15 per
+entrambi; nessun bando vicino ripetuto nella stessa risposta, 7 usati
+da entrambi; lunghezza M1 19-29 parole (media 23,2), M2 11-16 (media
+13,1); nessun doppione, nessun quasi doppione (coppia più simile 0,31);
+un luogo (M2, numero 30: fuori dalla scelta, voce 7).
+
+**Fermata 2, pacchetti**: chiamate 025-029. Quattro B, due per modello,
+con 107 voci (80 principali e 27 doppie, `id_scenario` opachi, chiave
+in `chiave_b.csv`): 025 M1 28 voci, 026 M1 27, 027 M2 26, 028 M2 26;
+per ogni modello la più lunga per prima. Una R (029, M2). Nessun
+pacchetto B contiene un passo, una pagina, un "perché risponde" o un
+segno di pagina; i tratti di 60 caratteri in comune con i testi degli
+avvisi stanno solo nei titoli dati allo strato (025).
+
+(21/12/2026, sezione 0.5, voce 1) **Pacchetti B rigenerati** con il
+prompt B corretto, prima di ogni chiamata: stesse voci, stessi
+`id_scenario`, stessa divisione nelle quattro chiamate; cambiano solo il
+paragrafo nuovo e le impronte. Impronte nuove (sha256 del pacchetto /
+del file di invio, primi 16 caratteri; intere in `chiamate_02.csv`):
+025 `5f63d8f3c17b570a` / `84c64339b059ac08`; 026 `e5a025826b104e82` /
+`cbc1e893ae47aa26`; 027 `ff0890c6a9c05f2f` / `a95d33210a6abf62`; 028
+`516c7052c640bace` / `8c3eef01cb6cd77a`. Il pacchetto R (029) è
+invariato: `0071bd27ee15f659` / `3f0f3d21526c33e5`. Impronta del prompt
+B nel foglio "fonti": `1fb368ecc2db713c…`, la vecchia
+(`0ed0d3dfc46d4108…`) in una riga a parte.
 
 ## 13. Limiti dichiarati
 
@@ -1034,6 +1321,16 @@ al giro N4 ci si ferma e decide chi mantiene il progetto.
   Per questo le voci 6, 7 e 10 valgono solo dopo la conferma di chi
   mantiene il progetto, che legge tutte le vicine e tutte le proposte di
   affini.
+- (21/12/2026, giro N2; sezione 0.4, voce 10) **Versione dei modelli
+  non nota**: le interfacce non mostravano la versione esatta di M1 e
+  M2 (sezione 0.3, voce 4). Le chiamate non si possono ripetere con lo
+  stesso modello in modo verificabile.
+- (21/12/2026, giro N2; sezione 0.4, voce 10) **Passi dalla prima metà
+  degli avvisi**: 64 passi su 80 (l'80%) cadono nella prima metà delle
+  pagine tenute del loro testo (M1 36 su 40, M2 28 su 40). L'insieme
+  misura soprattutto bisogni a cui rispondono le prime parti degli
+  avvisi (oggetto, destinatari, spese), meno quelli sulle parti finali
+  (obblighi, rendicontazione, controlli).
 
 ## 14. Rischi
 

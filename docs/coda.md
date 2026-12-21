@@ -7387,6 +7387,32 @@ all'avvio del giro N1, ed entrate nel piano
 (`piano-insieme-domande.md`, sezione 17; voce 4 nelle sezioni 5.3 e 6,
 voce 5 nella sezione 4.4).
 
+## Insieme N, giro N2 (21/12/2026)
+
+Nata dai controlli del giro N2 (`piano-insieme-domande.md`, sezioni 0.4,
+voce 11, e 12.1). Decisione di chi mantiene il progetto del 21/12/2026:
+va in coda, non nel giro in corso. Indice:
+`docs/modifiche-in-attesa.md`, riga 240.
+
+1. (21/12/2026) **Parole spezzate dall'estrazione nell'archivio**: il
+   testo degli avvisi dato ai modelli ha parole spezzate da uno spazio
+   ("real izzazione", "pr eavviso", "attestazio ni"), e i modelli le
+   ricuciono: 7 degli 8 passi assenti del giro N2. Lo stesso testo sta
+   nei frammenti dell'archivio, quindi le parole spezzate pesano sulla
+   ricerca per parole (una parola diventa due pezzi che non si trovano)
+   e forse sul verificatore (un dato citato con la parola intera non
+   compare alla lettera nel frammento). Da misurare prima di decidere un
+   rimedio: quante sono e in quali avvisi. Fase: misura.
+2. (21/12/2026) **Scenari che dicono l'argomento**: se si rifarà un
+   insieme, il prompt degli scenari (prompt A) deve chiedere che ogni
+   bisogno dica che cosa si vuole fare o finanziare, anche nei tipi
+   "posso chiederlo" e "un dettaglio". Nell'insieme N una parte di
+   quegli scenari dice solo "questo contributo" o "il progetto": domande
+   che hanno senso con un bando già scelto, non per trovarlo (12 o 20
+   bisogni su 80 secondo due conti grezzi del codice, 24 con l'uno o
+   l'altro; `piano-insieme-domande.md`, sezione 0.5). Decisione di chi
+   mantiene il progetto del 21/12/2026. Indice: riga 241. Fase: prompt.
+
 ## Parcheggio
 
 Idee che non interrompono il lavoro in corso (nuova, 21/11/2026). Regola:
