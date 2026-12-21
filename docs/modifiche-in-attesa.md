@@ -230,6 +230,7 @@ hanno l'etichetta "scaduto". Nessuna riga entra nella tappa 6b (riga 47).
 | 239 | Insieme N: piantate P4 costruite dal codice, parlato e tecnico di due bisogni diversi | nessuno misurato | `coda.md`, stessa sezione, voce 5 | M |
 | 240 | Parole spezzate dall'estrazione (uno spazio dentro la parola) nei frammenti dell'archivio: pesano sulla ricerca per parole e forse sul verificatore; misurare quante sono e in quali avvisi prima di un rimedio | insieme N, giro N2: 7 degli 8 passi assenti avevano parole spezzate ricucite dal modello (21/12) | `coda.md`, "Insieme N, giro N2 (21/12/2026)", voce 1 | M, C |
 | 241 | Per un insieme futuro: il prompt degli scenari chiede che ogni bisogno dica che cosa si vuole fare o finanziare, anche nei tipi "posso chiederlo" e "un dettaglio" | insieme N: 24 bisogni su 80 senza argomento o con un rimando a un bando già scelto, per due conti grezzi (21/12) | `coda.md`, stessa sezione, voce 2 | I |
+| 242 | Per un insieme futuro: il controllo delle parole vietate con `_simili` prende parole di altro significato ("sostengono" per "sostenibile") | insieme N, giro N3: 2 delle 6 domande da riscrivere (21/12) | `coda.md`, "Insieme N, giro N3 (21/12/2026)", voce 1 | C, M |
 
 (14/12/2026) **Riga 47, tappa 6b**: piano approvato,
 `docs/piano-tappa-6b.md` (tre ricerche e una griglia, aggancio in

@@ -11,6 +11,12 @@ decisioni (sezioni 0.4 e 12.1), pacchetti B e una riscrittura pronti;
 restano le chiamate 025-029, a mano. Prima delle chiamate: prompt B
 corretto e strato "dentro il bando" (sezione 0.5).
 
+(21/12/2026) Giro N2 chiuso con le chiamate 025-029. Giro N3: controlli
+sulle domande (sezione 12.2) e decisioni (sezione 0.6); pacchetti delle
+riscritture delle domande e delle varianti dello strato pronti; restano
+le chiamate 030-032, a mano, poi la fermata 3 (foglio, piantate,
+pacchetti D).
+
 È l'anticipo del passo 25, punto 1 della proposta del 18/12/2026 in
 `docs/roadmap.md` ("insieme di domande nuovo, con i bandi affini
 accettabili segnati per ogni domanda e almeno 20 domande senza bando
@@ -269,6 +275,99 @@ chiedeva quei due tipi senza chiedere l'argomento.
    anche nei tipi "posso chiederlo" e "un dettaglio"
    (`docs/coda.md`, `docs/modifiche-in-attesa.md`, riga 241).
 
+### 0.6 Decisioni del giro N3 (21/12/2026)
+
+Prese da chi mantiene il progetto alla fermata 1 del giro N3, **dopo
+aver visto le domande del giro N2** (sezione 12.2).
+
+1. **Riscritture delle domande**: le 6 voci della sezione 12.2, alla
+   lettera della sezione 7.3. Si rifà solo il registro che non passa;
+   l'altro registro si dà al modello come riferimento, con la consegna
+   che le due versioni chiedano la stessa cosa. Il motivo nomina la
+   parola o la sigla da evitare. Blocco nella sezione 5.6, con la sua
+   impronta. "sostengono" contro la vietata "sostenibile" (radici
+   diverse, presa da `_simili`) si annota come falso positivo di
+   `_simili`, per un insieme futuro (`docs/coda.md`,
+   `docs/modifiche-in-attesa.md`, riga 242): nessuna regola cambia.
+2. **Strato con le parole del titolo, confronto a coppie.** Così
+   com'era lo strato è vuoto: nessuna delle 52 domande dello strato usa
+   una parola del titolo, perché nei pacchetti B le parole del titolo
+   comparivano comunque sotto "parole vietate". Per i 26 bisogni dello
+   strato si chiede una seconda variante delle due domande, allo stesso
+   modello che ha scritto la prima (prompt T, sezione 5.7): "riscrivi
+   usando almeno una di queste parole del titolo, in modo naturale, come
+   farebbe una persona che le conosce", senza mostrare un elenco di
+   parole vietate. La variante di prima resta come "senza parola del
+   titolo", la nuova è "con parola del titolo" (colonna
+   `variante_titolo`). Le due varianti stanno nello stesso gruppo della
+   divisione (sezione 9.2). Regola di misura, scritta ora (sezione 10):
+   la differenza si legge solo dentro le coppie, sullo stesso bisogno.
+   Il codice controlla che la variante nuova usi davvero almeno una
+   parola del titolo e che non copi numeri o codici del titolo (sezione
+   6). Le doppie dello strato, se ce ne sono, restano come sono (non ce
+   ne sono: strato e doppie sono bisogni diversi, sezione 4.6).
+3. **Senza bando, per modello**: ogni misura su "mostrare" per le senza
+   bando si riporta anche per modello che le ha scritte (sezione 10).
+   Nella scelta delle 25-30 senza bando tenute i due modelli sono
+   bilanciati (sezione 7.3). Motivo: la lunghezza distingue quasi del
+   tutto le senza bando di M2 dalle sue domande con bando (sezione
+   12.2).
+4. **Passo a cavallo di due frammenti** (lo scenario riscritto 3b9deb#2,
+   sezione 12.2): nello strato "dentro il bando" conta se sale almeno
+   uno dei frammenti che contengono una parte del passo (sezione 10).
+   Scritto ora, prima di ogni misura.
+5. **Limite** (sezione 13): il registro parlato va da 12 a 28 parole e
+   ha una forma ordinata; non ci sono domande brevi come quelle di una
+   chat vera. Il confronto con le domande vere resta descrittivo
+   (sezione 4.5).
+
+Applicazione, scelte di Claude Code nel preparare i pacchetti
+(21/12/2026), **da confermare da chi mantiene il progetto prima delle
+chiamate**:
+- (a) le parole del titolo date al prompt T sono le parole vietate del
+  bando (sezione 6), tolte le sigle GOL, PMI e BEI (elenco chiuso,
+  scritto il 21/12/2026 guardando i titoli dei 20 bandi dello strato):
+  il controllo dei codici scarterebbe una variante che le usa. Ogni
+  bando resta con almeno una parola;
+- (b) il prompt T chiede anche di non scrivere il titolo intero del
+  bando;
+- (c) la voce s431 (851fa7#2) è nello strato e ha da riscrivere tutte e
+  due le versioni (sigla AFAM): la sua variante si chiede dopo la
+  riscrittura, sulla versione riscritta, in una chiamata a parte; se la
+  riscrittura non passa, il bisogno si scarta e la variante non si
+  chiede;
+- (d) una variante "con parola del titolo" che non passa i controlli si
+  riscrive una volta (sezione 7.3); se non passa ancora, si scarta la
+  sola variante e il bisogno esce dal confronto a coppie, non
+  dall'insieme;
+- (e) le varianti "con parola del titolo" non contano nel totale né
+  nelle misure principali, come le doppie (sezione 3.1); per nessuna
+  delle due varianti si chiede la voce 3 del valutatore (sezione 5.4).
+
+**Decisioni di chi mantiene il progetto sulle scelte a-e (21/12/2026,
+dopo la fermata 2 del giro N3, prima di qualunque chiamata).**
+Confermate (b), (d) ed (e). Cambiate (a) e (c); aggiunte (f) e (g).
+- (a), **cambiata**: le sigle del titolo (per esempio GOL, PMI, BEI) si
+  danno al prompt T tra le parole da usare: sono parole che una persona
+  userebbe per cercare quel bando. Nelle varianti "con parola del
+  titolo" il controllo dei codici non segnala le sigle che stanno nel
+  titolo; restano vietati numeri, anni e codici come "2023-0118". La
+  regola del prompt T diventa "non copiare dal titolo numeri, anni o
+  codici" (sezione 5.7). Testo di prima della scelta: le sigle GOL, PMI
+  e BEI tolte dalle parole date.
+- (c), **cambiata**: la voce s431 (851fa7#2) esce dal confronto a
+  coppie: le coppie sono **25**. Nessuna chiamata in più. La sua
+  riscrittura nel pacchetto 032 resta. Testo di prima della scelta: la
+  variante chiesta dopo la riscrittura, in una chiamata a parte.
+- (f), **nuova**: nel prompt T, "Tra le parole indicate preferisci la
+  più specifica, quella che una persona userebbe per cercare proprio
+  questo bando." Il codice registra quale parola del titolo usa ogni
+  variante e in quanti titoli su 113 compare (sezione 6).
+- (g), **nuova**: lo strato "dentro il bando" si decide per ogni
+  variante, con la voce 8 del valutatore: una domanda che da sola non
+  si capisce può diventare una domanda per "trovare il bando" nella
+  variante con la parola del titolo (sezione 10).
+
 ## 1. Scopo e confini
 
 Scopo: almeno 140 domande per misurare la ricerca un pezzo alla volta
@@ -444,6 +543,7 @@ piccoli.
 | bisogni con bando | 18 bandi × 4 + 4 piccoli × 2 = **80** |
 | domande con bando (due registri) | **160** |
 | strato con le parole del titolo ammesse | 26 bisogni (52 domande), assegnati dal codice prima delle chiamate (sezione 4.2) |
+| varianti "con parola del titolo" (21/12/2026, sezione 0.6, voce 2) | 25 bisogni (s431 fuori, decisione su c), 50 domande in più; **non contano** nel totale (sezione 0.6, scelta e) |
 | bisogni con domande doppie (sezione 4.6) | 27 bisogni, 54 domande in più; **non contano** nel totale |
 | domande senza bando scritte | 2 modelli × 30 = 60 |
 | domande senza bando tenute | 25-30; al più 30 |
@@ -535,6 +635,19 @@ alterni.) Lo scenario di questi bisogni
 segue comunque le parole vietate (decisione 7); solo la domanda (prompt B)
 può usare le parole del titolo, che le si danno. Il codice registra se la
 domanda le usa davvero (colonna `usa_parole_titolo`).
+
+(21/12/2026, sezione 0.6, voce 2) **Definizione nuova dello strato.**
+Al giro N2 nessuna delle 52 domande dello strato ha usato una parola
+del titolo. Lo strato diventa un **confronto a coppie**: per ognuno dei
+26 bisogni, la variante "senza parola del titolo" (quella del prompt B)
+e la variante "con parola del titolo" (prompt T, sezione 5.7, scritta
+dallo stesso modello), nella colonna `variante_titolo` (`senza`, `con`;
+vuota fuori dallo strato). Le due varianti stanno nello stesso gruppo
+della divisione; la differenza si misura solo dentro le coppie (sezione
+10). La variante "senza" resta la domanda principale del bisogno.
+(21/12/2026, sezione 0.6, decisione su c) Le coppie sono 25: il bisogno
+851fa7#2 (voce s431) esce dal confronto e resta con la sola variante
+"senza", riscritta (pacchetto 032).
 
 ### 4.3 Vocabolario dei richiedenti
 
@@ -855,6 +968,11 @@ vietate si danno solo alle voci con la voce 3.
 "parole del titolo ammesse: sì/no", in contraddizione con la nota che il
 valutatore non vede lo strato.)
 
+(21/12/2026, sezione 0.6, voce 2, scelta e) Le due varianti dello strato
+("senza" e "con parola del titolo") sono voci "con bando, nello strato":
+la voce 3 non si chiede per nessuna delle due. Il valutatore non vede la
+variante, come non vede lo strato.
+
 ### 5.5 Blocco di riscrittura dello scenario (21/12/2026, sezione 0.4, voce 5)
 
 Il pacchetto di riscrittura è il file di invio della chiamata d'origine
@@ -894,6 +1012,111 @@ Ogni scenario in `{scenari_da_rifare}` porta: numero, tipo di scenario,
 tipo di richiedente, bisogno, file e pagina indicati, passo citato e
 motivo del controllo (la quota del passo trovata nel testo e il punto in
 cui il passo smette di tornare).
+
+### 5.6 Blocco di riscrittura delle domande (21/12/2026, sezione 0.6, voce 1)
+
+Il pacchetto di riscrittura di una domanda è il prompt B (sezione 5.2),
+con in `{scenari}` solo gli scenari delle voci da riscrivere, scritti
+come nel pacchetto d'origine (stesso `id_scenario`), seguito da questo
+blocco. Stesso modello e stesso ruolo della chiamata d'origine. Nei nomi
+dei file il prompt si chiama **RD**.
+
+```
+===== FINE DEGLI SCENARI =====
+
+RISCRITTURA DI DOMANDE GIÀ SCRITTE
+
+Non scrivere domande nuove e non usare il formato di risposta indicato
+sopra. Per gli scenari qui sopra le due versioni della domanda sono già
+state scritte, ma una versione, o tutte e due, non rispetta una regola,
+per il motivo indicato. Il bisogno e il tipo di soggetto restano quelli
+dello scenario: non cambiarli.
+
+Riscrivi solo le versioni segnate "da riscrivere", seguendo le regole
+scritte sopra, senza la parola o la sigla nominata nel motivo e senza
+parole che abbiano la stessa radice. La versione segnata "riferimento"
+non si riscrive: la versione nuova deve chiedere la stessa cosa, per lo
+stesso tipo di soggetto.
+
+Rispondi SOLO con un array JSON, senza testo prima o dopo, con un oggetto
+per versione da riscrivere:
+{"id_scenario": "...", "registro": "parlato", "domanda": "..."}
+
+VERSIONI DA RISCRIVERE
+{versioni_da_riscrivere}
+```
+
+Ogni voce in `{versioni_da_riscrivere}` porta: `id_scenario`; per ogni
+registro da riscrivere la versione di prima e il motivo, che nomina la
+parola o la sigla da evitare ("ha la stessa radice della parola
+vietata", "il controllo la considera vicina alla parola vietata", "è
+una sigla presa dall'avviso"); l'altro registro, se passa, come
+"riferimento".
+
+Impronta del blocco (sha256 del testo tra i due segni ```, come per gli
+altri prompt; anche nel foglio "fonti"):
+`23344d6508912f6a22f7d83334240c236f336ef150ca8a3279ae7d9ecb274dea`.
+
+### 5.7 Prompt T, variante con le parole del titolo (21/12/2026, sezione 0.6, voce 2)
+
+Allo stesso modello che ha scritto la variante di prima (prompt B), in
+una conversazione nuova. Senza l'avviso, senza il passo, senza un
+elenco di parole vietate.
+
+```
+Ti do una serie di SCENARI: ognuno descrive una persona o un ente con un
+bisogno. Per ogni scenario c'è già una domanda, in due versioni, che
+questa persona farebbe a un assistente che aiuta a trovare contributi e
+finanziamenti, in Toscana:
+- "parlato": come la scriverebbe in una chat una persona non esperta, in
+  prima persona, con parole sue;
+- "tecnico": come la scriverebbe un consulente o un tecnico per conto di
+  quel soggetto, con i termini del suo settore.
+
+Per ogni scenario ti do anche il titolo di un bando e alcune parole di
+quel titolo. Riscrivi le due versioni usando almeno una di queste parole
+del titolo, in modo naturale, come farebbe una persona che le conosce.
+Ognuna delle due versioni deve contenere almeno una delle parole
+indicate; va bene anche al singolare o al plurale, o con un'altra
+desinenza. Tra le parole indicate preferisci la più specifica, quella
+che una persona userebbe per cercare proprio questo bando.
+
+Per il resto cambia il meno possibile: le due versioni chiedono la
+stessa cosa di prima, per lo stesso tipo di soggetto, ognuna nel suo
+registro. Non aggiungere dettagli che lo scenario non contiene.
+
+Regole per ogni domanda:
+- una sola domanda: nel parlato da 6 a 40 parole, nel tecnico da 10 a 40;
+- non scrivere il titolo intero del bando;
+- non copiare dal titolo numeri, anni o codici; niente numeri di
+  decreto o di articolo, niente anni, niente date, niente importi;
+- niente nomi di persone, di aziende o di luoghi reali più piccoli della
+  regione; niente dati personali.
+
+Rispondi SOLO con un array JSON, senza testo prima o dopo, con un oggetto
+per scenario:
+{"id_scenario": "...", "parlato": "...", "tecnico": "..."}
+
+SCENARI
+{scenari}
+```
+
+Ogni scenario in `{scenari}` porta: `id_scenario` (lo stesso del
+pacchetto B), tipo di richiedente con la sua riga di spiegazione, tipo
+di scenario, bisogno, titolo del bando, "parole del titolo da usare"
+(scelta a della sezione 0.6) e le due versioni di prima.
+
+Impronta del prompt (sha256 del testo tra i due segni ```; anche nel
+foglio "fonti"):
+`ce6a18e076af6c04de43e33a3d805cebff780c3cccfb1f630de4955bb613f27c`.
+
+(21/12/2026, sezione 0.6, decisioni su a e f, prima di qualunque
+chiamata) Testo di prima: la regola diceva "non copiare dal titolo
+numeri, anni, sigle o codici", e mancava la frase "Tra le parole
+indicate preferisci la più specifica, quella che una persona userebbe
+per cercare proprio questo bando."; impronta di prima
+`7435eac11f39a388…`. I pacchetti T generati con quel testo non sono
+stati usati e sono stati sostituiti.
 
 ## 6. Controlli del codice
 
@@ -946,6 +1169,26 @@ radici, non le radici.
   di parole comuni (Toscana, Comune, Regione e simili);
 - parole vietate, sigle e lunghezze del **bisogno e del passo** negli
   scenari si annotano e non portano a riscritture (voce 3).
+
+(21/12/2026, giro N3; sezione 0.6) Controlli in più:
+- **domande riscritte** (prompt RD): gli stessi controlli delle domande
+  del prompt B, sul registro riscritto; la coppia si ricontrolla con
+  l'altro registro;
+- **variante "con parola del titolo"** (prompt T), per ognuna delle due
+  versioni: usa almeno una delle parole del titolo date (come il
+  controllo delle parole vietate: radice uguale oppure `_simili`); non
+  copia numeri o codici del titolo (cifre e sigle del titolo); più gli
+  stessi controlli delle domande del prompt B, tranne le parole
+  vietate (lunghezza, numeri e codici dell'avviso, luoghi, coppia,
+  doppioni, e il quasi doppione con la variante "senza" come
+  descrizione).
+- (21/12/2026, sezione 0.6, decisioni su a e f) nelle varianti "con
+  parola del titolo" il controllo dei numeri e codici **non segnala le
+  sigle che stanno nel titolo** (GOL, PMI, BEI e simili); segnala sempre
+  cifre, anni e codici come "2023-0118", del titolo e dell'avviso. Il
+  codice registra, per ogni versione, quale parola del titolo usa
+  (colonna `parola_titolo_usata`) e in quanti titoli su 113 compare la
+  sua radice (colonna `titoli_con_la_parola`).
 
 Non fattibili dal codice, e quindi dal valutatore e dalla lettura: se il
 passo risponde, se il registro è credibile, se le due versioni chiedono la
@@ -1013,6 +1256,16 @@ domanda va nello strato "dentro il bando", se la lettura di chi mantiene
 il progetto lo conferma (colonna `strato_dentro_bando` nel foglio
 "domande"). Gli altri motivi di scarto e di "da rivedere" restano.
 
+(21/12/2026, giro N3; sezione 0.6) La riscrittura di una domanda rifà
+solo il registro che non passa, con il blocco della sezione 5.6; l'altro
+registro resta com'è e si ricontrolla la coppia. Una variante "con
+parola del titolo" che non passa si riscrive una volta; se non passa
+ancora si scarta la sola variante (scelta d). Nella scelta delle 25-30
+domande senza bando tenute i due modelli sono **bilanciati** (voce 3):
+la regola di prima (metà lontane e metà vicine, una vicina per bando)
+vale dentro ogni modello, con al più una domanda di differenza tra i
+due.
+
 ## 8. Foglio e file
 
 Cartella `..\dati-grezzi\prova\insieme-n\`. File:
@@ -1038,6 +1291,8 @@ bando lontana, senza bando vicina); `numero_scenario` (1-4);
 `sha256_file`; `pagina`; `passo`; `frammenti_del_passo`; `affini`
 (id separati da `|`); `decisione` (tenuta, scartata, da rivedere);
 `riscritta` (sì/no); `meta` (taratura, controllo); `note`.
+(21/12/2026, sezione 0.6) In più: `variante_titolo` (`senza`, `con`;
+vuota fuori dallo strato) e `strato_dentro_bando` (sezione 0.5).
 
 **controlli** (sezione 6), **valutatore** (id, voce, motivo, esito,
 bandi), **lettura** (id, voce, esito di chi legge), lunghi, una riga per
@@ -1119,6 +1374,14 @@ di H.
 - le riscritture si chiamano con il prompt `R` (sezione 5.5);
 - `leggi_risposte.py --giro 02` legge anche le risposte B e R.
 
+(21/12/2026, giro N3):
+- le chiamate del giro N3 continuano la numerazione (dalla 030), con
+  `chiamate_03.csv`, `pacchetti\elenco_03.txt`, la chiave
+  `chiave_n3.csv` e le stesse cartelle;
+- i prompt nuovi si chiamano **RD** (riscrittura delle domande, sezione
+  5.6) e **T** (variante con le parole del titolo, sezione 5.7);
+- `leggi_risposte.py --giro 03` legge anche le risposte RD e T.
+
 ## 9. Affini, divisione, congelamento
 
 ### 9.1 Affini (decisione 3)
@@ -1141,8 +1404,9 @@ di H.
 - Strati: la famiglia di oggetto (sezione 2.1; per Missione Comune quindi
   il bando, voce 1 della sezione 16, approvata); in ogni strato le due
   metà differiscono al più di un gruppo, e così nei totali. Le domande
-  doppie stanno nel gruppo del loro bisogno. Senza bando: strati lontana
-  e vicina, e per le vicine il bando vicino.
+  doppie stanno nel gruppo del loro bisogno, e così le due varianti
+  dello strato (21/12/2026, sezione 0.6, voce 2). Senza bando: strati
+  lontana e vicina, e per le vicine il bando vicino.
 - Seme scritto nel codice dello script; si prende la prima proposta, su
   al più 5.000, che rispetta tutte le regole; se non ce n'è nessuna lo
   script si ferma e dice quale regola non si soddisfa, come la divisione
@@ -1208,6 +1472,28 @@ Valgono per ogni misura che userà l'insieme N.
   "trovare il bando"; si misurano con il bando atteso già scelto, sul
   passo: il frammento che contiene il passo citato sale tra quelli dati
   al modello.
+- **Passo a cavallo di due frammenti** (21/12/2026, sezione 0.6, voce
+  4, scritta prima di ogni misura): nello strato "dentro il bando" conta
+  se sale almeno uno dei frammenti che contengono una parte del passo.
+- **Strato con le parole del titolo** (21/12/2026, sezione 0.6, voce 2,
+  scritta prima di ogni misura): la differenza tra la variante "con" e
+  la variante "senza parola del titolo" si legge **solo dentro le
+  coppie**, sullo stesso bisogno (per esempio: in quante coppie la
+  variante "con" trova il bando e la "senza" no, e il contrario), mai
+  confrontando lo strato con il resto dell'insieme. Le varianti "con"
+  non entrano nelle misure principali (scelta e). Le coppie sono 25:
+  la voce s431 (851fa7#2) ne è fuori (sezione 0.6, decisione su c).
+- **Strato "dentro il bando" per variante** (21/12/2026, sezione 0.6,
+  decisione g, scritta prima di ogni misura): lo strato "dentro il
+  bando" si decide per ogni variante, con la voce 8 del valutatore e la
+  lettura di chi mantiene il progetto. Le due varianti di una coppia
+  possono stare in strati diversi: una domanda che da sola non si
+  capisce può diventare una domanda per "trovare il bando" nella
+  variante con la parola del titolo. Nel confronto a coppie lo si
+  riporta per ogni coppia.
+- **Senza bando, per modello** (21/12/2026, sezione 0.6, voce 3): ogni
+  misura su "mostrare" per le senza bando si riporta anche per modello
+  che le ha scritte.
 - Le soglie di "abbastanza" (punto 2 della proposta del 18/12) non sono in
   questo piano: si scrivono prima della prima misura, in un piano a parte.
 
@@ -1299,6 +1585,71 @@ invariato: `0071bd27ee15f659` / `3f0f3d21526c33e5`. Impronta del prompt
 B nel foglio "fonti": `1fb368ecc2db713c…`, la vecchia
 (`0ed0d3dfc46d4108…`) in una riga a parte.
 
+### 12.2 Giro N3 (21/12/2026)
+
+Script fuori dal repository: `controlla_n3.py` (controlli),
+`prepara_n3.py` (pacchetti), `leggi_risposte.py` esteso a RD e T.
+Rapporto in `..\dati-grezzi\prova\insieme-n\controlli_n3.txt`.
+
+**Lettura delle risposte del giro N2**: 5 attese, 5 leggibili, nessuna
+mancante, nessun nome non atteso; impronte di pacchetti e file di invio
+invariate. Nessun testo delle risposte somiglia a un'istruzione per chi
+le legge (il controllo segnala solo "sistemare").
+
+**Riscrittura 029** (M2, 3b9deb#2): passo esatto, una occorrenza,
+pagina A5 giusta; 439 caratteri (annotato, sezione 0.4, voce 3); il
+passo sta **a cavallo** di due frammenti (sezione 0.6, voce 4). Segue,
+per la sezione 11: scenario tenuto.
+
+**Fermata 1, domande del prompt B** (107 voci, 214 domande: 160
+principali e 54 doppie; M1 110, M2 104):
+- parole vietate fuori dallo strato: M1 0 su 84, M2 5 su 78;
+- strato: nessuna delle 52 domande usa una parola del titolo (sezione
+  0.6, voce 2);
+- numeri e codici: nessuna cifra, articolo, decreto o mese; una sigla
+  presa dall'avviso (AFAM, M2, parlato e tecnico della stessa voce, già
+  nel bisogno); sigle comuni non contate: IVA 8, PEC 2;
+- lunghezza: parlato M1 15-28 parole (mediana 21), M2 12-22 (17,5);
+  tecnico M1 16-31 (23), M2 15-26 (20); nessuna fuori dai limiti;
+- luoghi 0; coppie non valide 0; doppioni esatti 0, anche con le 60
+  senza bando; un quasi doppione tra bisogni diversi dello stesso bando
+  (9d883c#1 e #4, tecnico, M2, 0,62);
+- descrizione: quota delle radici della domanda presenti nell'avviso
+  atteso e in al più 3 famiglie di oggetto, M1 0,064 (principali 0,050,
+  doppie 0,101), M2 0,086 (principali 0,096, doppie 0,052); attacchi
+  diversi su 52-55 domande per modello e registro: da 42 a 47;
+- lunghezza contro le senza bando (AUC, probabilità che una con bando
+  sia più lunga): M1 parlato 0,21, tecnico 0,46; M2 parlato 0,98,
+  tecnico 1,00; insieme 0,55 e 0,64 (sezione 0.6, voce 3; sezione 13).
+
+**Riscritture alla lettera della sezione 7.3: 6 voci, tutte di M2**:
+s707 (doppia, fondo-strade#1, parlato: "strade", vietata "stradali");
+s535 (e81761#1, tecnico: "musica", vietata "musicale"); s780 (9d883c#4,
+tecnico) e s012 (9d883c#1, tecnico): "sostengono", vietata
+"sostenibile", falso positivo di `_simili` (sezione 0.6, voce 1); s392
+(851fa7#1, parlato: "studi"); s431 (851fa7#2, parlato e tecnico: sigla
+AFAM).
+
+**Fermata 2, pacchetti** (impronte intere in `chiamate_03.csv`; qui i
+primi 16 caratteri, pacchetto / file di invio):
+- 030, T, M1, 13 voci: `02ed278ff309fb5f` / `c9557b6492080f18`;
+- 031, T, M2, 12 voci (s431 fuori dalle coppie, decisione su c):
+  `da38d7d329b25626` / `22793aef1ff65552`;
+- 032, RD, M2, 6 voci e 7 versioni da riscrivere: `8c49c8c9ea4f17af` /
+  `ad803bebb1f3c084`.
+Per ogni modello il pacchetto più lungo per primo (030 per M1, 031 per
+M2). Chiave in `chiave_n3.csv`; copia del foglio prima del giro in
+`insieme_n.prima-del-giro-n3.xlsx`. Nessun pacchetto contiene un passo,
+una pagina, un "perché risponde" o un segno di pagina; i pacchetti T non
+contengono un elenco di parole vietate, lo strato, la doppia o il
+modello. I tratti di 60 caratteri in comune con i testi degli avvisi
+stanno solo nel titolo del bando 3b9deb dato al prompt T (030).
+(21/12/2026, sezione 0.6, decisioni su a, c e f, prima di qualunque
+chiamata) 030 e 031 rigenerati con il prompt T corretto e le sigle del
+titolo tra le parole da usare; impronte di prima `e46ec4142bb0e16d` /
+`deb8a76af6bf5deb` (030) e `7c031917d39f236a` / `064937a9e03df5ba`
+(031), non usati. Il 032 è rimasto identico.
+
 ## 13. Limiti dichiarati
 
 - **Contatto con la metà di controllo dei fatti del 19d non verificato**
@@ -1331,6 +1682,16 @@ B nel foglio "fonti": `1fb368ecc2db713c…`, la vecchia
   misura soprattutto bisogni a cui rispondono le prime parti degli
   avvisi (oggetto, destinatari, spese), meno quelli sulle parti finali
   (obblighi, rendicontazione, controlli).
+- (21/12/2026, giro N3; sezione 0.6, voce 5) **Parlato ordinato e non
+  breve**: nelle domande del prompt B il registro parlato va da 12 a 28
+  parole e ha una forma ordinata; non ci sono domande brevi come quelle
+  di una chat vera. Il confronto con le domande vere resta descrittivo
+  (sezione 4.5).
+- (21/12/2026, giro N3) **Lunghezza e provenienza delle senza bando**:
+  le senza bando di M2 (11-16 parole) sono più corte di quasi tutte le
+  sue domande con bando; quelle di M1 (19-29) più lunghe delle sue. Per
+  questo le misure su "mostrare" si riportano anche per modello
+  (sezione 10).
 
 ## 14. Rischi
 
