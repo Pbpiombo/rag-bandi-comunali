@@ -23,6 +23,10 @@ programma `valuta_n3.py`, che fa le chiamate del valutatore (sezione
 0.6, decisione 3). Restano: la conferma delle P2 e delle P5, poi le
 chiamate del valutatore, lanciate da chi mantiene il progetto.
 
+(21/12/2026) Giro del valutatore fatto. Giro N4, fermata 1: conteggi e
+fogli di lettura; decisioni di chi mantiene il progetto per alleggerire
+la lettura (sezione 0.7). Restano la lettura dei fogli e la fermata 2.
+
 È l'anticipo del passo 25, punto 1 della proposta del 18/12/2026 in
 `docs/roadmap.md` ("insieme di domande nuovo, con i bandi affini
 accettabili segnati per ogni domanda e almeno 20 domande senza bando
@@ -496,6 +500,53 @@ prima di rifare le chiamate 040 e 046.
    voci, la seconda parte della riga "risposte leggibili" della sezione
    11 ("poi il bando resta senza domande"). Una chiamata già rifatta
    non si rifà più: il programma lo rifiuta.
+
+### 0.7 Decisioni del giro N4 (21/12/2026)
+
+Prese da chi mantiene il progetto alla fermata 1 del giro N4, **dopo aver
+visto i conteggi dei verdetti e prima di leggere i fogli e di qualunque
+misura**, come alleggerimento della lettura. Conteggi della fermata 1 in
+`..\dati-grezzi\prova\insieme-n\n4_fermata1.txt` (`leggi_n4.py`).
+
+A. **Affini**: contano come "trovato" solo i gemelli di famiglia con lo
+   stesso oggetto. I due bandi Pmi d'ufficio; i gemelli senza avviso
+   solo se li conferma chi mantiene il progetto (legge quelle 24
+   proposte). Tutte le altre proposte del valutatore alla voce 6 non
+   diventano affini: si registrano come "bando vicino proposto" e nelle
+   misure sono neutre, né successo né errore, riportate a parte. Motivo:
+   120 proposte su 36 bisogni sono troppe per contarle come risposta
+   giusta.
+B. **Strato "dentro il bando"**: resta per domanda (decisione g). Le 81
+   righe candidate non si leggono: vale la voce 8 del valutatore se nel
+   campione l'accordo di chi mantiene il progetto con lui su quella voce
+   è almeno dell'85%; se è più basso, si leggono tutte.
+C. **"Da rivedere"**: le domande con il solo NO alla voce 4 (registro)
+   si tengono e si segnano; non si leggono. Si leggono, in un foglio
+   nuovo (`lettura\da_rivedere_breve.xlsx`), le sole domande che hanno
+   un DUBBIO alla voce 1 o alla voce 2, o un NO alla voce 5.
+D. **Voce 9 a SÌ per una sigla del titolo** nelle varianti "con parola
+   del titolo": vale la decisione (a), non è un difetto.
+E. **Varianti "con parola del titolo" con NO alla voce 4**: si tengono e
+   si segnano "forzate". Il confronto a coppie si riporta su tutte le
+   coppie e, a parte, solo su quelle non forzate.
+F. **Non si decidono ora**: il minimo di 80 per "trovare il bando", il
+   bilanciamento delle senza bando tra i modelli e il minimo di 25. Si
+   decidono alla fermata 2, dopo la lettura, con i numeri veri.
+
+Decisioni sui casi che le regole A-F non coprivano (21/12/2026, stesso
+momento: prima di leggere i fogli; `lettura\da_rivedere_breve.xlsx` ha 36
+domande):
+
+G. **Domande con DUBBIO alla voce 5** (10): restano fuori dal foglio breve
+   e non si leggono. Le due versioni si tengono come domande singole; la
+   coppia si segna "registri dubbi" ed esce dai confronti tra parlato e
+   tecnico. Vale solo per il DUBBIO: i NO alla voce 5 si leggono, come
+   deciso (decisione C).
+H. **Le 2 domande con NO alla voce 3 per "ente" contro "enti"**
+   (01bfe9#4, parlato e tecnico): vale il controllo del codice, che non
+   le segnala. Si tengono. In generale la voce 3 del valutatore non
+   scarta da sola: sulle parole vietate decide il codice, e il
+   disaccordo si annota.
 
 ## 1. Scopo e confini
 
@@ -1560,6 +1611,10 @@ di H.
   tipo di richiedente della domanda è tra quelli del bando e (b) il bando
   finanzia la cosa chiesta, secondo la sua scheda o il suo avviso. La
   conferma si scrive nella colonna `affini` con la data.
+  (21/12/2026, sezione 0.7, decisione A) Sostituito: gli affini sono
+  solo i gemelli di famiglia con lo stesso oggetto (i Pmi d'ufficio, i
+  gemelli senza avviso se confermati); le altre proposte della voce 6
+  si registrano come "bando vicino proposto".
 - Un bando proposto alla voce 7 per una domanda senza bando: la domanda
   passa "da rivedere"; se chi mantiene il progetto conferma che il bando
   risponde, la domanda si scarta (non si riclassifica come "con bando").
@@ -1621,7 +1676,9 @@ Valgono per ogni misura che userà l'insieme N.
 - **Stato dei bandi**: quello della data dello stato scritta nel foglio,
   non quello del giorno della misura; `ammesso` si calcola a quella data.
 - **Trovato**: il bando atteso o un affine fissato. Il gemello Missione
-  Comune non conta.
+  Comune non conta. (21/12/2026, sezione 0.7, decisione A) Un "bando
+  vicino proposto" dal valutatore alla voce 6 è neutro, né successo né
+  errore, e si riporta a parte.
 - **Vicine con motivo "soggetto"** (decisione 10): per "trovare", il
   bando vicino trovato è un **successo**; per "mostrare", il bando vicino
   mostrato è un **errore**.
