@@ -228,6 +228,8 @@ hanno l'etichetta "scaduto". Nessuna riga entra nella tappa 6b (riga 47).
 | 237 | Insieme N: scenari scambiati, domande di entrambi i modelli su un terzo dei bisogni | nessuno misurato | `coda.md`, stessa sezione, voce 3 | M |
 | 238 | Insieme N: domande senza bando da 6 a 40 parole, come il parlato | nessuno misurato | `coda.md`, stessa sezione, voce 4 | M |
 | 239 | Insieme N: piantate P4 costruite dal codice, parlato e tecnico di due bisogni diversi | nessuno misurato | `coda.md`, stessa sezione, voce 5 | M |
+| 240 | Parole spezzate dall'estrazione (uno spazio dentro la parola) nei frammenti dell'archivio: pesano sulla ricerca per parole e forse sul verificatore; misurare quante sono e in quali avvisi prima di un rimedio | insieme N, giro N2: 7 degli 8 passi assenti avevano parole spezzate ricucite dal modello (21/12) | `coda.md`, "Insieme N, giro N2 (21/12/2026)", voce 1 | M, C |
+| 241 | Per un insieme futuro: il prompt degli scenari chiede che ogni bisogno dica che cosa si vuole fare o finanziare, anche nei tipi "posso chiederlo" e "un dettaglio" | insieme N: 24 bisogni su 80 senza argomento o con un rimando a un bando già scelto, per due conti grezzi (21/12) | `coda.md`, stessa sezione, voce 2 | I |
 
 (14/12/2026) **Riga 47, tappa 6b**: piano approvato,
 `docs/piano-tappa-6b.md` (tre ricerche e una griglia, aggancio in
@@ -277,6 +279,12 @@ piano per l'insieme N e aperta per le misure della ricerca. Righe
 (18/12/2026) **Righe 238 e 239 approvate** da chi mantiene il progetto
 all'avvio del giro N1 ed entrate nel piano
 (`piano-insieme-domande.md`, sezione 17).
+
+(21/12/2026) **Riga 229**: giro N1 fatto e giro N2 in corso
+(`piano-insieme-domande.md`, sezioni 0.3, 0.4 e 12.1). Riga 240 dai
+controlli del giro N2, in coda per decisione di chi mantiene il progetto.
+Riga 241 dalla lettura degli scenari prima delle chiamate B (sezione
+0.5).
 
 ## Punto 4. Lettura e consegna
 
