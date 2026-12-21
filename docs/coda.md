@@ -7413,6 +7413,23 @@ va in coda, non nel giro in corso. Indice:
    l'altro; `piano-insieme-domande.md`, sezione 0.5). Decisione di chi
    mantiene il progetto del 21/12/2026. Indice: riga 241. Fase: prompt.
 
+## Insieme N, giro N3 (21/12/2026)
+
+Nata dai controlli del giro N3 (`piano-insieme-domande.md`, sezioni 0.6,
+voce 1, e 12.2). Decisione di chi mantiene il progetto del 21/12/2026:
+si annota per un insieme futuro, nessuna regola cambia. Indice:
+`docs/modifiche-in-attesa.md`, riga 242.
+
+1. (21/12/2026) **Falso positivo di `_simili` nel controllo delle parole
+   vietate**: il controllo (radice Snowball uguale oppure `_simili` di
+   `interrogazioni_bandi.py`) prende "sostengono" come vicina alla
+   vietata "sostenibile", che ha un'altra radice e un altro significato:
+   `_simili` guarda solo l'inizio della parola e la lunghezza. Nel giro
+   N3 porta a riscrivere 2 domande su 6. Per un insieme futuro: valutare
+   un controllo che usi `_simili` solo quando anche il significato è lo
+   stesso, o la sola radice, decidendolo prima di vedere le domande.
+   Fase: insieme futuro.
+
 ## Parcheggio
 
 Idee che non interrompono il lavoro in corso (nuova, 21/11/2026). Regola:
