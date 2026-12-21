@@ -7430,6 +7430,52 @@ si annota per un insieme futuro, nessuna regola cambia. Indice:
    stesso, o la sola radice, decidendolo prima di vedere le domande.
    Fase: insieme futuro.
 
+## Programma per le chiamate ai modelli (proposte del 21/12/2026)
+
+Nate dal giro N3 dell'insieme N (`piano-insieme-domande.md`, sezione
+0.6, decisione 3 dopo le chiamate 030-032, e sezione 12.2), dove le
+chiamate del valutatore le ha fatte un programma
+(`..\dati-grezzi\prova\insieme-n\valuta_n3.py`). Proposte di chi
+mantiene il progetto del 21/12/2026: vanno in coda, non nel giro in
+corso. Indice: `docs/modifiche-in-attesa.md`, righe 243-246.
+
+1. (21/12/2026) **Il programma è riusabile.** Oggi sta fuori dal
+   repository e non ha test. Se si riusa, una versione pulita entra nel
+   repository con i suoi test, senza chiavi né nomi di modello scritti
+   dentro (il nome del modello resta un parametro obbligatorio, la
+   chiave si prende dall'ambiente come fa l'app). Indice: riga 243.
+   Fase: codice, quando serve.
+2. (21/12/2026) **Dove può servire**: gli insiemi di domande futuri; il
+   confronto misurato con assistenti generici (stesse domande, risposte
+   raccolte e salvate allo stesso modo; voce 5 di "Proposte del
+   18/12/2026", riga 224); il passo di valutazione dopo la ricerca
+   dentro l'app (righe 213 e 232), che ha la stessa forma: avviso,
+   domanda, sì o no con il passo, controllo della forma della risposta.
+   Indice: riga 244.
+3. (21/12/2026) **Che cosa si è imparato in questo giro**, da tenere per
+   il passo di valutazione dopo la ricerca:
+   - il modello ha messo il JSON dentro un involucro di tre apici
+     (` ```json ` … ` ``` `) in 22 risposte su 23: il programma lo toglie
+     in modo meccanico e conserva il testo originale;
+   - in due risposte su 23 il modello ha saltato una voce intera (tutte
+     le risposte di quella voce), senza segnalarlo;
+   - in una risposta ha omesso una chiave dove il prompt la dava per
+     facoltativa ("bandi", che serve solo per le voci 6 e 7);
+   - la stima dei token, fatta con 3 caratteri per token, era bassa di
+     circa il 30% in ingresso (il rapporto vero sui testi degli avvisi
+     è circa 2,3 caratteri per token), e la spesa vera è stata 10,27
+     contro una stima di 8,87.
+   Quindi: controllo della forma su ogni risposta, completezza per
+   voce, regola scritta prima per le chiavi facoltative, stima dei
+   token misurata e non presunta. Indice: riga 245.
+4. (21/12/2026) **Proposta: fare con un programma anche le chiamate di
+   scrittura** (scenari, domande, senza bando, varianti), invece che a
+   mano nelle chat. Servono le chiavi e i costi di altri due fornitori,
+   e una decisione su come custodirle. Vantaggi: versione del modello
+   registrata, nessuna memoria delle chat, risposte salvate da sole. Da
+   decidere se e quando si rifà un insieme. Indice: riga 246. Fase:
+   decisione.
+
 ## Parcheggio
 
 Idee che non interrompono il lavoro in corso (nuova, 21/11/2026). Regola:

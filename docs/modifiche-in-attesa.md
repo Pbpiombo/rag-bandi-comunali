@@ -231,6 +231,17 @@ hanno l'etichetta "scaduto". Nessuna riga entra nella tappa 6b (riga 47).
 | 240 | Parole spezzate dall'estrazione (uno spazio dentro la parola) nei frammenti dell'archivio: pesano sulla ricerca per parole e forse sul verificatore; misurare quante sono e in quali avvisi prima di un rimedio | insieme N, giro N2: 7 degli 8 passi assenti avevano parole spezzate ricucite dal modello (21/12) | `coda.md`, "Insieme N, giro N2 (21/12/2026)", voce 1 | M, C |
 | 241 | Per un insieme futuro: il prompt degli scenari chiede che ogni bisogno dica che cosa si vuole fare o finanziare, anche nei tipi "posso chiederlo" e "un dettaglio" | insieme N: 24 bisogni su 80 senza argomento o con un rimando a un bando già scelto, per due conti grezzi (21/12) | `coda.md`, stessa sezione, voce 2 | I |
 | 242 | Per un insieme futuro: il controllo delle parole vietate con `_simili` prende parole di altro significato ("sostengono" per "sostenibile") | insieme N, giro N3: 2 delle 6 domande da riscrivere (21/12) | `coda.md`, "Insieme N, giro N3 (21/12/2026)", voce 1 | C, M |
+| 243 | Programma per le chiamate ai modelli riusabile: se si riusa, una versione pulita nel repository con i suoi test, senza chiavi né nomi di modello scritti dentro | insieme N, giro N3: 23 chiamate del valutatore fatte dal programma, fuori dal repository e senza test (21/12) | `coda.md`, "Programma per le chiamate ai modelli (proposte del 21/12/2026)", voce 1 | C |
+| 244 | Dove può servire il programma: insiemi futuri, confronto con assistenti generici (legata alla riga 224), valutazione dopo la ricerca dentro l'app (legata alle righe 213 e 232) | nessuno misurato | `coda.md`, stessa sezione, voce 2 | C, M |
+| 245 | Da tenere per la valutazione dopo la ricerca: involucro di tre apici attorno al JSON, voce intera saltata, chiave facoltativa omessa, stima dei token bassa del 30% | insieme N, giro N3: 23 risposte, 22 con l'involucro, 2 con una voce saltata, 1 con la chiave omessa; spesa 10,27 contro 8,87 stimati (21/12) | `coda.md`, stessa sezione, voce 3 | C, I |
+| 246 | Proposta: chiamate di scrittura (scenari, domande, senza bando, varianti) fatte da un programma invece che a mano nelle chat; servono chiavi e costi di altri due fornitori e una decisione su come custodirle | nessuno misurato | `coda.md`, stessa sezione, voce 4 | C, D |
+
+(21/12/2026) **Righe 243-246, "Programma per le chiamate ai modelli
+(proposte del 21/12/2026)"**: il programma che nel giro N3 dell'insieme N
+ha fatto le chiamate del valutatore, le occasioni in cui riusarlo, che
+cosa si è imparato per la valutazione dopo la ricerca (righe 213 e 232),
+e la proposta di fare con un programma anche le chiamate di scrittura.
+Dettaglio in `docs/coda.md`, sezione con lo stesso nome.
 
 (14/12/2026) **Riga 47, tappa 6b**: piano approvato,
 `docs/piano-tappa-6b.md` (tre ricerche e una griglia, aggancio in

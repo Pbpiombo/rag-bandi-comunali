@@ -253,6 +253,14 @@ correzioni ai prompt e ai pacchetti, `docs/piano-insieme-domande.md`,
 sezione 0.1): 4 bisogni sui 18 avvisi non piccoli, 2 sui piccoli, 153-174
 domande attese dopo le perdite; domande doppie su un terzo dei bisogni,
 misurate a parte. Prossimo passo: giro N1.
+(21/12/2026) **Insieme N, giro N3**: domande, varianti dello strato,
+piantate e 23 chiamate del valutatore, fatte da un programma
+(`docs/piano-insieme-domande.md`, sezioni 0.6 e 12.2). Le proposte sul
+programma per le chiamate ai modelli (riuso, insiemi futuri, confronto
+con assistenti generici, valutazione dopo la ricerca, chiamate di
+scrittura) sono in coda (`docs/coda.md`, "Programma per le chiamate ai
+modelli (proposte del 21/12/2026)", righe 243-246 dell'indice); l'ordine
+dei passi non cambia.
 (14/12/2026) Dopo la 6b e il passo 28, il **passo 29** (fonti
 ministeriali per ondate, `docs/censimento-fonti-ministeri.md`); prima
 non si costruisce niente.

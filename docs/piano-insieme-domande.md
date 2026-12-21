@@ -475,6 +475,28 @@ le chiamate 037 (la vicina M1#21 torna vera, con le domande 4, 7, 8 e
 vera M1#23, giudicata sulla sola scheda); le altre 20
 chiamate, le altre 29 piantate e l'ordine delle chiamate non cambiano.
 
+**Decisioni di chi mantiene il progetto dopo il giro del valutatore
+(21/12/2026)**, prese dopo la lettura delle 23 risposte (sezione 12.2) e
+prima di rifare le chiamate 040 e 046.
+1. **Chiave "bandi" assente**: il prompt D dice che "bandi" serve solo
+   per le voci 6 e 7, e il modello l'ha omessa nelle altre (chiamata
+   047). Regola di lettura: la chiave assente vale lista vuota; per la
+   voce 6 con esito SÌ e la voce 7 con esito NO, che chiedono gli id, la
+   sua assenza si segnala nel foglio. `leggi_risposte.py` scrive queste
+   segnalazioni in `segnalazioni_03d.csv`, da riportare nel foglio
+   "valutatore".
+2. **Voci mancanti, chiamate 040 e 046**: si rifanno una volta, come
+   dice la sezione 11, con `valuta_n3.py --rifai 40 46`. La prima
+   risposta resta conservata in `scartate\` (`<nome>.prima.json` e
+   `<nome>.prima.grezza.txt`); le righe e la spesa del registro restano.
+   Se dopo la seconda chiamata manca ancora una voce, **la risposta si
+   tiene**: le risposte mancanti si segnano "non giudicate"
+   (`segnalazioni_03d.csv`, poi il foglio) e le legge chi mantiene il
+   progetto. Per il prompt D questo sostituisce, quando mancano solo
+   voci, la seconda parte della riga "risposte leggibili" della sezione
+   11 ("poi il bando resta senza domande"). Una chiamata già rifatta
+   non si rifà più: il programma lo rifiuta.
+
 ## 1. Scopo e confini
 
 Scopo: almeno 140 domande per misurare la ricerca un pezzo alla volta
@@ -1516,9 +1538,16 @@ di H.
   domande chieste, senza la chiave delle piantate, in `voci_d.csv`;
 - le chiama `valuta_n3.py` (sezione 0.6, decisione 3); il suo registro
   è `registro_valutatore.csv`; le risposte fermate dal limite di
-  lunghezza o rifiutate vanno in `scartate\`;
+  lunghezza o rifiutate vanno in `scartate\`; (21/12/2026) il testo di
+  ogni risposta così come arriva sta in `risposte_grezze\`, e in
+  `risposte\` va il testo senza l'involucro (sezione 12.2);
 - `leggi_risposte.py --giro 03d` legge le risposte del valutatore: ogni
   voce con ogni domanda chiesta, una volta sola, esito SÌ, NO o DUBBIO.
+  (21/12/2026, sezione 0.6, decisioni dopo il giro del valutatore) La
+  chiave "bandi" assente vale lista vuota; dopo un secondo tentativo le
+  voci mancanti si segnano "non giudicate"; le segnalazioni vanno in
+  `segnalazioni_03d.csv`. `valuta_n3.py --rifai` rifà una chiamata una
+  volta sola, conservando la prima risposta in `scartate\`.
 
 ## 9. Affini, divisione, congelamento
 
@@ -1827,6 +1856,43 @@ testo che somigli a un'istruzione.
   Stima con prezzi 2 e 10 per milione di token: 1.005.331 token in
   ingresso, 185.600 in uscita, costo 3,87, senza il ragionamento del
   modello;
+- (21/12/2026, fatto) **Prova del valutatore e involucro delle
+  risposte.** Chi mantiene il progetto ha fatto la prova (033 salvata,
+  modello restituito dal servizio `claude-opus-5-5`, 97.453 token in
+  ingresso e 10.763 in uscita). `leggi_risposte.py --giro 03d` ha
+  rifiutato la risposta: "c'è un blocco ``` attorno al JSON". Nelle chat
+  a mano quell'involucro lo toglieva chi mantiene il progetto copiando;
+  il programma lo salvava. Da qui `valuta_n3.py` toglie l'involucro **in
+  modo meccanico, come si faceva a mano nelle chat**: solo una riga
+  iniziale di tre apici, con o senza "json", e una riga finale di tre
+  apici, più gli spazi attorno; nessun'altra correzione del contenuto.
+  **Il testo originale resta conservato** in `risposte_grezze\`, con lo
+  stesso nome. Se dopo non è un array JSON valido (per esempio con un
+  testo prima del JSON), la risposta non si salva come buona (va in
+  `scartate\`) e il programma si ferma, come per una risposta troncata.
+  L'opzione `--ripulisci` sposta le risposte già salvate in
+  `risposte_grezze\` e le riscrive ripulite, senza chiamare il modello
+  e senza toccare il registro: la spesa registrata della prova resta, e
+  la chiamata 033 non si rifà. `leggi_risposte.py` non cambia: resta
+  severo sull'involucro. Provato solo con il modello finto (involucro,
+  testo prima del JSON, ripulitura, ripresa); sulla cartella vera Claude
+  Code non ha lanciato niente;
+- (21/12/2026, fatto) **Giro del valutatore**, lanciato da chi mantiene
+  il progetto: 23 risposte salvate, tutte con modello restituito
+  `claude-opus-5-5` e fine regolare (`end_turn`). Token veri dal
+  registro: 1.312.395 in ingresso e 250.983 in uscita; spesa calcolata
+  10,27 con i prezzi dati al programma (4 e 20 per milione di token),
+  contro una stima di 8,87 con gli stessi prezzi: la stima con 3
+  caratteri per token era bassa (il rapporto vero è circa 2,3).
+  `leggi_risposte.py --giro 03d`: 20 leggibili; 3 non si leggono:
+  040 (mancano le 7 risposte di una voce), 046 (mancano le 8 risposte
+  di una voce), 047 (chiave "bandi" assente in 99 risposte su 115, mai
+  nelle voci 6 e 7). Con la regola della decisione 1 dopo il giro del
+  valutatore (sezione 0.6) la 047 si legge per intero, 115 risposte su
+  115, senza segnalazioni; le altre 20 danno lo stesso esito di prima, e
+  la lettura dei giri 01, 02 e 03 è invariata. 040 e 046 si rifanno una
+  volta (decisione 2). `--rifai` e le voci "non giudicate" provati solo
+  con il modello finto;
 - `valuta_n3.py` provato solo con il modello finto, in una cartella di
   prova: prova, risposta troncata (non salvata, arresto), errore con un
   ritentativo, due errori (arresto), rifiuto (arresto), ripresa, tetto
